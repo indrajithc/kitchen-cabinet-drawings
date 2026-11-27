@@ -9,7 +9,53 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | `kitchen-plan.html` | The drawings. Open in any browser. Sections: plan view; wall A, B, C elevations (hinge side marked with a dashed V); island elevation and cladding; handle-free details A–C; shutter schedule; WPC rules; cabinet cut list; panels list; board and hardware totals; sink cabinet section; carcass views with shutters removed (walls B, C, island); drawer cabinet section; oil pull-out front and side; shutter overlay top view; install order. |
 | `index.html` | Redirects to `kitchen-plan.html`, so the GitHub Pages root URL works. |
 | `kitchen-plan.pdf` | Print set: 25 A4 landscape pages, one section per page, page numbers. For the carpenter and the stone fabricator. |
-| `readme.md` | This file: every decision and size in text form. |
+| `readme.md` | This file: the full context, every decision and every size in text form. |
+
+---
+
+## Project context
+
+**Read this first.** It explains the whole plan, so anyone (or any AI assistant) can pick it up from here.
+
+- **What:** a handle-free modular kitchen in **17 mm three-layer prelaminated WPC**, for an Indian home kitchen. Cooking is on gas, with a wall-mounted tap and an undermount sink.
+- **Who builds it:** a **local WPC carpenter**, working from this drawing set (`kitchen-plan.pdf` or the live page). The stone/tile fabricator, plumber, gas and electrical work are **separate contractors** with their own budget.
+- **Main user:** about **160 cm** tall. Upper shelf heights are set for this reach.
+- **Look:** calm, classic, proportioned. Shutters are about **47 wide** everywhere. Shutter edges line up between upper and base cabinets. There is one top line (264) and one bottom line for the uppers (164, also the window top).
+- **Hard rules from the owner:**
+  - No handles.
+  - No push-to-open latches: every shutter closes fully on a soft-close hinge.
+  - Upper cabinets 40 deep everywhere.
+  - Counter 60 deep, with base cabinets 4 cm back for a drip groove.
+- **Budget:** **cabinet work max ₹1.5 lakh** (WPC materials + hardware + carpentry). Stone/tile, sink, hob, tap, chimney and their fitting are **outside** this budget. The rough estimate for the cabinet work is about ₹1.12 lakh. With branded hinges and channels plus a ₹10,000 buffer it is about ₹1.3 lakh. These are rough 2026 Indian city rates, so get local quotes.
+- **Status:** drawings, cut list and hardware list are complete (Rev 4). Some items are still open; see **Open items** at the end.
+
+### Names and codes used everywhere
+
+| Code | Meaning |
+|---|---|
+| Walls A, B, C, side D | Clockwise. A = plain wall (356). B = window wall (282). C = hob wall (243 solid + 113 opening). D = open side |
+| B1–B5 | Wall B upper shutters (B1, B2 above the fridge) |
+| C1–C6 | Wall C uppers: C1 fixed panel, C2/C3 chimney box, C4/C5 shutters, C6 open bottle shelf |
+| BB1–BB3 | Wall B base shutters (sink unit, blind corner) |
+| CB0–CB3 | Wall C base: CB0 filler, CB1/CB2 under the hob, CB3 fixed panel |
+| IB1–IB5 | Island fronts: IB1 shutter, IB2–IB4 drawers, IB5 oil pull-out |
+| BC1, BC2, CC1, IC1–IC3 | Base cabinet boxes (carcasses) |
+| UB1–UB3, CU1–CU3 | Upper cabinet boxes |
+| TP | L-shaped fridge side panel |
+| 40A | Hidden upper corner (41.7 × 40), part of box UB3, reached through B5 |
+| K1 | Hidden base corner (56 × 56), part of box BC2, reached through BB3 |
+| K2 | Closed space under the island where it meets the C run (76 × 56), closed by partition P1 |
+| P1 | Partition closing K2 |
+| F-B, F-C | Top fillers to the false ceiling |
+| SK-B, SK-C, SK-I | Skirting pieces |
+| IF1–IF3 | Island backing frame for the stone cladding |
+
+### How to read the drawings
+
+- **Elevation x:** measured from the **left end of that wall as you face it**. Wall B: from the wall A corner. Wall C: from the wall B corner. Island: from wall C.
+- **Heights:** from the tile floor.
+- **Plan:** x from side D toward wall B, y from wall A toward wall C.
+- **Shutters:** a dashed V points to the hinge side. Small circles are hinge cups.
 
 ---
 
@@ -61,7 +107,11 @@ Open `kitchen-plan.html` and find the `<script>` block near the end. The main va
 | `HOOD`, `HOB` | Chimney and hob sizes and position |
 | `UP`, `FTOP`, `LIP` | Upper cabinet line, above-fridge line, upper shutter lip |
 | `GRIP`, `BF`, `OVERHANG` | Base grip gap, base front zone, slab overhang |
-| `UPPER_B`, `UPPER_C`, `BASE_B`, `BASE_C`, `BASE_I` | Every shutter, panel and drawer, with position and size |
+| `T`, `BK` | Board thickness 1.7 (17 mm WPC), back panel 0.8 |
+| `TP`, `BRUN0`, `BMOD`, `UFACE` | Fridge panel thickness, start of the wall B run (101.7), wall B module (46.8), upper shutter face from wall (41.7) |
+| `HINGE_END` | Hinge centre from shutter top and bottom (9) |
+| `UPPER_B`, `UPPER_C`, `BASE_B`, `BASE_C`, `BASE_I`, `TPANEL` | Every shutter, panel and drawer, with position, size and hinge side |
+| `CABS`, `SHELF_H`, `DRAWERS`, `LOOSE` | Cabinet boxes for the cut list, shelf heights, drawer boxes, loose panels |
 
 Each shutter entry has `x` (distance from the left of that wall's elevation), `w` (width), and `y1`/`y2` (bottom and top, from tile). Save and refresh the browser.
 
@@ -118,6 +168,49 @@ C-shaped counter plus an island:
 About **4 to 5 slabs**. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
 
 ---
+
+## Key geometry decisions
+
+| Decision | Value | Why |
+|---|---|---|
+| Upper line | Shutter bottoms at **164**, tops at **264**, 4 filler to the false ceiling (268) | 164 = window top. Same line on wall B, the chimney hood and the C6 shelf |
+| Upper depth | Box **40**, shutter face **41.7** from wall | Owner rule. Matches the 41 deep hood |
+| Wall B modules | B3, B4 and BB1, BB2 all **46.8**, sharing edges | 140.3 between TP and the corner, split in three |
+| B5 | **45.1**, 1.7 narrower | Its edge must stop at the wall C shutter face (41.7), or it hits C1 |
+| Wall C lines | Upper and base edges share **60, 107, 154** | Chimney box 60–154, hob and hood centred at 107 |
+| C1 | **18.3** fixed panel | Fills 41.7 to 60 |
+| C2, C3 | 176.5 – 264 (87.5) | 2.5 finger gap above the hood canopy (174), same lip as others, no push latch |
+| C4, C5 | 44.5 each, 181 – 264 | Room for the C6 bottle shelf (15.3 open at the front) |
+| Fridge panel TP | 1.7 thick, 75 deep up to 193, then 41.7 deep up to 264 | Frames the fridge, and fills the gap between B2 and B3 |
+| Base | Box 54.3 + shutter 1.7 = 56, slab 60 | 4 overhang with a drip groove |
+| Base fronts | 70 high (10.5 – 80.5), 3 grip gap under the slab | Handle-free with a half bevel |
+| Upper lip | **2.5** below the box bottom, back bevel | Owner chose 2.5 over 3, for a cleaner line |
+| Island | Cabinets open toward the walkway. Back and end are clad | Usable front 122.5: IB1 47.5, drawers 50, oil pull-out 25 |
+
+## Decision log
+
+In order, with the reason for each change:
+
+1. The room was measured, side D is open, and the wall C opening is 113.
+2. Fridge in the A/B corner. C-shaped counter plus an island from wall C, about 100 walkway.
+3. Undermount sink on wall B near the fridge. Hob and chimney on wall C.
+4. Real models chosen: Faber Superia HT763 BR AI hob and Silencio BLDC 90-T chimney. 15 mm Calacatta slab. Counter 85.
+5. Upper cabinets set from the window top to the ceiling (164–264). The chimney bottom lines up with them.
+6. Chimney top fully boxed with shutters.
+7. Shutter plan from the owner, then adjusted for proportion: about 47 modules, with edges lined up top and bottom.
+8. Island cabinets turned to open toward the room centre. Back and end clad.
+9. Handle-free throughout:
+   - Base: 3 grip gap with a half bevel. A full bevel chips, so only the back half is bevelled.
+   - Uppers: a lip.
+10. Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.
+11. Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.
+12. Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.
+13. Upper lip reduced from 3 to 2.5.
+14. Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).
+15. Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.
+16. Budget fixed: cabinet work under ₹1.5 lakh, with stone and appliances separate.
+17. Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.
+18. Print layout added. `kitchen-plan.pdf` is the set for the carpenter.
 
 ## Handle-free system
 
@@ -414,9 +507,9 @@ All shelves stay adjustable on pins.
 
 ## Budget options
 
-Ordered by saving, biggest first. None is applied yet.
+The cabinet budget is ₹1.5 lakh. The estimate is about ₹1.12 lakh, so these are optional. None is applied yet.
 
-1. **Island back and end in WPC, not stone.** Clad the back (180 × 85) and end (80 × 85) in the same prelam WPC as the base. Saves about 1–2 slabs plus fabrication. The slab stays on the island top only.
+1. **Island back and end in WPC, not stone.** This mostly saves on the stone/tile budget, which is separate. The backing frame IF1–IF3 stays either way.
 2. **Normal hinges instead of soft-close** on uppers, which are opened less often. Keep soft-close on the base shutters.
 3. **Ball-bearing telescopic drawer channels** (local brands) instead of premium tandem runners.
 4. **Fewer adjustable shelves:** use fixed shelves screwed in place, so no shelf-support pins are needed.
@@ -438,9 +531,12 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 ## Open items
 
 - [ ] **Chimney height:** bottom at 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.
-- [ ] **Hood canopy thickness:** drawn 10. Measure the real one. C2/C3 bottoms follow it (canopy top + 0.5).
+- [ ] **Hood canopy thickness:** drawn 10. Measure the real one. C2/C3 bottoms follow it (canopy top + 2.5 finger gap).
 - [ ] **Fridge:** check side clearance in the 100 space, and that its doors open past 90° next to wall A.
-- [ ] **Fridge side panel TP:** keep it (75 deep, floor to 193) or remove it.
+- [ ] **Fridge model:** confirm it fits 100 wide between wall A and TP.
+- [ ] **K2 island corner:** keep closed, or make IB1 a blind-corner shutter that opens into it (about 76 × 56 × 70 more storage).
+- [ ] **Budget extras:** branded hinges and channels, prelaminated WPC inside the boxes, buffer.
+- [ ] **Print set:** keep or drop the wall A page (it shows only the fridge panel).
 - [ ] **Sink:** real model and size (76 × 46 assumed).
 - [ ] **Duct:** real diameter (Ø15 assumed) and the wall B exit position.
 - [ ] **Board:** cut one bevelled 17 mm WPC sample and check the core colour before cutting all shutters.
