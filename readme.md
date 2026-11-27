@@ -8,7 +8,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 |---|---|
 | `kitchen-plan.html` | The drawings. Open in any browser. Sections: plan view; wall A, B, C elevations (hinge side marked with a dashed V); island elevation and cladding; handle-free details A–C; shutter schedule; WPC rules; cabinet cut list; panels list; board and hardware totals; sink cabinet section; carcass views with shutters removed (walls B, C, island); drawer cabinet section; oil pull-out front and side; shutter overlay top view; install order. |
 | `index.html` | Redirects to `kitchen-plan.html`, so the GitHub Pages root URL works. |
-| `kitchen-plan.pdf` | Print set: 25 A4 landscape pages, one section per page, page numbers. For the carpenter and the stone fabricator. |
+| `kitchen-plan.pdf` | Print set: 29 A4 landscape pages. Pages 1–4 project context, codes, key decisions, decision log; then plan, elevations, details, schedule, cut list, hardware, box views, install order, check list. For the carpenter and the stone fabricator. |
 | `readme.md` | This file: the full context, every decision and every size in text form. |
 
 ---
