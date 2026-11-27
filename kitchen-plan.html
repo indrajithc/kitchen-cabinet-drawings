@@ -140,7 +140,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Wall B, 47 left over.</b> The B upper run is 182 (fridge side to wall C). Three 45 shutters use 135, which leaves 47. Options: a fourth shutter of 45 plus a 2 filler, or three shutters of 60.5 each.</li>
       <li><b>Common top line.</b> All shutters stop at 264. A 4 filler strip closes the gap up to the false ceiling (268). This matches your 100 and 15 + 85 heights.</li>
       <li><b>Above fridge.</b> You said 75 high. The space from the fridge top (190) to 264 is 74, and the fridge needs a gap on top. Drawn as 71 shutters with a 3 gap above the fridge. For a full 75, the top line here would be 4 higher than the rest.</li>
-      <li><b>Wall C widths.</b> Your sizes add to 40 + 20 + 90 + 45 + 50 = 245. Wall C is 243. Drawn with the right section at 48 instead of 50.</li>
+      <li><b>Wall C widths.</b> Your sizes add to 40 + 20 + 90 + 45 + 50 = 245. Wall C is 243. Drawn with the end shutter C5 at 48 instead of 50, so C4 and C5 are 45 and 48 wide, both 85 high.</li>
       <li><b>Chimney position.</b> The chimney moved to start at 60 from wall B (after the 20 fixed panel). The hob moved with it to stay centered, 67 from wall B and 20 from the island.</li>
       <li><b>Chimney box depth.</b> The hood is 41 deep and the uppers are 40. The hood canopy stands 1 proud. Check the depth of the hood's upper body before closing it behind shutters C2 and C3.</li>
       <li><b>Chimney height.</b> Hood bottom at 164 is 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.</li>
@@ -188,10 +188,8 @@ const UPPER_C = [
   { code: 'C2', part: 'Chimney box, left', kind: 'door', x: 60, w: 45, y1: 174, y2: 264 },
   { code: 'C3', part: 'Chimney box, right', kind: 'door', x: 105, w: 45, y1: 174, y2: 264 },
   { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 150, w: 45, y1: 179, y2: 264 },
-  { code: 'C5', part: 'Right section, top', kind: 'fixed', x: 195, w: 48, y1: 239, y2: 264 },
-  { code: 'C6', part: 'Right section, upper niche', kind: 'open', x: 195, w: 48, y1: 209, y2: 239 },
-  { code: 'C7', part: 'Right section, lower niche', kind: 'open', x: 195, w: 48, y1: 179, y2: 209 },
-  { code: 'C8', part: 'Open shelf under C4 and right section', kind: 'open', x: 150, w: 93, y1: 164, y2: 179 },
+  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 195, w: 48, y1: 179, y2: 264 },
+  { code: 'C6', part: 'Open shelf under C4 and C5', kind: 'open', x: 150, w: 93, y1: 164, y2: 179 },
   { code: 'F-C', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 243, y1: 264, y2: 268 },
 ];
 
@@ -515,9 +513,7 @@ function uppers(s, list, H = ROOM.h) {
   // Height chains
   const R = 243 + 10;
   dimV(s, Y(179), Y(164), R, '15', 243);
-  dimV(s, Y(209), Y(179), R, '30', 243);
-  dimV(s, Y(239), Y(209), R, '30', 243);
-  dimV(s, Y(264), Y(239), R, '25', 243);
+  dimV(s, Y(264), Y(179), R, '85', 243);
   dimV(s, 0, Y(264), R, '4', 243);
   dimV(s, Y(264), Y(174), HOOD.e - 6, '90', HOOD.e);
   dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
