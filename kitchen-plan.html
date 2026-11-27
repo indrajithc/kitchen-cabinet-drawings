@@ -142,10 +142,11 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
-      <li><b>Wall B, 47 left over.</b> The B upper run is 182 (fridge side to wall C). Three 45 shutters use 135, which leaves 47. Options: a fourth shutter of 45 plus a 2 filler, or three shutters of 60.5 each.</li>
+      <li><b>Upper corner 40A.</b> One fixed 40 × 40 block in the B/C corner, seen as 40 on wall B and 40 on wall C. On wall C it sits beside the 20 fixed panel, so 40A + C1 = 60, the same as the base corner.</li>
+      <li><b>Wall B shutters.</b> 142 between the fridge cabinet and 40A, split into three equal shutters of 47.3 (cut 47.0). This is close to the 50 shutters above the fridge.</li>
+      <li><b>Wall C shutters.</b> C4 and C5 made equal at 46.5 (cut 46.2), close to the 45 chimney shutters.</li>
       <li><b>Common top line.</b> All shutters stop at 264. A 4 filler strip closes the gap up to the false ceiling (268). This matches your 100 and 15 + 85 heights.</li>
       <li><b>Above fridge.</b> You said 75 high. The space from the fridge top (190) to 264 is 74, and the fridge needs a gap on top. Drawn as 71 shutters with a 3 gap above the fridge. For a full 75, the top line here would be 4 higher than the rest.</li>
-      <li><b>Wall C widths.</b> Your sizes add to 40 + 20 + 90 + 45 + 50 = 245. Wall C is 243. Drawn with the end shutter C5 at 48 instead of 50, so C4 and C5 are 45 and 48 wide, both 85 high.</li>
       <li><b>Chimney position.</b> The chimney moved to start at 60 from wall B (after the 20 fixed panel). The hob moved with it to stay centered, 67 from wall B and 20 from the island.</li>
       <li><b>Chimney box depth.</b> The hood is 41 deep and the uppers are 40. The hood canopy stands 1 proud. Check the depth of the hood's upper body before closing it behind shutters C2 and C3.</li>
       <li><b>Chimney height.</b> Hood bottom at 164 is 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.</li>
@@ -184,19 +185,19 @@ const DUCT = { y: 269, dia: 15 };
 const UPPER_B = [
   { code: 'B1', part: 'Above fridge, left', kind: 'door', x: 0, w: 50, y1: 193, y2: 264 },
   { code: 'B2', part: 'Above fridge, right', kind: 'door', x: 50, w: 50, y1: 193, y2: 264 },
-  { code: 'B3', part: 'Upper run', kind: 'door', x: 100, w: 45, y1: 164, y2: 264 },
-  { code: 'B4', part: 'Upper run', kind: 'door', x: 145, w: 45, y1: 164, y2: 264 },
-  { code: 'B5', part: 'Upper run', kind: 'door', x: 190, w: 45, y1: 164, y2: 264 },
-  { code: 'B?', part: 'Left over, corner end', kind: 'todo', x: 235, w: 47, y1: 164, y2: 264 },
+  { code: 'B3', part: 'Upper run', kind: 'door', x: 100, w: 142 / 3, y1: 164, y2: 264 },
+  { code: 'B4', part: 'Upper run', kind: 'door', x: 100 + 142 / 3, w: 142 / 3, y1: 164, y2: 264 },
+  { code: 'B5', part: 'Upper run', kind: 'door', x: 100 + 284 / 3, w: 142 / 3, y1: 164, y2: 264 },
+  { code: '40A', part: 'Corner block (same as wall C 40A)', kind: 'fixed', dup: true, x: 242, w: 40, y1: 164, y2: 264 },
   { code: 'F-B', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 282, y1: 264, y2: 268 },
 ];
 const UPPER_C = [
-  { code: '—', part: 'End of B run (corner)', kind: 'side', x: 0, w: 40, y1: 164, y2: 264 },
+  { code: '40A', part: 'Corner block 40 × 40, fixed (seen on walls B and C)', kind: 'fixed', x: 0, w: 40, y1: 164, y2: 264 },
   { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 20, y1: 164, y2: 264 },
   { code: 'C2', part: 'Chimney box, left', kind: 'door', x: 60, w: 45, y1: 174, y2: 264 },
   { code: 'C3', part: 'Chimney box, right', kind: 'door', x: 105, w: 45, y1: 174, y2: 264 },
-  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 150, w: 45, y1: 179, y2: 264 },
-  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 195, w: 48, y1: 179, y2: 264 },
+  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 150, w: 46.5, y1: 179, y2: 264 },
+  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 196.5, w: 46.5, y1: 179, y2: 264 },
   { code: 'C6', part: 'Open shelf under C4 and C5', kind: 'open', x: 150, w: 93, y1: 164, y2: 179 },
   { code: 'F-C', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 243, y1: 264, y2: 268 },
 ];
@@ -488,7 +489,6 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, 0, Y(UP.top), 282 + 10, '4', 282);
   dimV(s, Y(UP.top), Y(FTOP.bottom), -10, '71', 0);
   dimV(s, Y(FTOP.bottom), Y(FRIDGE.h), -10, '3', 0);
-  el('text', { x: 262, y: Y(UP.bottom) - 4, 'text-anchor': 'middle', class: 'small' }, s, 'CORNER 40');
   // Duct exit
   el('circle', { cx: DUCT.y, cy: -28, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
   el('path', { d: `M${DUCT.y - 5} -28 H${DUCT.y + 5} M${DUCT.y} -33 V-23`, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
@@ -523,7 +523,7 @@ function uppers(s, list, H = ROOM.h) {
   el('text', { x: HOOD.e + HOOD.w / 2, y: Y(HOOD.bottom) - 3, 'text-anchor': 'middle', class: 'item' }, s, 'SILENCIO 90-T FRONT');
 
   // Width chain above ceiling
-  [[0, 40], [40, 20], [60, 90], [150, 45], [195, 48]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
+  [[0, 40], [40, 20], [60, 45], [105, 45], [150, 46.5], [196.5, 46.5]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
   // Height chains
   const R = 243 + 10;
   dimV(s, Y(179), Y(164), R, '15', 243);
@@ -532,7 +532,7 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, Y(264), Y(174), HOOD.e - 6, '90', HOOD.e);
   dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
   dimV(s, Y(HOOD.bottom), Y(CTR_H), HOOD.e - 6, String(HOOD.bottom - CTR_H), HOOD.e);
-  dimV(s, Y(264), Y(179), 150 + 45 - 6, '85', 150 + 45);
+  dimV(s, Y(264), Y(179), 196.5 - 6, '85', 196.5);
   // Duct route
   el('path', { d: `M${dx + HOOD.duct / 2} 0 V-26 H0`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
   el('text', { x: dx + HOOD.duct / 2 + 6, y: -28, class: 'small' }, s, 'DUCT IN FALSE CLG VOID TO WALL B');
@@ -586,7 +586,7 @@ function uppers(s, list, H = ROOM.h) {
     ...UPPER_B.map(u => ({ ...u, wall: 'B upper' })), ...UPPER_C.map(u => ({ ...u, wall: 'C upper' })),
     ...withBF(BASE_B).map(u => ({ ...u, wall: 'B base' })), ...withBF(BASE_C).map(u => ({ ...u, wall: 'C base' })),
     ...withBF(BASE_I).map(u => ({ ...u, wall: 'Island' })),
-  ].filter(u => u.kind !== 'side');
+  ].filter(u => u.kind !== 'side' && !u.dup);
   const type = { door: 'Shutter', drawer: 'Drawer', pullout: 'Oil pull-out', fixed: 'Fixed panel', open: 'Open', todo: 'To decide', filler: 'Filler' };
   const t = document.getElementById('sched');
   t.innerHTML = '<thead><tr><th>Code</th><th>Wall</th><th>Part</th><th>Type</th><th>Opening W × H</th><th>Shutter W × H</th><th>From tile</th></tr></thead>';
