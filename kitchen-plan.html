@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: drafting sheet. Plan view first, then one elevation per wall, then items to verify. */
+/* Layout: drafting sheet. Plan view, one elevation per wall, door schedule, items to verify. */
 :root {
   --paper: #f4f6f5;
   --sheet: #ffffff;
@@ -17,6 +17,7 @@
   --cab: #7a5c3e;
   --cabfill: #efe4d6;
   --top: #d9c6ad;
+  --fixed: #e6dccd;
   --fridge: #dfe3ea;
   --fridgeline: #4a5670;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -26,13 +27,13 @@
   :root:not([data-theme="light"]) {
     --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
     --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --glass: #24505e; --open: #e0a54a;
-    --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fridge: #2a3140; --fridgeline: #a9b6d6; color-scheme: dark;
+    --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fixed: #2c251d; --fridge: #2a3140; --fridgeline: #a9b6d6; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
   --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --glass: #24505e; --open: #e0a54a;
-  --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fridge: #2a3140; --fridgeline: #a9b6d6; color-scheme: dark;
+  --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fixed: #2c251d; --fridge: #2a3140; --fridgeline: #a9b6d6; color-scheme: dark;
 }
 body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
 .wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 60px;
@@ -53,26 +54,39 @@ h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
 .sw.glass { background: var(--glass); border-color: var(--dim); }
 .sw.open { background: none; border: 1.5px dashed var(--open); }
 .sw.cab { background: var(--top); border-color: var(--cab); }
+.sw.door { background: var(--cabfill); border-color: var(--cab); }
+.sw.fixed { background: var(--fixed); border-color: var(--cab); }
+.sw.shelf { background: var(--sheet); border-color: var(--cab); }
 .sw.fridge { background: var(--fridge); border-color: var(--fridgeline); }
-ul.verify { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 72ch; }
+.sw.duct { background: none; border: 1.5px dashed var(--dim); }
+ul.verify { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 74ch; }
 .verify b { font-weight: 600; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .88rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.code { font-family: var(--mono); font-weight: 500; }
+.pill { font-family: var(--mono); font-size: .72rem; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--cab); white-space: nowrap; }
+.pill.todo { border-color: var(--open); color: var(--open); }
 svg text { font-family: var(--mono); fill: var(--ink); }
-svg .dimtxt { fill: var(--dim); font-size: 8px; }
+svg .dimtxt { fill: var(--dim); font-size: 7px; }
 svg .lbl { font-size: 9px; font-family: var(--sans); font-weight: 600; }
-svg .item { font-size: 8px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
-svg .small { font-size: 7px; fill: var(--muted); }
-svg .openTxt { fill: var(--open); font-size: 8px; font-family: var(--sans); }
+svg .item { font-size: 7.5px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
+svg .small { font-size: 6px; fill: var(--muted); }
+svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
 </style>
 
 <div class="wrap">
   <header>
-    <span class="tag">Sheet 1 · Layout · Rev 2</span>
+    <span class="tag">Sheet 1 · Layout + upper shutters · Rev 3</span>
     <h1>Kitchen Cabinet Drawings</h1>
     <div class="meta">
       <span>Units: cm</span>
       <span>Room: 356 × 282</span>
       <span>Tile to false ceiling: 268</span>
-      <span>Layout: C-shape counter + fridge</span>
+      <span>Counter 60 deep · Upper 40 deep</span>
+      <span>Shutter gap: 3 mm</span>
     </div>
   </header>
 
@@ -85,8 +99,7 @@ svg .openTxt { fill: var(--open); font-size: 8px; font-family: var(--sans); }
       <span><i class="sw open"></i>Open side</span>
       <span><i class="sw cab"></i>Counter top</span>
       <span><i class="sw fridge"></i>Fridge / chimney</span>
-      <span><i class="sw open" style="border-color:var(--cab)"></i>Upper cabinet space</span>
-      <span><i class="sw open" style="border-color:var(--dim)"></i>Duct above false ceiling</span>
+      <span><i class="sw duct"></i>Duct above false ceiling</span>
     </div>
   </section>
 
@@ -103,49 +116,73 @@ svg .openTxt { fill: var(--open); font-size: 8px; font-family: var(--sans); }
   <section class="sheet">
     <div class="sheet-head"><h2>Wall C elevation</h2><span class="tag">Facing wall C · B on left, D side on right</span></div>
     <div class="draw" id="elevC"></div>
+    <div class="legend">
+      <span><i class="sw door"></i>Shutter (opens)</span>
+      <span><i class="sw fixed"></i>Fixed panel</span>
+      <span><i class="sw shelf"></i>Open shelf / niche</span>
+      <span><i class="sw open"></i>Space not yet decided</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Upper shutter schedule</h2><span class="tag">Opening = space · Shutter = cut size with 3 mm gap</span></div>
+    <div class="tbl"><table id="sched"></table></div>
   </section>
 
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
-      <li><b>Fridge depth.</b> Assumed 75. Back of fridge on wall B, side on wall A, doors face side D. It sticks out 15 past the B counter front.</li>
-      <li><b>B counter length.</b> From fridge to wall C is 282 − 100 = 182, not 180. Drawn 182, running into the corner with the C counter.</li>
-      <li><b>Island position.</b> Drawn flush with the end of the solid C wall (113 from side D). This gives a 103 walkway to the B counter. For exactly 100, the island moves 3 toward B.</li>
-      <li><b>Island depth.</b> 80 wide, 180 long from wall C. Its far end is 102 from wall A.</li>
-      <li><b>Sink.</b> Assumed single bowl undermount 76 × 46, starting 20 after the fridge, 7 from the counter front. It sits under the window. A deck tap is about 24 tall and crosses the sill line (19 above counter). Fixed glass, so no clash, but a wall-mount tap is not possible here.</li>
-      <li><b>Hob.</b> Faber Superia HT763 BR AI, 76 × 45, cutout 73 × 43 in the slab. It sits 73.5 from wall B and 13.5 from the island. It is a gas hob, so plan the gas line under the C counter.</li>
-      <li><b>Chimney.</b> Faber Silencio BLDC 90-T, 90 W × 41 D × 49.5 H. Bottom at 164, same line as the upper cabinets. That is 79 above the counter, above the usual 65–75 range for gas hobs, so suction at the hob is a little weaker. Front of the hood stays open. Above the hood (213.5 to 268) a 90 wide box with doors hides the duct. The duct runs about 112 in the ceiling void to an exit on wall B. Duct size assumed Ø15.</li>
-      <li><b>Counter.</b> 85 finished, top of 15 mm Calacatta White slab. The C run with island is longer than one 240 slab, so plan joints. Suggested pieces: B 182 × 60, C 103 × 60, island 180 × 80. This needs 3 slabs.</li>
-      <li><b>Upper spaces.</b> Walls B and C. Bottom at 164 (window top and hood bottom), up to the false ceiling: 104 high. Depth 41: 40 carcass plus shutter, front flush with the hood front. Above the fridge: 75 high with a 3 gap over the fridge.</li>
-      <li><b>Upper corner B/C.</b> Both runs are 41 deep, so they overlap in a 41 × 41 corner. The C run left of the chimney shows only 25.5 of face if the B run goes into the corner. Decide which run owns the corner.</li>
-      <li><b>Wall C opening.</b> Drawn full height. Wall thickness is drawn about 12 for display only.</li>
+      <li><b>Wall B, 47 left over.</b> The B upper run is 182 (fridge side to wall C). Three 45 shutters use 135, which leaves 47. Options: a fourth shutter of 45 plus a 2 filler, or three shutters of 60.5 each.</li>
+      <li><b>Common top line.</b> All shutters stop at 264. A 4 filler strip closes the gap up to the false ceiling (268). This matches your 100 and 15 + 85 heights.</li>
+      <li><b>Above fridge.</b> You said 75 high. The space from the fridge top (190) to 264 is 74, and the fridge needs a gap on top. Drawn as 71 shutters with a 3 gap above the fridge. For a full 75, the top line here would be 4 higher than the rest.</li>
+      <li><b>Wall C widths.</b> Your sizes add to 40 + 20 + 90 + 45 + 50 = 245. Wall C is 243. Drawn with the right section at 48 instead of 50.</li>
+      <li><b>Chimney position.</b> The chimney moved to start at 60 from wall B (after the 20 fixed panel). The hob moved with it to stay centered, 67 from wall B and 20 from the island.</li>
+      <li><b>Chimney box depth.</b> The hood is 41 deep and the uppers are 40. The hood canopy stands 1 proud. Check the depth of the hood's upper body before closing it behind shutters C2 and C3.</li>
+      <li><b>Chimney height.</b> Hood bottom at 164 is 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.</li>
+      <li><b>Above-fridge depth.</b> Drawn 40 like the other uppers. The fridge is 75 deep, so it stands 35 in front of these shutters.</li>
+      <li><b>Slab joints.</b> Suggested pieces: B 122 × 60 (fridge to corner front), C 163 × 60 (wall B to island), island 180 × 80. Each fits one 80 × 240 slab and keeps joints away from the hob cutout.</li>
+      <li><b>Sink.</b> Single bowl undermount 76 × 46 assumed, 20 after the fridge.</li>
     </ul>
   </section>
 </div>
 
 <script>
-// ---- Room data (cm). Plan coords: x from side D toward wall B, y from wall A toward wall C. ----
+// ---- Data (cm). Plan coords: x from side D toward wall B, y from wall A toward wall C. ----
 const ROOM = { w: 356, d: 282, h: 268, t: 12 };
-const CTR_H = 85, PLINTH = 10, TOP_T = 1.5; // 15 mm Kajaria Calacatta White slab
+const CTR_H = 85, PLINTH = 10, TOP_T = 1.5;     // 15 mm Calacatta White slab
 const FRIDGE = { w: 100, d: 75, h: 190 };
 const ISL = { x: 113, w: 80, len: 180 };
-// Sink on B counter: start 20 after fridge, 76 x 46 single bowl, 7 from counter front
 const SINK = { y: 120, len: 76, dep: 46, front: 7, bowl: 20 };
-// Hob on C counter, elevation coords (e = from wall B corner). Centered in free run 60..163.
-// Faber Superia HT763 BR AI: 76 x 45, cutout 73 x 43
-const HOB = { e: 73.5, w: 76, dep: 45, cutW: 73, cutD: 43 };
-// Faber Hood Silencio BLDC HC SC FL BK IN 90-T: 90 W x 41 D x 49.5 H
-const HOOD = { e: 66.5, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 };
-const UP = { bottom: 164, depth: 41 }; // 40 carcass + shutter, front flush with hood front         // upper cabinets: window top to false ceiling
-const FTOP = { bottom: 193 };                   // above fridge: 75 high, 3 gap over fridge
-const DUCT = { y: 269, dia: 15 };               // plan y of duct run, assumed 150 mm duct
+const HOOD = { e: 60, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
+const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
+HOB.e = HOOD.e + (HOOD.w - HOB.w) / 2;
+const UP = { bottom: 164, top: 264, depth: 40 };
+const FTOP = { bottom: 193 };
+const GAP = 0.3;
+const DUCT = { y: 269, dia: 15 };
 
-function zone(s, x, w, y1, y2, label) {
-  const H = ROOM.h, Y = v => H - v;
-  el('rect', { x, y: Y(y2), width: w, height: y2 - y1, fill: 'var(--cabfill)', 'fill-opacity': 0.5, stroke: 'var(--cab)', 'stroke-width': 0.9, 'stroke-dasharray': '5 3' }, s);
-  el('text', { x: x + w / 2, y: Y((y1 + y2) / 2) - 2, 'text-anchor': 'middle', class: 'item' }, s, label);
-  el('text', { x: x + w / 2, y: Y((y1 + y2) / 2) + 8, 'text-anchor': 'middle', class: 'small' }, s, `${w} × ${y2 - y1}`);
-}
+// Upper units per wall. x = from left of that elevation. y1/y2 = from tile.
+const UPPER_B = [
+  { code: 'B1', part: 'Above fridge, left', kind: 'door', x: 0, w: 50, y1: 193, y2: 264 },
+  { code: 'B2', part: 'Above fridge, right', kind: 'door', x: 50, w: 50, y1: 193, y2: 264 },
+  { code: 'B3', part: 'Upper run', kind: 'door', x: 100, w: 45, y1: 164, y2: 264 },
+  { code: 'B4', part: 'Upper run', kind: 'door', x: 145, w: 45, y1: 164, y2: 264 },
+  { code: 'B5', part: 'Upper run', kind: 'door', x: 190, w: 45, y1: 164, y2: 264 },
+  { code: 'B?', part: 'Left over, corner end', kind: 'todo', x: 235, w: 47, y1: 164, y2: 264 },
+  { code: 'F-B', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 282, y1: 264, y2: 268 },
+];
+const UPPER_C = [
+  { code: '—', part: 'End of B run (corner)', kind: 'side', x: 0, w: 40, y1: 164, y2: 264 },
+  { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 20, y1: 164, y2: 264 },
+  { code: 'C2', part: 'Chimney box, left', kind: 'door', x: 60, w: 45, y1: 174, y2: 264 },
+  { code: 'C3', part: 'Chimney box, right', kind: 'door', x: 105, w: 45, y1: 174, y2: 264 },
+  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 150, w: 45, y1: 179, y2: 264 },
+  { code: 'C5', part: 'Right section, top', kind: 'fixed', x: 195, w: 48, y1: 239, y2: 264 },
+  { code: 'C6', part: 'Right section, upper niche', kind: 'open', x: 195, w: 48, y1: 209, y2: 239 },
+  { code: 'C7', part: 'Right section, lower niche', kind: 'open', x: 195, w: 48, y1: 179, y2: 209 },
+  { code: 'C8', part: 'Open shelf under C4 and right section', kind: 'open', x: 150, w: 93, y1: 164, y2: 179 },
+  { code: 'F-C', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 243, y1: 264, y2: 268 },
+];
 
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent, text) {
@@ -160,24 +197,25 @@ function svg(id, vb) {
   document.getElementById(id).appendChild(s);
   return s;
 }
+const fmt = n => String(Math.round(n * 10) / 10);
 function dimH(s, x1, x2, y, label, ext) {
-  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.6, fill: 'none' }, s);
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
   el('line', { x1, y1: y, x2, y2: y }, g);
   [x1, x2].forEach(x => {
-    el('line', { x1: x - 2.5, y1: y + 2.5, x2: x + 2.5, y2: y - 2.5 }, g);
+    el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
     if (ext != null) el('line', { x1: x, y1: ext, x2: x, y2: y + (y > ext ? 3 : -3), 'stroke-dasharray': '1.5 1.5' }, g);
   });
-  el('text', { x: (x1 + x2) / 2, y: y - 2.5, 'text-anchor': 'middle', class: 'dimtxt' }, s, label);
+  el('text', { x: (x1 + x2) / 2, y: y - 2, 'text-anchor': 'middle', class: 'dimtxt' }, s, label);
 }
 function dimV(s, y1, y2, x, label, ext) {
-  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.6, fill: 'none' }, s);
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
   el('line', { x1: x, y1, x2: x, y2 }, g);
   [y1, y2].forEach(y => {
-    el('line', { x1: x - 2.5, y1: y + 2.5, x2: x + 2.5, y2: y - 2.5 }, g);
+    el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
     if (ext != null) el('line', { x1: ext, y1: y, x2: x + (x > ext ? 3 : -3), y2: y, 'stroke-dasharray': '1.5 1.5' }, g);
   });
-  el('text', { x: x - 3, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt',
-    transform: `rotate(-90 ${x - 3} ${(y1 + y2) / 2})` }, s, label);
+  el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt',
+    transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
 }
 
 // ---- Plan ----
@@ -185,56 +223,59 @@ function dimV(s, y1, y2, x, label, ext) {
   const { w, d, t } = ROOM;
   const s = svg('plan', [-70, -70, w + 160, d + 150]);
   const wall = { fill: 'var(--wall)' };
-  el('rect', { x: 0, y: -t, width: w + t, height: t, ...wall }, s);           // A
-  el('rect', { x: w, y: -t, width: t, height: d + 2 * t, ...wall }, s);       // B
-  el('rect', { x: w - 243, y: d, width: 243 + t, height: t, ...wall }, s);    // C solid
+  el('rect', { x: 0, y: -t, width: w + t, height: t, ...wall }, s);
+  el('rect', { x: w, y: -t, width: t, height: d + 2 * t, ...wall }, s);
+  el('rect', { x: w - 243, y: d, width: 243 + t, height: t, ...wall }, s);
   el('rect', { x: w + 2, y: 102, width: t - 4, height: 180, fill: 'var(--glass)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
   el('line', { x1: 0, y1: 0, x2: 0, y2: d, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, s);
   el('line', { x1: 0, y1: d + t / 2, x2: w - 243, y2: d + t / 2, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, s);
 
-  // Fridge in corner A/B, doors toward D
+  // Fridge
   const fx = w - FRIDGE.d;
   el('rect', { x: fx, y: 0, width: FRIDGE.d, height: FRIDGE.w, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1 }, s);
   el('line', { x1: fx + 4, y1: FRIDGE.w / 2, x2: fx + FRIDGE.d, y2: FRIDGE.w / 2, stroke: 'var(--fridgeline)', 'stroke-width': 0.5 }, s);
-  // Door swing arcs (two doors)
   el('path', { d: `M${fx} 0 A50 50 0 0 0 ${fx - 50} 50 L${fx} 50`, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 2' }, s);
   el('path', { d: `M${fx} ${FRIDGE.w} A50 50 0 0 1 ${fx - 50} 50`, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 2' }, s);
   el('text', { x: fx + FRIDGE.d / 2, y: 30, 'text-anchor': 'middle', class: 'item' }, s, 'FRIDGE');
   el('text', { x: fx + FRIDGE.d / 2, y: 78, 'text-anchor': 'middle', class: 'small' }, s, '100 × 75');
 
-  // C-shape counter as one outline
+  // Counter
   const bx = w - 60, cy = d - 60, ix2 = ISL.x + ISL.w, iy = d - ISL.len;
   const pts = [[bx, FRIDGE.w], [w, FRIDGE.w], [w, d], [ISL.x, d], [ISL.x, iy], [ix2, iy], [ix2, cy], [bx, cy]];
   el('path', { d: 'M' + pts.map(p => p.join(' ')).join(' L') + ' Z', fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
-  // Run joints
   el('line', { x1: bx, y1: cy, x2: w, y2: cy, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
   el('line', { x1: ix2, y1: cy, x2: ix2, y2: d, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
   el('text', { x: bx + 30, y: 165, 'text-anchor': 'middle', class: 'item', transform: `rotate(90 ${bx + 30} 165)` }, s, 'B COUNTER');
-  // Sink (undermount) on B counter
+  el('text', { x: ISL.x + ISL.w / 2, y: 170, 'text-anchor': 'middle', class: 'item', transform: `rotate(-90 ${ISL.x + ISL.w / 2} 170)` }, s, 'ISLAND');
+
+  // Sink
   const sx = w - 60 + SINK.front;
   el('rect', { x: sx, y: SINK.y, width: SINK.dep, height: SINK.len, rx: 4, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.9 }, s);
   el('circle', { cx: sx + SINK.dep / 2, cy: SINK.y + SINK.len / 2, r: 2, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.6 }, s);
   el('circle', { cx: w - 4, cy: SINK.y + SINK.len / 2, r: 1.8, fill: 'var(--ink)' }, s);
   el('text', { x: sx + SINK.dep / 2, y: SINK.y + 16, 'text-anchor': 'middle', class: 'item' }, s, 'SINK');
   el('text', { x: sx + SINK.dep / 2, y: SINK.y + SINK.len - 10, 'text-anchor': 'middle', class: 'small' }, s, '76×46');
-  // Hob on C counter
+
+  // Hob
   const hx = w - HOB.e - HOB.w, hy = d - (60 - HOB.dep) / 2 - HOB.dep;
-  el('rect', { x: hx, y: hy, width: HOB.w, height: HOB.dep, rx: 2, fill: 'var(--ink)', 'fill-opacity': 0.85, stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
+  el('rect', { x: hx, y: hy, width: HOB.w, height: HOB.dep, rx: 2, fill: 'var(--ink)', 'fill-opacity': 0.85 }, s);
   el('rect', { x: hx + (HOB.w - HOB.cutW) / 2, y: hy + (HOB.dep - HOB.cutD) / 2, width: HOB.cutW, height: HOB.cutD, fill: 'none', stroke: 'var(--sheet)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }, s);
   [[0.2, 6], [0.5, 9], [0.8, 6]].forEach(([a, r]) =>
     el('circle', { cx: hx + HOB.w * a, cy: hy + HOB.dep / 2, r, fill: 'none', stroke: 'var(--sheet)', 'stroke-width': 0.8 }, s));
-  // Chimney footprint above (dashed)
-  el('rect', { x: w - HOOD.e - HOOD.w, y: d - HOOD.dep, width: HOOD.w, height: HOOD.dep, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
-  el('text', { x: w - HOOD.e - HOOD.w / 2, y: 216, 'text-anchor': 'middle', class: 'small' }, s, 'HOB 76×45 · CHIMNEY 90×41 ABOVE');
-  // Upper cabinet spaces (35 deep, dashed)
-  const up = { fill: 'var(--cabfill)', 'fill-opacity': 0.35, stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '5 3' };
-  el('rect', { x: w - UP.depth, y: FRIDGE.w, width: UP.depth, height: d - FRIDGE.w, ...up }, s);
-  el('rect', { x: w - HOOD.e, y: d - UP.depth, width: HOOD.e, height: UP.depth, ...up }, s);
-  el('rect', { x: ISL.x, y: d - UP.depth, width: 243 - HOOD.e - HOOD.w, height: UP.depth, ...up }, s);
-  // Duct run above false ceiling to wall B
-  el('path', { d: `M${w - HOOD.e - HOOD.w / 2} ${DUCT.y} H${w + t}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
-  el('circle', { cx: w - HOOD.e - HOOD.w / 2, cy: DUCT.y, r: 2, fill: 'var(--dim)' }, s);
-  el('text', { x: ISL.x + ISL.w / 2, y: 170, 'text-anchor': 'middle', class: 'item', transform: `rotate(-90 ${ISL.x + ISL.w / 2} 170)` }, s, 'ISLAND');
+
+  // Chimney footprint
+  const cx0 = w - HOOD.e - HOOD.w;
+  el('rect', { x: cx0, y: d - HOOD.dep, width: HOOD.w, height: HOOD.dep, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+  el('text', { x: cx0 + HOOD.w / 2, y: 216, 'text-anchor': 'middle', class: 'small' }, s, 'HOB 76×45 · CHIMNEY 90×41 ABOVE');
+
+  // Upper cabinet footprints (40 deep)
+  const up = { fill: 'var(--cabfill)', 'fill-opacity': 0.3, stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '5 3' };
+  el('rect', { x: w - UP.depth, y: 0, width: UP.depth, height: d, ...up }, s);
+  el('rect', { x: ISL.x, y: d - UP.depth, width: 243 - UP.depth, height: UP.depth, ...up }, s);
+
+  // Duct
+  el('path', { d: `M${cx0 + HOOD.w / 2} ${DUCT.y} H${w + t}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
+  el('circle', { cx: cx0 + HOOD.w / 2, cy: DUCT.y, r: 2, fill: 'var(--dim)' }, s);
 
   // Labels
   el('text', { x: w / 2, y: -t - 30, 'text-anchor': 'middle', class: 'lbl' }, s, 'WALL A');
@@ -243,7 +284,7 @@ function dimV(s, y1, y2, x, label, ext) {
   el('text', { x: -40, y: d / 2, 'text-anchor': 'middle', class: 'openTxt', transform: `rotate(-90 -40 ${d / 2})` }, s, 'SIDE D · FULLY OPEN');
   el('text', { x: (w - 243) / 2, y: d + t + 44, 'text-anchor': 'middle', class: 'openTxt' }, s, 'OPEN TO NEXT ROOM');
 
-  // Outer dims
+  // Dims
   dimH(s, 0, w, -t - 14, '356');
   dimV(s, 0, d, w + t + 36, '282');
   dimV(s, 0, FRIDGE.w, w + t + 18, '100 fridge');
@@ -254,7 +295,6 @@ function dimV(s, y1, y2, x, label, ext) {
   dimH(s, 0, w - 243, d + t + 16, '113');
   dimH(s, ISL.x, w, d + t + 30, '243 C counter');
   dimV(s, 0, d, -18, '282');
-  // Inner dims
   dimH(s, fx, w, FRIDGE.w + 12, '75', FRIDGE.w);
   dimH(s, bx, w, 210, '60');
   dimV(s, cy, d, 300, '60');
@@ -265,10 +305,10 @@ function dimV(s, y1, y2, x, label, ext) {
   dimH(s, 0, ISL.x, 60, '113');
 })();
 
-// ---- Elevations ----
+// ---- Elevation shell + base items ----
 function elevation(id, wallLen, feats, boxes) {
   const H = ROOM.h;
-  const s = svg(id, [-60, -40, wallLen + 120, H + 110]);
+  const s = svg(id, [-60, -45, wallLen + 120, H + 115]);
   const Y = v => H - v;
   el('rect', { x: 0, y: 0, width: wallLen, height: H, fill: 'var(--wallfill)', stroke: 'var(--wall)', 'stroke-width': 1.2 }, s);
   el('line', { x1: -20, y1: H, x2: wallLen + 20, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
@@ -279,10 +319,10 @@ function elevation(id, wallLen, feats, boxes) {
   feats.forEach(f => {
     if (f.kind === 'window') {
       el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--glass)', stroke: 'var(--dim)', 'stroke-width': 1 }, s);
-      el('text', { x: f.x + f.w / 2, y: Y(f.y + f.h / 2) + 3, 'text-anchor': 'middle', class: 'small' }, s, 'FIXED GLASS');
-      dimH(s, f.x, f.x + f.w, Y(f.y + f.h) - 10, String(f.w), Y(f.y + f.h));
-      dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w - 12, String(f.h), f.x + f.w);
-      dimV(s, Y(f.y), Y(CTR_H), f.x + f.w - 12, '19', f.x + f.w);
+      el('text', { x: f.x + f.w / 2 + 30, y: Y(f.y + f.h / 2) + 3, 'text-anchor': 'middle', class: 'small' }, s, 'FIXED GLASS');
+      dimH(s, f.x, f.x + f.w, Y(f.y) + 9, String(f.w));
+      dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w - 10, String(f.h), f.x + f.w);
+      dimV(s, Y(f.y), Y(CTR_H), f.x + f.w - 10, '19', f.x + f.w);
     }
     if (f.kind === 'opening') {
       el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
@@ -296,22 +336,19 @@ function elevation(id, wallLen, feats, boxes) {
       if (b.doors) el('line', { x1: b.x + b.w / 2, y1: Y(b.h), x2: b.x + b.w / 2, y2: H, stroke: 'var(--fridgeline)', 'stroke-width': 0.6 }, s);
       el('text', { x: b.x + b.w / 2, y: Y(b.h / 2), 'text-anchor': 'middle', class: 'item' }, s, b.label);
       dimV(s, Y(b.h), H, b.x - 10, String(b.h), b.x);
-      dimV(s, 0, Y(b.h), b.x - 10, String(H - b.h), b.x);
     }
     if (b.kind === 'base') {
       el('rect', { x: b.x, y: Y(CTR_H - TOP_T), width: b.w, height: CTR_H - TOP_T - PLINTH, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
       el('rect', { x: b.x, y: Y(PLINTH), width: b.w, height: PLINTH, fill: 'var(--wallfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
       el('rect', { x: b.x - 1, y: Y(CTR_H), width: b.w + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
       el('text', { x: b.x + b.w / 2, y: Y(CTR_H / 2) + 3, 'text-anchor': 'middle', class: 'item' }, s, b.label);
-      if (b.hdim) {
-        dimV(s, Y(CTR_H), H, b.x + b.w + 10, String(CTR_H), b.x + b.w);
-      }
+      if (b.hdim) dimV(s, Y(CTR_H), H, b.x + b.w + 10, String(CTR_H), b.x + b.w);
     }
     if (b.kind === 'ghost') {
       el('rect', { x: b.x, y: Y(CTR_H), width: b.w, height: CTR_H, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
       el('text', { x: b.x + b.w / 2, y: Y(CTR_H) - 6, 'text-anchor': 'middle', class: 'small' }, s, b.label);
     }
-    dimH(s, b.x, b.x + b.w, H + 38, String(b.w));
+    if (b.kind !== 'side') dimH(s, b.x, b.x + b.w, H + 38, fmt(b.w));
   });
 
   dimH(s, 0, wallLen, H + 22, String(wallLen), H);
@@ -319,68 +356,142 @@ function elevation(id, wallLen, feats, boxes) {
   return s;
 }
 
-// Wall A: fridge side panel at B end
-const sA = elevation('elevA', 356, [], [
-  { kind: 'fridge', x: 356 - FRIDGE.d, w: FRIDGE.d, h: FRIDGE.h, label: 'FRIDGE SIDE' }
-]);
-zone(sA, 356 - FRIDGE.d, FRIDGE.d, FTOP.bottom, ROOM.h, 'ABOVE FRIDGE');
-// Wall B: fridge front edge-on? No: wall B face shows fridge back zone 0-100 and counter 100-282
-const sB = elevation('elevB', 282, [{ kind: 'window', x: 102, w: 180, y: 104, h: 60 }], [
-  { kind: 'fridge', x: 0, w: FRIDGE.w, h: FRIDGE.h, label: 'FRIDGE', doors: true },
-  { kind: 'base', x: FRIDGE.w, w: 182, label: 'B COUNTER', hdim: true }
-]);
-(function () {
-  const H = ROOM.h, Y = v => H - v, x1 = SINK.y, x2 = SINK.y + SINK.len, mid = (x1 + x2) / 2;
-  el('rect', { x: x1, y: Y(CTR_H - TOP_T), width: SINK.len, height: SINK.bowl, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '3 2' }, sB);
-  el('text', { x: mid, y: Y(CTR_H - TOP_T) + 12, 'text-anchor': 'middle', class: 'small' }, sB, 'UNDERMOUNT BOWL');
-  // Deck tap
-  el('path', { d: `M${mid - 2} ${Y(CTR_H)} V${Y(CTR_H + 24)} H${mid + 12} V${Y(CTR_H + 20)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6 }, sB);
-  el('text', { x: mid + 16, y: Y(CTR_H + 10), class: 'small' }, sB, 'TAP');
-  dimH(sB, FRIDGE.w, x1, Y(52), '20');
-  dimH(sB, x1, x2, Y(52), '76 sink');
-  dimH(sB, x2, 282, Y(52), '86');
-  // Upper spaces
-  zone(sB, FRIDGE.w, 182, UP.bottom, H, 'UPPER CABINET SPACE');
-  zone(sB, 0, FRIDGE.w, FTOP.bottom, H, 'ABOVE FRIDGE');
-  dimV(sB, Y(H), Y(UP.bottom), FRIDGE.w + 12, String(H - UP.bottom));
-  dimV(sB, Y(FTOP.bottom), Y(FRIDGE.h), FRIDGE.w - 8, '3');
-  // Duct exit through wall B, above false ceiling
-  el('circle', { cx: DUCT.y, cy: -12, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, sB);
-  el('path', { d: `M${DUCT.y - 5} -12 H${DUCT.y + 5} M${DUCT.y} -17 V-7`, stroke: 'var(--dim)', 'stroke-width': 0.6 }, sB);
-  el('text', { x: DUCT.y - 12, y: -10, 'text-anchor': 'end', class: 'small' }, sB, 'CHIMNEY DUCT EXIT Ø15 · ABOVE FALSE CLG');
-})();
-// Wall C: viewed from inside, B corner on left
-const sC = elevation('elevC', 356, [{ kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
-  { kind: 'base', x: 0, w: 163, label: 'C COUNTER', hdim: false },
-  { kind: 'ghost', x: 163, w: 80, label: 'ISLAND ENDS HERE · RUNS 180 TOWARD VIEWER' }
-]);
-(function () {
+// ---- Upper units ----
+function uppers(s, list) {
   const H = ROOM.h, Y = v => H - v;
-  // Hob on top of slab
-  el('rect', { x: HOB.e, y: Y(CTR_H) - 2.5, width: HOB.w, height: 2.5, fill: 'var(--ink)' }, sC);
-  [0.2, 0.5, 0.8].forEach(a => el('rect', { x: HOB.e + HOB.w * a - 5, y: Y(CTR_H) - 5, width: 10, height: 2.5, fill: 'var(--ink)' }, sC));
-  // T-shape chimney: canopy + body (49.5 total) + telescopic duct cover to false ceiling
-  const top = HOOD.bottom + HOOD.h, dx = HOOD.e + (HOOD.w - HOOD.duct) / 2;
-  zone(sC, HOOD.e, HOOD.w, top, H, 'DOORS · DUCT INSIDE');
-  el('rect', { x: dx, y: Y(top), width: HOOD.duct, height: HOOD.h - HOOD.canopy, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1 }, sC);
-  el('rect', { x: HOOD.e, y: Y(HOOD.bottom + HOOD.canopy), width: HOOD.w, height: HOOD.canopy, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1.2 }, sC);
-  el('text', { x: HOOD.e + 16, y: Y(HOOD.bottom + 28), 'text-anchor': 'middle', class: 'small' }, sC, 'OPEN');
-  el('text', { x: HOOD.e + HOOD.w - 16, y: Y(HOOD.bottom + 28), 'text-anchor': 'middle', class: 'small' }, sC, 'OPEN');
-  el('text', { x: HOOD.e + HOOD.w / 2, y: Y(HOOD.bottom) - 3, 'text-anchor': 'middle', class: 'item' }, sC, 'SILENCIO 90-T');
-  el('text', { x: HOB.e + HOB.w / 2, y: Y(CTR_H) - 8, 'text-anchor': 'middle', class: 'item' }, sC, 'HOB HT763 · 76');
-  dimH(sC, HOOD.e, HOOD.e + HOOD.w, Y(HOOD.bottom) + 9, '90');
-  dimH(sC, 0, HOB.e, Y(CTR_H) - 26, '73.5');
-  dimH(sC, HOB.e, HOB.e + HOB.w, Y(CTR_H) - 26, '76');
-  dimH(sC, HOB.e + HOB.w, 163, Y(CTR_H) - 26, '13.5');
-  dimV(sC, Y(HOOD.bottom), Y(CTR_H), HOOD.e + HOOD.w + 10, String(HOOD.bottom - CTR_H), HOOD.e + HOOD.w);
-  dimV(sC, Y(top), Y(HOOD.bottom), dx - 6, '49.5', dx);
-  dimV(sC, 0, Y(top), dx - 6, String(H - top), dx);
-  // Duct route in false ceiling void, to wall B (left edge of this view)
-  el('path', { d: `M${dx + HOOD.duct / 2} 0 V-12 H0`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, sC);
-  el('text', { x: dx + HOOD.duct / 2 + 6, y: -14, class: 'small' }, sC, 'DUCT IN FALSE CLG VOID TO WALL B');
-  // Upper spaces either side of chimney
-  zone(sC, 0, HOOD.e, UP.bottom, H, 'UPPER');
-  zone(sC, HOOD.e + HOOD.w, 243 - HOOD.e - HOOD.w, UP.bottom, H, 'UPPER');
-  dimV(sC, Y(H), Y(UP.bottom), 243 - 8, String(H - UP.bottom));
+  list.forEach(u => {
+    const x = u.x, w = u.w, top = Y(u.y2), h = u.y2 - u.y1;
+    const st = { stroke: 'var(--cab)', 'stroke-width': 0.9 };
+    if (u.kind === 'door') {
+      el('rect', { x: x + GAP / 2, y: top + GAP / 2, width: w - GAP, height: h - GAP, fill: 'var(--cabfill)', ...st }, s);
+    } else if (u.kind === 'fixed') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--fixed)', ...st }, s);
+      el('path', { d: `M${x} ${top + h} L${x + w} ${top}`, stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
+    } else if (u.kind === 'open') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--sheet)', ...st }, s);
+      el('line', { x1: x, y1: top + h, x2: x + w, y2: top + h, stroke: 'var(--cab)', 'stroke-width': 1.8 }, s);
+    } else if (u.kind === 'side') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--cabfill)', 'fill-opacity': 0.4, stroke: 'var(--cab)', 'stroke-width': 0.7, 'stroke-dasharray': '3 2' }, s);
+    } else if (u.kind === 'todo') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
+    } else if (u.kind === 'filler') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+      return;
+    }
+    const cxm = x + w / 2, cym = top + h / 2;
+    const cls = u.kind === 'todo' ? 'openTxt' : 'item';
+    if (h >= 24) {
+      el('text', { x: cxm, y: cym - 1, 'text-anchor': 'middle', class: cls }, s, u.code);
+      el('text', { x: cxm, y: cym + 7, 'text-anchor': 'middle', class: 'small' }, s, `${fmt(w)}×${fmt(h)}`);
+      if (u.kind === 'side') el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small' }, s, 'B RUN END');
+    } else {
+      el('text', { x: cxm, y: cym + 2.5, 'text-anchor': 'middle', class: 'small' }, s, `${u.code} · ${fmt(w)}×${fmt(h)} OPEN`);
+    }
+  });
+}
+
+// ---- Wall A ----
+(function () {
+  const s = elevation('elevA', 356, [], [
+    { kind: 'fridge', x: 356 - FRIDGE.d, w: FRIDGE.d, h: FRIDGE.h, label: 'FRIDGE SIDE' }
+  ]);
+  const H = ROOM.h, Y = v => H - v;
+  uppers(s, [
+    { code: 'B1/B2', kind: 'side', x: 356 - UP.depth, w: UP.depth, y1: FTOP.bottom, y2: UP.top },
+    { kind: 'filler', x: 356 - UP.depth, w: UP.depth, y1: UP.top, y2: H },
+  ]);
+  dimH(s, 356 - UP.depth, 356, -6, '40');
+  dimV(s, Y(UP.top), Y(FTOP.bottom), 356 - UP.depth - 8, '71', 356 - UP.depth);
+  dimV(s, Y(FTOP.bottom), Y(FRIDGE.h), 356 - UP.depth - 8, '3', 356 - UP.depth);
+  el('text', { x: 140, y: H / 2, 'text-anchor': 'middle', class: 'small' }, s, 'PLAIN WALL · NOTHING PLANNED');
+})();
+
+// ---- Wall B ----
+(function () {
+  const s = elevation('elevB', 282, [{ kind: 'window', x: 102, w: 180, y: 104, h: 60 }], [
+    { kind: 'fridge', x: 0, w: FRIDGE.w, h: FRIDGE.h, label: 'FRIDGE', doors: true },
+    { kind: 'base', x: FRIDGE.w, w: 182, label: 'B COUNTER', hdim: true }
+  ]);
+  const H = ROOM.h, Y = v => H - v, x1 = SINK.y, x2 = SINK.y + SINK.len, mid = (x1 + x2) / 2;
+  el('rect', { x: x1, y: Y(CTR_H - TOP_T), width: SINK.len, height: SINK.bowl, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '3 2' }, s);
+  el('text', { x: mid, y: Y(CTR_H - TOP_T) + 12, 'text-anchor': 'middle', class: 'small' }, s, 'UNDERMOUNT BOWL');
+  el('path', { d: `M${mid - 2} ${Y(CTR_H)} V${Y(CTR_H + 24)} H${mid + 12} V${Y(CTR_H + 20)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6 }, s);
+  dimH(s, FRIDGE.w, x1, Y(52), '20');
+  dimH(s, x1, x2, Y(52), '76 sink');
+  dimH(s, x2, 282, Y(52), '86');
+
+  uppers(s, UPPER_B);
+  // Width chain above ceiling
+  UPPER_B.filter(u => u.kind !== 'filler').forEach(u => dimH(s, u.x, u.x + u.w, -6, fmt(u.w)));
+  dimV(s, Y(UP.top), Y(UP.bottom), 282 + 10, '100', 282);
+  dimV(s, 0, Y(UP.top), 282 + 10, '4', 282);
+  dimV(s, Y(UP.top), Y(FTOP.bottom), -10, '71', 0);
+  dimV(s, Y(FTOP.bottom), Y(FRIDGE.h), -10, '3', 0);
+  el('text', { x: 262, y: Y(UP.bottom) - 4, 'text-anchor': 'middle', class: 'small' }, s, 'CORNER 40');
+  // Duct exit
+  el('circle', { cx: DUCT.y, cy: -28, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
+  el('path', { d: `M${DUCT.y - 5} -28 H${DUCT.y + 5} M${DUCT.y} -33 V-23`, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
+  el('text', { x: DUCT.y - 12, y: -26, 'text-anchor': 'end', class: 'small' }, s, 'DUCT EXIT Ø15 · ABOVE FALSE CLG');
+})();
+
+// ---- Wall C ----
+(function () {
+  const s = elevation('elevC', 356, [{ kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
+    { kind: 'base', x: 0, w: 163, label: 'C COUNTER', hdim: false },
+    { kind: 'ghost', x: 163, w: 80, label: 'ISLAND ENDS HERE · RUNS 180 TOWARD VIEWER' }
+  ]);
+  const H = ROOM.h, Y = v => H - v;
+  // Hob
+  el('rect', { x: HOB.e, y: Y(CTR_H) - 2.5, width: HOB.w, height: 2.5, fill: 'var(--ink)' }, s);
+  [0.2, 0.5, 0.8].forEach(a => el('rect', { x: HOB.e + HOB.w * a - 5, y: Y(CTR_H) - 5, width: 10, height: 2.5, fill: 'var(--ink)' }, s));
+  el('text', { x: HOB.e + HOB.w / 2, y: Y(CTR_H) - 9, 'text-anchor': 'middle', class: 'item' }, s, 'HOB HT763 · 76');
+  dimH(s, 0, HOB.e, Y(CTR_H) - 30, fmt(HOB.e));
+  dimH(s, HOB.e, HOB.e + HOB.w, Y(CTR_H) - 30, '76');
+  dimH(s, HOB.e + HOB.w, 163, Y(CTR_H) - 30, fmt(163 - HOB.e - HOB.w));
+
+  // Hood canopy (visible) + body and duct (hidden, dashed)
+  const dx = HOOD.e + (HOOD.w - HOOD.duct) / 2;
+  uppers(s, UPPER_C);
+  el('rect', { x: dx, y: Y(HOOD.bottom + HOOD.h), width: HOOD.duct, height: HOOD.h - HOOD.canopy, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.6, 'stroke-dasharray': '2 2' }, s);
+  el('line', { x1: dx + HOOD.duct / 2, y1: 0, x2: dx + HOOD.duct / 2, y2: Y(HOOD.bottom + HOOD.h), stroke: 'var(--dim)', 'stroke-width': 0.6, 'stroke-dasharray': '2 2' }, s);
+  el('rect', { x: HOOD.e, y: Y(HOOD.bottom + HOOD.canopy), width: HOOD.w, height: HOOD.canopy, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1.2 }, s);
+  el('text', { x: HOOD.e + HOOD.w / 2, y: Y(HOOD.bottom) - 3, 'text-anchor': 'middle', class: 'item' }, s, 'SILENCIO 90-T FRONT');
+
+  // Width chain above ceiling
+  [[0, 40], [40, 20], [60, 90], [150, 45], [195, 48]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
+  // Height chains
+  const R = 243 + 10;
+  dimV(s, Y(179), Y(164), R, '15', 243);
+  dimV(s, Y(209), Y(179), R, '30', 243);
+  dimV(s, Y(239), Y(209), R, '30', 243);
+  dimV(s, Y(264), Y(239), R, '25', 243);
+  dimV(s, 0, Y(264), R, '4', 243);
+  dimV(s, Y(264), Y(174), HOOD.e - 6, '90', HOOD.e);
+  dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
+  dimV(s, Y(HOOD.bottom), Y(CTR_H), HOOD.e - 6, String(HOOD.bottom - CTR_H), HOOD.e);
+  dimV(s, Y(264), Y(179), 150 + 45 - 6, '85', 150 + 45);
+  // Duct route
+  el('path', { d: `M${dx + HOOD.duct / 2} 0 V-26 H0`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
+  el('text', { x: dx + HOOD.duct / 2 + 6, y: -28, class: 'small' }, s, 'DUCT IN FALSE CLG VOID TO WALL B');
+})();
+
+// ---- Schedule ----
+(function () {
+  const rows = [...UPPER_B.map(u => ({ ...u, wall: 'B' })), ...UPPER_C.map(u => ({ ...u, wall: 'C' }))]
+    .filter(u => u.kind !== 'side');
+  const type = { door: 'Shutter', fixed: 'Fixed panel', open: 'Open', todo: 'To decide', filler: 'Filler' };
+  const t = document.getElementById('sched');
+  t.innerHTML = '<thead><tr><th>Code</th><th>Wall</th><th>Part</th><th>Type</th><th>Opening W × H</th><th>Shutter W × H</th><th>From tile</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  rows.forEach(u => {
+    const h = u.y2 - u.y1;
+    const cut = u.kind === 'door' ? `${fmt(u.w - GAP)} × ${fmt(h - GAP)}` : '—';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="code">${u.code}</td><td>${u.wall}</td><td>${u.part}</td>
+      <td><span class="pill${u.kind === 'todo' ? ' todo' : ''}">${type[u.kind]}</span></td>
+      <td class="num">${fmt(u.w)} × ${fmt(h)}</td><td class="num">${cut}</td><td class="num">${fmt(u.y1)} – ${fmt(u.y2)}</td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
 })();
 </script>
