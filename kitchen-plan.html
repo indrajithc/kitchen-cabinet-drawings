@@ -142,9 +142,9 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <div class="sheet-head"><h2>Handle-free details</h2><span class="tag">Side sections · mm · 18 mm board · front on right</span></div>
     <div class="details">
-      <figure><div id="detA"></div><figcaption><b>A · Base shutter top.</b> 45° bevel on the top edge. 30 grip gap under the slab. Top rail set back so fingers reach behind the shutter.</figcaption></figure>
+      <figure><div id="detA"></div><figcaption><b>A · Base shutter top.</b> Shutter face 40 behind the slab edge. Drip groove 5 × 4 under the slab, 15 from the edge. 30 grip gap. Top edge: 9 flat at the front, then 45° on the back 9, so the front edge stays strong.</figcaption></figure>
       <figure><div id="detB"></div><figcaption><b>B · Upper shutter bottom.</b> Shutter drops 30 below the carcass bottom. Pull the lip from below.</figcaption></figure>
-      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 5 gap between fronts. Each lower front has a 45° top bevel for the fingers.</figcaption></figure>
+      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 5 gap between fronts. Each lower front has the same half bevel: 9 flat, then 45° on the back 9.</figcaption></figure>
     </div>
   </section>
 
@@ -168,7 +168,8 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Chimney height.</b> Hood bottom at 164 is 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.</li>
       <li><b>Above-fridge depth.</b> Drawn 40 like the other uppers. The fridge is 75 deep, so it stands 35 in front of these shutters.</li>
       <li><b>Slab joints.</b> Suggested pieces: B 122 × 60 (fridge to corner front), C 163 × 60 (wall B to island), island 180 × 80. Each fits one 80 × 240 slab and keeps joints away from the hob cutout.</li>
-      <li><b>Handle-free base.</b> Skirting 10, then 0.5 gap, shutter 70, grip gap 3 under the slab, slab 1.5 = 85. Shutters have a 45° bevel on the top edge. Fixed panels and fillers stop at the same line, so the grip groove runs unbroken.</li>
+      <li><b>Handle-free base.</b> Skirting 10, then 0.5 gap, shutter 70, grip gap 3 under the slab, slab 1.5 = 85. The top edge has 9 flat at the front and a 45° slope on the back 9 only, so the front edge does not chip. Fixed panels and fillers stop at the same line, so the grip groove runs unbroken.</li>
+      <li><b>Base depth.</b> Slab 60. Shutter face 4 behind the slab edge, so box plus shutter = 56 (carcass 54.2 + shutter 1.8). A drip groove under the slab overhang keeps water off the shutters. Same on the island working face. The walkway is 103 slab to slab and 111 shutter to shutter.</li>
       <li><b>Island drawers.</b> Fronts 29 (bottom), 24.5 (middle), 15.5 (top), with 0.5 gaps. Each lower front has a top bevel.</li>
       <li><b>Handle-free uppers.</b> Each shutter drops 3 below its carcass bottom to make a finger lip. Shutter bottoms stay on the 164 line on wall B. The carcass bottom sits at 167.</li>
       <li><b>Wall C upper shutters.</b> C2 to C5 now run 176 to 264 (88). This leaves 2 above the hood canopy so you can grip the chimney shutters. The open shelf C6 shows 12, with 15 clear inside behind the lip.</li>
@@ -227,6 +228,8 @@ const LIP = 3;
 // Handle-free base: shutter top edge 45° bevel, 3 grip gap under the slab, 0.5 above skirting.
 // Front zone 10.5 to 80.5 = 70. Slab underside at 83.5.
 const GRIP = 3;
+// Base depth: slab 60, shutter face 4 behind slab edge (drip groove under the overhang). Box incl. shutter = 56.
+const OVERHANG = 4, BOARD = 1.8, BASE_D = 60 - OVERHANG;
 const BF = { y1: PLINTH + 0.5, y2: CTR_H - TOP_T - GRIP };
 const BASE_B = [
   { code: 'BB1', part: 'Sink unit, left', kind: 'door', x: 100, w: 45 },
@@ -322,6 +325,8 @@ function dimV(s, y1, y2, x, label, ext) {
   el('path', { d: 'M' + pts.map(p => p.join(' ')).join(' L') + ' Z', fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
   el('line', { x1: bx, y1: cy, x2: w, y2: cy, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
   el('line', { x1: ix2, y1: cy, x2: ix2, y2: d, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
+  // Base shutter face line, 4 behind slab edge
+  el('path', { d: `M${w - BASE_D} ${FRIDGE.w} V${d - BASE_D} H${ix2 - OVERHANG} V${iy}`, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '1.5 1.5' }, s);
   el('text', { x: bx + 30, y: 165, 'text-anchor': 'middle', class: 'item', transform: `rotate(90 ${bx + 30} 165)` }, s, 'B COUNTER');
   el('text', { x: ISL.x + ISL.w / 2, y: 170, 'text-anchor': 'middle', class: 'item', transform: `rotate(-90 ${ISL.x + ISL.w / 2} 170)` }, s, 'ISLAND');
   // Island cladding on D side and A end; working face toward the walkway
@@ -622,27 +627,29 @@ function uppers(s, list, H = ROOM.h) {
 
   // A: base shutter top grip
   let s = mk('detA');
-  el('rect', { x: 10, y: 20, width: 160, height: 15, ...slab }, s);
-  el('rect', { x: 30, y: 35, width: 70, height: 18, ...board }, s);
-  el('line', { x1: 130, y1: 35, x2: 130, y2: 165, ...hid }, s);
-  el('polygon', { points: '132,83 150,65 150,165 132,165', ...board }, s);
-  lab(s, 12, 31, 'SLAB 15');
-  lab(s, 32, 64, 'TOP RAIL SET BACK');
-  dimV(s, 35, 65, 162, '30 GRIP');
-  dimH(s, 150, 170, 14, '20');
-  lab(s, 120, 104, '45° BEVEL', 'end'); lead(s, 121, 102, 140, 76);
-  lab(s, 128, 140, 'SHUTTER 18', 'end');
-  lab(s, 132, 12, 'OVERHANG', 'end');
+  el('rect', { x: 5, y: 20, width: 170, height: 15, ...slab }, s);
+  el('rect', { x: 155, y: 31, width: 5, height: 4, fill: 'var(--sheet)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: 20, y: 35, width: 65, height: 18, ...board }, s);
+  el('line', { x1: 115, y1: 35, x2: 115, y2: 165, ...hid }, s);
+  el('polygon', { points: '117,74 126,65 135,65 135,165 117,165', ...board }, s);
+  lab(s, 8, 31, 'SLAB 15');
+  lab(s, 22, 64, 'TOP RAIL SET BACK');
+  dimV(s, 35, 65, 148, '30 GRIP');
+  dimH(s, 135, 175, 12, '40 OVERHANG');
+  lab(s, 172, 52, 'DRIP GROOVE', 'end'); lab(s, 172, 59, '5 × 4', 'end'); lead(s, 157.5, 47, 157.5, 36);
+  lab(s, 126, 61, '9 + 9', 'middle');
+  lab(s, 104, 96, '45° FROM MID', 'end'); lead(s, 105, 94, 121, 71);
+  lab(s, 113, 140, 'SHUTTER 18', 'end');
 
   // B: upper shutter lip
   s = mk('detB');
   el('rect', { x: 20, y: 5, width: 110, height: 83, ...hid }, s);
   el('rect', { x: 20, y: 70, width: 110, height: 18, ...board }, s);
-  el('polygon', { points: '132,5 150,5 150,118 132,100', ...board }, s);
+  el('polygon', { points: '132,5 150,5 150,118 141,118 132,109', ...board }, s);
   lab(s, 24, 82, 'CARCASS BOTTOM 18');
   lab(s, 24, 40, 'UPPER CARCASS 400 DEEP');
   dimV(s, 88, 118, 166, '30 LIP', 150);
-  lab(s, 128, 114, 'OPTIONAL BACK BEVEL', 'end'); lead(s, 129, 112, 139, 105);
+  lab(s, 128, 114, 'OPTIONAL BACK BEVEL', 'end'); lead(s, 129, 112, 136, 113);
   lab(s, 150, 140, 'PULL FROM BELOW', 'end');
   el('path', { d: 'M150 150 V124 M146 128 L150 123 L154 128', fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
 
@@ -651,9 +658,9 @@ function uppers(s, list, H = ROOM.h) {
   el('rect', { x: 40, y: 15, width: 88, height: 45, ...hid }, s);
   el('rect', { x: 40, y: 95, width: 88, height: 60, ...hid }, s);
   el('rect', { x: 132, y: 5, width: 18, height: 62, ...board }, s);
-  el('polygon', { points: '132,90 150,72 150,165 132,165', ...board }, s);
+  el('polygon', { points: '132,81 141,72 150,72 150,165 132,165', ...board }, s);
   dimV(s, 67, 72, 168, '5 GAP', 150);
-  lab(s, 120, 84, '45° BEVEL', 'end'); lead(s, 121, 82, 140, 82);
+  lab(s, 120, 88, '45° FROM MID', 'end'); lead(s, 121, 86, 136, 77);
   lab(s, 44, 40, 'DRAWER BOX');
   lab(s, 44, 125, 'DRAWER BOX');
 })();
@@ -672,7 +679,7 @@ function uppers(s, list, H = ROOM.h) {
   rows.forEach(u => {
     const h = u.y2 - u.y1;
     const cut = ['door', 'drawer', 'pullout'].includes(u.kind) ? `${fmt(u.w - GAP)} × ${fmt(h - (u.exactH ? 0 : GAP))}` : '—';
-    const edge = u.bevel ? 'Top 45° bevel' : u.lip ? `Drops ${u.lip} below carcass` : '—';
+    const edge = u.bevel ? 'Top 45°, back half' : u.lip ? `Drops ${u.lip} below carcass` : '—';
     const tr = document.createElement('tr');
     tr.innerHTML = `<td class="code">${u.code}</td><td>${u.wall}</td><td>${u.part}</td>
       <td><span class="pill${u.kind === 'todo' ? ' todo' : ''}">${type[u.kind]}</span></td>
