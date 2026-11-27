@@ -180,7 +180,7 @@ The above-fridge cabinet is 71 high with a 3 gap over the fridge (190 to 193).
 | BB1 | Sink unit, left | 101.8 | 46.7 × 70 | 46.4 × 70 |
 | BB2 | Sink unit, right | 148.5 | 46.7 × 70 | 46.4 × 70 |
 | BB3 | Blind corner shutter, box runs into the hidden corner | 195.3 | 30.7 × 70 | 30.4 × 70 |
-| — | Hidden corner, behind the C run | 226 | 56 | — |
+| K1 | Base corner 56 × 56, reached through BB3 (same box as wall C K1) | 226 | 56 | — |
 
 BB1, BB2 and BB3 share their edges with B3, B4 and B5 above. The sink unit needs a cut-down top rail for the bowl.
 
@@ -188,11 +188,12 @@ BB1, BB2 and BB3 share their edges with B3, B4 and B5 above. The sink unit needs
 
 | Code | Part | x from wall B | Space W × H | Cut W × H |
 |---|---|---|---|---|
-| — | Hidden corner, behind the B run | 0 | 56 | — |
+| K1 | Base corner 56 × 56, reached through BB3 (same box as wall B K1) | 0 | 56 | — |
 | CB0 | Filler at corner | 56 | 4 × 70 | — |
 | CB1 | Under hob, left | 60 | 47 × 70 | 46.7 × 70 |
 | CB2 | Under hob, right | 107 | 47 × 70 | 46.7 × 70 |
 | CB3 | Fixed panel at island corner | 154 | 13 × 70 | — |
+| K2 | Island corner 76 × 56 under the island slab, closed (same box as island K2) | 167 | 76 | — |
 
 CB1 and CB2 sit directly under C2 and C3. Wall C upper and base share the lines at **60, 107 and 154**.
 
@@ -200,7 +201,7 @@ CB1 and CB2 sit directly under C2 and C3. Wall C upper and base share the lines 
 
 | Code | Part | x from wall C | Space W × H | Cut W × H | From tile |
 |---|---|---|---|---|---|
-| — | Hidden corner, behind the C run | 0 | 56 | — | — |
+| K2 | Island corner, closed (same box as wall C K2) | 0 | 56 | — | — |
 | IB1 | Shutter, **hinge on the drawer side** | 56 | 47.5 × 70 | 47.2 × 70 | 10.5 – 80.5 |
 | IB4 | Drawer, bottom | 103.5 | 50 × 27 | 49.7 × 27 | 10.5 – 37.5 |
 | IB3 | Drawer, middle | 103.5 | 50 × 22 | 49.7 × 22 | 40.5 – 62.5 |

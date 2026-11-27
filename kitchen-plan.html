@@ -156,6 +156,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
+      <li><b>Three hidden corner boxes.</b> 40A: upper B/C corner, 40 × 40, reached through B5. K1: base B/C corner, 56 × 56, reached through BB3. It shows on wall B (right end) and wall C (left end), same box. K2: island corner, where the island meets the C run, 76 × 56 under the island slab. It shows on wall C (right end) and the island (left end), same box. K2 is closed for now.</li>
       <li><b>Corners are hidden.</b> Upper corner 40A (40 × 40) and base corner (56 × 56) sit behind the inside corner line. You never see them from the room. The elevations show them dashed. Upper corner is reached through B5 (blind storage). Base corner is reached through BB3 (blind corner shutter). Visible fixed pieces at the corner: C1 (20, upper) and CB0 (4, base).</li>
       <li><b>Depth fix.</b> With base boxes at 56, the base corner moved from 60 to 56. Wall B base: BB1, BB2 at 46.7, edges in line with uppers B3, B4. BB3 is now a 30.7 blind-corner shutter under B5, its box runs into the 56 hidden corner. Wall C base: 4 filler at the corner, two 47 shutters, 13 fixed at the island corner. Sink centred on its unit: 110.5 to 186.5. Island items shifted 1.5 and end at the 1.5 end cladding.</li>
       <li><b>Wall B shutters.</b> 140.2 between TP and the corner, split into three equal modules of 46.7. Uppers B3–B5 and base BB1, BB2 share the same edges. B5's box runs 40 on into the hidden corner.</li>
@@ -222,7 +223,7 @@ const TPANEL = [
   { code: 'TP', part: 'Fridge side panel, 75 deep, floor to 193 (top of fridge gap)', kind: 'fixed', x: FRIDGE.w, w: TP, y1: 0, y2: FTOP.bottom },
 ];
 const UPPER_C = [
-  { code: '40A', part: 'Hidden corner 40 × 40', kind: 'side', note: 'HIDDEN CORNER', x: 0, w: 40, y1: 164, y2: 264 },
+  { code: '40A', part: 'Hidden corner 40 × 40, reached through B5', kind: 'side', note: 'VIA B5', x: 0, w: 40, y1: 164, y2: 264 },
   { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 20, y1: 164, y2: 264 },
   { code: 'C2', part: 'Chimney box, left', kind: 'door', push: true, x: 60, w: 47, y1: 174.5, y2: 264 },
   { code: 'C3', part: 'Chimney box, right', kind: 'door', push: true, x: 107, w: 47, y1: 174.5, y2: 264 },
@@ -246,19 +247,20 @@ const BASE_B = [
   { code: 'BB1', part: 'Sink unit, left', kind: 'door', x: BRUN0, w: BMOD },
   { code: 'BB2', part: 'Sink unit, right', kind: 'door', x: BRUN0 + BMOD, w: BMOD },
   { code: 'BB3', part: 'Blind corner shutter, box runs into hidden corner', kind: 'door', x: BRUN0 + 2 * BMOD, w: 226 - BRUN0 - 2 * BMOD },
-  { code: '—', part: 'C run side (corner)', kind: 'side', note: 'C RUN', x: 226, w: 56 },
+  { code: 'K1', part: 'Base corner 56 × 56 (same box as on wall C), reached through BB3', kind: 'side', note: 'CORNER · VIA BB3', x: 226, w: 56 },
 ];
 const BASE_C = [
-  { code: '—', part: 'B run side (corner)', kind: 'side', note: 'B RUN', x: 0, w: 56 },
+  { code: 'K1', part: 'Base corner 56 × 56 (same box as on wall B), reached through BB3', kind: 'side', note: 'CORNER · VIA BB3', x: 0, w: 56 },
   { code: 'CB0', part: 'Filler at inside corner', kind: 'filler', x: 56, w: 4 },
   { code: 'CB1', part: 'Under hob, left', kind: 'door', x: 60, w: 47 },
   { code: 'CB2', part: 'Under hob, right', kind: 'door', x: 107, w: 47 },
   { code: 'CB3', part: 'Filler at island corner', kind: 'fixed', x: 154, w: 13 },
+  { code: 'K2', part: 'Island corner 76 × 56, under the island slab, behind the C run (closed)', kind: 'side', note: 'ISLAND CORNER', x: 167, w: 76 },
 ];
 // Island working face toward the room centre (walkway). x from wall C (left) to the free A end (right).
 // First 60 is behind the C run (blind corner). Usable front 120.
 const BASE_I = [
-  { code: '—', part: 'Blind corner behind C run', kind: 'side', note: 'C RUN', x: 0, w: 56 },
+  { code: 'K2', part: 'Island corner 76 × 56 (same box as on wall C), closed', kind: 'side', note: 'ISLAND CORNER', x: 0, w: 56 },
   { code: 'IB1', part: 'Island shutter, hinge on drawer side', kind: 'door', x: 56, w: 47.5 },
   { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 103.5, w: 50, y1: 65.5, y2: 80.5 },
   { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 103.5, w: 50, y1: 40.5, y2: 62.5 },
