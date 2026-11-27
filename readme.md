@@ -117,7 +117,7 @@ No handles anywhere.
 | Base shutters, drawers, oil pull-out | Open grip gap under the slab, top edge half-bevelled | Gap **3 cm (30 mm)** |
 | Between drawer fronts | Same open grip gap | **3 cm (30 mm)** |
 | Upper shutters | Shutter drops below the cabinet bottom, pull from below ("lip"), back bevel on the lip | **2.5 cm (25 mm)** |
-| Chimney shutters C2, C3 | Push-to-open latch (for example Blum Tip-On). No room for a lip above the hood | — |
+| Chimney shutters C2, C3 | Same lip as other uppers, with a 2.5 finger gap above the hood canopy. No push latches: every shutter closes fully | **2.5 cm** |
 | Side gap between shutters | — | **3 mm** |
 
 **Half bevel (17 mm board):** the front 8.5 mm of the top edge stays flat. Only the back 8.5 mm is cut at 45°. A full 45° edge is sharp and chips easily.
@@ -152,8 +152,8 @@ No handles anywhere.
 | B5 | B upper | Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane | Shutter | 45.1 × 100 | 44.8 × 99.7 | Drops 2.5 below carcass | Left · 3 | 164 – 264 |
 | F-B | B upper | Top filler to false ceiling, wall A to inside corner | Filler | 240.3 × 4 | — | — | — | 264 – 268 |
 | C1 | C upper | Fixed panel (front of box CU1) | Fixed panel | 18.3 × 100 | — | — | — | 164 – 264 |
-| C2 | C upper | Chimney box, left | Shutter | 47 × 89.5 | 46.7 × 89.2 | Push-to-open latch | Left · 2 | 174.5 – 264 |
-| C3 | C upper | Chimney box, right | Shutter | 47 × 89.5 | 46.7 × 89.2 | Push-to-open latch | Right · 2 | 174.5 – 264 |
+| C2 | C upper | Chimney box, left | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Left · 2 | 176.5 – 264 |
+| C3 | C upper | Chimney box, right | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Right · 2 | 176.5 – 264 |
 | C4 | C upper | Shutter right of chimney | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Left · 2 | 181 – 264 |
 | C5 | C upper | Shutter at run end | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Right · 2 | 181 – 264 |
 | C6 | C upper | Open bottle shelf: 15.3 clear at front, 17.8 inside | Open | 89 × 17 | — | — | — | 164 – 181 |
@@ -300,12 +300,13 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 14.9 | 39.2 | 17 | Front |  |
 | Back panel | 1 | 18.3 | 100 | 8 | — |  |
 
-#### CU2 · Chimney box · 94 W × 100 H × 40 D · Wall C, 60 – 154, 164 – 264 · C2 hinge L, C3 hinge R, Tip-On push latches
+#### CU2 · Chimney box · 94 W × 100 H × 40 D · Wall C, 60 – 154, 164 – 264 · C2 hinge L, C3 hinge R, 2.5 lip like the others
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side | 2 | 100 | 39.2 | 17 | Front |  |
-| Top, duct hole Ø16 at centre | 1 | 90.6 | 39.2 | 17 | Front | No bottom, no back. Inner width 90.6 takes the 90 hood |
+| Top, duct hole Ø16 at centre | 1 | 90.6 | 39.2 | 17 | Front | No full bottom, no back. Inner width 90.6 takes the 90 hood |
+| Front bottom rail | 1 | 90.6 | 10 | 17 | Front | Bottom face at 179. Hood body passes behind it |
 
 #### CU3 · C4 / C5 with bottle shelf C6 · 89 W × 100 H × 40 D · Wall C, 154 – 243, 164 – 264 · C4 hinge L, C5 hinge R
 
@@ -343,9 +344,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|
 | 17 mm WPC, 8 × 4 ft sheets | 13 | 30.0 m² incl. shutters and panels, +20 % waste |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 7.1 m² backs and drawer bottoms, +20 % waste |
-| Concealed hinge 35 mm, soft-close, full overlay | 29 | 13 shutters |
-| Hinge without spring (for Tip-On) | 4 | C2, C3 |
-| Push-to-open latch (Blum Tip-On or similar) | 2 | C2, C3 |
+| Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
 | Adjustable cabinet leg 100 mm | 30 | 6 under cabinets over 60 wide, else 4 |
@@ -376,7 +375,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 6. Place the slab. Fix the undermount sink from below with clips and epoxy or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
 8. Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.
-9. Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. Fit the Tip-On latches on C2 and C3.
+9. Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. All shutters close fully on soft-close hinges.
 10. Fit skirting (set back 5), top fillers (scribed to the false ceiling), and silicone along slab and walls.
 
 ---
@@ -387,7 +386,20 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
   - Good: waterproof (sink unit), termite-proof, no site lamination.
   - Watch: a bevel cut exposes the core colour, so test one bevelled sample. Screw holding is lower than plywood: ask for 0.65–0.7 g/cc density, WPC screws, good hinges, and hinge screws into faces, not edges. WPC sags more, so keep shelf spans about 60 or less or add support. WPC softens at about 60–80 °C, so keep it away from the burners. It is heavy, so use strong wall anchors for the uppers.
   - Option: WPC for all carcasses, and HDHMR or BWP plywood with laminate for shutters only if the WPC bevel looks poor.
-- **Hardware:** push-to-open latches for C2/C3. Blind-corner fittings for B5 and BB3. Oil pull-out basket for a 250 mm cabinet.
+- **Hardware:** soft-close hinges on every shutter (no push-to-open latches anywhere). Simple shelves in the blind corners B5 and BB3. Oil pull-out basket for a 250 mm cabinet.
+
+## Budget options
+
+Ordered by saving, biggest first. None is applied yet.
+
+1. **Island back and end in WPC, not stone.** Clad the back (180 × 85) and end (80 × 85) in the same prelam WPC as the base. Saves about 1–2 slabs plus fabrication. The slab stays on the island top only.
+2. **Normal hinges instead of soft-close** on uppers, which are opened less often. Keep soft-close on the base shutters.
+3. **Ball-bearing telescopic drawer channels** (local brands) instead of premium tandem runners.
+4. **Fewer adjustable shelves:** use fixed shelves screwed in place, so no shelf-support pins are needed.
+5. **Skip the C6 open shelf.** Run C4/C5 down to 164, with one less fixed panel and no centre support.
+6. **Plastic adjustable legs** with clip-on skirting (already assumed). Avoid aluminium skirting.
+
+Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shutters, and the stainless bar under the sink strip.
 
 ## Colour idea (not decided)
 
