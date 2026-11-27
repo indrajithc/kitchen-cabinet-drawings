@@ -125,8 +125,13 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   </section>
 
   <section class="sheet">
-    <div class="sheet-head"><h2>Island elevation</h2><span class="tag">Facing island from side D · A end on left, wall C on right</span></div>
+    <div class="sheet-head"><h2>Island elevation · working face</h2><span class="tag">Facing island from the room centre · wall C on left, A end on right</span></div>
     <div class="draw" id="elevI"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Island cladding · back and end</h2><span class="tag">Same slab as the counter top</span></div>
+    <div class="draw" id="elevI2"></div>
   </section>
 
   <section class="sheet">
@@ -151,8 +156,11 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Sink moved.</b> The 76 bowl did not fit inside the 90 sink unit (100–190) when it started at 120. Bowl now centered over the unit: 107 to 183, 7 from the counter start. The fridge stands 15 proud next to it, so check elbow room.</li>
       <li><b>Wall tap.</b> On the wall just below the sill, about 98 from tile. The space between the counter top and the sill is only 19, so pick a compact wall mixer.</li>
       <li><b>C base, 13 left over.</b> Two 45 shutters under the hob (60–150) leave 13 before the island. Options: a 13 filler, or two 51.5 shutters.</li>
-      <li><b>Island, 62 left over.</b> 45 + 50 + 23 = 118 of 180. Order from wall C: shutter 45, drawers 50, then 62 free, then the oil pull-out 23 at the free end. Tell me what goes in the 62.</li>
-      <li><b>Island back.</b> The face toward the walkway and sink is not planned yet. The island is 80 deep, so 60 deep units leave 20 behind.</li>
+      <li><b>Island front.</b> Cabinets open toward the room centre (walkway, sink side). The first 60 from wall C sits behind the C run, so the usable front is 120. Filler 2 at the inside corner, shutter 45, drawers 50, oil pull-out 23 at the free end. Total 120, nothing left over.</li>
+      <li><b>Inside corner.</b> C base filler (13) and island filler (2) meet at the corner. This gives clearance for shutters and handles. Check your handle type.</li>
+      <li><b>Island cladding.</b> Top, back (side D) and free end (wall A side) in the same 15 mm slab. The slab is 80 wide, and the side panels are 83.5 high below the top. The back needs a joint or a 3.5 base strip. The end panel can run along the slab length, so it fits.</li>
+      <li><b>Slab count.</b> Pieces: B 122 × 60, C 163 × 60, island top 180 × 80, back 180 × 83.5, end 80 × 83.5. About 4 to 5 slabs of 80 × 240. Confirm with the fabricator.</li>
+      <li><b>Island depth.</b> 60 deep cabinets from the front leave about 18.5 behind, inside the back cladding.</li>
     </ul>
   </section>
 </div>
@@ -208,14 +216,16 @@ const BASE_C = [
   { code: 'CB2', part: 'Under hob, right', kind: 'door', x: 105, w: 45 },
   { code: 'CB?', part: 'Left over, next to island', kind: 'todo', x: 150, w: 13 },
 ];
-// Island face toward side D. x from the A end of the island (left) to wall C (right).
+// Island working face toward the room centre (walkway). x from wall C (left) to the free A end (right).
+// First 60 is behind the C run (blind corner). Usable front 120.
 const BASE_I = [
-  { code: 'IB5', part: 'Oil pull-out, free end', kind: 'pullout', x: 0, w: 23 },
-  { code: 'IB?', part: 'Left over, middle', kind: 'todo', x: 23, w: 62 },
-  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 85, w: 50, y1: 67, y2: 83.5 },
-  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 85, w: 50, y1: 41, y2: 67 },
-  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 85, w: 50, y1: 10, y2: 41 },
-  { code: 'IB1', part: 'Island shutter, wall C end', kind: 'door', x: 135, w: 45 },
+  { code: '—', part: 'Blind corner behind C run', kind: 'side', note: 'C RUN', x: 0, w: 60 },
+  { code: 'IB0', part: 'Filler at inside corner', kind: 'filler', x: 60, w: 2 },
+  { code: 'IB1', part: 'Island shutter', kind: 'door', x: 62, w: 45 },
+  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 107, w: 50, y1: 67, y2: 83.5 },
+  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 107, w: 50, y1: 41, y2: 67 },
+  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 107, w: 50, y1: 10, y2: 41 },
+  { code: 'IB5', part: 'Oil pull-out, free end', kind: 'pullout', x: 157, w: 23 },
 ];
 const withBF = list => list.map(u => ({ y1: BF.y1, y2: BF.y2, ...u }));
 
@@ -282,6 +292,10 @@ function dimV(s, y1, y2, x, label, ext) {
   el('line', { x1: ix2, y1: cy, x2: ix2, y2: d, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
   el('text', { x: bx + 30, y: 165, 'text-anchor': 'middle', class: 'item', transform: `rotate(90 ${bx + 30} 165)` }, s, 'B COUNTER');
   el('text', { x: ISL.x + ISL.w / 2, y: 170, 'text-anchor': 'middle', class: 'item', transform: `rotate(-90 ${ISL.x + ISL.w / 2} 170)` }, s, 'ISLAND');
+  // Island cladding on D side and A end; working face toward the walkway
+  el('path', { d: `M${ISL.x} ${d} V${iy} H${ix2}`, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 2.4 }, s);
+  el('text', { x: ISL.x - 3, y: 250, 'text-anchor': 'end', class: 'small' }, s, 'CLAD');
+  el('text', { x: ix2 + 3, y: 180, class: 'small' }, s, '◂ CABINETS OPEN THIS SIDE');
 
   // Sink
   const sx = w - 60 + SINK.front;
@@ -532,17 +546,38 @@ function uppers(s, list, H = ROOM.h) {
   el('rect', { x: 0, y: Y(BF.y2), width: L, height: BF.y2 - BF.y1, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
   el('rect', { x: 0, y: Y(PLINTH), width: L, height: PLINTH, fill: 'var(--wallfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
   el('rect', { x: -1, y: Y(CTR_H), width: L + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
-  el('rect', { x: L, y: -10, width: 6, height: H + 10, fill: 'var(--wall)' }, s);
-  el('text', { x: L + 12, y: 10, class: 'small' }, s, 'WALL C END');
-  el('text', { x: 0, y: -12, class: 'small' }, s, 'A END · 102 FROM WALL A');
+  el('rect', { x: -6, y: -10, width: 6, height: H + 10, fill: 'var(--wall)' }, s);
+  el('text', { x: -8, y: -12, class: 'small' }, s, 'WALL C');
+  el('rect', { x: L, y: Y(CTR_H), width: TOP_T, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 }, s);
+  el('text', { x: L, y: -12, 'text-anchor': 'end', class: 'small' }, s, 'A END · CLAD · 102 FROM WALL A');
   uppers(s, withBF(BASE_I), H);
   el('text', { x: L / 2, y: Y(5) + 2, 'text-anchor': 'middle', class: 'small' }, s, 'SKIRTING 10');
   BASE_I.filter(u => u.kind !== 'drawer' || u.code === 'IB2').forEach(u => dimH(s, u.x, u.x + u.w, H + 14, fmt(u.w)));
   dimH(s, 0, L, H + 30, String(L));
   dimV(s, Y(CTR_H), H, L + 24, String(CTR_H), L);
-  dimV(s, Y(BF.y2), Y(BF.y1), -10, '73.5', 0);
-  dimV(s, Y(BF.y1), H, -10, '10', 0);
-  [[67, 83.5], [41, 67], [10, 41]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 85 - 8, fmt(b - a), 85));
+  dimV(s, Y(BF.y2), Y(BF.y1), -14, '73.5');
+  dimV(s, Y(BF.y1), H, -14, '10');
+  [[67, 83.5], [41, 67], [10, 41]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 107 - 5, fmt(b - a), 107));
+})();
+
+// ---- Island back (side D) and free end (wall A side): clad in 15 mm slab ----
+(function () {
+  const H = 100, Y = v => H - v, L = ISL.len, E = ISL.w, gx = L + 50;
+  const s = svg('elevI2', [-30, -22, gx + E + 60, H + 62]);
+  el('line', { x1: -15, y1: H, x2: gx + E + 15, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  [[0, L, 'BACK · FACING SIDE D'], [gx, E, 'END · FACING WALL A']].forEach(([x, w, t]) => {
+    el('rect', { x, y: Y(CTR_H), width: w, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+    el('line', { x1: x, y1: Y(CTR_H - TOP_T), x2: x + w, y2: Y(CTR_H - TOP_T), stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+    el('text', { x: x + w / 2, y: Y(48), 'text-anchor': 'middle', class: 'item' }, s, t);
+    el('text', { x: x + w / 2, y: Y(48) + 9, 'text-anchor': 'middle', class: 'small' }, s, 'CALACATTA SLAB 15 MM');
+    dimH(s, x, x + w, H + 14, String(w));
+    dimV(s, Y(CTR_H), H, x + w + 10, String(CTR_H), x + w);
+  });
+  // Back panel taller than slab width 80: show joint
+  el('line', { x1: 0, y1: Y(80), x2: L, y2: Y(80), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+  el('text', { x: 4, y: Y(80) - 3, class: 'openTxt' }, s, 'SLAB 80 WIDE · JOINT OR 3.5 BASE STRIP');
+  el('text', { x: 0, y: -10, class: 'small' }, s, 'A END');
+  el('text', { x: L, y: -10, 'text-anchor': 'end', class: 'small' }, s, 'WALL C');
 })();
 
 // ---- Schedule ----
