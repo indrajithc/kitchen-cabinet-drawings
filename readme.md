@@ -41,7 +41,6 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | IB1–IB5 | Island fronts: IB1 shutter, IB2–IB4 drawers, IB5 oil pull-out |
 | BC1, BC2, CC1, IC1–IC3 | Base cabinet boxes (carcasses) |
 | UB1–UB3, CU1–CU3 | Upper cabinet boxes |
-| TP | L-shaped fridge side panel |
 | 40A | Hidden upper corner (41.7 × 40), part of box UB3, reached through B5 |
 | K1 | Hidden base corner (56 × 56), part of box BC2, reached through BB3 |
 | K2 | Closed space under the island where it meets the C run (76 × 56), closed by partition P1 |
@@ -108,7 +107,7 @@ Open `kitchen-plan.html` and find the `<script>` block near the end. The main va
 | `UP`, `FTOP`, `LIP` | Upper cabinet line, above-fridge line, upper shutter lip |
 | `GRIP`, `BF`, `OVERHANG` | Base grip gap, base front zone, slab overhang |
 | `T`, `BK` | Board thickness 1.7 (17 mm WPC), back panel 0.8 |
-| `TP`, `BRUN0`, `BMOD`, `UFACE` | Fridge panel thickness, start of the wall B run (101.7), wall B module (46.8), upper shutter face from wall (41.7) |
+| `TP`, `BRUN0`, `BMOD`, `UFACE` | Fridge panel thickness (0, panel removed), start of the wall B run (100), wall B module (47.3), upper shutter face from wall (41.7) |
 | `HINGE_END` | Hinge centre from shutter top and bottom (9) |
 | `UPPER_B`, `UPPER_C`, `BASE_B`, `BASE_C`, `BASE_I`, `TPANEL` | Every shutter, panel and drawer, with position, size and hinge side |
 | `CABS`, `SHELF_H`, `DRAWERS`, `LOOSE` | Cabinet boxes for the cut list, shelf heights, drawer boxes, loose panels |
@@ -141,7 +140,7 @@ C-shaped counter plus an island:
 | Item | Model / size | Position |
 |---|---|---|
 | Fridge | Space 100 W × 75 D × 190 H | A/B corner, doors toward side D |
-| Sink | Single bowl undermount, **76 × 46 (assumed)** | Wall B, 110.5 to 186.5 from the wall A corner, centred on base units BB1 + BB2. 7 from slab front |
+| Sink | Single bowl undermount, **76 × 46 (assumed)** | Wall B, 109.3 to 185.3 from the wall A corner, centred on base units BB1 + BB2. 7 from slab front |
 | Tap | Wall-mounted | Wall B, about 98 from tile, just below the window sill |
 | Hob | Faber Superia HT763 BR AI, 3 brass burners, gas. **76 × 45**, slab cutout **73 × 43** | Wall C counter, 69 to 145 from wall B, 22 from the island |
 | Chimney | Faber Hood Silencio BLDC HC SC FL BK IN 90-T. **90 W × 41 D × 49.5 H**, 1500 m³/h | Centred at 107 from wall B (62 to 152). Bottom at **164**, which is 79 above the counter |
@@ -175,13 +174,13 @@ About **4 to 5 slabs**. The island back is 83.5 high but the slab is 80 wide, so
 |---|---|---|
 | Upper line | Shutter bottoms at **164**, tops at **264**, 4 filler to the false ceiling (268) | 164 = window top. Same line on wall B, the chimney hood and the C6 shelf |
 | Upper depth | Box **40**, shutter face **41.7** from wall | Owner rule. Matches the 41 deep hood |
-| Wall B modules | B3, B4 and BB1, BB2 all **46.8**, sharing edges | 140.3 between TP and the corner, split in three |
-| B5 | **45.1**, 1.7 narrower | Its edge must stop at the wall C shutter face (41.7), or it hits C1 |
+| Wall B modules | B3, B4 and BB1, BB2 all **47.3**, sharing edges | 142 between the fridge space and the corner, split in three |
+| B5 | **45.6**, 1.7 narrower | Its edge must stop at the wall C shutter face (41.7), or it hits C1 |
 | Wall C lines | Upper and base edges share **60, 107, 154** | Chimney box 60–154, hob and hood centred at 107 |
 | C1 | **18.3** fixed panel | Fills 41.7 to 60 |
 | C2, C3 | 176.5 – 264 (87.5) | 2.5 finger gap above the hood canopy (174), same lip as others, no push latch |
 | C4, C5 | 44.5 each, 181 – 264 | Room for the C6 bottle shelf (15.3 open at the front) |
-| Fridge panel TP | 1.7 thick, 75 deep up to 193, then 41.7 deep up to 264 | Frames the fridge, and fills the gap between B2 and B3 |
+| Fridge side | No side panel. Fridge stands free in its 100 space | Owner decision: panel not needed. BC1 and UB2 sides facing the fridge are prelam, edge banded |
 | Base | Box 54.3 + shutter 1.7 = 56, slab 60 | 4 overhang with a drip groove |
 | Base fronts | 70 high (10.5 – 80.5), 3 grip gap under the slab | Handle-free with a half bevel |
 | Upper lip | **2.5** below the box bottom, back bevel | Owner chose 2.5 over 3, for a cleaner line |
@@ -211,6 +210,7 @@ In order, with the reason for each change:
 16. Budget fixed: cabinet work under ₹1.5 lakh, with stone and appliances separate.
 17. Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.
 18. Print layout added. `kitchen-plan.pdf` is the set for the carpenter.
+19. Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.
 
 ## Handle-free system
 
@@ -248,12 +248,11 @@ No handles anywhere.
 
 | Code | Wall | Part | Type | Space W × H | Cut W × H | Grip edge | Hinge side · qty · from top | From tile |
 |---|---|---|---|---|---|---|---|---|
-| TP | B tall | Fridge side panel: 75 deep floor to 193, then 41.7 deep to 264 (flush with upper shutters) | Fixed panel | 1.7 × 264 | — | — | — | 0 – 264 |
 | B1 | B upper | Above fridge, left, 40 deep | Shutter | 50 × 71 | 49.7 × 70.7 | Drops 2.5 below carcass | Left · 2 · 9, 62 | 193 – 264 |
 | B2 | B upper | Above fridge, right, 40 deep | Shutter | 50 × 71 | 49.7 × 70.7 | Drops 2.5 below carcass | Right · 2 · 9, 62 | 193 – 264 |
-| B3 | B upper | Upper run | Shutter | 46.8 × 100 | 46.5 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
-| B4 | B upper | Upper run | Shutter | 46.8 × 100 | 46.5 × 99.7 | Drops 2.5 below carcass | Right · 3 · 9, 50, 91 | 164 – 264 |
-| B5 | B upper | Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane | Shutter | 45.1 × 100 | 44.8 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
+| B3 | B upper | Upper run | Shutter | 47.3 × 100 | 47 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
+| B4 | B upper | Upper run | Shutter | 47.3 × 100 | 47 × 99.7 | Drops 2.5 below carcass | Right · 3 · 9, 50, 91 | 164 – 264 |
+| B5 | B upper | Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane | Shutter | 45.6 × 100 | 45.3 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
 | F-B | B upper | Top filler to false ceiling, wall A to inside corner | Filler | 240.3 × 4 | — | — | — | 264 – 268 |
 | C1 | C upper | Fixed panel (front of box CU1) | Fixed panel | 18.3 × 100 | — | — | — | 164 – 264 |
 | C2 | C upper | Chimney box, left | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Left · 2 · 9, 78.5 | 176.5 – 264 |
@@ -262,9 +261,9 @@ No handles anywhere.
 | C5 | C upper | Shutter at run end | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Right · 2 · 9, 74 | 181 – 264 |
 | C6 | C upper | Open bottle shelf: 15.3 clear at front, 17.8 inside | Open | 89 × 17 | — | — | — | 164 – 181 |
 | F-C | C upper | Top filler to false ceiling, inside corner to run end | Filler | 201.3 × 4 | — | — | — | 264 – 268 |
-| BB1 | B base | Sink unit, left | Shutter | 46.8 × 70 | 46.5 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
-| BB2 | B base | Sink unit, right | Shutter | 46.8 × 70 | 46.5 × 70 | Top 45°, back half | Right · 2 · 9, 61 | 10.5 – 80.5 |
-| BB3 | B base | Blind corner shutter, box runs into hidden corner | Shutter | 30.8 × 70 | 30.5 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
+| BB1 | B base | Sink unit, left | Shutter | 47.3 × 70 | 47 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
+| BB2 | B base | Sink unit, right | Shutter | 47.3 × 70 | 47 × 70 | Top 45°, back half | Right · 2 · 9, 61 | 10.5 – 80.5 |
+| BB3 | B base | Blind corner shutter, box runs into hidden corner | Shutter | 31.3 × 70 | 31 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
 | CB0 | C base | Filler at inside corner | Filler | 4 × 70 | — | — | — | 10.5 – 80.5 |
 | CB1 | C base | Under hob, left | Shutter | 47 × 70 | 46.7 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
 | CB2 | C base | Under hob, right | Shutter | 47 × 70 | 46.7 × 70 | Top 45°, back half | Right · 2 · 9, 61 | 10.5 – 80.5 |
@@ -296,26 +295,26 @@ No handles anywhere.
 
 Length × width in cm, thickness in mm. Each heading gives the cabinet code, outside size (W × H × D), position and its fronts.
 
-#### BC1 · Sink cabinet · 93.5 W × 73.5 H × 54.3 D · Wall B base, 101.7 – 195.2 from wall A · BB1 hinge L, BB2 hinge R
+#### BC1 · Sink cabinet · 94.7 W × 73.5 H × 54.3 D · Wall B base, 100 – 194.7 from wall A · BB1 hinge L, BB2 hinge R
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 53.5 | 17 | Front |  |
-| Bottom | 1 | 90.1 | 53.5 | 17 | Front | Aluminium liner on top |
-| Back rail, flat at top | 1 | 90.1 | 6 | 17 | — | Carries slab behind the bowl |
+| Bottom | 1 | 91.3 | 53.5 | 17 | Front | Aluminium liner on top |
+| Back rail, flat at top | 1 | 91.3 | 6 | 17 | — | Carries slab behind the bowl |
 | Slab cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Carries slab at the sides. No front rail, no shelf |
-| Back panel | 1 | 93.5 | 73.5 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
+| Back panel | 1 | 94.7 | 73.5 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
 
-#### BC2 · Blind corner cabinet (K1) · 86.8 W × 73.5 H × 54.3 D · Wall B base, 195.2 – 282, runs into the corner · BB3 hinge L
+#### BC2 · Blind corner cabinet (K1) · 87.3 W × 73.5 H × 54.3 D · Wall B base, 194.7 – 282, runs into the corner · BB3 hinge L
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 53.5 | 17 | Front |  |
-| Bottom | 1 | 83.4 | 53.5 | 17 | Front |  |
-| Top rail, front (set back 3) | 1 | 83.4 | 10 | 17 | — | Set back for the finger grip |
-| Top rail, back | 1 | 83.4 | 10 | 17 | — |  |
-| Shelf, adjustable | 1 | 83.2 | 50.5 | 17 | Front |  |
-| Back panel | 1 | 86.8 | 73.5 | 8 | — |  |
+| Bottom | 1 | 83.9 | 53.5 | 17 | Front |  |
+| Top rail, front (set back 3) | 1 | 83.9 | 10 | 17 | — | Set back for the finger grip |
+| Top rail, back | 1 | 83.9 | 10 | 17 | — |  |
+| Shelf, adjustable | 1 | 83.7 | 50.5 | 17 | Front |  |
+| Back panel | 1 | 87.3 | 73.5 | 8 | — |  |
 
 #### CC1 · Hob cabinet · 94 W × 73.5 H × 54.3 D · Wall C base, 60 – 154 from wall B · CB1 hinge L, CB2 hinge R
 
@@ -378,25 +377,25 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Shelf, adjustable | 1 | 96.4 | 37.2 | 17 | Front | At 230 from tile |
 | Back panel | 1 | 100 | 68.5 | 8 | — |  |
 
-#### UB2 · Upper B3 + B4 · 93.5 W × 97.5 H × 40 D · Wall B, 101.7 – 195.2, 166.5 – 264 · B3 hinge L, B4 hinge R
+#### UB2 · Upper B3 + B4 · 94.7 W × 97.5 H × 40 D · Wall B, 100 – 194.7, 166.5 – 264 · B3 hinge L, B4 hinge R
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side | 2 | 97.5 | 39.2 | 17 | Front |  |
-| Top | 1 | 90.1 | 39.2 | 17 | Front |  |
-| Bottom | 1 | 90.1 | 39.2 | 17 | Front |  |
-| Shelf, adjustable | 2 | 89.9 | 37.2 | 17 | Front | At 205 and 235 from tile |
-| Back panel | 1 | 93.5 | 97.5 | 8 | — |  |
+| Top | 1 | 91.3 | 39.2 | 17 | Front |  |
+| Bottom | 1 | 91.3 | 39.2 | 17 | Front |  |
+| Shelf, adjustable | 2 | 91.1 | 37.2 | 17 | Front | At 205 and 235 from tile |
+| Back panel | 1 | 94.7 | 97.5 | 8 | — |  |
 
-#### UB3 · Upper B5, blind corner (40A) · 86.8 W × 97.5 H × 40 D · Wall B, 195.2 – 282, 166.5 – 264 · B5 hinge L
+#### UB3 · Upper B5, blind corner (40A) · 87.3 W × 97.5 H × 40 D · Wall B, 194.7 – 282, 166.5 – 264 · B5 hinge L
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side | 2 | 97.5 | 39.2 | 17 | Front |  |
-| Top | 1 | 83.4 | 39.2 | 17 | Front |  |
-| Bottom | 1 | 83.4 | 39.2 | 17 | Front |  |
-| Shelf, adjustable | 2 | 83.2 | 37.2 | 17 | Front | At 205 and 235 from tile |
-| Back panel | 1 | 86.8 | 97.5 | 8 | — |  |
+| Top | 1 | 83.9 | 39.2 | 17 | Front |  |
+| Bottom | 1 | 83.9 | 39.2 | 17 | Front |  |
+| Shelf, adjustable | 2 | 83.7 | 37.2 | 17 | Front | At 205 and 235 from tile |
+| Back panel | 1 | 87.3 | 97.5 | 8 | — |  |
 
 #### CU1 · C1 closed box · 18.3 W × 100 H × 40 D · Wall C, 41.7 – 60 from wall B, 164 – 264 · C1 fixed panel
 
@@ -431,14 +430,13 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Code | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|---|
-| TP | Fridge side panel, L-shape | 1 | 264 | 75 | 17 | Front, top | Cut from 264 × 75: remove 33.3 × 71 at top front, so it is 41.7 deep above 193 |
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
 | CB0 | Corner filler, base | 1 | 70 | 4 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side |
 | CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed between CC1 and P1 |
 | P1 | Partition closing K2 | 1 | 83.5 | 54.3 | 17 | Front | Floor to slab, at 167 from wall B. Carries slab, closes the island corner |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
-| SK-B | Skirting, wall B | 1 | 124.3 | 10 | 17 | Top | Set back 5 from shutter face |
+| SK-B | Skirting, wall B | 1 | 126 | 10 | 17 | Top | Set back 5 from shutter face |
 | SK-C | Skirting, wall C | 1 | 111 | 10 | 17 | Top | Set back 5 |
 | SK-I | Skirting, island front | 1 | 122.5 | 10 | 17 | Top | Set back 5 |
 | IF1 | Island back substrate (for slab cladding) | 1 | 178.5 | 83.5 | 17 | — | Slab glued on the outside |
@@ -449,7 +447,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 | 30.7 m² incl. shutters and panels, +20 % waste |
+| 17 mm WPC, 8 × 4 ft sheets | 12 | 28.8 m² incl. shutters and panels, +20 % waste |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 7.1 m² backs and drawer bottoms, +20 % waste |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
@@ -460,7 +458,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Shelf supports | 36 | 9 adjustable shelves |
 | Undermount sink clips + epoxy / silicone | 1 set | BC1 |
 | Stainless flat 25 × 5 mm, about 95 long | 1 | Under slab front strip at the sink (fabricator) |
-| Aluminium liner for sink cabinet floor | 1 | 90.1 × 53.5 |
+| Aluminium liner for sink cabinet floor | 1 | 91.3 × 53.5 |
 | Aluminium duct Ø150, wall collar, non-return flap | 1 set | About 1.5 m run through the false ceiling to wall B |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |
@@ -533,7 +531,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [ ] **Chimney height:** bottom at 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.
 - [ ] **Hood canopy thickness:** drawn 10. Measure the real one. C2/C3 bottoms follow it (canopy top + 2.5 finger gap).
 - [ ] **Fridge:** check side clearance in the 100 space, and that its doors open past 90° next to wall A.
-- [ ] **Fridge model:** confirm it fits 100 wide between wall A and TP.
+- [ ] **Fridge model:** confirm it fits the 100 space between wall A and the B run, including side ventilation gaps.
 - [ ] **K2 island corner:** keep closed, or make IB1 a blind-corner shutter that opens into it (about 76 × 56 × 70 more storage).
 - [ ] **Budget extras:** branded hinges and channels, prelaminated WPC inside the boxes, buffer.
 - [ ] **Print set:** keep or drop the wall A page (it shows only the fridge panel).
