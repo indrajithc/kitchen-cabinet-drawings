@@ -64,6 +64,7 @@ h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
 .details svg { display: block; width: 100%; height: auto; }
 .details figcaption { font-size: .85rem; color: var(--muted); }
 .details figcaption b { color: var(--ink); font-weight: 600; }
+h3.sub { font-size: .95rem; font-weight: 600; margin: 6px 0 0; }
 tr.grp td { background: var(--paper); font-weight: 600; padding-top: 12px; }
 tr.grp td span { font-weight: 400; color: var(--muted); }
 ol.verify { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
@@ -193,6 +194,49 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Slab front strip.</b> Only 7 of stone remains in front of the bowl. The fabricator bonds a stainless flat bar (25 × 5 mm) under it before fitting.</li>
       <li><b>Below the bowl.</b> 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.</li>
       <li><b>Pipes.</b> Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Carcass views · shutters removed</h2><span class="tag">Boxes, boards, rails, shelves · cm from tile</span></div>
+    <h3 class="sub">Wall B</h3><div class="draw" id="carB"></div>
+    <h3 class="sub">Wall C</h3><div class="draw" id="carC"></div>
+    <h3 class="sub">Island working face</h3><div class="draw" id="carI"></div>
+    <div class="legend">
+      <span><i class="sw door"></i>17 mm board (sides, top, bottom, rails, shelves)</span>
+      <span><i class="sw fixed"></i>8 mm back panel</span>
+      <span><i class="sw duct"></i>Hidden part, appliance or fitting</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Drawer cabinet IC2 · side section</h2><span class="tag">Front on right · cm</span></div>
+    <div class="draw" id="detDrawer"></div>
+    <ul class="verify">
+      <li><b>Channels.</b> 500 mm side-mount soft-close channels, one pair per drawer, screwed to the carcass sides at the box centre line.</li>
+      <li><b>Boxes.</b> 44 wide outside (12.7 mm channel each side in the 46.6 opening), 50 deep. Heights 20, 16, 10 from bottom to top.</li>
+      <li><b>Fronts.</b> 27, 22, 15 high with 3 grip gaps. Fixed to the box with 4 screws from inside after the gaps are set.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Oil pull-out IC3 · front and side</h2><span class="tag">Front shown without IB5 · cm</span></div>
+    <div class="draw" id="detPull"></div>
+    <ul class="verify">
+      <li><b>Basket.</b> Three-tier stainless basket for a 250 mm cabinet (opening 21.6). Bottom runner screws to the cabinet bottom, top guide under the front rail.</li>
+      <li><b>Front IB5.</b> 24.7 × 70, screwed to the basket frame. Its top edge has the same half bevel as the other fronts.</li>
+      <li><b>Free end.</b> The outer side of IC3 is covered by the island end slab cladding.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Shutter closing and overlay · top view</h2><span class="tag">Two neighbouring cabinets · mm</span></div>
+    <div class="draw" id="detOverlay"></div>
+    <ul class="verify">
+      <li><b>Full overlay.</b> Each shutter covers its own carcass side, less 1.5 mm. Two shutters meet with a 3 mm gap over the joint of two sides.</li>
+      <li><b>Hinge cup.</b> Ø35, 12 deep, cup edge 4 mm from the shutter edge. Mounting plate on the side, 37 mm back from the front edge.</li>
+      <li><b>Closing.</b> Soft-close hinges pull every shutter shut. No latches, no magnets, no push-to-open.</li>
+      <li><b>Wall end.</b> Where a shutter meets a wall or panel (B1 at wall A, C5 at the opening), keep 3 mm to the wall face or use a 1.5 cm scribe filler if the wall is not straight.</li>
     </ul>
   </section>
 
@@ -913,7 +957,7 @@ const LOOSE = [
 // ---- Sink cabinet side section (wall on left, front on right), 1 cm = 3 units ----
 (function sinkSection() {
   const k = 3, TOPH = 108, X = c => c * k, Y = h => (TOPH - h) * k;
-  const s = svg('detSink', [-60, -12, 300, 352]);
+  const s = svg('detSink', [-60, -12, 300, 372]);
   const box = (x1, h1, x2, h2, st) => el('rect', { x: X(x1), y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
   const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
   const hid = { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
@@ -968,6 +1012,263 @@ const LOOSE = [
   dimV(s, Y(10), Y(0), X(60) + 16, '10', X(56));
   dimV(s, Y(83.5), Y(63.5), X(40), '20');
   dimV(s, Y(63.5), Y(10 + T), X(40), '51.8 clear');
+})();
+
+
+// ---- Cabinet positions for carcass views ----
+const POS = {
+  BC1: { el: 'B', ex: BRUN0, by: PLINTH, shelves: [] },
+  BC2: { el: 'B', ex: BRUN0 + 2 * BMOD, by: PLINTH, shelves: [45], hidFrom: 226 },
+  CC1: { el: 'C', ex: 60, by: PLINTH, shelves: [40] },
+  IC1: { el: 'I', ex: 56, by: PLINTH, shelves: [45] },
+  IC2: { el: 'I', ex: 103.5, by: PLINTH, shelves: [] },
+  IC3: { el: 'I', ex: 153.5, by: PLINTH, shelves: [] },
+  UB1: { el: 'B', ex: 0, by: FTOP.bottom + LIP, shelves: [230] },
+  UB2: { el: 'B', ex: BRUN0, by: UP.bottom + LIP, shelves: [215] },
+  UB3: { el: 'B', ex: BRUN0 + 2 * BMOD, by: UP.bottom + LIP, shelves: [215], hidFrom: 282 - UFACE },
+  CU1: { el: 'C', ex: UFACE, by: UP.bottom, shelves: [] },
+  CU2: { el: 'C', ex: 60, by: UP.bottom, shelves: [] },
+  CU3: { el: 'C', ex: 154, by: UP.bottom, shelves: [224] },
+};
+CABS.forEach(c => Object.assign(c, POS[c.id]));
+
+function drawCarcass(s, c, H) {
+  const Y = v => H - v, x = c.ex, w = c.W, b = c.by, top = b + c.H;
+  const bd = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 };
+  const hid = { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
+  const r = (x1, h1, x2, h2, st) => el('rect', { x: x1, y: Y(h2), width: x2 - x1, height: h2 - h1, ...st }, s);
+  if (c.kind !== 'chimney') r(x, b, x + w, top, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.4 });
+  r(x, b, x + T, top, bd); r(x + w - T, b, x + w, top, bd);
+  const ix1 = x + T, ix2 = x + w - T;
+  if (c.kind !== 'chimney') r(ix1, b, ix2, b + T, bd);
+  if (c.D === U_D) {
+    r(ix1, top - T, ix2, top, bd);
+  } else if (c.kind === 'sink' || c.kind === 'hob') {
+    r(ix1, top - T, ix2, top, { ...bd, 'fill-opacity': 0.4, 'stroke-dasharray': '2 1.5' });
+  } else {
+    r(ix1, top - T, ix2, top, bd);
+  }
+  (c.shelves || []).forEach(h => r(ix1 + 0.1, h, ix2 - 0.1, h + T, bd));
+  if (c.kind === 'upperC6') {
+    const f = 181 + LIP;
+    r(ix1, f, ix2, f + T, bd);
+    r((ix1 + ix2) / 2 - T / 2, b + T, (ix1 + ix2) / 2 + T / 2, f, bd);
+    el('text', { x: (ix1 + ix2) / 2, y: Y(b + 10), 'text-anchor': 'middle', class: 'small' }, s, 'C6 BOTTLE SHELF');
+  }
+  if (c.kind === 'chimney') {
+    r(ix1, 176.5 + LIP, ix2, 176.5 + LIP + 10, bd);
+    r(HOOD.e, HOOD.bottom, HOOD.e + HOOD.w, HOOD.bottom + HOOD.canopy, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.8 });
+    const dx = HOOD.e + (HOOD.w - HOOD.duct) / 2;
+    r(dx, HOOD.bottom + HOOD.canopy, dx + HOOD.duct, HOOD.bottom + HOOD.h, hid);
+    el('circle', { cx: HOOD.e + HOOD.w / 2, cy: Y(top - T / 2), r: 8, ...hid }, s);
+    el('text', { x: HOOD.e + HOOD.w / 2, y: Y(top) - 3, 'text-anchor': 'middle', class: 'small' }, s, 'DUCT HOLE Ø16');
+  }
+  if (c.kind === 'sink') {
+    r(SINK.y, CTR_H - TOP_T - SINK.bowl, SINK.y + SINK.len, CTR_H - TOP_T, hid);
+    el('text', { x: SINK.y + SINK.len / 2, y: Y(72), 'text-anchor': 'middle', class: 'small' }, s, 'BOWL 76');
+    el('path', { d: `M${SINK.y + SINK.len / 2} ${Y(63.5)} V${Y(45)} H${ix1 + 4} V${Y(40)}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+    el('text', { x: ix1 + 3, y: Y(30), class: 'small' }, s, 'WASTE / LINER ON FLOOR');
+  }
+  if (c.kind === 'hob') {
+    r(HOB.e + 1.5, CTR_H - TOP_T - 4, HOB.e + HOB.w - 1.5, CTR_H - TOP_T, hid);
+    el('text', { x: HOB.e + HOB.w / 2, y: Y(74), 'text-anchor': 'middle', class: 'small' }, s, 'HOB BODY + GAS HOSE');
+  }
+  if (c.kind === 'drawer') {
+    [[12.5, 32.5], [43, 59], [67.5, 77.5]].forEach(([a, z]) => {
+      r(ix1 + 1.27, a, ix2 - 1.27, z, hid);
+      el('line', { x1: ix1, y1: Y((a + z) / 2), x2: ix1 + 1.27, y2: Y((a + z) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+      el('line', { x1: ix2 - 1.27, y1: Y((a + z) / 2), x2: ix2, y2: Y((a + z) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+    });
+  }
+  if (c.kind === 'pullout') {
+    [[14, 26], [38, 50], [62, 74]].forEach(([a, z]) => r(ix1 + 0.8, a, ix2 - 0.8, z, hid));
+  }
+  if (c.hidFrom) {
+    el('line', { x1: c.hidFrom, y1: Y(top), x2: c.hidFrom, y2: Y(b), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+    el('text', { x: (c.hidFrom + x + w) / 2, y: Y(b + c.H * 0.25), 'text-anchor': 'middle', class: 'openTxt' }, s, 'IN CORNER');
+  }
+  const ly = ['drawer', 'pullout'].includes(c.kind) ? b + c.H - 6 : b + c.H / 2;
+  el('text', { x: x + w / 2, y: Y(ly) - 2, 'text-anchor': 'middle', class: 'item' }, s, c.id);
+  if (w > 30) el('text', { x: x + w / 2, y: Y(ly) + 7, 'text-anchor': 'middle', class: 'small' }, s, `inner ${fmt(w - 2 * T)}`);
+}
+
+function carcassView(id, wall, len, H, extra) {
+  const Y = v => H - v;
+  const s = svg(id, [-60, -25, len + 110, H + 75]);
+  el('rect', { x: 0, y: 0, width: len, height: H, fill: 'var(--wallfill)', stroke: 'var(--wall)', 'stroke-width': 1 }, s);
+  el('line', { x1: -20, y1: H, x2: len + 20, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  if (H === ROOM.h) {
+    el('line', { x1: -20, y1: 0, x2: len + 20, y2: 0, stroke: 'var(--wall)', 'stroke-width': 0.8, 'stroke-dasharray': '6 3' }, s);
+    el('text', { x: -22, y: 3, 'text-anchor': 'end', class: 'small' }, s, 'FALSE CLG');
+  }
+  el('text', { x: -22, y: H + 3, 'text-anchor': 'end', class: 'small' }, s, 'TILE');
+  if (extra) extra(s, Y);
+  const list = CABS.filter(c => c.el === wall);
+  list.forEach(c => drawCarcass(s, c, H));
+  const base = list.filter(c => c.by < 20), upp = list.filter(c => c.by >= 20);
+  base.forEach(c => dimH(s, c.ex, c.ex + c.W, H + 16, fmt(c.W)));
+  upp.forEach(c => dimH(s, c.ex, c.ex + c.W, -8, fmt(c.W)));
+  // base heights
+  if (base.length) {
+    const bx = base[0].ex;
+    dimV(s, Y(CTR_H - TOP_T), Y(PLINTH), bx - 8, String(B_H), bx);
+    dimV(s, Y(PLINTH), H, bx - 8, 'LEGS 10', bx);
+  }
+  upp.forEach(c => dimV(s, Y(c.by + c.H), Y(c.by), c.ex + c.W + 6, fmt(c.H), c.ex + c.W));
+  return s;
+}
+
+carcassView('carB', 'B', 282, ROOM.h, (s, Y) => {
+  el('rect', { x: 102, y: Y(164), width: 180, height: 60, fill: 'var(--glass)', 'fill-opacity': 0.5, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: 2, y: Y(FRIDGE.h), width: FRIDGE.w - 4, height: FRIDGE.h, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' }, s);
+  el('text', { x: FRIDGE.w / 2, y: Y(95), 'text-anchor': 'middle', class: 'small' }, s, 'FRIDGE SPACE 100');
+  el('rect', { x: FRIDGE.w, y: Y(UP.top), width: TP, height: UP.top, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('text', { x: FRIDGE.w + 4, y: Y(130), class: 'small' }, s, 'TP');
+  el('rect', { x: 0, y: Y(268), width: 282 - UFACE, height: 4, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
+  el('rect', { x: BRUN0, y: Y(CTR_H), width: 282 - BRUN0, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+});
+carcassView('carC', 'C', 356, ROOM.h, (s, Y) => {
+  el('rect', { x: 243, y: 0, width: 113, height: ROOM.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 3' }, s);
+  el('text', { x: 300, y: ROOM.h / 2, 'text-anchor': 'middle', class: 'openTxt' }, s, 'OPEN · NEXT ROOM');
+  const hid = { fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.7, 'stroke-dasharray': '4 2' };
+  el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: 56, height: CTR_H - TOP_T - PLINTH, ...hid }, s);
+  el('text', { x: 28, y: Y(50), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K1 = BC2');
+  el('rect', { x: 0, y: Y(UP.top), width: UFACE, height: UP.top - UP.bottom - LIP, ...hid }, s);
+  el('text', { x: UFACE / 2, y: Y(215), 'text-anchor': 'middle', class: 'openTxt' }, s, '40A = UB3');
+  el('rect', { x: 56, y: Y(80.5), width: 4, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+  el('text', { x: 58, y: Y(5), 'text-anchor': 'middle', class: 'small' }, s, 'CB0');
+  el('rect', { x: 154, y: Y(80.5), width: 13, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+  el('text', { x: 160.5, y: Y(45), 'text-anchor': 'middle', class: 'small' }, s, 'CB3');
+  el('rect', { x: 167 - T, y: Y(CTR_H - TOP_T), width: T, height: CTR_H - TOP_T, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('text', { x: 169, y: Y(60), class: 'small' }, s, 'P1');
+  el('rect', { x: 167, y: Y(CTR_H - TOP_T), width: 76, height: CTR_H - TOP_T, ...hid }, s);
+  el('text', { x: 205, y: Y(45), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K2 CLOSED (UNDER ISLAND)');
+  el('rect', { x: 0, y: Y(CTR_H), width: 243, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: UFACE, y: Y(268), width: 243 - UFACE, height: 4, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
+});
+carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
+  const hid = { fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.7, 'stroke-dasharray': '4 2' };
+  el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: 56, height: CTR_H - TOP_T, ...hid }, s);
+  el('text', { x: 28, y: Y(45), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K2 CLOSED');
+  el('rect', { x: -1, y: Y(CTR_H), width: ISL.len + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: 178.5, y: Y(CTR_H), width: 1.5, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('text', { x: 0, y: -12, class: 'small' }, s, 'WALL C END');
+  el('text', { x: ISL.len, y: -12, 'text-anchor': 'end', class: 'small' }, s, 'FREE END · SLAB CLADDING');
+});
+
+// ---- Drawer cabinet side section ----
+(function drawerSection() {
+  const k = 3, TOPH = 92, X = c => c * k, Y = h => (TOPH - h) * k;
+  const s = svg('detDrawer', [-50, -10, 290, 300]);
+  const box = (x1, h1, x2, h2, st) => el('rect', { x: X(x1), y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const hid = { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
+  const lab = (x, h, t, a = 'start') => el('text', { x: X(x), y: Y(h), 'text-anchor': a, class: 'small' }, s, t);
+  el('line', { x1: X(-2), y1: Y(0), x2: X(64), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  box(6, 0, 9, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
+  box(44, 0, 47, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
+  box(BASE_D - 5 - T, 0, BASE_D - 5, 10, board);
+  box(0, 10, BK, 83.5, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 });
+  box(BK, 10, B_D, 83.5, hid);
+  box(BK, 10, B_D, 10 + T, board);
+  box(BK, 83.5 - T, BK + 10, 83.5, board);
+  box(B_D - 13, 83.5 - T, B_D - 3, 83.5, board);
+  box(0, 83.5, 60, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
+  el('rect', { x: X(58), y: Y(83.5), width: 0.5 * k, height: 0.4 * k, fill: 'var(--sheet)' }, s);
+  const D = [{ f: [10.5, 37.5], b: [12.5, 32.5], c: 'IB4' }, { f: [40.5, 62.5], b: [43, 59], c: 'IB3' }, { f: [65.5, 80.5], b: [67.5, 77.5], c: 'IB2' }];
+  D.forEach(d => {
+    box(B_D - 50, d.b[0], B_D, d.b[1], { fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.9 });
+    box(B_D - 50, d.b[0], B_D, d.b[0] + 0.8, board);
+    el('line', { x1: X(B_D - 50), y1: Y((d.b[0] + d.b[1]) / 2), x2: X(B_D), y2: Y((d.b[0] + d.b[1]) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+    const cd = B_D, f2 = d.f[1], f1 = d.f[0];
+    el('polygon', { points: `${X(cd)},${Y(f2 - T / 2)} ${X(cd + T / 2)},${Y(f2)} ${X(cd + T)},${Y(f2)} ${X(cd + T)},${Y(f1)} ${X(cd)},${Y(f1)}`, ...board }, s);
+    lab(B_D - 26, (d.b[0] + d.b[1]) / 2 + 1.5, `${d.c} BOX ${fmt(d.b[1] - d.b[0])} HIGH`, 'middle');
+    dimV(s, Y(f2), Y(f1), X(60) + 14, fmt(f2 - f1), X(BASE_D));
+  });
+  dimV(s, Y(83.5), Y(80.5), X(60) + 14, '3', X(BASE_D));
+  dimV(s, Y(65.5), Y(62.5), X(60) + 14, '3', X(BASE_D));
+  dimV(s, Y(40.5), Y(37.5), X(60) + 14, '3', X(BASE_D));
+  lab(B_D - 26, 39.5, 'CHANNEL 500 (BLUE LINE)', 'middle');
+  dimH(s, X(B_D - 50), X(B_D), Y(0) + 22, '50 box');
+  dimH(s, X(0), X(B_D), Y(0) + 36, `${fmt(B_D)} carcass`);
+  dimH(s, X(B_D), X(60), Y(0) + 36, '5.7');
+  lab(1, 50, 'BACK');
+  lab(B_D - 14, 86.5, 'FRONT RAIL');
+})();
+
+// ---- Oil pull-out front and side ----
+(function pullout() {
+  const k = 3, TOPH = 92, Y = h => (TOPH - h) * k;
+  const s = svg('detPull', [-40, -10, 330, 330]);
+  const R = (x1, h1, x2, h2, st) => el('rect', { x: x1 * k, y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const wire = { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1 };
+  const lab = (x, h, t, a = 'start') => el('text', { x: x * k, y: Y(h), 'text-anchor': a, class: 'small' }, s, t);
+  el('line', { x1: -10, y1: Y(0), x2: 320, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  // Front view, x 0..25
+  R(0, 10, 25, 83.5, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.4 });
+  R(0, 10, T, 83.5, board); R(25 - T, 10, 25, 83.5, board);
+  R(T, 10, 25 - T, 10 + T, board); R(T, 83.5 - T, 25 - T, 83.5, board);
+  [[14, 26], [38, 50], [62, 74]].forEach(([a, z]) => {
+    R(T + 0.8, a, 25 - T - 0.8, z, wire);
+    for (let i = 1; i < 4; i++) el('line', { x1: (T + 0.8 + i * 4.5) * k, y1: Y(z), x2: (T + 0.8 + i * 4.5) * k, y2: Y(a), stroke: 'var(--dim)', 'stroke-width': 0.4 }, s);
+  });
+  el('line', { x1: (T + 1) * k, y1: Y(12), x2: (T + 1) * k, y2: Y(80), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+  el('line', { x1: (25 - T - 1) * k, y1: Y(12), x2: (25 - T - 1) * k, y2: Y(80), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+  dimH(s, 0, 25 * k, Y(0) + 18, '25');
+  dimH(s, T * k, (25 - T) * k, Y(0) + 32, `${fmt(25 - 2 * T)} opening`);
+  lab(12.5, 88, 'FRONT (IB5 REMOVED)', 'middle');
+  // Side view, x 40..96
+  const o = 40;
+  R(o, 10, o + BK, 83.5, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 });
+  R(o + BK, 10, o + B_D, 83.5, { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' });
+  R(o + BK, 10, o + B_D, 10 + T, board);
+  R(o + B_D - 13, 83.5 - T, o + B_D - 3, 83.5, board);
+  R(o + BK, 83.5 - T, o + BK + 10, 83.5, board);
+  R(o, 83.5, o + 60, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
+  const bx1 = o + B_D - 47;
+  [[14, 26], [38, 50], [62, 74]].forEach(([a, z]) => R(bx1, a, o + B_D - 1, z, wire));
+  el('line', { x1: (o + B_D - 1) * k, y1: Y(12), x2: (o + B_D - 1) * k, y2: Y(80), stroke: 'var(--dim)', 'stroke-width': 1.6 }, s);
+  R(bx1, 10 + T, o + B_D, 10 + T + 1, { fill: 'var(--fridgeline)' });
+  R(bx1, 83.5 - T - 1, o + B_D - 3, 83.5 - T, { fill: 'var(--fridgeline)' });
+  el('polygon', { points: `${(o + B_D) * k},${Y(80.5 - T / 2)} ${(o + B_D + T / 2) * k},${Y(80.5)} ${(o + B_D + T) * k},${Y(80.5)} ${(o + B_D + T) * k},${Y(10.5)} ${(o + B_D) * k},${Y(10.5)}`, ...board }, s);
+  lab(o + 20, 13.8, 'BOTTOM RUNNER', 'middle');
+  lab(o + 30, 79, 'TOP GUIDE', 'middle');
+  lab(o + B_D + 4, 45, 'IB5');
+  dimH(s, bx1 * k, (o + B_D) * k, Y(0) + 18, '47 basket');
+  dimH(s, o * k, (o + B_D) * k, Y(0) + 32, `${fmt(B_D)} carcass`);
+  lab(o + 28, 88, 'SIDE (FRONT ON RIGHT)', 'middle');
+})();
+
+// ---- Shutter overlay, top view (mm) ----
+(function overlay() {
+  const s = svg('detOverlay', [-20, -30, 300, 150]);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
+  // Two carcass sides meeting at x = 130 (17 + 17), depth downwards (front at y = 20)
+  el('rect', { x: 113, y: 20, width: 17, height: 90, ...board }, s);
+  el('rect', { x: 130, y: 20, width: 17, height: 90, ...board }, s);
+  el('rect', { x: 10, y: 20, width: 103, height: 90, fill: 'var(--fixed)', 'fill-opacity': 0.25, stroke: 'none' }, s);
+  el('rect', { x: 147, y: 20, width: 113, height: 90, fill: 'var(--fixed)', 'fill-opacity': 0.25, stroke: 'none' }, s);
+  // Doors in front
+  el('rect', { x: 10, y: 3, width: 118.5, height: 17, ...board }, s);
+  el('rect', { x: 131.5, y: 3, width: 128.5, height: 17, ...board }, s);
+  // Hinge cups (35 wide, 12 deep), edge 4 from door edge
+  el('rect', { x: 128.5 - 4 - 35, y: 8, width: 35, height: 12, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  el('rect', { x: 131.5 + 4, y: 8, width: 35, height: 12, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  // Mounting plates on sides, 37 back
+  el('rect', { x: 108, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
+  el('rect', { x: 147, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
+  dimH(s, 128.5, 131.5, -6, '3 GAP');
+  dimH(s, 113, 128.5, -18, '15.5');
+  dimH(s, 131.5, 147, -18, '15.5');
+  dimV(s, 3, 20, 270, '17 SHUTTER');
+  dimV(s, 20, 57, 100, '37', 113);
+  lab(60, 130, 'CABINET 1 INSIDE', 'middle');
+  lab(205, 130, 'CABINET 2 INSIDE', 'middle');
+  lab(121.5, 125, 'SIDES 17 + 17', 'middle');
+  lab(90, 16, 'CUP Ø35', 'middle'); lab(170, 16, 'CUP Ø35', 'middle');
+  lab(10, -2, 'FRONT (ROOM SIDE) ↑');
 })();
 
 // ---- Schedule ----

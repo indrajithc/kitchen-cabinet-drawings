@@ -6,7 +6,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 
 | File | What it is |
 |---|---|
-| `kitchen-plan.html` | The drawings. Open in any browser. |
+| `kitchen-plan.html` | The drawings. Open in any browser. Sections: plan view; wall A, B, C elevations (hinge side marked with a dashed V); island elevation and cladding; handle-free details A–C; shutter schedule; WPC rules; cabinet cut list; panels list; board and hardware totals; sink cabinet section; carcass views with shutters removed (walls B, C, island); drawer cabinet section; oil pull-out front and side; shutter overlay top view; install order. |
 | `index.html` | Redirects to `kitchen-plan.html`, so the GitHub Pages root URL works. |
 | `readme.md` | This file: every decision and size in text form. |
 
