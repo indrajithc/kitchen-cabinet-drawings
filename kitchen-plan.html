@@ -204,7 +204,10 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Base carcass.</b> 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on adjustable legs. Top edges exactly at 83.5 and level: the slab sits on them.</li>
       <li><b>Upper carcass.</b> 40 deep including the 8 mm back. Hung on concealed adjustable hangers.</li>
       <li><b>Shutters.</b> Full overlay, 35 mm cup soft-close hinges. Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.</li>
-      <li><b>Hinge marks.</b> In the elevations, the dashed V points to the hinge side.</li>
+      <li><b>Hinge marks.</b> In the elevations, the dashed V points to the hinge side. Small circles show each hinge cup.</li>
+      <li><b>Hinge positions.</b> Cup centre 21.5 mm from the hinge edge. Top and bottom hinges 9 cm from the shutter ends. Shutters over 90 high (B3, B4, B5) get a third hinge in the middle.</li>
+      <li><b>Hinge fixing in WPC.</b> Screw-fixed cups (not press-in), 35 mm hole, 12 mm deep. Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.</li>
+      <li><b>Tall shutters.</b> Cut along the sheet length, band all four edges, store flat until fitting. Retighten screws and reset the 3 mm gaps after 2–3 weeks.</li>
       <li><b>Edge band.</b> 1 mm PVC, laminate colour, on every visible edge. All four shutter edges, except the bevelled top edge, which is sanded and sealed.</li>
       <li><b>Water.</b> Seal all cut edges in the sink cabinet with silicone or edge band. Put an aluminium liner on the sink cabinet bottom.</li>
     </ul>
@@ -413,6 +416,7 @@ const BASE_I = [
   { code: 'IB5', part: 'Oil pull-out (25 standard), free end', kind: 'pullout', x: 153.5, w: 25 },
   { code: '—', part: 'End cladding', kind: 'filler', x: 178.5, w: 1.5 },
 ];
+const HINGE_END = 9; // hinge centre from shutter top and bottom (cm)
 const hingeQty = u => ((u.y2 - u.y1) > 90 ? 3 : 2);
 const withBF = list => list.map(u => ({ y1: BF.y1, y2: BF.y2, exactH: true,
   bevel: ['door', 'drawer', 'pullout'].includes(u.kind), ...u }));
@@ -617,6 +621,11 @@ function uppers(s, list, H = ROOM.h) {
       if (u.hinge) {
         const hx = u.hinge === 'L' ? x + 1 : x + w - 1, ox = u.hinge === 'L' ? x + w - 1 : x + 1;
         el('path', { d: `M${ox} ${top + 1.5} L${hx} ${top + h / 2} L${ox} ${top + h - 1.5}`, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.35, 'stroke-dasharray': '2 1.5' }, s);
+        // Hinge cups: centre 2.15 from hinge edge, 9 from top and bottom, third in the middle over 90 high
+        const cx = u.hinge === 'L' ? x + 2.15 : x + w - 2.15;
+        const hs = [top + HINGE_END, top + h - HINGE_END];
+        if (h > 90) hs.push(top + h / 2);
+        hs.forEach(cy => el('circle', { cx, cy, r: 1.75, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.5 }, s));
       }
       if (u.bevel) el('rect', { x: x + GAP / 2, y: top + GAP / 2, width: w - GAP, height: 1.8, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.3 }, s);
       if (u.lip) el('line', { x1: x + 1, y1: Y(u.y1 + u.lip), x2: x + w - 1, y2: Y(u.y1 + u.lip), stroke: 'var(--cab)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }, s);
@@ -1328,7 +1337,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   ].filter(u => u.kind !== 'side' && !u.dup);
   const type = { door: 'Shutter', drawer: 'Drawer', pullout: 'Oil pull-out', fixed: 'Fixed panel', open: 'Open', todo: 'To decide', filler: 'Filler' };
   const t = document.getElementById('sched');
-  t.innerHTML = '<thead><tr><th>Code</th><th>Wall</th><th>Part</th><th>Type</th><th>Space W × H</th><th>Cut W × H</th><th>Grip edge</th><th>Hinge side · qty</th><th>From tile</th></tr></thead>';
+  t.innerHTML = '<thead><tr><th>Code</th><th>Wall</th><th>Part</th><th>Type</th><th>Space W × H</th><th>Cut W × H</th><th>Grip edge</th><th>Hinge side · qty · from top</th><th>From tile</th></tr></thead>';
   const tb = document.createElement('tbody');
   rows.forEach(u => {
     const h = u.y2 - u.y1;
@@ -1337,7 +1346,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `<td class="code">${u.code}</td><td>${u.wall}</td><td>${u.part}</td>
       <td><span class="pill${u.kind === 'todo' ? ' todo' : ''}">${type[u.kind]}</span></td>
-      <td class="num">${fmt(u.w)} × ${fmt(h)}</td><td class="num">${cut}</td><td>${edge}</td><td>${u.hinge ? (u.hinge === 'L' ? 'Left' : 'Right') + ' · ' + hingeQty(u) : '—'}</td><td class="num">${fmt(u.y1)} – ${fmt(u.y2)}</td>`;
+      <td class="num">${fmt(u.w)} × ${fmt(h)}</td><td class="num">${cut}</td><td>${edge}</td><td>${u.hinge ? (u.hinge === 'L' ? 'Left' : 'Right') + ' · ' + hingeQty(u) + ' · ' + [HINGE_END, ...(hingeQty(u) === 3 ? [fmt(h / 2)] : []), fmt(h - HINGE_END)].join(', ') : '—'}</td><td class="num">${fmt(u.y1)} – ${fmt(u.y2)}</td>`;
     tb.appendChild(tr);
   });
   t.appendChild(tb);

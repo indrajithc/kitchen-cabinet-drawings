@@ -153,30 +153,30 @@ No handles anywhere.
 
 "Space" is the opening. "Cut" is the size to order: 3 mm less in width (and in height for uppers; base heights already include the gaps). In the drawings, the dashed V on a shutter points to its hinge side.
 
-| Code | Wall | Part | Type | Space W × H | Cut W × H | Grip edge | Hinge side · qty | From tile |
+| Code | Wall | Part | Type | Space W × H | Cut W × H | Grip edge | Hinge side · qty · from top | From tile |
 |---|---|---|---|---|---|---|---|---|
 | TP | B tall | Fridge side panel: 75 deep floor to 193, then 41.7 deep to 264 (flush with upper shutters) | Fixed panel | 1.7 × 264 | — | — | — | 0 – 264 |
-| B1 | B upper | Above fridge, left, 40 deep | Shutter | 50 × 71 | 49.7 × 70.7 | Drops 2.5 below carcass | Left · 2 | 193 – 264 |
-| B2 | B upper | Above fridge, right, 40 deep | Shutter | 50 × 71 | 49.7 × 70.7 | Drops 2.5 below carcass | Right · 2 | 193 – 264 |
-| B3 | B upper | Upper run | Shutter | 46.8 × 100 | 46.5 × 99.7 | Drops 2.5 below carcass | Left · 3 | 164 – 264 |
-| B4 | B upper | Upper run | Shutter | 46.8 × 100 | 46.5 × 99.7 | Drops 2.5 below carcass | Right · 3 | 164 – 264 |
-| B5 | B upper | Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane | Shutter | 45.1 × 100 | 44.8 × 99.7 | Drops 2.5 below carcass | Left · 3 | 164 – 264 |
+| B1 | B upper | Above fridge, left, 40 deep | Shutter | 50 × 71 | 49.7 × 70.7 | Drops 2.5 below carcass | Left · 2 · 9, 62 | 193 – 264 |
+| B2 | B upper | Above fridge, right, 40 deep | Shutter | 50 × 71 | 49.7 × 70.7 | Drops 2.5 below carcass | Right · 2 · 9, 62 | 193 – 264 |
+| B3 | B upper | Upper run | Shutter | 46.8 × 100 | 46.5 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
+| B4 | B upper | Upper run | Shutter | 46.8 × 100 | 46.5 × 99.7 | Drops 2.5 below carcass | Right · 3 · 9, 50, 91 | 164 – 264 |
+| B5 | B upper | Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane | Shutter | 45.1 × 100 | 44.8 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
 | F-B | B upper | Top filler to false ceiling, wall A to inside corner | Filler | 240.3 × 4 | — | — | — | 264 – 268 |
 | C1 | C upper | Fixed panel (front of box CU1) | Fixed panel | 18.3 × 100 | — | — | — | 164 – 264 |
-| C2 | C upper | Chimney box, left | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Left · 2 | 176.5 – 264 |
-| C3 | C upper | Chimney box, right | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Right · 2 | 176.5 – 264 |
-| C4 | C upper | Shutter right of chimney | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Left · 2 | 181 – 264 |
-| C5 | C upper | Shutter at run end | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Right · 2 | 181 – 264 |
+| C2 | C upper | Chimney box, left | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Left · 2 · 9, 78.5 | 176.5 – 264 |
+| C3 | C upper | Chimney box, right | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Right · 2 · 9, 78.5 | 176.5 – 264 |
+| C4 | C upper | Shutter right of chimney | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Left · 2 · 9, 74 | 181 – 264 |
+| C5 | C upper | Shutter at run end | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Right · 2 · 9, 74 | 181 – 264 |
 | C6 | C upper | Open bottle shelf: 15.3 clear at front, 17.8 inside | Open | 89 × 17 | — | — | — | 164 – 181 |
 | F-C | C upper | Top filler to false ceiling, inside corner to run end | Filler | 201.3 × 4 | — | — | — | 264 – 268 |
-| BB1 | B base | Sink unit, left | Shutter | 46.8 × 70 | 46.5 × 70 | Top 45°, back half | Left · 2 | 10.5 – 80.5 |
-| BB2 | B base | Sink unit, right | Shutter | 46.8 × 70 | 46.5 × 70 | Top 45°, back half | Right · 2 | 10.5 – 80.5 |
-| BB3 | B base | Blind corner shutter, box runs into hidden corner | Shutter | 30.8 × 70 | 30.5 × 70 | Top 45°, back half | Left · 2 | 10.5 – 80.5 |
+| BB1 | B base | Sink unit, left | Shutter | 46.8 × 70 | 46.5 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
+| BB2 | B base | Sink unit, right | Shutter | 46.8 × 70 | 46.5 × 70 | Top 45°, back half | Right · 2 · 9, 61 | 10.5 – 80.5 |
+| BB3 | B base | Blind corner shutter, box runs into hidden corner | Shutter | 30.8 × 70 | 30.5 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
 | CB0 | C base | Filler at inside corner | Filler | 4 × 70 | — | — | — | 10.5 – 80.5 |
-| CB1 | C base | Under hob, left | Shutter | 47 × 70 | 46.7 × 70 | Top 45°, back half | Left · 2 | 10.5 – 80.5 |
-| CB2 | C base | Under hob, right | Shutter | 47 × 70 | 46.7 × 70 | Top 45°, back half | Right · 2 | 10.5 – 80.5 |
+| CB1 | C base | Under hob, left | Shutter | 47 × 70 | 46.7 × 70 | Top 45°, back half | Left · 2 · 9, 61 | 10.5 – 80.5 |
+| CB2 | C base | Under hob, right | Shutter | 47 × 70 | 46.7 × 70 | Top 45°, back half | Right · 2 · 9, 61 | 10.5 – 80.5 |
 | CB3 | C base | Filler at island corner | Fixed panel | 13 × 70 | — | — | — | 10.5 – 80.5 |
-| IB1 | Island | Island shutter, hinge on drawer side | Shutter | 47.5 × 70 | 47.2 × 70 | Top 45°, back half | Right · 2 | 10.5 – 80.5 |
+| IB1 | Island | Island shutter, hinge on drawer side | Shutter | 47.5 × 70 | 47.2 × 70 | Top 45°, back half | Right · 2 · 9, 61 | 10.5 – 80.5 |
 | IB2 | Island | Drawer, top | Drawer | 50 × 15 | 49.7 × 15 | Top 45°, back half | — | 65.5 – 80.5 |
 | IB3 | Island | Drawer, middle | Drawer | 50 × 22 | 49.7 × 22 | Top 45°, back half | — | 40.5 – 62.5 |
 | IB4 | Island | Drawer, bottom | Drawer | 50 × 27 | 49.7 × 27 | Top 45°, back half | — | 10.5 – 37.5 |
@@ -192,7 +192,10 @@ No handles anywhere.
 - Base carcass. 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on adjustable legs. Top edges exactly at 83.5 and level: the slab sits on them.
 - Upper carcass. 40 deep including the 8 mm back. Hung on concealed adjustable hangers.
 - Shutters. Full overlay, 35 mm cup soft-close hinges. Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.
-- Hinge marks. In the elevations, the dashed V points to the hinge side.
+- Hinge marks. In the elevations, the dashed V points to the hinge side. Small circles show each hinge cup.
+- Hinge positions. Cup centre 21.5 mm from the hinge edge. Top and bottom hinges 9 cm from the shutter ends. Shutters over 90 high (B3, B4, B5) get a third hinge in the middle.
+- Hinge fixing in WPC. Screw-fixed cups (not press-in), 35 mm hole, 12 mm deep. Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.
+- Tall shutters. Cut along the sheet length, band all four edges, store flat until fitting. Retighten screws and reset the 3 mm gaps after 2–3 weeks.
 - Edge band. 1 mm PVC, laminate colour, on every visible edge. All four shutter edges, except the bevelled top edge, which is sanded and sealed.
 - Water. Seal all cut edges in the sink cabinet with silicone or edge band. Put an aluminium liner on the sink cabinet bottom.
 
