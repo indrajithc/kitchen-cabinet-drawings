@@ -176,13 +176,15 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Handle-free uppers.</b> Each shutter drops 3 below its carcass bottom to make a finger lip. Shutter bottoms stay on the 164 line on wall B. The carcass bottom sits at 167.</li>
       <li><b>Chimney shutters C2, C3.</b> Run 174.5 to 264 (89.5), only 0.5 above the hood canopy. There is no room to grip from below, so they open with push-to-open latches (for example Blum Tip-On). C4 and C5 stay 176 to 264 (88) with the 3 lip.</li>
       <li><b>Hood canopy thickness.</b> Drawn 10. The Faber listing gives only 49.5 total height. Measure the real canopy at the showroom or from the install sheet. C2 and C3 follow it: shutter bottom = canopy top + 0.5.</li>
-      <li><b>Open shelf C6.</b> Shows 12 from the front, with 15 clear inside behind the C4 and C5 lip.</li>
+      <li><b>Bottle shelf C6.</b> Outside 164 to 181. Bottom board 1.8 thick, so 15 clear at the front (under the C4/C5 lip) and 18 clear inside (under their carcass at 184). Fits most spice and oil bottles. C4 and C5 became 83 high (181 to 264). It sits next to the hob, so use a wipeable laminate inside, and add a centre support for the 94 span.</li>
+      <li><b>Step under the uppers.</b> Shutter bottoms on wall C: chimney C2/C3 at 174.5, C4/C5 at 181. The bottle shelf bottom stays on the 164 line with wall B and the hood.</li>
       <li><b>Sink unit.</b> The bowl drops about 20 below the slab, into the 3 grip gap zone. The sink unit needs a cut-down top rail. Tell the carpenter.</li>
       <li><b>Sink moved.</b> The 76 bowl did not fit inside the 90 sink unit (100–190) when it started at 120. Bowl now centered over the unit: 107 to 183, 7 from the counter start. The fridge stands 15 proud next to it, so check elbow room.</li>
       <li><b>Wall tap.</b> On the wall just below the sill, about 98 from tile. The space between the counter top and the sill is only 19, so pick a compact wall mixer.</li>
       <li><b>C base, 13 left over.</b> Two 45 shutters under the hob (60–150) leave 13 before the island. Options: a 13 filler, or two 51.5 shutters.</li>
-      <li><b>Island front.</b> Cabinets open toward the room centre (walkway, sink side). The first 60 from wall C sits behind the C run, so the usable front is 120. Filler 2 at the inside corner, shutter 45, drawers 50, oil pull-out 23 at the free end. Total 120, nothing left over.</li>
-      <li><b>Inside corner.</b> C base filler (13) and island filler (2) meet at the corner. This gives clearance for shutters and handles. Check your handle type.</li>
+      <li><b>Island front.</b> Cabinets open toward the room centre (walkway, sink side). The first 56 from wall C sits behind the C run. Usable front 122.5: shutter IB1 47.5, drawers 50, oil pull-out 25 at the free end, then the 1.5 end cladding. No filler.</li>
+      <li><b>Island inside corner.</b> IB1 sits right at the corner with no filler. Hinge it on the drawer side so it swings away from the C run. Hinged on the corner side, it would hit CB3 when opened. The 13 fixed CB3 on the C run gives the clearance.</li>
+      <li><b>Oil pull-out 25.</b> Changed from 23 to 25, a standard hardware size (250 mm cabinet). Check the basket model.</li>
       <li><b>Island cladding.</b> Top, back (side D) and free end (wall A side) in the same 15 mm slab. The slab is 80 wide, and the side panels are 83.5 high below the top. The back needs a joint or a 3.5 base strip. The end panel can run along the slab length, so it fits.</li>
       <li><b>Slab count.</b> Pieces: B 122 × 60, C 163 × 60, island top 180 × 80, back 180 × 83.5, end 80 × 83.5. About 4 to 5 slabs of 80 × 240. Confirm with the fabricator.</li>
       <li><b>Island depth.</b> 60 deep cabinets from the front leave about 18.5 behind, inside the back cladding.</li>
@@ -220,9 +222,9 @@ const UPPER_C = [
   { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 15, y1: 164, y2: 264 },
   { code: 'C2', part: 'Chimney box, left', kind: 'door', push: true, x: 55, w: 47, y1: 174.5, y2: 264 },
   { code: 'C3', part: 'Chimney box, right', kind: 'door', push: true, x: 102, w: 47, y1: 174.5, y2: 264 },
-  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 149, w: 47, y1: 176, y2: 264 },
-  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 196, w: 47, y1: 176, y2: 264 },
-  { code: 'C6', part: 'Open shelf under C4 and C5 (15 clear inside)', kind: 'open', x: 149, w: 94, y1: 164, y2: 176 },
+  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 149, w: 47, y1: 181, y2: 264 },
+  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 196, w: 47, y1: 181, y2: 264 },
+  { code: 'C6', part: 'Open bottle shelf: 15 clear at front, 18 inside', kind: 'open', x: 149, w: 94, y1: 164, y2: 181 },
   { code: 'F-C', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 243, y1: 264, y2: 268 },
 ];
 
@@ -253,12 +255,11 @@ const BASE_C = [
 // First 60 is behind the C run (blind corner). Usable front 120.
 const BASE_I = [
   { code: '—', part: 'Blind corner behind C run', kind: 'side', note: 'C RUN', x: 0, w: 56 },
-  { code: 'IB0', part: 'Filler at inside corner', kind: 'filler', x: 56, w: 4.5 },
-  { code: 'IB1', part: 'Island shutter', kind: 'door', x: 60.5, w: 45 },
-  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 105.5, w: 50, y1: 65.5, y2: 80.5 },
-  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 105.5, w: 50, y1: 40.5, y2: 62.5 },
-  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 105.5, w: 50, y1: 10.5, y2: 37.5 },
-  { code: 'IB5', part: 'Oil pull-out, free end', kind: 'pullout', x: 155.5, w: 23 },
+  { code: 'IB1', part: 'Island shutter, hinge on drawer side', kind: 'door', x: 56, w: 47.5 },
+  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 103.5, w: 50, y1: 65.5, y2: 80.5 },
+  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 103.5, w: 50, y1: 40.5, y2: 62.5 },
+  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 103.5, w: 50, y1: 10.5, y2: 37.5 },
+  { code: 'IB5', part: 'Oil pull-out (25 standard), free end', kind: 'pullout', x: 153.5, w: 25 },
   { code: '—', part: 'End cladding', kind: 'filler', x: 178.5, w: 1.5 },
 ];
 const withBF = list => list.map(u => ({ y1: BF.y1, y2: BF.y2, exactH: true,
@@ -570,9 +571,11 @@ function uppers(s, list, H = ROOM.h) {
   [[0, 40], [40, 15], [55, 47], [102, 47], [149, 47], [196, 47]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
   // Height chains
   const R = 243 + 10;
-  dimV(s, Y(176), Y(164), R, '12', 243);
-  dimV(s, Y(264), Y(176), R, '88', 243);
-  dimV(s, Y(176 + LIP), Y(176), R + 14, '3 LIP', 243);
+  dimV(s, Y(181), Y(164), R, '17', 243);
+  dimV(s, Y(264), Y(181), R, '83', 243);
+  dimV(s, Y(181 + LIP), Y(181), R + 14, '3 LIP', 243);
+  dimV(s, Y(181), Y(164 + BOARD), R + 28, '15 CLEAR', 243);
+  el('line', { x1: 149, y1: Y(164 + BOARD), x2: 243, y2: Y(164 + BOARD), stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
   dimV(s, 0, Y(264), R, '4', 243);
   dimV(s, Y(264), Y(174.5), HOOD.e - 6, '89.5', HOOD.e);
   dimV(s, Y(174.5), Y(174), HOOD.e - 14, '0.5', HOOD.e);
@@ -602,8 +605,8 @@ function uppers(s, list, H = ROOM.h) {
   dimH(s, 0, L, H + 30, String(L));
   dimV(s, Y(CTR_H), H, L + 24, String(CTR_H), L);
   baseDims(s, -14, undefined, H);
-  [[62.5, 65.5], [37.5, 40.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 155.5 + 6, '3 GAP', 155.5));
-  [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 105.5 - 5, fmt(b - a), 105.5));
+  [[62.5, 65.5], [37.5, 40.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 153.5 + 6, '3 GAP', 153.5));
+  [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 103.5 - 5, fmt(b - a), 103.5));
 })();
 
 // ---- Island back (side D) and free end (wall A side): clad in 15 mm slab ----
