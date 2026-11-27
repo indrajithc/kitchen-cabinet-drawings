@@ -8,6 +8,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 |---|---|
 | `kitchen-plan.html` | The drawings. Open in any browser. Sections: plan view; wall A, B, C elevations (hinge side marked with a dashed V); island elevation and cladding; handle-free details A–C; shutter schedule; WPC rules; cabinet cut list; panels list; board and hardware totals; sink cabinet section; carcass views with shutters removed (walls B, C, island); drawer cabinet section; oil pull-out front and side; shutter overlay top view; install order. |
 | `index.html` | Redirects to `kitchen-plan.html`, so the GitHub Pages root URL works. |
+| `kitchen-plan.pdf` | Print set: 25 A4 landscape pages, one section per page, page numbers. For the carpenter and the stone fabricator. |
 | `readme.md` | This file: every decision and size in text form. |
 
 ---
@@ -23,7 +24,7 @@ Double-click `kitchen-plan.html`. No server or install needed.
 1. Create a repository on GitHub. Free Pages needs a **public** repository. A private repository needs a paid plan. A public repository shows your house layout to anyone.
 2. Push this folder:
    ```bash
-   git add kitchen-plan.html index.html readme.md
+   git add kitchen-plan.html kitchen-plan.pdf index.html readme.md
    git commit -m "Kitchen cabinet drawings"
    git branch -M main
    git remote add origin https://github.com/<your-user>/<repo>.git
@@ -37,6 +38,16 @@ Double-click `kitchen-plan.html`. No server or install needed.
 A private copy is published at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEenr. Only people you share it with can open it.
 
 ---
+
+### Make the PDF again
+
+Open `kitchen-plan.html` in Chrome or Edge (the local file or the GitHub Pages link, not the Claude link) and press **Ctrl+P**. Choose **Save as PDF**, turn **Headers and footers** off and **Background graphics** on. The page already sets A4 landscape and page breaks.
+
+Or from a terminal:
+
+```bash
+chromium --headless --no-pdf-header-footer --print-to-pdf=kitchen-plan.pdf kitchen-plan.html
+```
 
 ## Change a size
 

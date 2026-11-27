@@ -84,11 +84,50 @@ svg .lbl { font-size: 9px; font-family: var(--sans); font-weight: 600; }
 svg .item { font-size: 7.5px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
 svg .small { font-size: 6px; fill: var(--muted); }
 svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
+/* ---- Print / PDF: A4 landscape, one section per page ---- */
+@page {
+  size: A4 landscape;
+  margin: 10mm 10mm 12mm;
+  @bottom-left { content: "Kitchen Cabinet Drawings · Rev 4 · all sizes in cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+}
+@media print {
+  :root, :root[data-theme="dark"] {
+    --paper: #ffffff; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3;
+    --wall: #3a4a4f; --wallfill: #eef1f1; --dim: #1f6f78; --glass: #cfe5ed; --open: #b7791f;
+    --cab: #7a5c3e; --cabfill: #f3ebe0; --top: #e3d4c0; --fixed: #ece4d8; --fridge: #e6e9ef; --fridgeline: #4a5670;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 9.5pt; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  header { margin-bottom: 4mm; }
+  h1 { font-size: 16pt; }
+  .sheet { border: none; border-radius: 0; padding: 0; break-before: page; gap: 3mm; }
+  header + .sheet { break-before: auto; }
+  .draw { overflow: visible; break-inside: avoid; }
+  .draw svg { min-width: 0; width: 100%; max-height: 165mm; }
+  #plan svg { max-height: 140mm; }
+  #carB svg, #carC svg { max-height: 145mm; }
+  #elevI svg, #elevI2 svg, #carI svg, #detDrawer svg, #detPull svg, #detSink svg, #detOverlay svg { max-height: 130mm; }
+  h3.sub { break-before: page; }
+  h3.sub:first-of-type { break-before: auto; }
+  .tbl { overflow: visible; }
+  table { min-width: 0; font-size: 7.5pt; }
+  th, td { padding: 3px 6px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  tr.grp { break-after: avoid; }
+  .details { grid-template-columns: repeat(3, 1fr); }
+  .details svg { max-height: 85mm; }
+  ul.verify, ol.verify { max-width: none; font-size: 8.5pt; gap: 2px; }
+  .legend { font-size: 7.5pt; }
+}
 </style>
 
 <div class="wrap">
   <header>
-    <span class="tag">Sheet 1 · Layout + upper shutters · Rev 3</span>
+    <span class="tag">Sheet set · Layout, WPC build, cut list · Rev 4</span>
     <h1>Kitchen Cabinet Drawings</h1>
     <div class="meta">
       <span>Units: cm</span>
