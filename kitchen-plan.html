@@ -151,7 +151,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Sink moved.</b> The 76 bowl did not fit inside the 90 sink unit (100–190) when it started at 120. Bowl now centered over the unit: 107 to 183, 7 from the counter start. The fridge stands 15 proud next to it, so check elbow room.</li>
       <li><b>Wall tap.</b> On the wall just below the sill, about 98 from tile. The space between the counter top and the sill is only 19, so pick a compact wall mixer.</li>
       <li><b>C base, 13 left over.</b> Two 45 shutters under the hob (60–150) leave 13 before the island. Options: a 13 filler, or two 51.5 shutters.</li>
-      <li><b>Island, 62 left over.</b> 45 + 50 + 23 = 118 of 180. 62 is free at the wall C end. Tell me what goes there.</li>
+      <li><b>Island, 62 left over.</b> 45 + 50 + 23 = 118 of 180. Order from wall C: shutter 45, drawers 50, then 62 free, then the oil pull-out 23 at the free end. Tell me what goes in the 62.</li>
       <li><b>Island back.</b> The face toward the walkway and sink is not planned yet. The island is 80 deep, so 60 deep units leave 20 behind.</li>
     </ul>
   </section>
@@ -210,12 +210,12 @@ const BASE_C = [
 ];
 // Island face toward side D. x from the A end of the island (left) to wall C (right).
 const BASE_I = [
-  { code: 'IB1', part: 'Island shutter', kind: 'door', x: 0, w: 45 },
-  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 45, w: 50, y1: 67, y2: 83.5 },
-  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 45, w: 50, y1: 41, y2: 67 },
-  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 45, w: 50, y1: 10, y2: 41 },
-  { code: 'IB5', part: 'Oil pull-out', kind: 'pullout', x: 95, w: 23 },
-  { code: 'IB?', part: 'Left over, wall C end', kind: 'todo', x: 118, w: 62 },
+  { code: 'IB5', part: 'Oil pull-out, free end', kind: 'pullout', x: 0, w: 23 },
+  { code: 'IB?', part: 'Left over, middle', kind: 'todo', x: 23, w: 62 },
+  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 85, w: 50, y1: 67, y2: 83.5 },
+  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 85, w: 50, y1: 41, y2: 67 },
+  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 85, w: 50, y1: 10, y2: 41 },
+  { code: 'IB1', part: 'Island shutter, wall C end', kind: 'door', x: 135, w: 45 },
 ];
 const withBF = list => list.map(u => ({ y1: BF.y1, y2: BF.y2, ...u }));
 
@@ -542,7 +542,7 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, Y(CTR_H), H, L + 24, String(CTR_H), L);
   dimV(s, Y(BF.y2), Y(BF.y1), -10, '73.5', 0);
   dimV(s, Y(BF.y1), H, -10, '10', 0);
-  [[67, 83.5], [41, 67], [10, 41]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 95 + 23 + 8, fmt(b - a), 95));
+  [[67, 83.5], [41, 67], [10, 41]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 85 - 8, fmt(b - a), 85));
 })();
 
 // ---- Schedule ----
