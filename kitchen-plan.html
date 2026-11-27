@@ -142,12 +142,14 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
-      <li><b>Upper corner 40A.</b> One fixed 40 × 40 block in the B/C corner, seen as 40 on wall B and 40 on wall C. On wall C it sits beside the 20 fixed panel, so 40A + C1 = 60, the same as the base corner.</li>
+      <li><b>Upper corner 40A.</b> One fixed 40 × 40 block in the B/C corner, seen as 40 on wall B and 40 on wall C. On wall C it sits beside the 15 fixed panel C1.</li>
       <li><b>Wall B shutters.</b> 142 between the fridge cabinet and 40A, split into three equal shutters of 47.3 (cut 47.0). This is close to the 50 shutters above the fridge.</li>
-      <li><b>Wall C shutters.</b> C4 and C5 made equal at 46.5 (cut 46.2), close to the 45 chimney shutters.</li>
+      <li><b>Wall C shutters.</b> All four upper shutters are 47 (cut 46.7). The fixed panel C1 went from 20 to 15 to make room.</li>
+      <li><b>Shutter gap.</b> Every shutter and drawer is cut 3 mm smaller than its space in width and height, so 1.5 mm each edge. The schedule lists both sizes.</li>
       <li><b>Common top line.</b> All shutters stop at 264. A 4 filler strip closes the gap up to the false ceiling (268). This matches your 100 and 15 + 85 heights.</li>
       <li><b>Above fridge.</b> You said 75 high. The space from the fridge top (190) to 264 is 74, and the fridge needs a gap on top. Drawn as 71 shutters with a 3 gap above the fridge. For a full 75, the top line here would be 4 higher than the rest.</li>
-      <li><b>Chimney position.</b> The chimney moved to start at 60 from wall B (after the 20 fixed panel). The hob moved with it to stay centered, 67 from wall B and 20 from the island.</li>
+      <li><b>Chimney position.</b> The chimney box is 94 wide (two 47 shutters), from 55 to 149. The 90 hood is centered under it at 102 from wall B, with 2 each side. The hob is centered on the same line: 64 to 140 from wall B, 23 from the island.</li>
+      <li><b>Base under hob.</b> Kept at two 45 shutters (60–150) because the base corner is 60. Their centre is 3 off the hob centre. This is not visible from the front.</li>
       <li><b>Chimney box depth.</b> The hood is 41 deep and the uppers are 40. The hood canopy stands 1 proud. Check the depth of the hood's upper body before closing it behind shutters C2 and C3.</li>
       <li><b>Chimney height.</b> Hood bottom at 164 is 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.</li>
       <li><b>Above-fridge depth.</b> Drawn 40 like the other uppers. The fridge is 75 deep, so it stands 35 in front of these shutters.</li>
@@ -173,7 +175,7 @@ const CTR_H = 85, PLINTH = 10, TOP_T = 1.5;     // 15 mm Calacatta White slab
 const FRIDGE = { w: 100, d: 75, h: 190 };
 const ISL = { x: 113, w: 80, len: 180 };
 const SINK = { y: 107, len: 76, dep: 46, front: 7, bowl: 20 }; // centered over sink unit 100–190
-const HOOD = { e: 60, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
+const HOOD = { e: 57, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
 const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
 HOB.e = HOOD.e + (HOOD.w - HOB.w) / 2;
 const UP = { bottom: 164, top: 264, depth: 40 };
@@ -193,12 +195,12 @@ const UPPER_B = [
 ];
 const UPPER_C = [
   { code: '40A', part: 'Corner block 40 × 40, fixed (seen on walls B and C)', kind: 'fixed', x: 0, w: 40, y1: 164, y2: 264 },
-  { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 20, y1: 164, y2: 264 },
-  { code: 'C2', part: 'Chimney box, left', kind: 'door', x: 60, w: 45, y1: 174, y2: 264 },
-  { code: 'C3', part: 'Chimney box, right', kind: 'door', x: 105, w: 45, y1: 174, y2: 264 },
-  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 150, w: 46.5, y1: 179, y2: 264 },
-  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 196.5, w: 46.5, y1: 179, y2: 264 },
-  { code: 'C6', part: 'Open shelf under C4 and C5', kind: 'open', x: 150, w: 93, y1: 164, y2: 179 },
+  { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 15, y1: 164, y2: 264 },
+  { code: 'C2', part: 'Chimney box, left', kind: 'door', x: 55, w: 47, y1: 174, y2: 264 },
+  { code: 'C3', part: 'Chimney box, right', kind: 'door', x: 102, w: 47, y1: 174, y2: 264 },
+  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 149, w: 47, y1: 179, y2: 264 },
+  { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 196, w: 47, y1: 179, y2: 264 },
+  { code: 'C6', part: 'Open shelf under C4 and C5', kind: 'open', x: 149, w: 94, y1: 164, y2: 179 },
   { code: 'F-C', part: 'Top filler to false ceiling', kind: 'filler', x: 0, w: 243, y1: 264, y2: 268 },
 ];
 
@@ -523,7 +525,7 @@ function uppers(s, list, H = ROOM.h) {
   el('text', { x: HOOD.e + HOOD.w / 2, y: Y(HOOD.bottom) - 3, 'text-anchor': 'middle', class: 'item' }, s, 'SILENCIO 90-T FRONT');
 
   // Width chain above ceiling
-  [[0, 40], [40, 20], [60, 45], [105, 45], [150, 46.5], [196.5, 46.5]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
+  [[0, 40], [40, 15], [55, 47], [102, 47], [149, 47], [196, 47]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
   // Height chains
   const R = 243 + 10;
   dimV(s, Y(179), Y(164), R, '15', 243);
@@ -532,7 +534,7 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, Y(264), Y(174), HOOD.e - 6, '90', HOOD.e);
   dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
   dimV(s, Y(HOOD.bottom), Y(CTR_H), HOOD.e - 6, String(HOOD.bottom - CTR_H), HOOD.e);
-  dimV(s, Y(264), Y(179), 196.5 - 6, '85', 196.5);
+  dimV(s, Y(264), Y(179), 196 - 6, '85', 196);
   // Duct route
   el('path', { d: `M${dx + HOOD.duct / 2} 0 V-26 H0`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
   el('text', { x: dx + HOOD.duct / 2 + 6, y: -28, class: 'small' }, s, 'DUCT IN FALSE CLG VOID TO WALL B');
