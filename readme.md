@@ -268,7 +268,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side | 2 | 68.5 | 39.2 | 17 | Front |  |
 | Top | 1 | 96.6 | 39.2 | 17 | Front |  |
 | Bottom | 1 | 96.6 | 39.2 | 17 | Front |  |
-| Shelf, adjustable | 1 | 96.4 | 37.2 | 17 | Front |  |
+| Shelf, adjustable | 1 | 96.4 | 37.2 | 17 | Front | At 230 from tile |
 | Back panel | 1 | 100 | 68.5 | 8 | — |  |
 
 #### UB2 · Upper B3 + B4 · 93.5 W × 97.5 H × 40 D · Wall B, 101.7 – 195.2, 166.5 – 264 · B3 hinge L, B4 hinge R
@@ -278,7 +278,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side | 2 | 97.5 | 39.2 | 17 | Front |  |
 | Top | 1 | 90.1 | 39.2 | 17 | Front |  |
 | Bottom | 1 | 90.1 | 39.2 | 17 | Front |  |
-| Shelf, adjustable | 1 | 89.9 | 37.2 | 17 | Front |  |
+| Shelf, adjustable | 2 | 89.9 | 37.2 | 17 | Front | At 205 and 235 from tile |
 | Back panel | 1 | 93.5 | 97.5 | 8 | — |  |
 
 #### UB3 · Upper B5, blind corner (40A) · 86.8 W × 97.5 H × 40 D · Wall B, 195.2 – 282, 166.5 – 264 · B5 hinge L
@@ -288,7 +288,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side | 2 | 97.5 | 39.2 | 17 | Front |  |
 | Top | 1 | 83.4 | 39.2 | 17 | Front |  |
 | Bottom | 1 | 83.4 | 39.2 | 17 | Front |  |
-| Shelf, adjustable | 1 | 83.2 | 37.2 | 17 | Front |  |
+| Shelf, adjustable | 2 | 83.2 | 37.2 | 17 | Front | At 205 and 235 from tile |
 | Back panel | 1 | 86.8 | 97.5 | 8 | — |  |
 
 #### CU1 · C1 closed box · 18.3 W × 100 H × 40 D · Wall C, 41.7 – 60 from wall B, 164 – 264 · C1 fixed panel
@@ -317,7 +317,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 85.6 | 39.2 | 17 | Front | Bottle shelf floor, bottom face at 164 |
 | Fixed floor for C4/C5, roof of C6 | 1 | 85.6 | 39.2 | 17 | Front | Bottom face at 183.5 |
 | C6 centre support | 1 | 17.8 | 39.2 | 17 | Front | Middle of the bottle shelf |
-| Shelf, adjustable (above 183.5) | 1 | 85.4 | 37.2 | 17 | Front |  |
+| Shelf, adjustable | 1 | 85.4 | 37.2 | 17 | Front | At 222 from tile |
 | Back panel | 1 | 89 | 100 | 8 | — |  |
 
 ## Panels, fillers, skirting, island frame
@@ -342,7 +342,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 | 30.0 m² incl. shutters and panels, +20 % waste |
+| 17 mm WPC, 8 × 4 ft sheets | 13 | 30.7 m² incl. shutters and panels, +20 % waste |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 7.1 m² backs and drawer bottoms, +20 % waste |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
@@ -350,7 +350,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Adjustable cabinet leg 100 mm | 30 | 6 under cabinets over 60 wide, else 4 |
 | Skirting clips | 15 | For SK-B, SK-C, SK-I |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
-| Shelf supports | 28 | 7 adjustable shelves |
+| Shelf supports | 36 | 9 adjustable shelves |
 | Undermount sink clips + epoxy / silicone | 1 set | BC1 |
 | Stainless flat 25 × 5 mm, about 95 long | 1 | Under slab front strip at the sink (fabricator) |
 | Aluminium liner for sink cabinet floor | 1 | 90.1 × 53.5 |
@@ -379,6 +379,16 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 10. Fit skirting (set back 5), top fillers (scribed to the false ceiling), and silicone along slab and walls.
 
 ---
+
+## Upper shelf heights (160 cm user)
+
+| Cabinet | Shelves at (from tile) | Use |
+|---|---|---|
+| UB2, UB3 (B3–B5) | 205 and 235 | Below 205 (37 clear): daily items, easy reach. 205 shelf: light items, fingertip reach. Above 235: step stool, spare stock |
+| CU3 (C4/C5) | 222 | Floor at 185: daily spices and tea next to the hob. Above 222: stool |
+| UB1 (above fridge) | 230 | Stool only, rarely used items |
+
+All shelves stay adjustable on pins.
 
 ## Materials
 

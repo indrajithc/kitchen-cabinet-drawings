@@ -259,6 +259,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
+      <li><b>Upper shelf heights for a 160 cm user.</b> UB2, UB3: shelves at 205 and 235. Below 205 (37 clear) is the daily zone, easy to reach. The 205 shelf takes light items, reached on fingertips. Above 235 needs a step stool. CU3: shelf at 222, daily spices on its floor at 185. UB1 above the fridge: stool only, shelf at 230. All shelves stay adjustable.</li>
       <li><b>Three hidden corner boxes.</b> 40A: upper B/C corner, 40 × 40, reached through B5. K1: base B/C corner, 56 × 56, reached through BB3. It shows on wall B (right end) and wall C (left end), same box. K2: island corner, where the island meets the C run, 76 × 56 under the island slab. It shows on wall C (right end) and the island (left end), same box. K2 is closed for now.</li>
       <li><b>Corners are hidden.</b> Upper corner 40A (40 × 40) and base corner (56 × 56) sit behind the inside corner line. You never see them from the room. The elevations show them dashed. Upper corner is reached through B5 (blind storage). Base corner is reached through BB3 (blind corner shutter). Visible fixed pieces at the corner: C1 (20, upper) and CB0 (4, base).</li>
       <li><b>Depth fix.</b> With base boxes at 56, the base corner moved from 60 to 56. Wall B base: BB1, BB2 at 46.7, edges in line with uppers B3, B4. BB3 is now a 30.7 blind-corner shutter under B5, its box runs into the 56 hidden corner. Wall C base: 4 filler at the corner, two 47 shutters, 13 fixed at the island corner. Sink centred on its unit: 110.5 to 186.5. Island items shifted 1.5 and end at the 1.5 end cladding.</li>
@@ -821,6 +822,8 @@ const CABS = [
   { id: 'CU2', name: 'Chimney box', where: 'Wall C, 60 – 154, 164 – 264', W: 94, H: UP.top - UP.bottom, D: U_D, kind: 'chimney', fronts: 'C2 hinge L, C3 hinge R, 2.5 lip like the others' },
   { id: 'CU3', name: 'C4 / C5 with bottle shelf C6', where: 'Wall C, 154 – 243, 164 – 264', W: 89, H: UP.top - UP.bottom, D: U_D, kind: 'upperC6', fronts: 'C4 hinge L, C5 hinge R' },
 ];
+// Shelf heights (bottom face, cm from tile). Uppers: daily zone below 205, stool zone above.
+const SHELF_H = { BC2: [45], CC1: [40], IC1: [45], UB1: [230], UB2: [205, 235], UB3: [205, 235], CU3: [222] };
 const DRAWERS = [ // IC2 drawer boxes for 500 mm side-mount channels (12.7 mm each side)
   { code: 'IB2', front: 15, h: 10 }, { code: 'IB3', front: 22, h: 16 }, { code: 'IB4', front: 27, h: 20 },
 ];
@@ -864,9 +867,9 @@ function cabPieces(c) {
     if (c.kind === 'upperC6') {
       add('Fixed floor for C4/C5, roof of C6', 1, iw, sd, 17, 'Front', `Bottom face at ${181 + LIP}`);
       add('C6 centre support', 1, 181 + LIP - UP.bottom - T, sd, 17, 'Front', 'Middle of the bottle shelf');
-      add(`Shelf, adjustable (above ${181 + LIP})`, 1, iw - 0.2, sd - 2, 17, 'Front');
+      add('Shelf, adjustable', 1, iw - 0.2, sd - 2, 17, 'Front', `At ${SHELF_H[c.id].join(', ')} from tile`);
     } else if (c.kind === 'upper') {
-      add('Shelf, adjustable', 1, iw - 0.2, sd - 2, 17, 'Front');
+      add('Shelf, adjustable', SHELF_H[c.id].length, iw - 0.2, sd - 2, 17, 'Front', `At ${SHELF_H[c.id].join(' and ')} from tile`);
     }
     if (c.kind !== 'chimney') add('Back panel', 1, c.W, c.H, 8, '—');
   }
@@ -930,7 +933,7 @@ const LOOSE = [
   const doors = fronts.filter(u => u.hinge);
   const hinges = doors.filter(u => !u.push).reduce((n, u) => n + hingeQty(u), 0);
   const legs = CABS.filter(c => c.D === B_D).reduce((n, c) => n + (c.W > 60 ? 6 : 4), 0);
-  const shelves = CABS.reduce((n, c) => n + cabPieces(c).filter(p => p.name.startsWith('Shelf')).length, 0);
+  const shelves = CABS.reduce((n, c) => n + cabPieces(c).filter(p => p.name.startsWith('Shelf')).reduce((m, p) => m + p.qty, 0), 0);
   const uppersN = CABS.filter(c => c.D === U_D).length;
   const rows = [
     ['17 mm WPC, 8 × 4 ft sheets', `${sheets(a17)}`, `${a17.toFixed(1)} m² incl. shutters and panels, +20 % waste`],
@@ -1018,17 +1021,17 @@ const LOOSE = [
 // ---- Cabinet positions for carcass views ----
 const POS = {
   BC1: { el: 'B', ex: BRUN0, by: PLINTH, shelves: [] },
-  BC2: { el: 'B', ex: BRUN0 + 2 * BMOD, by: PLINTH, shelves: [45], hidFrom: 226 },
-  CC1: { el: 'C', ex: 60, by: PLINTH, shelves: [40] },
-  IC1: { el: 'I', ex: 56, by: PLINTH, shelves: [45] },
+  BC2: { el: 'B', ex: BRUN0 + 2 * BMOD, by: PLINTH, shelves: SHELF_H.BC2, hidFrom: 226 },
+  CC1: { el: 'C', ex: 60, by: PLINTH, shelves: SHELF_H.CC1 },
+  IC1: { el: 'I', ex: 56, by: PLINTH, shelves: SHELF_H.IC1 },
   IC2: { el: 'I', ex: 103.5, by: PLINTH, shelves: [] },
   IC3: { el: 'I', ex: 153.5, by: PLINTH, shelves: [] },
-  UB1: { el: 'B', ex: 0, by: FTOP.bottom + LIP, shelves: [230] },
-  UB2: { el: 'B', ex: BRUN0, by: UP.bottom + LIP, shelves: [215] },
-  UB3: { el: 'B', ex: BRUN0 + 2 * BMOD, by: UP.bottom + LIP, shelves: [215], hidFrom: 282 - UFACE },
+  UB1: { el: 'B', ex: 0, by: FTOP.bottom + LIP, shelves: SHELF_H.UB1 },
+  UB2: { el: 'B', ex: BRUN0, by: UP.bottom + LIP, shelves: SHELF_H.UB2 },
+  UB3: { el: 'B', ex: BRUN0 + 2 * BMOD, by: UP.bottom + LIP, shelves: SHELF_H.UB3, hidFrom: 282 - UFACE },
   CU1: { el: 'C', ex: UFACE, by: UP.bottom, shelves: [] },
   CU2: { el: 'C', ex: 60, by: UP.bottom, shelves: [] },
-  CU3: { el: 'C', ex: 154, by: UP.bottom, shelves: [224] },
+  CU3: { el: 'C', ex: 154, by: UP.bottom, shelves: SHELF_H.CU3 },
 };
 CABS.forEach(c => Object.assign(c, POS[c.id]));
 
@@ -1126,6 +1129,12 @@ carcassView('carB', 'B', 282, ROOM.h, (s, Y) => {
   el('text', { x: FRIDGE.w + 4, y: Y(130), class: 'small' }, s, 'TP');
   el('rect', { x: 0, y: Y(268), width: 282 - UFACE, height: 4, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
   el('rect', { x: BRUN0, y: Y(CTR_H), width: 282 - BRUN0, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  // Reach zones for a 160 cm user
+  [[180, 'EASY REACH ≤ 180'], [205, 'FINGERTIP ≤ 205']].forEach(([h, t]) => {
+    el('line', { x1: 282, y1: Y(h), x2: 282 + 40, y2: Y(h), stroke: 'var(--open)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' }, s);
+    el('text', { x: 284, y: Y(h) - 2, class: 'openTxt', 'font-size': 5 }, s, t);
+  });
+  el('text', { x: 284, y: Y(240), class: 'openTxt', 'font-size': 5 }, s, 'STOOL ZONE');
 });
 carcassView('carC', 'C', 356, ROOM.h, (s, Y) => {
   el('rect', { x: 243, y: 0, width: 113, height: ROOM.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 3' }, s);
