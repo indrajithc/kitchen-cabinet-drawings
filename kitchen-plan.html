@@ -144,7 +144,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
     <div class="details">
       <figure><div id="detA"></div><figcaption><b>A · Base shutter top.</b> Shutter face 40 behind the slab edge. Drip groove 5 × 4 under the slab, 15 from the edge. 30 grip gap. Top edge: 9 flat at the front, then 45° on the back 9, so the front edge stays strong.</figcaption></figure>
       <figure><div id="detB"></div><figcaption><b>B · Upper shutter bottom.</b> Shutter drops 30 below the carcass bottom. Pull the lip from below.</figcaption></figure>
-      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 5 gap between fronts. Each lower front has the same half bevel: 9 flat, then 45° on the back 9.</figcaption></figure>
+      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 30 grip gap between fronts, same as under the slab. Each lower front has the same half bevel: 9 flat, then 45° on the back 9.</figcaption></figure>
     </div>
   </section>
 
@@ -170,7 +170,8 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Slab joints.</b> Suggested pieces: B 122 × 60 (fridge to corner front), C 163 × 60 (wall B to island), island 180 × 80. Each fits one 80 × 240 slab and keeps joints away from the hob cutout.</li>
       <li><b>Handle-free base.</b> Skirting 10, then 0.5 gap, shutter 70, grip gap 3 under the slab, slab 1.5 = 85. The top edge has 9 flat at the front and a 45° slope on the back 9 only, so the front edge does not chip. Fixed panels and fillers stop at the same line, so the grip groove runs unbroken.</li>
       <li><b>Base depth.</b> Slab 60. Shutter face 4 behind the slab edge, so box plus shutter = 56 (carcass 54.2 + shutter 1.8). A drip groove under the slab overhang keeps water off the shutters. Same on the island working face. The walkway is 103 slab to slab and 111 shutter to shutter.</li>
-      <li><b>Island drawers.</b> Fronts 29 (bottom), 24.5 (middle), 15.5 (top), with 0.5 gaps. Each lower front has a top bevel.</li>
+      <li><b>Island drawers.</b> Fronts 27 (bottom), 22 (middle), 15 (top). A 3 grip gap sits between fronts and under the slab, so every drawer opens the same way. Each front has the half bevel on top.</li>
+      <li><b>Grip sizes.</b> Base: 3 gap under the slab and between drawers. Uppers: shutter drops 3 below the carcass. Side gaps between shutters: 3 mm.</li>
       <li><b>Handle-free uppers.</b> Each shutter drops 3 below its carcass bottom to make a finger lip. Shutter bottoms stay on the 164 line on wall B. The carcass bottom sits at 167.</li>
       <li><b>Wall C upper shutters.</b> C2 to C5 now run 176 to 264 (88). This leaves 2 above the hood canopy so you can grip the chimney shutters. The open shelf C6 shows 12, with 15 clear inside behind the lip.</li>
       <li><b>Sink unit.</b> The bowl drops about 20 below the slab, into the 3 grip gap zone. The sink unit needs a cut-down top rail. Tell the carpenter.</li>
@@ -250,9 +251,9 @@ const BASE_I = [
   { code: '—', part: 'Blind corner behind C run', kind: 'side', note: 'C RUN', x: 0, w: 60 },
   { code: 'IB0', part: 'Filler at inside corner', kind: 'filler', x: 60, w: 2 },
   { code: 'IB1', part: 'Island shutter', kind: 'door', x: 62, w: 45 },
-  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 107, w: 50, y1: 65, y2: 80.5 },
-  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 107, w: 50, y1: 40, y2: 64.5 },
-  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 107, w: 50, y1: 10.5, y2: 39.5 },
+  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 107, w: 50, y1: 65.5, y2: 80.5 },
+  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 107, w: 50, y1: 40.5, y2: 62.5 },
+  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 107, w: 50, y1: 10.5, y2: 37.5 },
   { code: 'IB5', part: 'Oil pull-out, free end', kind: 'pullout', x: 157, w: 23 },
 ];
 const withBF = list => list.map(u => ({ y1: BF.y1, y2: BF.y2, exactH: true,
@@ -526,6 +527,8 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, 0, Y(UP.top), 282 + 10, '4', 282);
   dimV(s, Y(UP.top), Y(FTOP.bottom), -10, '71', 0);
   dimV(s, Y(FTOP.bottom), Y(FRIDGE.h), -10, '3', 0);
+  dimV(s, Y(UP.bottom + LIP), Y(UP.bottom), 282 + 10, '3 LIP', 282);
+  dimV(s, Y(FTOP.bottom + LIP), Y(FTOP.bottom), FRIDGE.w + 8, '3 LIP', FRIDGE.w);
   // Duct exit
   el('circle', { cx: DUCT.y, cy: -28, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
   el('path', { d: `M${DUCT.y - 5} -28 H${DUCT.y + 5} M${DUCT.y} -33 V-23`, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
@@ -564,6 +567,7 @@ function uppers(s, list, H = ROOM.h) {
   const R = 243 + 10;
   dimV(s, Y(176), Y(164), R, '12', 243);
   dimV(s, Y(264), Y(176), R, '88', 243);
+  dimV(s, Y(176 + LIP), Y(176), R + 14, '3 LIP', 243);
   dimV(s, 0, Y(264), R, '4', 243);
   dimV(s, Y(264), Y(176), HOOD.e - 6, '88', HOOD.e);
   dimV(s, Y(176), Y(174), HOOD.e - 6, '2', HOOD.e);
@@ -593,7 +597,8 @@ function uppers(s, list, H = ROOM.h) {
   dimH(s, 0, L, H + 30, String(L));
   dimV(s, Y(CTR_H), H, L + 24, String(CTR_H), L);
   baseDims(s, -14, undefined, H);
-  [[65, 80.5], [40, 64.5], [10.5, 39.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 107 - 5, fmt(b - a), 107));
+  [[62.5, 65.5], [37.5, 40.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 157 + 6, '3 GAP', 157));
+  [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 107 - 5, fmt(b - a), 107));
 })();
 
 // ---- Island back (side D) and free end (wall A side): clad in 15 mm slab ----
@@ -656,13 +661,13 @@ function uppers(s, list, H = ROOM.h) {
   // C: drawer fronts
   s = mk('detC');
   el('rect', { x: 40, y: 15, width: 88, height: 45, ...hid }, s);
-  el('rect', { x: 40, y: 95, width: 88, height: 60, ...hid }, s);
+  el('rect', { x: 40, y: 115, width: 88, height: 45, ...hid }, s);
   el('rect', { x: 132, y: 5, width: 18, height: 62, ...board }, s);
-  el('polygon', { points: '132,81 141,72 150,72 150,165 132,165', ...board }, s);
-  dimV(s, 67, 72, 168, '5 GAP', 150);
-  lab(s, 120, 88, '45° FROM MID', 'end'); lead(s, 121, 86, 136, 77);
+  el('polygon', { points: '132,106 141,97 150,97 150,165 132,165', ...board }, s);
+  dimV(s, 67, 97, 168, '30 GAP', 150);
+  lab(s, 120, 112, '45° FROM MID', 'end'); lead(s, 121, 110, 136, 102);
   lab(s, 44, 40, 'DRAWER BOX');
-  lab(s, 44, 125, 'DRAWER BOX');
+  lab(s, 44, 140, 'DRAWER BOX');
 })();
 
 // ---- Schedule ----
