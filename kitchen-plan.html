@@ -468,8 +468,8 @@ function uppers(s, list, H = ROOM.h) {
     } else if (u.kind === 'todo') {
       el('rect', { x, y: top, width: w, height: h, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
     } else if (u.kind === 'filler') {
-      el('rect', { x, y: top, width: w, height: h, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
-      return;
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+      if (h < 10 || w < 3) return;
     }
     const cxm = x + w / 2, cym = top + h / 2;
     const cls = u.kind === 'todo' ? 'openTxt' : 'item';
