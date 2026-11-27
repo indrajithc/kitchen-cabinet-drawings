@@ -174,7 +174,9 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Island drawers.</b> Fronts 27 (bottom), 22 (middle), 15 (top). A 3 grip gap sits between fronts and under the slab, so every drawer opens the same way. Each front has the half bevel on top.</li>
       <li><b>Grip sizes.</b> Base: 3 gap under the slab and between drawers. Uppers: shutter drops 3 below the carcass. Side gaps between shutters: 3 mm.</li>
       <li><b>Handle-free uppers.</b> Each shutter drops 3 below its carcass bottom to make a finger lip. Shutter bottoms stay on the 164 line on wall B. The carcass bottom sits at 167.</li>
-      <li><b>Wall C upper shutters.</b> C2 to C5 now run 176 to 264 (88). This leaves 2 above the hood canopy so you can grip the chimney shutters. The open shelf C6 shows 12, with 15 clear inside behind the lip.</li>
+      <li><b>Chimney shutters C2, C3.</b> Run 174.5 to 264 (89.5), only 0.5 above the hood canopy. There is no room to grip from below, so they open with push-to-open latches (for example Blum Tip-On). C4 and C5 stay 176 to 264 (88) with the 3 lip.</li>
+      <li><b>Hood canopy thickness.</b> Drawn 10. The Faber listing gives only 49.5 total height. Measure the real canopy at the showroom or from the install sheet. C2 and C3 follow it: shutter bottom = canopy top + 0.5.</li>
+      <li><b>Open shelf C6.</b> Shows 12 from the front, with 15 clear inside behind the C4 and C5 lip.</li>
       <li><b>Sink unit.</b> The bowl drops about 20 below the slab, into the 3 grip gap zone. The sink unit needs a cut-down top rail. Tell the carpenter.</li>
       <li><b>Sink moved.</b> The 76 bowl did not fit inside the 90 sink unit (100–190) when it started at 120. Bowl now centered over the unit: 107 to 183, 7 from the counter start. The fridge stands 15 proud next to it, so check elbow room.</li>
       <li><b>Wall tap.</b> On the wall just below the sill, about 98 from tile. The space between the counter top and the sill is only 19, so pick a compact wall mixer.</li>
@@ -216,8 +218,8 @@ const UPPER_B = [
 const UPPER_C = [
   { code: '40A', part: 'Hidden corner 40 × 40', kind: 'side', note: 'HIDDEN CORNER', x: 0, w: 40, y1: 164, y2: 264 },
   { code: 'C1', part: 'Fixed panel', kind: 'fixed', x: 40, w: 15, y1: 164, y2: 264 },
-  { code: 'C2', part: 'Chimney box, left', kind: 'door', x: 55, w: 47, y1: 176, y2: 264 },
-  { code: 'C3', part: 'Chimney box, right', kind: 'door', x: 102, w: 47, y1: 176, y2: 264 },
+  { code: 'C2', part: 'Chimney box, left', kind: 'door', push: true, x: 55, w: 47, y1: 174.5, y2: 264 },
+  { code: 'C3', part: 'Chimney box, right', kind: 'door', push: true, x: 102, w: 47, y1: 174.5, y2: 264 },
   { code: 'C4', part: 'Shutter right of chimney', kind: 'door', x: 149, w: 47, y1: 176, y2: 264 },
   { code: 'C5', part: 'Shutter at run end', kind: 'door', x: 196, w: 47, y1: 176, y2: 264 },
   { code: 'C6', part: 'Open shelf under C4 and C5 (15 clear inside)', kind: 'open', x: 149, w: 94, y1: 164, y2: 176 },
@@ -226,7 +228,7 @@ const UPPER_C = [
 
 // Handle-free uppers: shutter drops 3 below the carcass bottom, pull from below.
 const LIP = 3;
-[...UPPER_B, ...UPPER_C].forEach(u => { if (u.kind === 'door') u.lip = LIP; });
+[...UPPER_B, ...UPPER_C].forEach(u => { if (u.kind === 'door' && !u.push) u.lip = LIP; });
 // Handle-free base: shutter top edge 45° bevel, 3 grip gap under the slab, 0.5 above skirting.
 // Front zone 10.5 to 80.5 = 70. Slab underside at 83.5.
 const GRIP = 3;
@@ -572,8 +574,8 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, Y(264), Y(176), R, '88', 243);
   dimV(s, Y(176 + LIP), Y(176), R + 14, '3 LIP', 243);
   dimV(s, 0, Y(264), R, '4', 243);
-  dimV(s, Y(264), Y(176), HOOD.e - 6, '88', HOOD.e);
-  dimV(s, Y(176), Y(174), HOOD.e - 6, '2', HOOD.e);
+  dimV(s, Y(264), Y(174.5), HOOD.e - 6, '89.5', HOOD.e);
+  dimV(s, Y(174.5), Y(174), HOOD.e - 14, '0.5', HOOD.e);
   dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
   dimV(s, Y(HOOD.bottom), Y(CTR_H), HOOD.e - 6, String(HOOD.bottom - CTR_H), HOOD.e);
   // Duct route
@@ -687,7 +689,7 @@ function uppers(s, list, H = ROOM.h) {
   rows.forEach(u => {
     const h = u.y2 - u.y1;
     const cut = ['door', 'drawer', 'pullout'].includes(u.kind) ? `${fmt(u.w - GAP)} × ${fmt(h - (u.exactH ? 0 : GAP))}` : '—';
-    const edge = u.bevel ? 'Top 45°, back half' : u.lip ? `Drops ${u.lip} below carcass` : '—';
+    const edge = u.bevel ? 'Top 45°, back half' : u.push ? 'Push-to-open latch' : u.lip ? `Drops ${u.lip} below carcass` : '—';
     const tr = document.createElement('tr');
     tr.innerHTML = `<td class="code">${u.code}</td><td>${u.wall}</td><td>${u.part}</td>
       <td><span class="pill${u.kind === 'todo' ? ' todo' : ''}">${type[u.kind]}</span></td>
