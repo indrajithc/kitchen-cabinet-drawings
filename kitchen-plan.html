@@ -156,8 +156,8 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
-      <li><b>Corners are hidden.</b> Upper corner 40A (40 × 40) and base corner (56 × 56) sit behind the inside corner line. You never see them from the room. The elevations show them dashed. The only visible fixed pieces at the corner are C1 (15, upper) and the base fillers BB4 (11) and CB0 (4). Corner use is not decided yet.</li>
-      <li><b>Depth fix.</b> With base boxes at 56, the base corner moved from 60 to 56. The wall B base filler is now 11 (was 7). Wall C base has a 4 filler at the corner and 17 left over by the island. Island items shifted 1.5 and end at the 1.5 end cladding.</li>
+      <li><b>Corners are hidden.</b> Upper corner 40A (40 × 40) and base corner (56 × 56) sit behind the inside corner line. You never see them from the room. The elevations show them dashed. The only visible fixed pieces at the corner are C1 (15, upper) and the base pieces BB3 (31.3) and CB0 (4). Corner use is not decided yet.</li>
+      <li><b>Depth fix.</b> With base boxes at 56, the base corner moved from 60 to 56. Wall B base: BB1, BB2 at 47.3, edges in line with uppers B3, B4. BB3 fixed 31.3 at the corner, directly under B5. Wall C base: 4 filler at the corner, two 47 shutters, 13 fixed at the island corner. Sink re-centered on its unit: 109.3 to 185.3. Island items shifted 1.5 and end at the 1.5 end cladding.</li>
       <li><b>Wall B shutters.</b> 142 between the fridge cabinet and 40A, split into three equal shutters of 47.3 (cut 47.0). This is close to the 50 shutters above the fridge.</li>
       <li><b>Wall C shutters.</b> All four upper shutters are 47 (cut 46.7). The fixed panel C1 went from 20 to 15 to make room.</li>
       <li><b>Shutter gap.</b> Every shutter and drawer is cut 3 mm smaller than its space in width and height, so 1.5 mm each edge. The schedule lists both sizes.</li>
@@ -196,7 +196,7 @@ const ROOM = { w: 356, d: 282, h: 268, t: 12 };
 const CTR_H = 85, PLINTH = 10, TOP_T = 1.5;     // 15 mm Calacatta White slab
 const FRIDGE = { w: 100, d: 75, h: 190 };
 const ISL = { x: 113, w: 80, len: 180 };
-const SINK = { y: 107, len: 76, dep: 46, front: 7, bowl: 20 }; // centered over sink unit 100–190
+const SINK = { y: 100 + 142 / 3 - 38, len: 76, dep: 46, front: 7, bowl: 20 }; // centered over sink unit 100–190
 const HOOD = { e: 57, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
 const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
 HOB.e = HOOD.e + (HOOD.w - HOB.w) / 2;
@@ -236,18 +236,18 @@ const GRIP = 3;
 const OVERHANG = 4, BOARD = 1.8, BASE_D = 60 - OVERHANG;
 const BF = { y1: PLINTH + 0.5, y2: CTR_H - TOP_T - GRIP };
 const BASE_B = [
-  { code: 'BB1', part: 'Sink unit, left', kind: 'door', x: 100, w: 45 },
-  { code: 'BB2', part: 'Sink unit, right', kind: 'door', x: 145, w: 45 },
-  { code: 'BB3', part: 'Fixed panel (blind corner)', kind: 'fixed', x: 190, w: 25 },
-  { code: 'BB4', part: 'Filler at inside corner', kind: 'filler', x: 215, w: 11 },
+  // Same 47.3 widths and edges as the uppers B3, B4 above
+  { code: 'BB1', part: 'Sink unit, left', kind: 'door', x: 100, w: 142 / 3 },
+  { code: 'BB2', part: 'Sink unit, right', kind: 'door', x: 100 + 142 / 3, w: 142 / 3 },
+  { code: 'BB3', part: 'Fixed panel at corner (below B5)', kind: 'fixed', x: 100 + 284 / 3, w: 226 - 100 - 284 / 3 },
   { code: '—', part: 'C run side (corner)', kind: 'side', note: 'C RUN', x: 226, w: 56 },
 ];
 const BASE_C = [
   { code: '—', part: 'B run side (corner)', kind: 'side', note: 'B RUN', x: 0, w: 56 },
   { code: 'CB0', part: 'Filler at inside corner', kind: 'filler', x: 56, w: 4 },
-  { code: 'CB1', part: 'Under hob, left', kind: 'door', x: 60, w: 45 },
-  { code: 'CB2', part: 'Under hob, right', kind: 'door', x: 105, w: 45 },
-  { code: 'CB?', part: 'Left over, next to island', kind: 'todo', x: 150, w: 17 },
+  { code: 'CB1', part: 'Under hob, left', kind: 'door', x: 60, w: 47 },
+  { code: 'CB2', part: 'Under hob, right', kind: 'door', x: 107, w: 47 },
+  { code: 'CB3', part: 'Filler at island corner', kind: 'fixed', x: 154, w: 13 },
 ];
 // Island working face toward the room centre (walkway). x from wall C (left) to the free A end (right).
 // First 60 is behind the C run (blind corner). Usable front 120.
