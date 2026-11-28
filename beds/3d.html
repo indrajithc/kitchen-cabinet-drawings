@@ -218,8 +218,12 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       cylX(xh, xh + HG.half, PIN.y, WG + PIN.z, HG.r, MT.pin, world);            // rod half (fixed)
     });
 
-    // Headboard on the wall (Z-clips): 12 ply + 25 foam ≈ 4 cm, 42 to 122 cm, bed width + 10
-    hbMesh = box(bx - 5, bx + W + 5, 42, 122, 0.6, 4.3, MT.fabric, world);
+    // Headboard on the wall: 12 ply + 25 foam ≈ 4 cm, Z-clips at the top, spacer blocks at the bottom
+    // tilted 10°: top face ≈4.3 from the wall, bottom ≈16.6; 55 to 125 cm
+    hbMesh = new THREE.Group(); world.add(hbMesh);
+    const hp = new THREE.Mesh(new THREE.BoxGeometry(W + 10, 71, 3.7), MT.fabric);
+    hp.position.set(bx + W / 2, 90, 6.75 + 1.85); hp.rotation.x = -0.1745; hp.castShadow = true; hbMesh.add(hp);
+    [bx + 2, bx + W - 7].forEach(x => box(x, x + 5, 55, 60, 0, 12.6, MT.ply, hbMesh));   // spacer blocks
     hbMesh.visible = document.getElementById('t-hb').getAttribute('aria-pressed') === 'true';
 
     // Moving bed, pivot at (x, 32, 16)
