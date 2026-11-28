@@ -163,6 +163,21 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     (parent || scene).add(mesh);
     return mesh;
   }
+  // Shutter with the real edge profile: half 45° bevel (front 8.5 mm flat, back 8.5 mm sloped).
+  // where: 'top' (base shutters, drawers) or 'bottom' (upper lip). orient: B (face −x), C (face −z), I (face +x).
+  function bevelDoor(where, orient, front, a1, a2, y1, y2, m, parent) {
+    const h = y2 - y1, t = T, sh = new THREE.Shape();
+    if (where === 'top') { sh.moveTo(0, 0); sh.lineTo(t, 0); sh.lineTo(t, h - t / 2); sh.lineTo(t / 2, h); sh.lineTo(0, h); }
+    else { sh.moveTo(0, 0); sh.lineTo(t / 2, 0); sh.lineTo(t, t / 2); sh.lineTo(t, h); sh.lineTo(0, h); }
+    sh.closePath();
+    const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: a2 - a1, bevelEnabled: false }), m);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    if (orient === 'B') { mesh.position.set(front, y1, a1); }
+    if (orient === 'C') { mesh.position.set(a2, y1, front); mesh.rotation.y = -Math.PI / 2; }
+    if (orient === 'I') { mesh.position.set(front, y1, a2); mesh.rotation.y = Math.PI; }
+    (parent || scene).add(mesh);
+    return mesh;
+  }
   function plane(w, h, m, pos, rotY) {
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
     mesh.position.set(...pos); mesh.rotation.y = rotY || 0; mesh.receiveShadow = true; scene.add(mesh); return mesh;
@@ -192,22 +207,22 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(SX2, 356, 63.5, 83.5, SZ1, SZ2, M.baseCarcass);
   box(305, 356, 0, 10, 100, 226, M.plinth);
   [[B0, B0 + BMOD], [B0 + BMOD, B0 + 2 * BMOD], [B0 + 2 * BMOD, 226]].forEach(([a, b]) =>
-    box(300, 301.7, 10.5, 80.5, a + G, b - G, M.base));
+    bevelDoor('top', 'B', 300, a + G, b - G, 10.5, 80.5, M.base));
 
   // ---- Base: wall C run (shutter face at z = 226) ----
   box(189, 300, 10, 83.5, 227.7, 282, M.baseCarcass);
   box(189, 300, 0, 10, 231, 282, M.plinth);
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
-  [[249, 296], [202, 249]].forEach(([a, b]) => box(a + G, b - G, 10.5, 80.5, 226, 227.7, M.base));   // CB1, CB2
+  [[249, 296], [202, 249]].forEach(([a, b]) => bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base));   // CB1, CB2
   box(189, 202, 10.5, 80.5, 226, 227.7, M.base);                                // CB3
 
   // ---- Island: cabinets face the walkway (shutter face at x = 189) ----
   box(114.5, 187.3, 10, 83.5, 103.5, 282, M.baseCarcass);
   box(133, 184, 0, 10, 103.5, 226, M.plinth);
-  box(187.3 + G, 189, 10.5, 80.5, 178.5 + G, 226 - G, M.base);                  // IB1
+  bevelDoor('top', 'I', 189, 178.5 + G, 226 - G, 10.5, 80.5, M.base);            // IB1
   [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) =>
-    box(187.3, 189, a, b, 128.5 + G, 178.5 - G, M.base));                        // IB2–IB4 drawers
-  box(187.3, 189, 10.5, 80.5, 103.5 + G, 128.5 - G, M.base);                    // IB5 oil pull-out
+    bevelDoor('top', 'I', 189, 128.5 + G, 178.5 - G, a, b, M.base));              // IB2–IB4 drawers
+  bevelDoor('top', 'I', 189, 103.5 + G, 128.5 - G, 10.5, 80.5, M.base);          // IB5 oil pull-out
   // Island stone: back and end run full height to 85, 45° mitred to the top and to each other
   box(113, 114.5, 0, 85, 102, 282, M.slab);                                     // back cladding (faces side D)
   box(113, 193, 0, 85, 102, 103.5, M.slab);                                     // end cladding (faces wall A)
@@ -268,17 +283,17 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // Wall B
   box(316, 356, 195.5, 264, 0, 100, M.upperCarcass, U);
   box(316, 356, 166.5, 264, 100, 282, M.upperCarcass, U);
-  [[0, 50], [50, 100]].forEach(([a, b]) => box(314.3, 316, 193, 264, a + G, b - G, M.upper, U));
+  [[0, 50], [50, 100]].forEach(([a, b]) => bevelDoor('bottom', 'B', 314.3, a + G, b - G, 193, 264, M.upper, U));
   [[B0, B0 + BMOD], [B0 + BMOD, B0 + 2 * BMOD], [B0 + 2 * BMOD, 240.3]].forEach(([a, b]) =>
-    box(314.3, 316, 164, 264, a + G, b - G, M.upper, U));
+    bevelDoor('bottom', 'B', 314.3, a + G, b - G, 164, 264, M.upper, U));
   box(314.3, 316, 264, 268, 0, 240.3, M.upper, U);                              // top filler F-B
   // Wall C
   box(113, 202, 164, 264, 242, 282, M.upperCarcass, U);                         // CU3
   box(202, 296, 174, 264, 242, 282, M.upperCarcass, U);                         // CU2 above the hood
   box(296, 314.3, 164, 264, 242, 282, M.upperCarcass, U);                       // CU1
   box(296, 314.3, 164, 264, 240.3, 242, M.upper, U);                            // C1 fixed
-  [[249, 296], [202, 249]].forEach(([a, b]) => box(a + G, b - G, 176.5, 264, 240.3, 242, M.upper, U));          // C2, C3
-  [[157.5, 202], [113, 157.5]].forEach(([a, b]) => box(a + G, b - G, 181, 264, 240.3, 242, M.upper, U));        // C4, C5
+  [[249, 296], [202, 249]].forEach(([a, b]) => bevelDoor('bottom', 'C', 240.3, a + G, b - G, 176.5, 264, M.upper, U));   // C2, C3
+  [[157.5, 202], [113, 157.5]].forEach(([a, b]) => bevelDoor('bottom', 'C', 240.3, a + G, b - G, 181, 264, M.upper, U)); // C4, C5
   box(113, 202, 164, 165.7, 240.3, 242, M.upper, U);                            // C6 shelf front edge
   box(114, 201, 165.7, 181, 241.6, 241.9, M.shadow, U);                         // C6 opening (shadow)
   box(113, 314.3, 264, 268, 240.3, 242, M.upper, U);                            // top filler F-C
