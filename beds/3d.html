@@ -68,7 +68,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
 <main class="wrap">
   <div class="intro">
     <h1>Floating Bed 3D View</h1>
-    <div class="meta"><span>MS tube frame · 18 mm ply · 2 legs · wall hook rests</span><span>Drag to rotate · scroll or pinch to zoom · right-drag to pan</span></div>
+    <div class="meta"><span>MS tube frame · 18 mm ply · 2 legs · mirrored barrel hinges at the head</span><span>Drag to rotate · scroll or pinch to zoom · right-drag to pan</span></div>
   </div>
 
   <div class="bar">
@@ -94,6 +94,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       <button id="t-dims" type="button" aria-pressed="true">Dimensions</button>
       <button id="t-matt" type="button" aria-pressed="true">Mattress</button>
       <button id="t-ply" type="button" aria-pressed="true">Plywood</button>
+      <button id="t-hb" type="button" aria-pressed="true">Headboard</button>
     </div>
     <div class="group" role="group" aria-label="Camera view">
       <span class="label">View</span>
@@ -101,6 +102,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       <button id="v-side" type="button" aria-pressed="false">Side</button>
       <button id="v-low" type="button" aria-pressed="false">Underneath</button>
       <button id="v-top" type="button" aria-pressed="false">Top</button>
+      <button id="v-hinge" type="button" aria-pressed="false">Hinge close-up</button>
     </div>
   </div>
 
@@ -110,7 +112,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   </div>
 
   <div class="facts" id="facts"></div>
-  <p class="note">Hide the plywood to see the steel frame: 60×40 outer rails, 40×40 cross and centre rails, the 2 legs and the pins resting in the wall hook rests. To clean under it, the mattress comes off and the foot end lifts on the hook rests up to 45°: use the Lift slider or the button. Link options: <code>?room=GF-M|FF-M|GF-S|FF-S</code>, <code>&amp;lift=45</code>, <code>&amp;full-screen=true</code>.</p>
+  <p class="note">Hide the plywood to see the steel frame: 60×40 outer rails, 40×40 cross and centre rails, the 2 legs and the two barrel hinges at the head (use the Hinge view). Both hinge rods point to the middle, so the bed cannot come off. To clean under it, the mattress comes off and the foot end lifts up to 45°: use the Lift slider or the button. Link options: <code>?room=GF-M|FF-M|GF-S|FF-S</code>, <code>&amp;lift=45</code>, <code>&amp;view=hinge</code>, <code>&amp;full-screen=true</code>.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -122,7 +124,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
 
   // ---- Same numbers as beds/index.html (cm) ----
-  const IN = 2.54, M = 2, WG = 3, PIN = { y: 33.5, z: 1 }, LEDGE = WG, FR = { bot: 26, top: 32, ply: 1.8 }, RW = 4, RH = 6, CROSS_N = 4, LEG = { inSide: 25, size: 5 };
+  const IN = 2.54, M = 2, WG = 3, PIN = { y: 34.3, z: 0.3 }, HG = { r: 1.3, half: 5 }, LEDGE = WG, FR = { bot: 26, top: 32, ply: 1.8 }, RW = 4, RH = 6, CROSS_N = 4, LEG = { inSide: 25, size: 5 };
   const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
   const ROOMS = {
     'GF-M': { name: 'Ground floor main', w: 360, d: 360, bed: 'K', mt: 8 },
@@ -156,7 +158,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const MT = {
     wall: mat(0xeef0ee), floor: mat(0xd8d2c6), steel: mat(0x2b2f31, { roughness: 0.55, metalness: 0.3 }),
     ply: mat(0xd9bf8f), matt: mat(0xeef1f4, { roughness: 0.95 }), mattSide: mat(0xb8c3cf, { roughness: 0.95 }),
-    ledgeTop: mat(0x8b8f91), pin: mat(0xb6bdc2, { metalness: 0.6, roughness: 0.35 }), rubber: mat(0x111111), stay: mat(0xb7791f),
+    ledgeTop: mat(0x8b8f91), fabric: mat(0x9a9d9f, { roughness: 0.95 }), pin: mat(0xb6bdc2, { metalness: 0.6, roughness: 0.35 }), rubber: mat(0x111111), stay: mat(0xb7791f),
   };
 
   function box(x1, x2, y1, y2, z1, z2, m, parent) {
@@ -191,7 +193,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   const liftIn = document.getElementById('lift');
-  let inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
+  let hbMesh = null, inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
 
   function build(key) {
     if (world) scene.remove(world);
@@ -209,15 +211,16 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     wall(r.d, [0, H / 2, r.d / 2], Math.PI / 2);
     wall(r.d, [r.w, H / 2, r.d / 2], -Math.PI / 2);
 
-    // Wall hook rests at the head corners (outside the side rails and pin lugs)
-    [bx - 1.25, bx + W + 0.65].forEach(x => {
-      box(x, x + 0.6, 29, 38, 0.6, 8.6, MT.steel, world);                         // hook plate 80 x 90
-      box(x < bx ? x - 4.4 : x, x < bx ? x + 0.6 : x + 5, 26, 41, 0, 0.6, MT.steel, world);    // wall plate 100 x 150
-      const sx = x < bx ? x - 0.02 : x + 0.62;
-      box(sx - 0.01, sx + 0.01, PIN.y, 38, WG + PIN.z - 0.85, WG + PIN.z + 0.85, MT.rubber, world);   // open-top U-cup
-      const kp = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 3.2, 12), MT.stay); kp.rotation.z = Math.PI / 2;
-      kp.position.set(x + 0.3 + (x < bx ? -0.9 : 0.9), PIN.y + 2.4, WG + PIN.z); world.add(kp);       // keeper pin across the cup
+    // Wall hinge brackets: wall plate + arm + rod half of the barrel hinge (outside the side rails)
+    [[bx - HG.half, bx - 3.3, bx - 8], [bx + W, bx + W + 2.7, bx + W - 2]].forEach(([xh, xa, xp]) => {
+      box(xp, xp + 10, 26, 41, 0, 0.6, MT.steel, world);                         // wall plate 100 x 150
+      box(xa, xa + 0.6, 29.5, 33, 0.6, WG + PIN.z, MT.steel, world);            // arm plate
+      cylX(xh, xh + HG.half, PIN.y, WG + PIN.z, HG.r, MT.pin, world);            // rod half (fixed)
     });
+
+    // Headboard on the wall (Z-clips): 12 ply + 25 foam ≈ 4 cm, 42 to 122 cm, bed width + 10
+    hbMesh = box(bx - 5, bx + W + 5, 42, 122, 0.6, 4.3, MT.fabric, world);
+    hbMesh.visible = document.getElementById('t-hb').getAttribute('aria-pressed') === 'true';
 
     // Moving bed, pivot at (x, 32, 16)
     bedGroup = new THREE.Group(); world.add(bedGroup);                         // pivot = pin centre
@@ -236,14 +239,15 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       box(x - 1, x + LEG.size + 1, -FR.top, -FR.top + 0.3, lz - 1, lz + LEG.size + 1, MT.steel, B);
       box(x - 1, x + LEG.size + 1, -FR.top - 0.5, -FR.top, lz - 1, lz + LEG.size + 1, MT.rubber, B);
     });
-    const py = PIN.y - FR.top;                                                     // pin height above the frame top
-    [[bx - 0.6, bx, bx - 1.7, bx], [bx + W, bx + W + 0.6, bx + W, bx + W + 1.7]].forEach(([l1, l2, p1, p2]) => {
-      box(l1, l2, -3, 3, 0, 5, MT.steel, B);                                                    // pin lug 50 x 60
-      cylX(p1, p2, py, PIN.z, 0.8, MT.pin, B);                                                   // Ø16 pin
-      cylX(l1 < bx ? p1 - 0.4 : p2, l1 < bx ? p1 : p2 + 0.4, py, PIN.z, 1.5, MT.pin, B);           // end washer
+    const py = PIN.y - FR.top;                                                     // hinge axis above the frame top
+    [bx, bx + W - HG.half].forEach(x => {
+      box(x, x + HG.half, -2, 1, -0.6, 0, MT.steel, B);                            // lug on the head rail back face
+      cylX(x, x + HG.half, py, PIN.z, HG.r, MT.steel, B);                           // pipe half (moves with the bed)
     });
     // plywood: 3 panels
     const pz = [0, L / 3, 2 * L / 3, L];
+    [bx + RW, bx + W - RW - 5].forEach(x => box(x, x + 5, 0, FR.ply + 1.5, L - RW - 2.5, L - RW, MT.steel, B));   // foot corner stops
+    pz[0] = 2;                                                                     // ply starts 2 cm in, clear of the hinges
     for (let i = 0; i < 3; i++) plyMesh.push(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B));
     // mattress
     const mm = new THREE.Mesh(new THREE.BoxGeometry(mw, mt, ml), [MT.mattSide, MT.mattSide, MT.matt, MT.mattSide, MT.mattSide, MT.mattSide]);
@@ -276,7 +280,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       ['Mattress top', `${fmt(FR.top + FR.ply + mt)} cm`, 'from the floor'],
       ['Under the frame', `${FR.bot} cm clear`, '2 legs, 25 in, about 40 from foot'],
       ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)}`],
-      ['Head', `${WG} cm from the wall`, 'pins rest in 2 wall hook rests'],
+      ['Head', `${WG} cm from the wall`, '2 mirrored barrel hinges'],
     ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
     setState();
   }
@@ -305,6 +309,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       side: { pos: [r.w + 260, 70, r.d / 2], tgt: [r.w / 2, 40, r.d / 2] },
       low: { pos: [r.w / 2 + 120, 18, r.d + 60], tgt: [r.w / 2, 15, r.d / 2] },
       top: { pos: [r.w / 2, 650, r.d / 2 + 0.1], tgt: [r.w / 2, 0, r.d / 2] },
+      hinge: { pos: [cur.bx - 45, 60, 45], tgt: [cur.bx, PIN.y, WG] },
     };
   };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -312,12 +317,12 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   function setView(k, instant) {
     curView = k;
     const v = VIEWS()[k], t1 = V(...v.tgt), p1 = V(...v.pos);
-    if (camera.aspect < 1) p1.sub(t1).multiplyScalar(Math.min(1.8, 1 / camera.aspect)).add(t1);
+    if (camera.aspect < 1 && k !== 'hinge') p1.sub(t1).multiplyScalar(Math.min(1.8, 1 / camera.aspect)).add(t1);
     if (instant || reduce) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); }
     else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, start: performance.now(), dur: 750 };
-    ['corner', 'side', 'low', 'top'].forEach(n => document.getElementById('v-' + n).setAttribute('aria-pressed', String(n === k)));
+    ['corner', 'side', 'low', 'top', 'hinge'].forEach(n => document.getElementById('v-' + n).setAttribute('aria-pressed', String(n === k)));
   }
-  ['corner', 'side', 'low', 'top'].forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
+  ['corner', 'side', 'low', 'top', 'hinge'].forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
   controls.addEventListener('start', () => { tween = null; });
 
   // ---- Controls ----
@@ -333,6 +338,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   toggle('t-dims', on => { dims.visible = bedDims.visible = on; });
   toggle('t-matt', () => setState());
   toggle('t-ply', on => plyMesh.forEach(m => m.visible = on));
+  toggle('t-hb', on => { hbMesh.visible = on; });
   const roomSel = document.getElementById('room');
   roomSel.addEventListener('change', () => { build(roomSel.value); setView(curView, true); });
 
@@ -357,7 +363,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const rq = String(qs.get('room') || '').toUpperCase();
   if (ROOMS[rq]) roomSel.value = rq;
   const lq = Number(qs.get('lift')); if (lq > 0 && lq <= 45) { liftIn.value = String(Math.round(lq)); }
-  resize(); build(roomSel.value); setView('corner', true);
+  resize(); build(roomSel.value); setView(['side', 'low', 'top', 'hinge'].includes(String(qs.get('view'))) ? String(qs.get('view')) : 'corner', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
 

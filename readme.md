@@ -18,7 +18,7 @@ kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works o
 kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
 beds/3d.html            Bed 3D model: room picker, lift slider (0–45°, mattress off), dimensions, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
-beds/beds-plan.pdf      11-page A4 print set for the welder
+beds/beds-plan.pdf      16-page A4 print set for the welder
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF
 .nojekyll               Tells GitHub Pages to serve files as they are
@@ -585,18 +585,21 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [ ] **Colours.**
 - [ ] **LED strip** under C6 and the uppers (optional).
 
-## Floating beds (Rev 4, draft for the welder)
+## Floating beds (Rev 6, draft for the welder)
 
 - **Rooms:** ground floor and first floor main bedrooms 360 × 360 (King 78″ × 72″), ground floor and first floor secondary 360 × 330, bed head on the 360 wall (Queen 78″ × 66″). Mattresses: Wakefit ShapeSense Orthopedic, 8″ in the ground floor main, 6″ elsewhere.
-- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×2 rectangular tube on edge; 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe; hinge pins Ø16 bright bar; hook rests, wall plates, pin lugs and gussets in 6 mm plate. About 44–46 kg steel per bed (King 45.9, Queen 43.9).
+- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×2 rectangular tube on edge; 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 44–46 kg steel per bed (King 45.9, Queen 43.9).
 - **Top:** 18 mm BWR plywood in 3 panels, glued (PU adhesive) and screwed every 15 cm to every rail, Ø25 vent holes on a 15 cm grid.
 - **Why this strength:** the first draft (50×25×1.6 rails, 40×20 cross rails, 12 mm ply) would bend at the 40–45 cm foot overhang if someone jumped on the foot edge and would feel springy. The upgraded frame stays within safe stress when jumping and feels like a normal solid bed. It cannot tip: the bed's weight holds the head pins down and the legs sit right under a cross rail.
-- **Head:** the frame sits **3 cm from the wall**. Two **wall hook rests** (6 mm plate 80 × 90 with an open-top U-cup, on a 100 × 150 wall plate with 2 × M10 anchors). A Ø16 pin on a lug welded to each side rail just rests in the cup, 1 cm from the frame head and level with the ply top (33.5 from the floor). A Ø8 hitch-pin **keeper** across the top of each cup stops the pin lifting when someone jumps on the opposite foot corner (an 80 kg jump uses about 70–85 % of the bed's own holding weight; heavier jumps could lift an open cup a few mm). A nylon sleeve on each pin removes rattle. Pull the 2 keepers out by hand before lifting.
-- **Cleaning (rare):** take the mattress off, pull the 2 keeper pins, lift the foot end up to 45° (pins turn in the cups), fold the stay rod down. Refit the keepers after lowering. Because the pivot is level with the ply top, the frame swings up clear of the wall. Day to day, a flat mop or robot vacuum reaches under the 26 cm gap. Lifting the bare frame needs two people (about 43 kg at the foot end for a King).
+- **Head:** the frame sits **3 cm from the wall**. Two **mirrored weld-on barrel hinges** (bullet hinge Ø20 × 100, heavy duty, grease nipple): the rod half on a wall bracket (6 mm wall plate 100 × 150 with 2 × M10 anchors + 33 × 35 arm), the pipe half on a 50 × 30 lug on the head rail back face. Axis 3.3 cm from the wall, 34.3 cm from the floor (level with the ply top). Both rods point to the bed centre, so the bed cannot come off or lift on a jump. Fit: slide the brackets onto the bed's pipes, then bolt them to the wall. Ply starts 2 cm in from the head end, clear of the pipes.
+- **Cleaning (rare):** take the mattress off, lift the foot end up to 45°, fold the stay rod down. Because the hinge axis is level with the ply top, the bare frame swings up clear of the wall. Day to day, a flat mop or robot vacuum reaches under the 26 cm gap. Lifting the bare frame needs two people (about 43 kg at the foot end for a King).
+- **Headboard (separate, carpenter/upholsterer):** 12 mm ply + 25 mm foam + fabric, about 4 cm thick, bed width + 10 × 80, from 42 to 122 cm, hung on 2 pairs of aluminium Z-clips (wall half at about 105 cm). Its face meets the mattress, hiding the 3 cm hinge gap. On the wall, not on the bed: a bed-mounted headboard would hit the wall when lifting.
+- **Edge cover later:** M5 rivet nuts every 30 cm on the outer faces of the side and foot rails, for a thin WPC or fabric strip if you ever want to hide the steel.
+- **Mattress grip:** anti-slip rubber mesh mat on the ply, plus 2 foot corner stops (25×25×3 angle, 5 long, 15 mm above the ply).
 - **Heights:** frame underside 26, frame top 32, ply top 33.8. Mattress top 54.1 (8″) or 49.0 (6″).
-- **Rejected options:** a 16 cm wall ledge (too deep, bed far from the headboard) and an 18 cm pull-out slot (extra cost and fitting; not needed once the mattress comes off before lifting).
+- **Rejected options:** a 16 cm wall ledge (bed far from the headboard), an 18 cm pull-out slot (extra cost), an open-top hook cup (can lift on a hard jump, needs keeper pins), a headboard fixed to the bed (hits the wall when lifting).
 - **Cost (rough, kept off the site):** about ₹12,000–17,000 per bed with the stronger frame and 18 mm ply, about ₹48,000–68,000 for all four. Mattresses not included.
-- **Open:** wall type at each bed head (needs brick or RCC for the hook rests), door and window positions, headboard design (keep it within 2 cm of the wall).
+- **Open:** wall type at each bed head (needs brick or RCC for the hinge brackets), door and window positions, headboard design (keep it within 2 cm of the wall).
 
 ## Sources
 

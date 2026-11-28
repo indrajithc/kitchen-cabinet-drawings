@@ -42,6 +42,9 @@ h3.sub { font-size: .95rem; font-weight: 600; margin: 6px 0 0; }
 .draw { overflow-x: auto; }
 .draw svg { display: block; width: 100%; min-width: 560px; height: auto; }
 #pivot svg, #legs svg { max-width: 760px; min-width: 0; margin: 0 auto; }
+.hgfig { display: grid; gap: 4px; break-inside: avoid; }
+.hgfig svg { max-width: 640px; min-width: 0 !important; margin: 0 auto; }
+h3.sub { font-size: .95rem; font-weight: 600; margin: 6px 0 0; }
 .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .rooms figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
 .rooms svg { width: 100%; height: auto; display: block; }
@@ -74,9 +77,10 @@ svg .small { font-size: 6px; fill: var(--muted); }
 svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
 
 @page { size: A4 landscape; margin: 10mm 10mm 12mm;
-  @bottom-left { content: "Floating Bed Frames · Rev 4 · cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-left { content: "Floating Bed Frames · Rev 6 · cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; } }
 @media print {
+  .hgfig svg { max-height: 78mm; }
   :root, :root[data-theme="dark"] { --paper: #fff; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --wall: #3a4a4f; --wallfill: #eef1f1; --dim: #1f6f78; --open: #b7791f;
     --steel: #4b5558; --steelfill: #d5dadc; --ply: #efe0c4; --plyline: #a7834e; --matt: #f2f5f8; --mattline: #8a9bb0; color-scheme: light; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -109,9 +113,9 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
 
 <main class="wrap">
   <header class="intro">
-    <span class="tag">Sheet set · Floating bed frames · Rev 4 · for the welder</span>
+    <span class="tag">Sheet set · Floating bed frames · Rev 6 · for the welder</span>
     <h1>Floating Bed Frames</h1>
-    <div class="meta"><span>Units: cm (tube sizes in mm)</span><span>4 beds: 2 King, 2 Queen</span><span>MS tube, powder coated · 18 mm BWR ply top</span><span>Hook rests on the wall · lift the foot to clean</span></div>
+    <div class="meta"><span>Units: cm (tube sizes in mm)</span><span>4 beds: 2 King, 2 Queen</span><span>MS tube, powder coated · 18 mm BWR ply top</span><span>Barrel hinges at the head · lift the foot to clean</span></div>
   </header>
 
   <section class="sheet">
@@ -119,9 +123,12 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <ul class="verify">
       <li><b>One simple design for all 4 rooms.</b> A rectangular frame of MS square tube with an 18 mm plywood top. Only <b>2 legs</b>, set in from the sides and the foot, so the bed looks like it floats.</li>
       <li><b>Bed sits close to the wall.</b> The frame head is only 3 cm from the head wall, so the mattress sits right against the headboard (added later). No ledge.</li>
-      <li><b>Two hook rests on the wall.</b> At each head corner a 6 mm steel plate with an <b>open-top U-cup</b> is welded to a small plate bolted on the wall. A short Ø16 pin on a lug welded to each side rail simply sits in the cup. No bolts or split pins through the hinge.</li>
-      <li><b>It works as a hinge.</b> The bed's weight keeps the pins seated, and a <b>keeper pin</b> across the top of each cup stops them lifting when someone jumps on a corner. To clean (rarely): take the mattress off, pull the 2 keeper pins out by hand, lift the foot end and the pins turn in the cups, up to 45°. A fold-down stay rod holds it open. Put the keeper pins back after lowering.</li>
-      <li><b>Why the pivot sits at the top.</b> The pins are level with the plywood surface, 1 cm from the head end. Nothing on the frame is above the pivot, so it swings up clear of the wall even though it sits only 3 cm away.</li>
+      <li><b>Two barrel hinges at the head.</b> At each head corner a ready-made weld-on barrel hinge (bullet hinge, Ø20, the kind used on gates) joins the bed to a small steel bracket bolted on the wall. One half of the hinge (with the rod) is welded to the wall bracket, the other half (the pipe) to the bed corner.</li>
+      <li><b>Locked by mirroring.</b> Both hinge rods point toward the middle of the bed. The left hinge could only come apart if the bed moved right, and the right hinge only if it moved left, so the bed cannot come off at all. Standing or jumping on a corner cannot lift it. No clips, keeper pins or cups.</li>
+      <li><b>Cleaning (rare):</b> take the mattress off, lift the foot end; the hinges turn, up to 45°. A fold-down stay rod holds it open. The hinge axis is level with the plywood top at the head end, so the bare frame swings up clear of the wall even though it sits only 3 cm away.</li>
+      <li><b>Headboard:</b> 12 mm ply + 25 mm foam + fabric, about 4 cm thick, hung on the wall with flat Z-clips from 42 to 122 cm. Its face meets the mattress, so the 3 cm hinge gap behind the bed is hidden. It stays on the wall when the bed is lifted. Made separately (carpenter or upholsterer), not by the welder.</li>
+      <li><b>Ready for an edge cover:</b> M5 rivet nuts every 30 cm on the outside of the side and foot rails, so a thin cover strip can be screwed on later if you want to hide the steel. Without it, the matt powder-coated rail is the minimalist look.</li>
+      <li><b>Mattress stays put:</b> an anti-slip grip mat on the ply, two small 15 mm stops at the foot corners, and the headboard at the head.</li>
       <li><b>Day to day</b> no lifting is needed: the frame is 26 cm off the floor with only 2 legs, so a flat mop or robot vacuum reaches under.</li>
       <li><b>Lowest cost.</b> No storage box, no full under-frame, no metal slats. Plywood needs fewer welds than slats and gives the foam mattress the near-solid base Wakefit asks for.</li>
     </ul>
@@ -144,7 +151,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <div class="sheet-head"><h2>Room placement</h2><span class="tag">Bed centred on the head wall · plan view</span></div>
     <div class="rooms" id="rooms"></div>
     <div class="legend">
-      <span><i class="sw"></i>Wall hook rests</span>
+      <span><i class="sw"></i>Wall hinge brackets</span>
       <span><i class="sw ply"></i>Bed frame + ply top</span>
       <span><i class="sw dash"></i>Legs (set in)</span>
     </div>
@@ -164,7 +171,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <div class="legend">
       <span><i class="sw"></i>60×40×2 perimeter tube (on edge)</span>
       <span><i class="sw" style="background:none"></i>40×40×1.6 cross and centre rails</span>
-      <span><i class="sw dash"></i>Legs, hook rests and pins</span>
+      <span><i class="sw dash"></i>Legs and barrel hinges</span>
     </div>
   </section>
 
@@ -174,15 +181,22 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
   </section>
 
   <section class="sheet">
-    <div class="sheet-head"><h2>Wall hook rest detail</h2><span class="tag">Side view of one hook rest · mm · 2 per bed</span></div>
-    <div class="draw" id="pivot"></div>
+    <div class="sheet-head"><h2>Barrel hinge detail</h2><span class="tag">Left head corner shown · right corner is the mirror image · cm</span></div>
+    <div class="hgfig"><h3 class="sub">1 · Parts before fitting (top view)</h3>
+    <div class="draw" id="hgExploded"></div></div>
+    <div class="hgfig"><h3 class="sub">2 · Fitted (top view)</h3>
+    <div class="draw" id="hgTop"></div></div>
+    <div class="hgfig"><h3 class="sub">3 · Fitted (side view, looking from the left side of the bed)</h3>
+    <div class="draw" id="hgSide"></div></div>
+    <div class="hgfig"><h3 class="sub">4 · Whole bed: both rods point to the middle</h3>
+    <div class="draw" id="hgBed"></div></div>
     <ul class="verify">
-      <li><b>Wall plate</b> 6 mm MS, 100 wide × 150 high, 2 anchor bolts M10 × 100 into brick or RCC. Not into gypsum or plaster only.</li>
-      <li><b>Hook plate</b> 6 mm MS, 80 long × 90 high (290 to 380 from the floor), welded square to the wall plate with a 6 mm gusset under it.</li>
-      <li><b>U-cup</b> cut into the top of the hook plate: 17 wide, open at the top, round bottom. The bottom centre is 40 from the wall and 335 from the floor, so the pin seats there.</li>
-      <li><b>Keeper pin</b>: two Ø9 holes across the cup (one each side of it, 24 above the pin centre, 359 from the floor), through a small 6 mm tab welded on the far side so the hole goes right across the cup. A Ø8 × 50 hitch pin (R-clip pin) goes through and closes the cup. It stops the pin lifting if someone jumps on the opposite corner. Pull it out by hand before lifting the bed.</li>
-      <li><b>Lug</b> 6 mm MS, 50 × 60, welded on the outer face of each side rail at the head end, standing 30 above the rail top.</li>
-      <li><b>Pin</b> Ø16 bright bar, 30 long, welded in the lug, centre 10 from the frame head end. A 30 mm washer welded on its outer end stops it sliding sideways. Fit a nylon sleeve (Ø16 inside, 1 mm wall) on the pin so it sits snug in the cup with no rattle. Grease the cup.</li>
+      <li><b>Hinge:</b> weld-on barrel hinge (bullet hinge), Ø20 × 100, heavy duty, with grease nipple. 1 per corner, 2 per bed. Each hinge has a rod half (male) and a pipe half (female), 50 long each.</li>
+      <li><b>Wall bracket:</b> 6 mm wall plate 100 × 150 with 2 anchor bolts M10 × 100 into brick or RCC, and a 6 mm arm plate (33 × 35) welded square to it. The rod half of the hinge is welded on top of the arm, rod pointing toward the bed centre.</li>
+      <li><b>Bed corner:</b> a 6 mm lug plate (50 × 30) welded on the back face of the head rail at the corner. The pipe half of the hinge is welded along its top edge, directly above the head rail's back edge.</li>
+      <li><b>Hinge axis:</b> 33 from the wall, 343 from the floor (level with the plywood top). The two halves sit end to end, the joint exactly at the outer face of the side rail.</li>
+      <li><b>Plywood:</b> starts 2 cm in from the head end, so it clears the hinge pipes. The mattress has a 2 cm margin anyway, so nothing shows.</li>
+      <li><b>Fitting:</b> slide each wall bracket's rod into the bed's pipe half first, with the bracket loose. Then hold the bed in place, 3 cm from the wall, and bolt both brackets to the wall. To take the bed out later, unbolt the brackets.</li>
     </ul>
   </section>
 
@@ -193,6 +207,18 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       <li><b>Legs</b>, 2 per bed: 50×50×2 tube, 26 high (floor to frame underside), centred under the 4th cross rail, 25 in from each side and about 40 from the foot. 70×70×4 base plate with a <b>5 mm rubber pad</b>, so the bed grips the tile and does not creep or shake.</li>
       <li><b>Gussets</b>: two 75×75×4 triangle plates on each leg (front and side) so the leg does not wobble.</li>
       <li><b>Stay rod</b>, 1 per bed: 20 NB pipe, 120 long, hinged under one side rail at 100 from the head. Fold it down to the floor when the bed is lifted. Rubber cap at the bottom. A hook clip holds it up when closed.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Headboard, edge cover and mattress grip</h2><span class="tag">Side view at the head · cm · low-cost add-ons</span></div>
+    <div class="draw" id="addons"></div>
+    <ul class="verify">
+      <li><b>Headboard panel:</b> 12 mm ply, bed frame width + 10 (King 197, Queen 182) × 80 high, 25 mm foam glued on the front, fabric stapled round to the back. About 4 cm thick. Bottom edge at 42 cm, top at 122 cm from the floor.</li>
+      <li><b>Hanging:</b> 2 pairs of aluminium Z-clips (panel hangers, 6 mm thick, about 15 cm long). One half of each pair is screwed to the wall with anchors at about 105 cm, the other to the back of the panel; the panel drops onto them. Two 6 mm felt pads at the bottom back keep it straight. The face ends up about 4.3 cm from the wall, right against the mattress (which starts 5 cm from the wall).</li>
+      <li><b>Why on the wall, not on the bed:</b> a headboard fixed to the bed frame would tilt with it when lifting and hit the wall at once. On the wall it stays put; take the mattress off, and the bare frame (below 36 cm at the head) swings up under the headboard's 42 cm bottom edge.</li>
+      <li><b>Edge cover holes (F1, F2):</b> Ø6.5 holes every 30 cm along the outer face of both side rails and the foot rail, at mid-height (29 cm from the floor), with M5 rivet nuts. Later screw on an 8 mm WPC or fabric-wrapped strip, 6–8 cm tall, to hide the steel. Leave them empty for the plain powder-coated look.</li>
+      <li><b>Mattress grip:</b> one anti-slip mattress grip mat (rubber mesh) on the plywood. Two foot corner stops (F9): 25×25×3 angle, 5 cm long, welded on the inside of the foot corners, standing 15 mm above the ply. Low and hidden under the mattress edge.</li>
     </ul>
   </section>
 
@@ -212,10 +238,10 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <ol class="verify">
       <li>Mark the bed centre line on the head wall and a level line at 32 cm (frame top) from the floor tile.</li>
       <li>Weld the perimeter (mitred corners), then the cross rails and the centre rail. Check diagonals are equal (square frame) before the last welds.</li>
-      <li>Weld the 2 legs with gussets under the 4th cross rail. Weld a lug with its Ø16 pin and end washer on the outer face of each side rail at the head end.</li>
-      <li>Cut the U-cup in each hook plate and weld it to its wall plate with a gusset. Drill the Ø9 keeper holes across each cup. Dry-fit on the bench: drop the frame pins (with sleeves) into the cups, fit the keeper pins, then take them out and swing the frame to 45°.</li>
-      <li>Grind welds, prime, powder coat (or enamel). Keep the pins and cups clean of paint; grease them.</li>
-      <li>On site: place the frame on its legs, 3 cm from the wall. Hold each hook rest under its pin, mark the wall, drill and bolt it. Lower the pins into the cups and fit the 2 keeper pins.</li>
+      <li>Weld the 2 legs with gussets under the 4th cross rail. Weld a lug plate on the back face of the head rail at each corner, then the pipe half of each barrel hinge along its top edge.</li>
+      <li>Weld each arm plate square to its wall plate, then the rod half of the hinge on top of the arm, rod pointing toward the bed centre. Make one left and one right (mirror image). Dry-fit on the bench: slide the rods into the bed pipes and swing the frame to 45°.</li>
+      <li>Grind welds, prime, powder coat (or enamel). Keep the hinge barrels clean of paint; grease them through the nipples.</li>
+      <li>On site: slide both brackets onto the bed's hinge pipes (loose). Place the bed on its legs, 3 cm from the wall, centred. Mark the bracket holes, drill, and bolt both brackets to the wall.</li>
       <li>Fit the stay rod and its clip. Lift the empty frame to 45° and check it clears the wall and the ceiling.</li>
       <li>Glue (PU construction adhesive) and screw the plywood panels to every rail, screws every 15 cm, and drill the vent holes. The glued ply makes the frame stiff and quiet.</li>
       <li>Place the mattress. To clean later: mattress off, lift, clean, lower, mattress back.</li>
@@ -225,10 +251,10 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Check these</h2>
     <ul class="verify">
-      <li><b>Wall:</b> the head wall must be brick or RCC where the 2 hook rests go (2 anchors each). If it is a dry wall, use 4 legs instead (two more at the head) and skip the wall fixing.</li>
+      <li><b>Wall:</b> the head wall must be brick or RCC where the 2 hinge brackets go (2 anchors each). If it is a dry wall, use 4 legs instead (two more at the head) and skip the wall fixing.</li>
       <li><b>Lifting weight:</b> the mattress comes off first, so you lift only the frame and plywood (see the weights table). Two people make it easy. Lifting is only for occasional deep cleaning.</li>
-      <li><b>Strength and stability:</b> 60×40×2 outer rails, 40×40 cross rails every 39 cm, 50×50×2 legs with gussets under a cross rail, and 18 mm ply glued and screwed to every rail. Standing on a corner cannot tip it. Jumping on a foot corner tries to lift the opposite head pin; the bed's weight resists it, and the keeper pins hold it down for hard jumps. Nylon sleeves on the pins and rubber leg pads stop rattling and creeping.</li>
-      <li><b>Headboard later:</b> the frame top clears the wall when lifting, so a headboard up to about 2 cm thick on the wall is fine. The hook rests sit at 26–41 cm from the floor at the bed corners; wall-hung side tables can go above them at 45–50 cm.</li>
+      <li><b>Strength and stability:</b> 60×40×2 outer rails, 40×40 cross rails every 39 cm, 50×50×2 legs with gussets under a cross rail, and 18 mm ply glued and screwed to every rail. Standing on a corner cannot tip it. Jumping on a corner cannot lift the head: the mirrored barrel hinges hold it in all directions. Rubber leg pads stop creeping; greased hinges stay quiet.</li>
+      <li><b>Headboard:</b> keep its bottom edge at 42 cm or higher and its face within 5 cm of the wall; the bare frame swings up below it. The hinge brackets sit at 26–41 cm from the floor at the bed corners; wall-hung side tables can go above them at 45–50 cm.</li>
     </ul>
   </section>
 </main>
@@ -240,7 +266,8 @@ const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
 const M = 2;                                   // frame margin around mattress, each side
 const FR = { bot: 26, top: 32, ply: 1.8 };     // frame underside, frame top, ply thickness
 const WG = 3;                                  // frame head to wall, closed
-const PIN = { fromHead: 1, y: 33.5 };          // hinge pin: 1 cm from frame head, level with the ply top
+const PIN = { fromHead: 0.3, y: 34.3 };        // barrel hinge axis: 0.3 behind the frame head (33 from wall), level with the ply top
+const HG = { r: 1.3, half: 5 };                // Ø20 weld-on barrel hinge: body Ø26, two halves of 50
 const LEDGE = WG;                              // head offset used by the drawings
 const LEG = { inSide: 25, inFoot: 0, size: 5 };
 // Rails: 60×40 perimeter (4 wide in plan, 6 high); 4 cross rails; legs centred under the 4th cross rail
@@ -260,19 +287,17 @@ function steel(k) {
   const { W, L } = frame(k), crossN = CROSS_N, span = SPAN;
   return [
     { grp: 'Bed frame (moves)' },
-    { code: 'F1', part: 'Side rail', sec: '60×40×2', qty: 2, len: L, note: 'On edge (60 high, 40 wide). 45° mitre both ends' },
-    { code: 'F2', part: 'Head and foot rail', sec: '60×40×2', qty: 2, len: W, note: 'On edge (60 high). 45° mitre both ends' },
+    { code: 'F1', part: 'Side rail', sec: '60×40×2', qty: 2, len: L, note: 'On edge (60 high, 40 wide). 45° mitre both ends. Ø6.5 holes every 30 on the outer face at mid-height for M5 rivet nuts' },
+    { code: 'F2', part: 'Head and foot rail', sec: '60×40×2', qty: 2, len: W, note: 'On edge (60 high). 45° mitre both ends. Foot rail only: Ø6.5 holes every 30 on the outer face for M5 rivet nuts' },
     { code: 'F3', part: 'Cross rail', sec: '40×40×1.6', qty: crossN, len: W - 2 * RW, note: `Centres every ${fmt(span)} along the length. Top flush with F1` },
     { code: 'F4', part: 'Centre rail segment', sec: '40×40×1.6', qty: crossN + 1, len: span - 4, note: 'Between head rail, cross rails and foot rail, on the centre line' },
     { code: 'F5', part: 'Leg', sec: '50×50×2', qty: 2, len: FR.bot, note: `Centred under the 4th cross rail: ${LEG.inSide} in from sides, ${LEG.inFoot} from foot. Base plate 70×70×4 + rubber pad. 2 gussets each` },
     { code: 'F6', part: 'Stay rod', sec: '20 NB pipe', qty: 1, len: 120, note: 'Hinged under one side rail at 100 from head. Rubber cap' },
-    { code: 'F7', part: 'Pin lug', sec: '6 mm plate', qty: 2, len: 5, wd: 6, note: '50 × 60, on the outer face of each side rail at the head end, 30 above the rail top' },
-    { code: 'F8', part: 'Hinge pin', sec: 'Ø16 bar', qty: 2, len: 3, note: 'Welded in the lug, 10 from the frame head, 335 from the floor. 30 mm washer welded on the outer end' },
-    { grp: 'Wall hook rests (fixed, 2 per bed)' },
-    { code: 'W1', part: 'Hook plate', sec: '6 mm plate', qty: 2, len: 8, wd: 9, note: '80 × 90. Open-top U-cup 17 wide, bottom centre 40 from the wall and 335 from the floor. Ø9 keeper hole across the cup at 359 from the floor' },
-    { code: 'W4', part: 'Keeper tab', sec: '6 mm plate', qty: 2, len: 3, wd: 3, note: '30 × 30, welded on the far side of the cup so the Ø9 keeper hole runs right across it' },
+    { code: 'F9', part: 'Foot corner stop', sec: '25×25×3 angle', qty: 2, len: 5, note: 'Inside the two foot corners, standing 15 mm above the ply, so the mattress cannot slide off the foot' },
+    { code: 'F7', part: 'Hinge lug', sec: '6 mm plate', qty: 2, len: 5, wd: 3, note: '50 × 30, on the back face of the head rail at each corner. Pipe half of the hinge welded on its top edge' },
+    { grp: 'Wall hinge brackets (fixed, 2 per bed: one left, one right)' },
+    { code: 'W1', part: 'Arm plate', sec: '6 mm plate', qty: 2, len: 3.3, wd: 3.5, note: '33 × 35, welded square to the wall plate. Rod half of the hinge welded on its top edge, rod pointing to the bed centre' },
     { code: 'W2', part: 'Wall plate', sec: '6 mm plate', qty: 2, len: 10, wd: 15, note: '100 × 150. 2 holes Ø12 for M10 anchors' },
-    { code: 'W3', part: 'Gusset', sec: '6 mm plate', qty: 2, len: 8, wd: 8, note: 'Triangle 60 × 40 under the hook plate' },
   ];
 }
 function steelKg(k) { return steel(k).filter(r => r.code).reduce((s, r) => s + r.qty * (r.wd ? r.len * r.wd * 0.6 * 7.85 / 1000 : r.len / 100 * KGM[r.sec]), 0); }
@@ -320,7 +345,7 @@ const st = { steel: { fill: 'var(--steelfill)', stroke: 'var(--steel)', 'stroke-
     el('rect', { x: -6, y: -6, width: r.w + 12, height: r.d + 12, fill: 'var(--wall)' }, s);
     el('rect', { x: 0, y: 0, width: r.w, height: r.d, fill: 'var(--wallfill)' }, s);
     const bx = (r.w - f.W) / 2;
-    [bx - 1.2, bx + f.W + 0.6].forEach(x => el('rect', { x, y: 0.6, width: 0.6, height: 8, ...st.steel }, s));
+    [bx - HG.half, bx + f.W].forEach(x => el('rect', { x, y: 2, width: HG.half, height: 2.6, ...st.steel }, s));
     el('rect', { x: bx, y: LEDGE, width: f.W, height: f.L, ...st.ply }, s);
     el('rect', { x: bx + M, y: LEDGE + M, width: MATT[r.bed].w, height: MATT[r.bed].l, ...st.matt, 'fill-opacity': 0.6 }, s);
     [bx + LEG.inSide, bx + f.W - LEG.inSide - LEG.size].forEach(x => el('rect', { x, y: LEDGE + f.L - LEG.inFoot - LEG.size, width: LEG.size, height: LEG.size, ...st.dash }, s));
@@ -342,10 +367,11 @@ function framePlan(k, id) {
   const y0 = LEDGE;
   el('rect', { x: -8, y: -6, width: W + 16, height: 6, fill: 'var(--wall)' }, s);
   el('text', { x: W / 2, y: -12, 'text-anchor': 'middle', class: 'small', style: 'font-size:8px' }, s, 'HEAD WALL');
-  // wall hook rests at the head corners (outside the side rails)
-  [[-0.7, -1.6], [W + 0.1, W]].forEach(([px, bx2]) => {
-    el('rect', { x: px < 0 ? px - 0.6 : px + 0.6, y: 0.6, width: 0.6, height: 8, fill: 'var(--steel)' }, s);
-    el('rect', { x: Math.min(px, bx2) - 4, y: 0, width: 10, height: 0.6, fill: 'var(--steel)' }, s);
+  // barrel hinges at the head corners: rod half on the wall bracket (outside), pipe half on the bed (inside)
+  [[-HG.half, 0, 1], [W, W - HG.half, -1]].forEach(([xw, xb, dir]) => {
+    el('rect', { x: xw, y: y0 + PIN.fromHead - HG.r, width: HG.half, height: 2 * HG.r, fill: 'var(--steel)' }, s);
+    el('rect', { x: xb, y: y0 + PIN.fromHead - HG.r, width: HG.half, height: 2 * HG.r, fill: 'none', stroke: 'var(--steel)', 'stroke-width': 0.8 }, s);
+    el('rect', { x: xw + (dir > 0 ? -3 : HG.half - 7), y: 0, width: 10, height: 0.6, fill: 'var(--steel)' }, s);
   });
   // frame perimeter (2.5 wide in plan for 50x25 on edge)
   el('rect', { x: 0, y: y0, width: RW, height: L, ...st.steel }, s); el('rect', { x: W - RW, y: y0, width: RW, height: L, ...st.steel }, s);
@@ -358,9 +384,7 @@ function framePlan(k, id) {
     el('rect', { x, y: y0 + L - LEG.inFoot - LEG.size, width: LEG.size, height: LEG.size, fill: 'var(--steel)' }, s);
   });
   el('text', { x: W / 2, y: y0 + L - LEG.inFoot + 9, 'text-anchor': 'middle', class: 'small' }, s, 'LEGS (2) CENTRED UNDER THE 4TH CROSS RAIL');
-  // pins
-  [-0.4, W + 0.4].forEach(x => el('circle', { cx: x, cy: y0 + PIN.fromHead, r: 0.9, fill: 'var(--dim)' }, s));
-  el('text', { x: W + 6, y: y0 + 4, class: 'small' }, s, 'HOOK REST + PIN (2)');
+  el('text', { x: W + 7, y: y0 + 2, class: 'small' }, s, 'BARREL HINGE (2), RODS POINT INWARD');
   // stay
   el('line', { x1: W - 1.25, y1: y0 + 100, x2: W - 1.25, y2: y0 + 220 > y0 + L ? y0 + L - 5 : y0 + 220, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
   el('text', { x: W + 6, y: y0 + 105, class: 'warn' }, s, 'STAY ROD (FOLDED)');
@@ -386,9 +410,10 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   el('line', { x1: -20, y1: Y(0), x2: L + 60, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
   el('rect', { x: -6, y: Y(H), width: 6, height: H, fill: 'var(--wall)' }, s);
   el('text', { x: -10, y: Y(150), 'text-anchor': 'middle', class: 'small', transform: `rotate(-90 -10 ${Y(150)})` }, s, 'HEAD WALL');
-  // wall hook rest (fixed)
+  // wall hinge bracket (fixed)
   el('rect', { x: 0, y: Y(41), width: 0.6, height: 15, ...st.steel }, s);
-  el('rect', { x: 0.6, y: Y(38), width: 8, height: 9, ...st.steel, opacity: 0.8 }, s);
+  el('rect', { x: 0.6, y: Y(33), width: 2.7, height: 3.5, ...st.steel, opacity: 0.8 }, s);
+  el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: HG.r, ...st.steel }, s);
   const bed = (g, op, z0, top) => {
     el('rect', { x: z0, y: Y(top), width: L, height: FR.top - FR.bot, ...st.steel, opacity: op }, g);
     el('rect', { x: z0, y: Y(top + FR.ply), width: L, height: FR.ply, ...st.ply, opacity: op }, g);
@@ -406,7 +431,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   // closed
   const g1 = el('g', {}, s); bed(g1, 1, WG, FR.top);
   el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: 0.9, fill: 'var(--dim)' }, s);
-  el('text', { x: WG + 6, y: Y(FR.top) - 26, class: 'small' }, s, 'PIN IN U-CUP');
+  el('text', { x: WG + 6, y: Y(FR.top) - 26, class: 'small' }, s, 'BARREL HINGE');
   // dims
   dimV(s, Y(FR.bot), Y(0), WG + L + 12, String(FR.bot), WG + L);
   dimV(s, Y(FR.top + FR.ply), Y(FR.bot), WG + L + 12, fmt(FR.top + FR.ply - FR.bot), WG + L);
@@ -419,36 +444,87 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   dimV(s, Y(footY), Y(0), pz + L * Math.cos(Math.PI / 4) + 10, `${fmt(footY)} foot end when lifted`);
 })();
 
-// ---- Wall hook rest, side view (mm) ----
+// ---- Barrel hinge drawings (cm, left head corner, local x = 0 at the outer face of the side rail) ----
 (function () {
-  const s = svgIn(document.getElementById('pivot'), [-30, 0, 340, 185]);
-  const Y = v => 430 - v;
-  const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small', style: 'font-size:5.5px' }, s, t);
-  el('rect', { x: -12, y: 0, width: 12, height: 185, fill: 'var(--wall)' }, s);
-  lab(-6, 182, 'WALL', 'middle');
-  el('rect', { x: 0, y: Y(410), width: 6, height: 150, ...st.steel }, s);
-  [Y(390), Y(280)].forEach(y => el('circle', { cx: 3, cy: y, r: 3, fill: 'var(--sheet)', stroke: 'var(--steel)', 'stroke-width': 0.6 }, s));
-  el('path', { d: `M6 ${Y(380)} L31.5 ${Y(380)} L31.5 ${Y(335)} A8.5 8.5 0 0 0 48.5 ${Y(335)} L48.5 ${Y(380)} L86 ${Y(380)} L86 ${Y(290)} L6 ${Y(290)} Z`, ...st.steel, opacity: 0.95 }, s);
-  el('path', { d: `M6 ${Y(290)} L60 ${Y(290)} L6 ${Y(250)} Z`, ...st.steel }, s);
-  el('rect', { x: 30, y: Y(320), width: 290, height: 60, fill: 'none', stroke: 'var(--steel)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
-  el('rect', { x: 30, y: Y(338), width: 290, height: 18, ...st.ply, opacity: 0.8 }, s);
-  el('rect', { x: 30, y: Y(350), width: 50, height: 60, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
-  el('circle', { cx: 40, cy: Y(335), r: 8, fill: 'var(--dim)' }, s);
-  el('circle', { cx: 40, cy: Y(335), r: 9, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1 }, s);   // nylon sleeve
-  el('circle', { cx: 40, cy: Y(359), r: 4, fill: 'var(--open)' }, s);                                    // keeper pin
-  lab(52, Y(362), 'KEEPER PIN Ø8 (HITCH PIN), PULL OUT TO LIFT');
-  lab(150, Y(296), 'BED SIDE RAIL 60×40×2 (BEHIND)');
-  lab(150, Y(330), 'PLY 18 MM');
-  lab(92, Y(372), 'HOOK PLATE 6 MM, 80 × 90, OPEN-TOP U-CUP 17 WIDE');
-  lab(92, Y(355), 'LUG 6 MM, 50 × 60, ON THE RAIL');
-  lab(12, Y(240), 'GUSSET 6 MM');
-  lab(-2, Y(415), 'WALL PLATE 6 MM, 100 × 150, 2 × M10');
-  dimH(s, 0, 40, Y(395), '40', null, 5.5);
-  dimH(s, 0, 30, Y(225) + 8, '30 to frame', null, 5.5);
-  dimV(s, Y(335), Y(260), 300, '335 from floor', null, 5.5);
-  dimV(s, Y(320), Y(260), 312, '60 rail', null, 5.5);
-  lab(160, Y(240), 'PIN Ø16 × 30 IN THE LUG, NYLON SLEEVE, END WASHER · KEEPER PIN Ø8 ACROSS THE CUP', 'middle');
-  lab(160, Y(228), 'Pivot is level with the ply top, so the frame swings up clear of the wall', 'middle');
+  const K = 5;  // px per cm
+  const lab = (sv, x, y, t, a = 'start', cls = 'small') => el('text', { x, y, 'text-anchor': a, class: cls, style: 'font-size:6px' }, sv, t);
+  const R = (sv, x, y, w, h, stl) => el('rect', { x: x * K, y: y * K, width: w * K, height: h * K, ...stl }, sv);
+  const steelS = st.steel, hid = { fill: 'none', stroke: 'var(--steel)', 'stroke-width': 0.8, 'stroke-dasharray': '3 2' };
+  const pipe = { fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 1.2 };
+  const rod = { fill: 'var(--dim)' };
+  const ZA = WG + PIN.fromHead;  // axis distance from wall (3.3)
+  // Wall bracket parts (plan): wall plate, arm, rod half
+  function bracket(sv, ox, oz) {
+    R(sv, ox - 8, oz, 10, 0.6, steelS);                                     // wall plate (edge)
+    R(sv, ox - 3.3, oz + 0.6, 0.6, ZA - 0.6, steelS);                         // arm plate
+    R(sv, ox - HG.half, oz + ZA - HG.r, HG.half, 2 * HG.r, steelS);           // rod half barrel
+    R(sv, ox, oz + ZA - 0.5, HG.half - 0.3, 1.0, rod);                         // rod sticking out
+  }
+  function bedCorner(sv, ox, oz, cut) {
+    R(sv, ox, oz + WG, 22, RW, steelS);                                       // head rail
+    R(sv, ox, oz + WG, RW, 26, steelS);                                       // side rail
+    R(sv, ox, oz + WG - 0.6, HG.half, 0.6, { fill: 'var(--open)', opacity: 0.8 });   // lug on head rail back face
+    R(sv, ox, oz + ZA - HG.r, HG.half, 2 * HG.r, pipe);                       // pipe half
+    R(sv, ox + RW, oz + WG + 2, 18, 24, { fill: 'var(--ply)', stroke: 'var(--plyline)', 'stroke-width': 0.6, opacity: cut ? 0.5 : 0.8 });  // ply from 2 cm in
+  }
+  // 1 · exploded
+  let sv = svgIn(document.getElementById('hgExploded'), [-90, -30, 330, 190]);
+  el('rect', { x: -90, y: -6, width: 330, height: 6, fill: 'var(--wall)' }, sv);
+  bracket(sv, 0, 0);
+  lab(sv, -30, -10, 'WALL BRACKET (bolted to the wall)', 'middle');
+  lab(sv, -30, 40, 'Wall plate 100×150 + arm 33×35', 'middle');
+  lab(sv, -30, 48, 'ROD HALF of the hinge on the arm', 'middle');
+  bedCorner(sv, 14, 0, true);
+  lab(sv, 125, -10, 'BED CORNER (left, from above)', 'middle');
+  lab(sv, 100, 72, 'PIPE HALF of the hinge on a lug', 'start');
+  lab(sv, 100, 80, 'welded to the head rail back face', 'start');
+  el('path', { d: `M5 ${ZA * K} L60 ${ZA * K} M54 ${ZA * K - 4} L60 ${ZA * K} L54 ${ZA * K + 4}`, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1.4 }, sv);
+  lab(sv, 32, ZA * K - 8, 'SLIDE THE ROD IN', 'middle', 'warn');
+  // 2 · fitted top view
+  sv = svgIn(document.getElementById('hgTop'), [-70, -30, 250, 175]);
+  el('rect', { x: -70, y: -6, width: 250, height: 6, fill: 'var(--wall)' }, sv);
+  bedCorner(sv, 0, 0, false); bracket(sv, 0, 0);
+  el('line', { x1: 0, y1: ZA * K - 9, x2: 0, y2: ZA * K + 9, stroke: 'var(--ink)', 'stroke-width': 0.6, 'stroke-dasharray': '2 1.5' }, sv);
+  lab(sv, -66, ZA * K + 26, 'ROD HALF (WALL)', 'start'); lab(sv, 26, ZA * K + 26, 'PIPE HALF (BED)', 'start');
+  lab(sv, 70, 60, 'HEAD RAIL 60×40', 'start'); lab(sv, 6, 120, 'SIDE RAIL', 'start'); lab(sv, 60, 100, 'PLY STARTS 2 CM IN', 'start');
+  lab(sv, -66, 9, 'WALL PLATE', 'start'); lab(sv, -66, 22, 'ARM', 'start');
+  dimV(sv, 0, ZA * K, 118, `${fmt(ZA * 10)} axis`, null, 6);
+  dimV(sv, 0, WG * K, 134, `${WG * 10} gap`, null, 6);
+  dimH(sv, -HG.half * K, 0, -16, '50', null, 6); dimH(sv, 0, HG.half * K, -16, '50', null, 6);
+  // 3 · fitted side view (z horizontal from wall, y up)
+  sv = svgIn(document.getElementById('hgSide'), [-40, -10, 300, 150]);
+  const Y = v => (44 - v) * K;
+  el('rect', { x: -12, y: -10, width: 12, height: 150, fill: 'var(--wall)' }, sv);
+  el('rect', { x: 0, y: Y(41), width: 0.6 * K, height: 15 * K, ...steelS }, sv);                         // wall plate
+  el('rect', { x: 0.6 * K, y: Y(33), width: (ZA - 0.6) * K, height: 3.5 * K, ...steelS, opacity: 0.85 }, sv);   // arm
+  el('rect', { x: WG * K, y: Y(FR.top), width: 40 * K, height: (FR.top - FR.bot) * K, ...hid }, sv);   // side rail beyond (dashed)
+  el('rect', { x: WG * K, y: Y(FR.top), width: RW * K, height: (FR.top - FR.bot) * K, ...steelS }, sv); // head rail section
+  el('rect', { x: (WG - 0.6) * K, y: Y(33), width: 0.6 * K, height: 3 * K, fill: 'var(--open)', opacity: 0.85 }, sv);   // lug
+  el('rect', { x: (WG + 2) * K, y: Y(FR.top + FR.ply), width: 38 * K, height: FR.ply * K, fill: 'var(--ply)', stroke: 'var(--plyline)', 'stroke-width': 0.6 }, sv);
+  el('circle', { cx: ZA * K, cy: Y(PIN.y), r: HG.r * K, ...pipe }, sv);
+  el('circle', { cx: ZA * K, cy: Y(PIN.y), r: 0.5 * K, ...rod }, sv);
+  lab(sv, ZA * K + 10, Y(PIN.y + 2.2), 'BARREL HINGE Ø20 (axis level with the ply top)');
+  lab(sv, 4, Y(24.5), 'WALL PLATE');
+  lab(sv, (WG + 5) * K, Y(28), 'HEAD RAIL 60×40 (SECTION)');
+  lab(sv, (WG + 10) * K, Y(FR.top + FR.ply) - 3, 'PLY 18, STARTS 2 CM IN');
+  lab(sv, (WG - 0.6) * K - 2, Y(27), 'LUG', 'end');
+  lab(sv, 2, Y(35.3), 'ARM');
+  dimV(sv, Y(PIN.y), Y(26), 285, `${fmt(PIN.y * 10)} from floor`, null, 6);
+  dimH(sv, 0, ZA * K, Y(37.5), `${fmt(ZA * 10)} mm`, null, 6);
+  // 4 · whole bed: mirrored rods
+  const { W, L } = frame('K');
+  sv = svgIn(document.getElementById('hgBed'), [-30, -20, W + 60, 80]);
+  el('rect', { x: -20, y: -6, width: W + 40, height: 6, fill: 'var(--wall)' }, sv);
+  el('rect', { x: 0, y: WG, width: W, height: 50, ...st.ply }, sv);
+  [[-HG.half, 0, 1], [W, W - HG.half, -1]].forEach(([xw, xb, dir]) => {
+    el('rect', { x: xw, y: ZA - HG.r, width: HG.half, height: 2 * HG.r, fill: 'var(--steel)' }, sv);
+    el('rect', { x: xb, y: ZA - HG.r, width: HG.half, height: 2 * HG.r, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.6 }, sv);
+    const x0 = dir > 0 ? 0 : W, x1 = x0 + dir * 22;
+    el('path', { d: `M${x0} ${ZA + 10} L${x1} ${ZA + 10} M${x1 - dir * 3} ${ZA + 7} L${x1} ${ZA + 10} L${x1 - dir * 3} ${ZA + 13}`, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1 }, sv);
+  });
+  el('text', { x: W / 2, y: ZA + 24, 'text-anchor': 'middle', class: 'warn', style: 'font-size:6px' }, sv, 'Both rods point to the middle: the bed cannot slide off either hinge');
+  el('text', { x: 22, y: ZA + 36, class: 'small', style: 'font-size:5px' }, sv, 'LEFT HINGE');
+  el('text', { x: W - 22, y: ZA + 36, 'text-anchor': 'end', class: 'small', style: 'font-size:5px' }, sv, 'RIGHT HINGE (MIRROR)');
 })();
 
 // ---- Leg and stay ----
@@ -481,8 +557,8 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
     '40×40×1.6': ['Square hollow tube', '1.6 mm (16 gauge)', 'Cross rails and centre rail'],
     '50×50×2': ['Square hollow tube', '2.0 mm (14 gauge)', 'The 2 legs'],
     '20 NB pipe': ['MS pipe, medium (OD 26.9)', '2.65 mm', 'Stay rod'],
-    'Ø16 bar': ['Round bright bar', 'solid', 'Hinge pins'],
-    '6 mm plate': ['MS flat plate', '6 mm', 'Hook rests, wall plates, pin lugs, gussets'],
+    '6 mm plate': ['MS flat plate', '6 mm', 'Wall plates, hinge arms, hinge lugs, leg gussets'],
+    '25×25×3 angle': ['MS angle', '3 mm', 'Foot corner stops for the mattress'],
   };
   const sum = k => { const o = {}; steel(k).filter(r => r.code).forEach(r => { o[r.sec] = (o[r.sec] || 0) + r.qty * r.len; }); return o; };
   const K = sum('K'), Q = sum('Q');
@@ -491,6 +567,42 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
     Object.keys(INFO).map(k => { const i = INFO[k], plate = k.includes('plate');
       return `<tr><td class="num">${k}</td><td>${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td><td class="num">${plate ? 'small pieces' : fmt(K[k] / 100) + ' m'}</td><td class="num">${plate ? 'small pieces' : fmt(Q[k] / 100) + ' m'}</td></tr>`; }).join('') +
     `<tr class="tot"><td colspan="4">Total steel weight</td><td class="num">${fmt(steelKg('K'))} kg</td><td class="num">${fmt(steelKg('Q'))} kg</td></tr></tbody>`;
+})();
+
+// ---- Headboard on Z-clips, edge cover, mattress grip (side view at the head, cm) ----
+(function () {
+  const mt = 8 * IN, H = 132, Y = v => H - v, SHOW = 70;
+  const sv = svgIn(document.getElementById('addons'), [-34, -6, SHOW + 150, H + 22]);
+  const lab = (x, y, t) => el('text', { x, y, class: 'small', style: 'font-size:3.6px' }, sv, t);
+  const lead = (x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 0.25 }, sv);
+  el('rect', { x: -5, y: Y(H), width: 5, height: H, fill: 'var(--wall)' }, sv);
+  el('line', { x1: -5, y1: Y(0), x2: SHOW + 10, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1 }, sv);
+  // Z-clip, panel, foam, felt pad
+  el('rect', { x: 0, y: Y(108), width: 0.6, height: 6, fill: 'var(--steel)' }, sv);
+  el('rect', { x: 0.6, y: Y(42 + 80), width: 1.2, height: 80, fill: 'var(--ply)', stroke: 'var(--plyline)', 'stroke-width': 0.3 }, sv);
+  el('rect', { x: 1.8, y: Y(42 + 80), width: 2.5, height: 80, rx: 1, fill: 'var(--matt)', stroke: 'var(--mattline)', 'stroke-width': 0.4 }, sv);
+  el('rect', { x: 0, y: Y(46), width: 0.6, height: 2, fill: 'var(--steel)' }, sv);
+  // bed: frame, ply, mattress, hinge, rivet nuts
+  el('rect', { x: WG, y: Y(FR.top), width: SHOW, height: FR.top - FR.bot, ...st.steel }, sv);
+  el('rect', { x: WG + 2, y: Y(FR.top + FR.ply), width: SHOW - 2, height: FR.ply, ...st.ply }, sv);
+  el('rect', { x: WG + M, y: Y(FR.top + FR.ply + mt), width: SHOW - M, height: mt, rx: 2, ...st.matt }, sv);
+  el('line', { x1: WG + 2, y1: Y(FR.top + FR.ply) - 0.3, x2: WG + SHOW, y2: Y(FR.top + FR.ply) - 0.3, stroke: 'var(--ink)', 'stroke-width': 0.5, 'stroke-dasharray': '1 1' }, sv);
+  el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: HG.r, ...st.steel }, sv);
+  for (let z = 15; z < SHOW; z += 30) el('circle', { cx: WG + z, cy: Y((FR.top + FR.bot) / 2), r: 0.6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.3 }, sv);
+  // labels on the right with leaders
+  const LX = SHOW + 14;
+  lab(LX, Y(110), 'HEADBOARD: 12 PLY + 25 FOAM + FABRIC, ≈4 CM'); lead(LX - 1, Y(110) - 1, 4.3, Y(100));
+  lab(LX, Y(103), 'Z-CLIPS (2 PAIRS), WALL HALF AT ≈105'); lead(LX - 1, Y(103) - 1, 0.6, Y(105));
+  lab(LX, Y(70), 'MATTRESS (STARTS 5 CM FROM THE WALL)'); lead(LX - 1, Y(70) - 1, SHOW - 4, Y(FR.top + FR.ply + mt / 2));
+  lab(LX, Y(40), 'ANTI-SLIP GRIP MAT ON THE PLY (DOTTED)'); lead(LX - 1, Y(40) - 1, SHOW - 4, Y(FR.top + FR.ply) - 0.3);
+  lab(LX, Y(33), 'BARREL HINGE (3 CM GAP, HIDDEN BY THE HEADBOARD)'); lead(LX - 1, Y(33) - 1, WG + PIN.fromHead + 1.3, Y(PIN.y));
+  lab(LX, Y(22), 'M5 RIVET NUTS EVERY 30 (EDGE COVER LATER)'); lead(LX - 1, Y(22) - 1, WG + 45, Y(29));
+  lab(LX, Y(46), 'FELT PAD'); lead(LX - 1, Y(46) - 1, 0.6, Y(45));
+  dimV(sv, Y(122), Y(42), -12, '80', null, 4);
+  dimV(sv, Y(42), Y(0), -12, '42', null, 4);
+  dimV(sv, Y(105), Y(0), -24, '≈105 clips', null, 4);
+  dimH(sv, 0, 4.3, Y(125), '4.3', null, 3.6);
+  dimH(sv, 0, WG + M, Y(FR.top + FR.ply + mt) - 4, '5', null, 3.6);
 })();
 
 // ---- Cut list ----
@@ -515,9 +627,9 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   const rows = [
     ['Plywood top', '18 mm BWR plywood (glue + screws on every rail), 3 panels per bed (cut across the width at the cross rails). King: 2 sheets of 8 × 4 ft, Queen: 2 sheets. Drill Ø25 vent holes on a 15 cm grid.', '1 set'],
     ['Anchor bolts', 'M10 × 100 sleeve anchors, 2 per wall bracket', '4'],
-    ['Pin end washers', '30 mm OD × 4 mm washer, welded on each pin end', '2'],
-    ['Keeper pins', 'Ø8 × 50 hitch pin (R-clip pin), zinc plated, one across each hook cup', '2'],
-    ['Pin sleeves', 'Nylon bush, Ø16 inside × 1 mm wall × 25 long, on each hinge pin', '2'],
+    ['Rivet nuts', 'M5 steel rivet nuts in the Ø6.5 holes on the side and foot rails (for an edge cover later)', '~20'],
+    ['Mattress grip mat', 'Anti-slip rubber mesh mat, bed size, on the plywood', '1'],
+    ['Barrel hinges', 'Weld-on bullet hinge Ø20 × 100, heavy duty, with grease nipple (rod half + pipe half)', '2'],
     ['Rubber pads', '70 × 70 × 5 under the leg plates, so the bed grips the tile', '2'],
     ['Stay rod parts', 'Hinge lug + rubber cap + spring hook clip', '1 set'],
     ['Screws', 'Self-drilling screws for ply on steel, every 20 cm', '~60'],
