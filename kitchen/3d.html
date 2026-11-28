@@ -137,6 +137,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const W = 356, D = 282, H = 268;
   const BMOD = 142 / 3, B0 = 100;           // wall B modules start at the fridge space
   const LIP = 2.5, T = 1.7, G = 0.15;        // upper lip, board, half shutter gap
+  const SX1 = 303, SX2 = 349, SZ1 = 100 + 142 / 3 - 38, SZ2 = SZ1 + 76;   // sink cut-out
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdfe4e3).convertSRGBToLinear();
@@ -204,7 +205,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(280.6, 281, 4, 186, 49.8, 50.2, M.dark);
 
   // ---- Base: wall B run (shutter face at x = 300) ----
-  box(301.7, 356, 10, 83.5, 100, 282, M.baseCarcass);
+  box(301.7, 356, 10, 63.5, 100, 282, M.baseCarcass);                           // hollow above 63.5 around the bowl
+  box(301.7, 356, 63.5, 83.5, 100, SZ1, M.baseCarcass);
+  box(301.7, 356, 63.5, 83.5, SZ2, 282, M.baseCarcass);
+  box(301.7, SX1, 63.5, 83.5, SZ1, SZ2, M.baseCarcass);
+  box(SX2, 356, 63.5, 83.5, SZ1, SZ2, M.baseCarcass);
   box(305, 356, 0, 10, 100, 226, M.plinth);
   [[B0, B0 + BMOD], [B0 + BMOD, B0 + 2 * BMOD], [B0 + 2 * BMOD, 226]].forEach(([a, b]) =>
     box(300, 301.7, 10.5, 80.5, a + G, b - G, M.base));
@@ -223,15 +228,33 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) =>
     box(187.3, 189, a, b, 128.5 + G, 178.5 - G, M.base));                        // IB2–IB4 drawers
   box(187.3, 189, 10.5, 80.5, 103.5 + G, 128.5 - G, M.base);                    // IB5 oil pull-out
-  box(113, 114.5, 0, 83.5, 102, 282, M.slab);                                   // back cladding
-  box(113, 193, 0, 83.5, 102, 103.5, M.slab);                                   // end cladding
+  // Island stone: back and end run full height to 85, 45° mitred to the top and to each other
+  box(113, 114.5, 0, 85, 102, 282, M.slab);                                     // back cladding (faces side D)
+  box(113, 193, 0, 85, 102, 103.5, M.slab);                                     // end cladding (faces wall A)
+  const mitre = mat(0xb9bcbe, { roughness: 0.4 });
+  box(112.95, 113.05, 0, 85.02, 101.95, 102.05, mitre);                         // back-end corner joint
+  box(112.95, 193, 84.95, 85.05, 101.95, 102.05, mitre);                        // end-top edge joint
+  box(112.95, 113.05, 84.95, 85.05, 101.95, 282, mitre);                        // back-top edge joint
+  // Veins on the back face (x = 113) and end face (z = 102)
+  [[165, 55, 70, 0.6, 0.45], [235, 38, 60, -0.5, 0.35], [130, 30, 45, 0.9, 0.3], [262, 64, 40, 0.3, 0.3]].forEach(([z, y, len, rot, w]) => {
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.06, w, len), M.vein);
+    v.position.set(112.96, y, z); v.rotation.x = rot; scene.add(v);
+  });
+  [[145, 50, 55, 0.7, 0.4], [175, 28, 35, -0.6, 0.3], [128, 70, 30, 0.2, 0.3]].forEach(([x, y, len, rot, w]) => {
+    const v = new THREE.Mesh(new THREE.BoxGeometry(len, w, 0.06), M.vein);
+    v.position.set(x, y, 101.96); v.rotation.z = rot; scene.add(v);
+  });
 
   // ---- Slab 15 mm ----
-  box(296, 356, 83.5, 85, 100, 282, M.slab);
+  // B counter slab with the undermount sink cut-out (x 303–349, z 109.3–185.3): no rim on top
+  box(296, 356, 83.5, 85, 100, SZ1, M.slab);
+  box(296, 356, 83.5, 85, SZ2, 282, M.slab);
+  box(296, SX1, 83.5, 85, SZ1, SZ2, M.slab);
+  box(SX2, 356, 83.5, 85, SZ1, SZ2, M.slab);
   box(193, 296, 83.5, 85, 222, 282, M.slab);
-  box(113, 193, 83.5, 85, 102, 282, M.slab);
+  box(114.5, 193, 83.5, 85, 103.5, 282, M.slab);
   // Gray veins on the slab (thin rotated strips)
-  [[326, 85, 150, 70, 0.5, 0.6], [330, 85, 230, 50, -0.4, 0.4], [245, 85, 252, 90, 0.15, 0.5], [230, 85, 266, 60, -0.25, 0.35],
+  [[322, 85, 205, 40, 0.5, 0.5], [330, 85, 230, 50, -0.4, 0.4], [245, 85, 252, 90, 0.15, 0.5], [230, 85, 266, 60, -0.25, 0.35],
    [153, 85, 150, 120, 1.35, 0.6], [140, 85, 230, 70, 1.1, 0.4], [170, 85, 120, 50, 1.9, 0.35]].forEach(([x, y, z, len, rot, w]) => {
     const v = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, w), M.vein);
     v.position.set(x, y + 0.03, z); v.rotation.y = rot; scene.add(v);
@@ -245,8 +268,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
 
   // ---- Sink, tap, hob ----
-  box(303, 349, 85, 85.15, 109.3, 185.3, M.steel);
-  box(305, 347, 85.1, 85.2, 111.3, 183.3, M.dark);
+  // Undermount bowl hanging under the slab: 20 deep, open at the cut-out
+  const bowlIn = mat(0xa9b1b6, { metalness: 0.55, roughness: 0.3, side: THREE.DoubleSide });
+  box(SX1, SX2, 63.5, 64, SZ1, SZ2, bowlIn);                                    // bowl bottom
+  box(SX1, SX1 + 0.4, 63.5, 83.5, SZ1, SZ2, bowlIn); box(SX2 - 0.4, SX2, 63.5, 83.5, SZ1, SZ2, bowlIn);
+  box(SX1, SX2, 63.5, 83.5, SZ1, SZ1 + 0.4, bowlIn); box(SX1, SX2, 63.5, 83.5, SZ2 - 0.4, SZ2, bowlIn);
+  const drain = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 0.3, 24), M.dark);
+  drain.position.set((SX1 + SX2) / 2, 64.2, (SZ1 + SZ2) / 2); scene.add(drain);
   box(352, 356, 96, 100, 145, 149, M.steel);
   box(346, 352, 96.5, 98.5, 146, 148, M.steel);
   box(211, 287, 85, 86, 229.5, 274.5, M.dark);
