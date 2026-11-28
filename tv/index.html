@@ -81,17 +81,17 @@ svg .dimtxt { fill: var(--dim); }
   <header class="intro">
     <span class="tag">Sheet set · Floating TV unit · Rev 1 · for the carpenter</span>
     <h1>Floating TV Unit</h1>
-    <div class="meta"><span>Units: cm</span><span>Box 244 × 30 × 25 · open front</span><span>One 8 × 4 ft sheet of 17 mm prelam WPC</span><span>Wall-hung, 30 cm off the floor</span></div>
+    <div class="meta"><span>Units: cm</span><span>Box 240 × 30 × 25 · open front</span><span>One 8 × 4 ft sheet of 17 mm prelam WPC</span><span>Wall-hung, 30 cm off the floor</span></div>
   </header>
 
   <section class="sheet">
     <div class="sheet-head"><h2>What we are building</h2><span class="tag">Read first</span></div>
     <ul class="verify">
-      <li><b>A floating open box</b>, 244 long × 30 deep (wall to front edge) × 25 high, centred on the 350 cm TV wall. 53 cm of wall stays free on each side.</li>
-      <li><b>All from one 8 × 4 ft sheet</b> of 17 mm prelaminated WPC (same board as the kitchen): top, bottom, 2 sides, 2 dividers and the 2 hanging strips.</li>
+      <li><b>A floating open box</b>, 240 long × 30 deep (wall to front edge) × 25 high, centred on the 350 cm TV wall. 55 cm of wall stays free on each side.</li>
+      <li><b>All from one 8 × 4 ft sheet</b> of 17 mm prelaminated WPC (same board as the kitchen): top, bottom, 2 sides, 2 dividers and the 2 hanging strips. The unit is 240 long, not the full 244, so the carpenter can trim the rough sheet ends square before cutting the 45° mitres.</li>
       <li><b>Mitred corners:</b> the 4 outer corners are cut at 45° and glued, so no board edges show on the sides. Small steel L-brackets inside each corner hold the mitres.</li>
       <li><b>Open front, no shutters, no back panel:</b> cheapest, set-top box remotes work, devices stay cool, and the wall sockets inside stay reachable.</li>
-      <li><b>2 dividers</b> make 3 equal bays of about 79 cm, so the long top does not sag.</li>
+      <li><b>2 dividers</b> make 3 equal bays of about 77.7 cm, so the long top does not sag.</li>
       <li><b>Hidden hanging:</b> a French cleat (two 45° strips) inside the box under the top, at the back. The box sits tight against the wall; 2 L-brackets at the bottom stop it tilting.</li>
       <li><b>Hidden cables:</b> a PVC conduit in the wall runs from behind the TV down into the middle bay. The dividers stop 3.4 cm short of the wall, leaving a cable channel along the whole back.</li>
       <li><b>TV assumed 55″</b> (about 123 × 71) on a wall bracket. Change the drawing values for your real TV.</li>
@@ -140,7 +140,7 @@ svg .dimtxt { fill: var(--dim); }
       <li>Cut all parts from the sheet as in the layout. Mitre the top, bottom and side ends at 45° (table saw or track saw for clean joints).</li>
       <li>Edge-band all front edges (1 mm PVC, sheet colour). The mitred ends need no band.</li>
       <li>Glue the 4 mitres (PU glue), clamp square, check diagonals, fit the 4 corner L-brackets.</li>
-      <li>Fit the 2 dividers 79 cm apart (equal bays), flush with the front, with their L-brackets.</li>
+      <li>Fit the 2 dividers 77.7 cm apart (equal bays), flush with the front, with their L-brackets.</li>
       <li>Glue and screw the box cleat strip under the top at the back.</li>
       <li>Screw the wall cleat strip: level, its top 1.7 cm below the box top line (55 cm), centred on the wall, 6 anchors.</li>
       <li>Lift the box onto the cleat, push it to the wall, then screw the 2 bottom anti-tilt brackets.</li>
@@ -163,7 +163,7 @@ svg .dimtxt { fill: var(--dim); }
 <script>
 // ---- Data (cm) ----
 const WALL = { w: 350, h: 270 };
-const BOX = { L: 244, D: 30, H: 25, bot: 30 };
+const BOX = { L: 240, D: 30, H: 25, bot: 30 };   // 240, not the full 244: the sheet ends are trimmed square first
 const T = 1.7, CLEAT = 3.4, KERF = 0.4;
 const TV = { w: 123, h: 71, bot: 70, label: '55″ TV (about 123 × 71)' };
 const PIPE = { topY: 105, botY: 40 };
@@ -268,12 +268,13 @@ const PARTS = [
   const s = svgIn('layout', [-10, -10, 270, 145]);
   el('rect', { x: 0, y: 0, width: 244, height: 122, fill: 'var(--wallfill)', stroke: 'var(--ink)', 'stroke-width': 0.6 }, s);
   const R = (x, y, w, h, t) => { el('rect', { x, y, width: w, height: h, ...board }, s); lab(s, x + w / 2, y + h / 2 + 1.5, t, 4, 'middle'); };
-  R(0, 0, 244, 30, 'T1 TOP 244 × 30');
-  R(0, 30 + KERF, 244, 30, 'T2 BOTTOM 244 × 30');
-  let x = 0; const y3 = 60 + 2 * KERF;
+  R(2, 0, BOX.L, 30, `T1 TOP ${BOX.L} × 30`);
+  R(2, 30 + KERF, BOX.L, 30, `T2 BOTTOM ${BOX.L} × 30`);
+  lab(s, 1, 26, 'TRIM', 2.6, 'middle', 'var(--muted)'); lab(s, 243, 26, 'TRIM', 2.6, 'middle', 'var(--muted)');
+  let x = 2; const y3 = 60 + 2 * KERF;
   [['T3 SIDE', 25, 30], ['T3 SIDE', 25, 30], ['T4 DIV', BOX.H - 2 * T, BOX.D - CLEAT], ['T4 DIV', BOX.H - 2 * T, BOX.D - CLEAT]].forEach(([t, w, h]) => { R(x, y3, w, h, t); x += w + KERF; });
-  R(0, y3 + 30 + KERF, 220, 8, 'T5 CLEAT STRIP 220 × 8');
-  R(0, y3 + 38 + 2 * KERF, 220, 8, 'T5 CLEAT STRIP 220 × 8');
+  R(2, y3 + 30 + KERF, 220, 8, 'T5 CLEAT STRIP 220 × 8');
+  R(2, y3 + 38 + 2 * KERF, 220, 8, 'T5 CLEAT STRIP 220 × 8');
   lab(s, 170, y3 + 15, 'OFFCUT (spare)', 4, 'middle', 'var(--muted)');
   dimH(s, 0, 244, 130, '244 (8 ft)');
   dimV(s, 0, 122, -4, '122 (4 ft)');

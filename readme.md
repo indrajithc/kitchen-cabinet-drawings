@@ -639,15 +639,28 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 
 ## TV unit (Rev 1)
 
-- **Wall:** 350 wide. Unit centred, 53 free each side.
-- **Box:** 244 long × 30 deep (wall to front edge) × 25 high, floating, bottom 30 cm off the floor (top at 55). Open front, no back panel, no shutters.
-- **Board:** one 8 × 4 ft sheet of 17 mm prelam WPC gives everything: top and bottom 244 × 30, 2 sides 25 × 30, 2 dividers 21.6 × 26.6, 2 cleat strips 220 × 8, with a spare offcut.
+- **Wall:** 350 wide. Unit centred, 55 free each side.
+- **Box:** 240 long × 30 deep (wall to front edge) × 25 high, floating, bottom 30 cm off the floor (top at 55). Open front, no back panel, no shutters.
+- **Board:** one 8 × 4 ft sheet of 17 mm prelam WPC gives everything: top and bottom 240 × 30 (sheet ends trimmed square first, so 240 rather than the full 244), 2 sides 25 × 30, 2 dividers 21.6 × 26.6, 2 cleat strips 220 × 8, with a spare offcut.
 - **Joints:** all 4 outer corners mitred at 45° with PU glue and a 25 × 25 L-bracket inside each. Front edges edge-banded.
-- **Bays:** 2 dividers, 3 equal bays of 79.1. Dividers stop 3.4 short of the wall, leaving a cable channel along the whole back.
+- **Bays:** 2 dividers, 3 equal bays of 77.7. Dividers stop 3.4 short of the wall, leaving a cable channel along the whole back.
 - **Hanging:** French cleat (two 45° WPC strips) inside, under the top at the back, wall strip on 6 anchors. 2 anti-tilt L-brackets at the bottom back.
 - **Cables:** 32 mm PVC conduit in the wall from a box behind the TV (about 105 cm) down to a box in the middle bay (about 40 cm). Socket board in the middle bay and one behind the TV.
 - **TV:** drawn as 55″ (123 × 71) on its own wall bracket, bottom at 70 cm. For 65″ keep the bottom at 70.
-- **Cost (rough, kept off the site):** WPC sheet ₹4,500–7,500, edge band + glue + brackets + screws + anchors ₹600–1,000, carpenter about ₹1,500–3,000. About ₹6,600–11,500. Conduit, boxes and sockets are electrician's work, extra.
+- **Cost (rough, kept off the site):**
+
+  | Item | ₹ |
+  |---|---|
+  | 17 mm prelam WPC sheet, 8 × 4 ft | 4,500 – 7,500 |
+  | Edge band about 6 m + PU glue | 300 – 450 |
+  | L-brackets, screws, 8 wall anchors | 300 – 550 |
+  | Carpenter (about 1 day) | 1,500 – 3,000 |
+  | **Unit total** | **6,600 – 11,500** |
+  | Electrician: 32 mm conduit + 2 boxes, chasing, patch plaster | 800 – 1,800 |
+  | Electrician: 2 switch + socket boards with wiring | 700 – 1,700 |
+  | **All in (without the TV bracket)** | **8,000 – 15,000** (typical about 10,000–11,000) |
+
+  The WPC sheet is more than half the cost: compare 2–3 brands at 0.65 g/cc, ask for a fixed job price, and reuse a kitchen offcut if one is 240 × 90 or larger. Glass doors or an LED strip add about ₹2,000–5,000.
 - **Options later:** glass flap or sliding doors (needs a vent slot along the top back), LED strip under the top.
 
 ## Sources

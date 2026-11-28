@@ -54,7 +54,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <main class="wrap">
   <div class="intro">
     <h1>TV Unit 3D View</h1>
-    <div class="meta"><span>244 × 30 × 25 · open front · 30 cm off the floor</span><span>Drag to rotate · scroll or pinch to zoom · double-click to centre</span></div>
+    <div class="meta"><span>240 × 30 × 25 · open front · 30 cm off the floor</span><span>Drag to rotate · scroll or pinch to zoom · double-click to centre</span></div>
   </div>
   <div class="bar">
     <div class="group" role="group" aria-label="TV size">
@@ -98,7 +98,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const stage = document.getElementById('stage');
   if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
   // ---- Same numbers as tv/index.html (cm). x along the wall, y up, z out from the wall ----
-  const WALL = { w: 350, h: 270, d: 320 }, BOX = { L: 244, D: 30, H: 25, bot: 30 }, T = 1.7, CLEAT = 3.4;
+  const WALL = { w: 350, h: 270, d: 320 }, BOX = { L: 240, D: 30, H: 25, bot: 30 }, T = 1.7, CLEAT = 3.4;
   const TVS = { 55: { w: 123, h: 71 }, 65: { w: 145, h: 83 } }, TVBOT = 70, PIPE = { top: 105, bot: 40 };
   const BAY = (BOX.L - 4 * T) / 3, x0 = (WALL.w - BOX.L) / 2;
   const small = window.matchMedia('(max-width: 640px)').matches;
