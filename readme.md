@@ -1,17 +1,31 @@
-# Kitchen Cabinet Drawings
+# Home Interior Plans
 
-2D drawings for a handle-free modular kitchen: plan view, wall elevations, island views, handle-free details and a full shutter schedule. Every drawing is generated from a few numbers in one HTML file, so a size change updates every view at once.
+A static website with build drawings for the home interior work. The **kitchen** is complete: plan view, wall elevations, island views, handle-free details, shutter schedule, WPC cut list, hardware list, 3D model and a printable PDF. The TV unit and room wardrobes will follow as new folders. Every kitchen drawing is generated from a few numbers in one HTML file, so a size change updates every view at once.
 
 All dimensions are in **cm**, measured from the tile floor, unless a line says **mm**.
 
-| File | What it is |
-|---|---|
-| `kitchen-plan.html` | The drawings. Open in any browser. Sections: plan view; wall A, B, C elevations (hinge side marked with a dashed V); island elevation and cladding; handle-free details A–C; shutter schedule; WPC rules; cabinet cut list; panels list; board and hardware totals; sink cabinet section; carcass views with shutters removed (walls B, C, island); drawer cabinet section; oil pull-out front and side; shutter overlay top view; install order. |
-| `kitchen-3d.html` | Rotatable 3D model built from the same measurements. View presets (corner, wall B, wall C, island, top), base colour swatches, uppers on/off. Live copy: https://claude.ai/artifact/LF25SB1dsRscFGbEw33ecR |
-| `index.html` | Redirects to `kitchen-plan.html`, so the GitHub Pages root URL works. |
-| `kitchen-plan.pdf` | Print set: 29 A4 landscape pages. Pages 1–4 project context, codes, key decisions, decision log; then plan, elevations, details, schedule, cut list, hardware, box views, install order, check list. For the carpenter and the stone fabricator. |
-| `readme.md` | This file: the full context, every decision and every size in text form. |
+## Site layout
 
+This folder is a **static website**. Upload the whole folder to any static host and it works. There is no build step and no server code.
+
+```
+index.html              Home page: list of projects (kitchen now, TV unit and wardrobes later)
+assets/site.css         Shared header and nav for every page
+kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install order (prints to PDF)
+kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones)
+kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
+readme.md               This file: full context, every decision and size
+.nojekyll               Tells GitHub Pages to serve files as they are
+```
+
+Every kitchen page has a header with **Drawings**, **3D view**, **Download PDF** (saves the PDF to the phone or computer, for offline use) and **Print / Save as PDF** (the browser prints the live page using the same A4 layout).
+
+### Add the next project (TV unit, wardrobes)
+
+1. Copy the `kitchen/` folder to a new folder, for example `tv-unit/`.
+2. Change the data at the top of its `<script>` blocks (sizes, shutters, cabinets). The drawings, tables and cut list are generated from that data.
+3. Generate its PDF (see below) as `tv-unit/tv-unit-plan.pdf`, and update the header's Download link.
+4. On the home page `index.html`, change that project's card from **Planned** to **Ready** and add its links.
 ---
 
 ## Project context
@@ -19,7 +33,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 **Read this first.** It explains the whole plan, so anyone (or any AI assistant) can pick it up from here.
 
 - **What:** a handle-free modular kitchen in **17 mm three-layer prelaminated WPC**, for an Indian home kitchen. Cooking is on gas, with a wall-mounted tap and an undermount sink.
-- **Who builds it:** a **local WPC carpenter**, working from this drawing set (`kitchen-plan.pdf` or the live page). The stone/tile fabricator, plumber, gas and electrical work are **separate contractors** with their own budget.
+- **Who builds it:** a **local WPC carpenter**, working from this drawing set (`kitchen/kitchen-plan.pdf` or the hosted site). The stone/tile fabricator, plumber, gas and electrical work are **separate contractors** with their own budget.
 - **Main user:** about **160 cm** tall. Upper shelf heights are set for this reach.
 - **Look:** calm, classic, proportioned. Shutters are about **47 wide** everywhere. Shutter edges line up between upper and base cabinets. There is one top line (264) and one bottom line for the uppers (164, also the window top).
 - **Hard rules from the owner:**
@@ -59,45 +73,54 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 
 ---
 
-## View it live
+## Host and share
 
-### Option 1: open the file
+### Preview on your computer
 
-Double-click `kitchen-plan.html`. No server or install needed.
+```bash
+cd Ktn
+python3 -m http.server 8000
+```
+Then open http://localhost:8000. Opening `index.html` by double-click also works, but the 3D page needs internet for its 3D library either way.
 
-### Option 2: GitHub Pages
+### GitHub Pages (free)
 
-1. Create a repository on GitHub. Free Pages needs a **public** repository. A private repository needs a paid plan. A public repository shows your house layout to anyone.
+1. Create a repository on GitHub. Free Pages needs a **public** repository, which means anyone with the link can see the house layout. A private repository needs a paid plan.
 2. Push this folder:
    ```bash
-   git add kitchen-plan.html kitchen-3d.html kitchen-plan.pdf index.html readme.md
-   git commit -m "Kitchen cabinet drawings"
+   git add -A
+   git commit -m "Home interior plans site"
    git branch -M main
    git remote add origin https://github.com/<your-user>/<repo>.git
    git push -u origin main
    ```
 3. On GitHub, open **Settings → Pages**. Set **Source** to *Deploy from a branch*, branch `main`, folder `/ (root)`. Save.
-4. After a minute the page is live at `https://<your-user>.github.io/<repo>/`.
+4. After a minute the site is live at `https://<your-user>.github.io/<repo>/`. Share that link with the workers.
 
-### Option 3: Claude artifact
+### Other free static hosts
 
-A private copy is published at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEenr. Only people you share it with can open it.
+- **Netlify Drop:** drag the `Ktn` folder onto app.netlify.com/drop. You get a link at once.
+- **Cloudflare Pages:** connect the GitHub repository, no build command, output folder `/`.
 
----
+Both can keep the site private behind a password on paid plans. On free plans, anyone with the link can open it.
+
+### Claude artifact copies
+
+Private preview copies exist at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEenr (drawings) and https://claude.ai/artifact/LF25SB1dsRscFGbEw33ecR (3D). They are older snapshots. The site files in this folder are the master copy.
 
 ### Make the PDF again
 
-Open `kitchen-plan.html` in Chrome or Edge (the local file or the GitHub Pages link, not the Claude link) and press **Ctrl+P**. Choose **Save as PDF**, turn **Headers and footers** off and **Background graphics** on. The page already sets A4 landscape and page breaks.
-
-Or from a terminal:
+After changing the kitchen data, refresh `kitchen/kitchen-plan.pdf`, or the Download PDF button will give the old version:
 
 ```bash
-chromium --headless --no-pdf-header-footer --print-to-pdf=kitchen-plan.pdf kitchen-plan.html
+chromium --headless --no-pdf-header-footer --print-to-pdf=kitchen/kitchen-plan.pdf kitchen/index.html
 ```
+
+Or open `kitchen/index.html` in Chrome or Edge, press **Print / Save as PDF**, choose **Save as PDF**, turn **Headers and footers** off and **Background graphics** on, and save over `kitchen/kitchen-plan.pdf`.
 
 ## Change a size
 
-Open `kitchen-plan.html` and find the `<script>` block near the end. The main values are constants at the top:
+Open `kitchen/index.html` and find the `<script>` block near the end. The main values are constants at the top:
 
 | Constant | Meaning |
 |---|---|
@@ -155,16 +178,16 @@ C-shaped counter plus an island:
 - **Overhang:** shutter faces sit **4** behind the slab edge.
 - **Drip groove:** **5 × 4 mm** under the slab, 15 mm from the front edge, so water drips off the groove and not onto the shutters.
 - **Backsplash, wall C (hob and chimney wall):** the same slab on the wall between the counter and the upper cabinets, **85 to 164** (79 high), the full **243** of wall C. It runs behind the hob and under the chimney hood.
-- **Island cladding:** the same slab on the island top, the back (facing side D, 180 × 85) and the free end (facing wall A, 80 × 85).
+- **Island cladding:** the same slab on the island top, the back (facing side D, 180 × 85) and the free end (facing wall A, 80 × 85). **All island corners are 45° mitre joints**: top to back, top to end, back to end. The stone wraps the island like a waterfall, with no visible edge thickness.
 - **Suggested slab pieces:**
 
 | Piece | Size |
 |---|---|
 | B counter (fridge to corner front) | 122 × 60 |
 | C counter (wall B to island) | 163 × 60 |
-| Island top | 180 × 80 |
-| Island back | 180 × 83.5 |
-| Island end | 80 × 83.5 |
+| Island top | 180 × 80, 45° mitre on the back and end edges |
+| Island back | 180 × 85, 45° mitre on top and end edges. Slab is 80 wide, so 180 × 80 + a 180 × 5 strip at the floor |
+| Island end | 80 × 85, 45° mitre on top and back edges (cut along the slab length) |
 | Backsplash, wall C | 243 × 79 (one 80 × 240 slab plus a 3 cm strip, or two pieces) |
 
 About **5 to 6 slabs** with the backsplash. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
@@ -212,9 +235,11 @@ In order, with the reason for each change:
 15. Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.
 16. Budget fixed: cabinet work under ₹1.5 lakh, with stone and appliances separate.
 17. Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.
-18. Print layout added. `kitchen-plan.pdf` is the set for the carpenter.
+18. Print layout added. `kitchen/kitchen-plan.pdf` is the set for the carpenter.
 19. Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.
 20. Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.
+21. Turned into a static site to host and share with workers: home page with projects, kitchen drawings and 3D in `kitchen/`, Download PDF and Print buttons on every page. TV unit and room wardrobes will be added as new folders.
+22. Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).
 
 ## Handle-free system
 
@@ -542,7 +567,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [ ] **Sink:** real model and size (76 × 46 assumed).
 - [ ] **Duct:** real diameter (Ø15 assumed) and the wall B exit position.
 - [ ] **Board:** cut one bevelled 17 mm WPC sample and check the core colour before cutting all shutters.
-- [ ] **Slab:** island back joint or base strip. Final slab count from the fabricator.
+- [ ] **Slab:** confirm 45° mitre joints and the 5 strip at the bottom of the island back. Final slab count from the fabricator.
 - [ ] **Gas:** cylinder under the hob or piped gas? A cylinder needs a ventilated cabinet.
 - [ ] **Colours.**
 - [ ] **LED strip** under C6 and the uppers (optional).

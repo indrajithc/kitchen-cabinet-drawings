@@ -2,10 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=kitchen-plan.html">
-<title>Kitchen Cabinet Drawings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Interior Plans</title>
+<meta name="description" content="Build drawings, cut lists and 3D views for the home interior work: kitchen now, TV unit and room wardrobes next.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Layout: project hub. Header bar, short intro, one card per room project, notes for workers. */
+:root {
+  --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3;
+  --accent: #1f6f78; --ready: #2e7d4f; --planned: #8a6d3b;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; --ready: #6fc492; --planned: #d6b06d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; --ready: #6fc492; --planned: #d6b06d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+.intro { display: grid; gap: 8px; max-width: 70ch; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 600; text-wrap: balance; }
+.intro p { margin: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.status { justify-self: start; font-family: var(--mono); font-size: .72rem; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; }
+.status.ready { color: var(--ready); }
+.status.planned { color: var(--planned); }
+.card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.facts { font-family: var(--mono); font-size: .78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a { text-decoration: none; font-size: .88rem; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
+.links a.primary { background: var(--accent); border-color: var(--accent); color: var(--sheet); font-weight: 600; }
+.links a:hover { border-color: var(--accent); }
+.links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card.planned { border-style: dashed; background: transparent; }
+.notes { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 8px; }
+.notes h2 { margin: 0; font-size: 1.05rem; }
+.notes ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 75ch; }
+footer { color: var(--muted); font-size: .8rem; font-family: var(--mono); }
+</style>
 </head>
 <body>
-<p>Opening <a href="kitchen-plan.html">Kitchen Cabinet Drawings</a>…</p>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Projects">
+      <a href="kitchen/index.html">Kitchen</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="intro">
+    <span class="eyebrow">Build drawings · cut lists · 3D views</span>
+    <h1>Home Interior Plans</h1>
+    <p>Measured drawings for each room, ready for the carpenter, the stone fabricator and the other workers. Open a project to see its drawings and 3D view, or download its PDF to keep offline.</p>
+  </section>
+
+  <section class="grid" aria-label="Projects">
+    <article class="card">
+      <span class="status ready">Ready to build · Rev 4</span>
+      <h2>Kitchen</h2>
+      <p>C-shaped handle-free kitchen with an island, in 17 mm WPC with a Calacatta slab. Plan, elevations, shutter schedule, piece-by-piece cut list, hardware list and install order.</p>
+      <div class="facts"><span>Room 356 × 282</span><span>29-page PDF</span><span>All sizes in cm</span></div>
+      <div class="links">
+        <a class="primary" href="kitchen/index.html">Open drawings</a>
+        <a href="kitchen/3d.html">3D view</a>
+        <a href="kitchen/kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
+      </div>
+    </article>
+
+    <article class="card planned">
+      <span class="status planned">Planned</span>
+      <h2>TV unit</h2>
+      <p>Wall unit for the living room. Drawings will be added here once the measurements are taken.</p>
+    </article>
+
+    <article class="card planned">
+      <span class="status planned">Planned</span>
+      <h2>Room wardrobes</h2>
+      <p>Wardrobes room by room. Each room will get its own drawings, cut list and PDF.</p>
+    </article>
+  </section>
+
+  <section class="notes">
+    <h2>For workers</h2>
+    <ul>
+      <li>All sizes are in centimetres, measured from the tile floor, unless the drawing says mm.</li>
+      <li>Use the <b>Download PDF</b> button to keep the full drawing set on your phone. It works without internet once saved.</li>
+      <li>Every drawing page has a revision number. Build only from the latest one shown here.</li>
+      <li>If a site measurement does not match the drawing, stop and ask before cutting.</li>
+    </ul>
+  </section>
+
+  <footer>Home Interior Plans · kitchen Rev 4</footer>
+</main>
 </body>
 </html>

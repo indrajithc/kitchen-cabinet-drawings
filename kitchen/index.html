@@ -1,5 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kitchen Cabinet Drawings</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: drafting sheet. Plan view, one elevation per wall, door schedule, items to verify. */
@@ -126,7 +131,20 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   .legend { font-size: 7.5pt; }
 }
 </style>
-
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Kitchen pages">
+      <span class="crumb">Kitchen</span>
+      <a href="index.html" aria-current="page">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <span class="tag">Sheet set · Layout, WPC build, cut list · Rev 4</span>
@@ -143,7 +161,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet" id="context">
     <div class="sheet-head"><h2>Project context</h2><span class="tag">Read first · scope, rules, codes</span></div>
     <p class="note"><b>Read this first.</b> It explains the whole plan, so anyone (or any AI assistant) can pick it up from here.</p>
-<ul class="verify"><li><b>What:</b> a handle-free modular kitchen in <b>17 mm three-layer prelaminated WPC</b>, for an Indian home kitchen. Cooking is on gas, with a wall-mounted tap and an undermount sink.</li><li><b>Who builds it:</b> a <b>local WPC carpenter</b>, working from this drawing set (<code>kitchen-plan.pdf</code> or the live page). The stone/tile fabricator, plumber, gas and electrical work are <b>separate contractors</b> with their own budget.</li><li><b>Main user:</b> about <b>160 cm</b> tall. Upper shelf heights are set for this reach.</li><li><b>Look:</b> calm, classic, proportioned. Shutters are about <b>47 wide</b> everywhere. Shutter edges line up between upper and base cabinets. There is one top line (264) and one bottom line for the uppers (164, also the window top).</li><li><b>Hard rules from the owner:</b><ul><li>No handles.</li><li>No push-to-open latches: every shutter closes fully on a soft-close hinge.</li><li>Upper cabinets 40 deep everywhere.</li><li>Counter 60 deep, with base cabinets 4 cm back for a drip groove.</li></ul></li><li><b>Budget:</b> <b>cabinet work max ₹1.5 lakh</b> (WPC materials + hardware + carpentry). Stone/tile, sink, hob, tap, chimney and their fitting are <b>outside</b> this budget. The rough estimate for the cabinet work is about ₹1.12 lakh. With branded hinges and channels plus a ₹10,000 buffer it is about ₹1.3 lakh. These are rough 2026 Indian city rates, so get local quotes.</li><li><b>Status:</b> drawings, cut list and hardware list are complete (Rev 4). Some items are still open; see <b>Open items</b> at the end.</li></ul>
+<ul class="verify"><li><b>What:</b> a handle-free modular kitchen in <b>17 mm three-layer prelaminated WPC</b>, for an Indian home kitchen. Cooking is on gas, with a wall-mounted tap and an undermount sink.</li><li><b>Who builds it:</b> a <b>local WPC carpenter</b>, working from this drawing set (<code>kitchen/kitchen-plan.pdf</code> or the hosted site). The stone/tile fabricator, plumber, gas and electrical work are <b>separate contractors</b> with their own budget.</li><li><b>Main user:</b> about <b>160 cm</b> tall. Upper shelf heights are set for this reach.</li><li><b>Look:</b> calm, classic, proportioned. Shutters are about <b>47 wide</b> everywhere. Shutter edges line up between upper and base cabinets. There is one top line (264) and one bottom line for the uppers (164, also the window top).</li><li><b>Hard rules from the owner:</b><ul><li>No handles.</li><li>No push-to-open latches: every shutter closes fully on a soft-close hinge.</li><li>Upper cabinets 40 deep everywhere.</li><li>Counter 60 deep, with base cabinets 4 cm back for a drip groove.</li></ul></li><li><b>Status:</b> drawings, cut list and hardware list are complete (Rev 4). Some items are still open; see <b>Open items</b> at the end.</li></ul>
 <h3 class="sub">Names and codes used everywhere</h3>
 <div class="tbl"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>Walls A, B, C, side D</td><td>Clockwise. A = plain wall (356). B = window wall (282). C = hob wall (243 solid + 113 opening). D = open side</td></tr><tr><td>B1–B5</td><td>Wall B upper shutters (B1, B2 above the fridge)</td></tr><tr><td>C1–C6</td><td>Wall C uppers: C1 fixed panel, C2/C3 chimney box, C4/C5 shutters, C6 open bottle shelf</td></tr><tr><td>BB1–BB3</td><td>Wall B base shutters (sink unit, blind corner)</td></tr><tr><td>CB0–CB3</td><td>Wall C base: CB0 filler, CB1/CB2 under the hob, CB3 fixed panel</td></tr><tr><td>IB1–IB5</td><td>Island fronts: IB1 shutter, IB2–IB4 drawers, IB5 oil pull-out</td></tr><tr><td>BC1, BC2, CC1, IC1–IC3</td><td>Base cabinet boxes (carcasses)</td></tr><tr><td>UB1–UB3, CU1–CU3</td><td>Upper cabinet boxes</td></tr><tr><td>40A</td><td>Hidden upper corner (41.7 × 40), part of box UB3, reached through B5</td></tr><tr><td>K1</td><td>Hidden base corner (56 × 56), part of box BC2, reached through BB3</td></tr><tr><td>K2</td><td>Closed space under the island where it meets the C run (76 × 56), closed by partition P1</td></tr><tr><td>P1</td><td>Partition closing K2</td></tr><tr><td>F-B, F-C</td><td>Top fillers to the false ceiling</td></tr><tr><td>SK-B, SK-C, SK-I</td><td>Skirting pieces</td></tr><tr><td>IF1–IF3</td><td>Island backing frame for the stone cladding</td></tr></tbody></table></div>
 <h3 class="sub">How to read the drawings</h3>
@@ -158,7 +176,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <div class="sheet-head"><h2>Decision log</h2><span class="tag">How the plan got here</span></div>
     <p class="note">In order, with the reason for each change:</p>
-<ol class="verify"><li>The room was measured, side D is open, and the wall C opening is 113.</li><li>Fridge in the A/B corner. C-shaped counter plus an island from wall C, about 100 walkway.</li><li>Undermount sink on wall B near the fridge. Hob and chimney on wall C.</li><li>Real models chosen: Faber Superia HT763 BR AI hob and Silencio BLDC 90-T chimney. 15 mm Calacatta slab. Counter 85.</li><li>Upper cabinets set from the window top to the ceiling (164–264). The chimney bottom lines up with them.</li><li>Chimney top fully boxed with shutters.</li><li>Shutter plan from the owner, then adjusted for proportion: about 47 modules, with edges lined up top and bottom.</li><li>Island cabinets turned to open toward the room centre. Back and end clad.</li><li>Handle-free throughout:<ul><li>Base: 3 grip gap with a half bevel. A full bevel chips, so only the back half is bevelled.</li><li>Uppers: a lip.</li></ul></li><li>Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.</li><li>Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.</li><li>Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.</li><li>Upper lip reduced from 3 to 2.5.</li><li>Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).</li><li>Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.</li><li>Budget fixed: cabinet work under ₹1.5 lakh, with stone and appliances separate.</li><li>Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.</li><li>Print layout added. <code>kitchen-plan.pdf</code> is the set for the carpenter.</li><li>Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.</li><li>Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.</li></ol>
+<ol class="verify"><li>The room was measured, side D is open, and the wall C opening is 113.</li><li>Fridge in the A/B corner. C-shaped counter plus an island from wall C, about 100 walkway.</li><li>Undermount sink on wall B near the fridge. Hob and chimney on wall C.</li><li>Real models chosen: Faber Superia HT763 BR AI hob and Silencio BLDC 90-T chimney. 15 mm Calacatta slab. Counter 85.</li><li>Upper cabinets set from the window top to the ceiling (164–264). The chimney bottom lines up with them.</li><li>Chimney top fully boxed with shutters.</li><li>Shutter plan from the owner, then adjusted for proportion: about 47 modules, with edges lined up top and bottom.</li><li>Island cabinets turned to open toward the room centre. Back and end clad.</li><li>Handle-free throughout:<ul><li>Base: 3 grip gap with a half bevel. A full bevel chips, so only the back half is bevelled.</li><li>Uppers: a lip.</li></ul></li><li>Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.</li><li>Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.</li><li>Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.</li><li>Upper lip reduced from 3 to 2.5.</li><li>Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).</li><li>Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.</li><li>Budget set for the cabinet work, with stone and appliances separate.</li><li>Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.</li><li>Print layout added. <code>kitchen/kitchen-plan.pdf</code> is the set for the carpenter.</li><li>Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.</li><li>Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.</li><li>Turned into a static site to host and share with workers: home page with projects, kitchen drawings and 3D in <code>kitchen/</code>, Download PDF and Print buttons on every page. TV unit and room wardrobes will be added as new folders.</li></ol>
   </section>
 
   <section class="sheet">
@@ -201,7 +219,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   </section>
 
   <section class="sheet">
-    <div class="sheet-head"><h2>Island cladding · back and end</h2><span class="tag">Same slab as the counter top</span></div>
+    <div class="sheet-head"><h2>Island cladding · back and end</h2><span class="tag">Same slab as the counter top · all corners 45° mitred</span></div>
     <div class="draw" id="elevI2"></div>
   </section>
 
@@ -354,7 +372,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <li><b>Island front.</b> Cabinets open toward the room centre (walkway, sink side). The first 56 from wall C sits behind the C run. Usable front 122.5: shutter IB1 47.5, drawers 50, oil pull-out 25 at the free end, then the 1.5 end cladding. No filler.</li>
       <li><b>Island inside corner.</b> IB1 sits right at the corner with no filler. Hinge it on the drawer side so it swings away from the C run. Hinged on the corner side, it would hit CB3 when opened. The 13 fixed CB3 on the C run gives the clearance.</li>
       <li><b>Oil pull-out 25.</b> Changed from 23 to 25, a standard hardware size (250 mm cabinet). Check the basket model.</li>
-      <li><b>Island cladding.</b> Top, back (side D) and free end (wall A side) in the same 15 mm slab. The slab is 80 wide, and the side panels are 83.5 high below the top. The back needs a joint or a 3.5 base strip. The end panel can run along the slab length, so it fits.</li>
+      <li><b>Island cladding.</b> Top, back (side D, 180 × 85) and free end (wall A side, 80 × 85) in the same 15 mm slab. Every island corner is a 45° mitre joint: top to back, top to end, and back to end. The stone wraps the island with no visible edges. The back is 85 high but the slab is 80 wide, so it needs a 5 strip at the floor. The end panel is cut along the slab length, so it fits in one piece.</li>
       <li><b>Slab count.</b> Pieces: B 122 × 60, C 163 × 60, island top 180 × 80, back 180 × 83.5, end 80 × 83.5. About 4 to 5 slabs of 80 × 240. Confirm with the fabricator.</li>
       <li><b>Island depth.</b> 60 deep cabinets from the front leave about 18.5 behind, inside the back cladding.</li>
     </ul>
@@ -813,15 +831,22 @@ function uppers(s, list, H = ROOM.h) {
   el('line', { x1: -15, y1: H, x2: gx + E + 15, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
   [[0, L, 'BACK · FACING SIDE D'], [gx, E, 'END · FACING WALL A']].forEach(([x, w, t]) => {
     el('rect', { x, y: Y(CTR_H), width: w, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
-    el('line', { x1: x, y1: Y(CTR_H - TOP_T), x2: x + w, y2: Y(CTR_H - TOP_T), stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+    // 45° mitre lines at the top edge and at the outer vertical corner
+    el('line', { x1: x, y1: Y(CTR_H - TOP_T), x2: x + w, y2: Y(CTR_H - TOP_T), stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5' }, s);
+    [[0.12, 0.3], [0.45, 0.62], [0.75, 0.9]].forEach(([a, b]) => el('line', { x1: x + w * a, y1: Y(CTR_H * 0.92), x2: x + w * b, y2: Y(CTR_H * 0.18), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
     el('text', { x: x + w / 2, y: Y(48), 'text-anchor': 'middle', class: 'item' }, s, t);
     el('text', { x: x + w / 2, y: Y(48) + 9, 'text-anchor': 'middle', class: 'small' }, s, 'CALACATTA SLAB 15 MM');
     dimH(s, x, x + w, H + 14, String(w));
     dimV(s, Y(CTR_H), H, x + w + 10, String(CTR_H), x + w);
   });
-  // Back panel taller than slab width 80: show joint
-  el('line', { x1: 0, y1: Y(80), x2: L, y2: Y(80), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
-  el('text', { x: 4, y: Y(80) - 3, class: 'openTxt' }, s, 'SLAB 80 WIDE · JOINT OR 3.5 BASE STRIP');
+  // Back panel is 85 high, slab only 80 wide: 5 strip at the floor
+  el('line', { x1: 0, y1: Y(5), x2: L, y2: Y(5), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+  el('text', { x: 4, y: Y(5) - 3, class: 'openTxt' }, s, 'SLAB 80 WIDE · 5 STRIP AT FLOOR');
+  dimV(s, Y(5), H, -10, '5');
+  // Mitre callouts
+  el('text', { x: 4, y: Y(CTR_H) - 4, class: 'openTxt' }, s, '45° MITRE TO TOP SLAB');
+  el('text', { x: gx + E, y: Y(CTR_H) - 4, 'text-anchor': 'end', class: 'openTxt' }, s, '45° MITRE TO TOP');
+  el('text', { x: L + 25, y: Y(40), 'text-anchor': 'middle', class: 'openTxt', transform: `rotate(-90 ${L + 25} ${Y(40)})` }, s, 'BACK ↔ END: 45° MITRE');
   el('text', { x: 0, y: -10, class: 'small' }, s, 'A END');
   el('text', { x: L, y: -10, 'text-anchor': 'end', class: 'small' }, s, 'WALL C');
 })();
@@ -1373,3 +1398,5 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   t.appendChild(tb);
 })();
 </script>
+</body>
+</html>

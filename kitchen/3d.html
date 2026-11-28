@@ -1,5 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kitchen 3D View</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: full-width 3D stage with a slim control bar; same drafting palette as the drawings. */
@@ -55,7 +60,20 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #err { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #1d2a2e; font-size: .9rem; }
 .note { font-size: .85rem; color: var(--muted); max-width: 75ch; margin: 0; line-height: 1.5; }
 </style>
-
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Kitchen pages">
+      <span class="crumb">Kitchen</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html" aria-current="page">3D view</a>
+      <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <h1>Kitchen 3D View</h1>
@@ -374,3 +392,5 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
 })();
 </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+/* Shared site chrome: header bar, nav, buttons. Page bodies keep their own styles. */
+:root {
+  --sh-bg: #1d2a2e;
+  --sh-fg: #f1f4f3;
+  --sh-muted: #a9b7b9;
+  --sh-accent: #7fd0d8;
+  --sh-btn: #2b3c41;
+  --sh-line: #3a4e54;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sh-bg: #0d1314; --sh-btn: #1c272a; --sh-line: #2e3b3e; }
+}
+:root[data-theme="dark"] { --sh-bg: #0d1314; --sh-btn: #1c272a; --sh-line: #2e3b3e; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--sh-bg); color: var(--sh-fg);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  border-bottom: 1px solid var(--sh-line);
+}
+.site-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+}
+.brand { color: var(--sh-fg); text-decoration: none; font-weight: 600; font-size: 1rem; letter-spacing: .01em; }
+.brand:hover { color: var(--sh-accent); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-left: auto; }
+.site-nav .crumb { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sh-muted); }
+.site-nav a { color: var(--sh-fg); text-decoration: none; font-size: .9rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--sh-accent); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--sh-accent); color: var(--sh-accent); }
+.site-nav .btn-dl, .site-nav .btn-print {
+  font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--sh-line); background: var(--sh-btn); color: var(--sh-fg); border-bottom-width: 1px;
+}
+.site-nav .btn-dl { background: var(--sh-accent); color: #10292d; border-color: var(--sh-accent); font-weight: 600; }
+.site-nav .btn-dl:hover { color: #10292d; filter: brightness(1.08); }
+.site-nav a:focus-visible, .site-nav button:focus-visible, .brand:focus-visible { outline: 2px solid var(--sh-accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .site-nav { margin-left: 0; width: 100%; }
+  .site-nav .crumb { display: none; }
+  .site-nav .btn-print { display: none; }
+}
+@media print { .site-header { display: none !important; } }
