@@ -77,7 +77,7 @@ svg .small { font-size: 6px; fill: var(--muted); }
 svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
 
 @page { size: A4 landscape; margin: 10mm 10mm 12mm;
-  @bottom-left { content: "Floating Bed Frames · Rev 6 · cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-left { content: "Floating Bed Frames · Rev 7 · cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; } }
 @media print {
   .hgfig svg { max-height: 78mm; }
@@ -113,22 +113,22 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
 
 <main class="wrap">
   <header class="intro">
-    <span class="tag">Sheet set · Floating bed frames · Rev 6 · for the welder</span>
+    <span class="tag">Sheet set · Floating bed frames · Rev 7 (budget) · for the welder</span>
     <h1>Floating Bed Frames</h1>
-    <div class="meta"><span>Units: cm (tube sizes in mm)</span><span>4 beds: 2 King, 2 Queen</span><span>MS tube, powder coated · 18 mm BWR ply top</span><span>Barrel hinges at the head · lift the foot to clean</span></div>
+    <div class="meta"><span>Units: cm (tube sizes in mm)</span><span>4 beds: 2 King, 2 Queen</span><span>MS tube, enamel painted · 12 mm MR ply top</span><span>Barrel hinges at the head · lift the foot to clean</span></div>
   </header>
 
   <section class="sheet">
     <div class="sheet-head"><h2>What we are building</h2><span class="tag">Read first</span></div>
     <ul class="verify">
-      <li><b>One simple design for all 4 rooms.</b> A rectangular frame of MS square tube with an 18 mm plywood top. Only <b>2 legs</b>, set in from the sides and the foot, so the bed looks like it floats.</li>
+      <li><b>One simple design for all 4 rooms.</b> A rectangular frame of MS square tube with a 12 mm plywood top. Only <b>2 legs</b>, set in from the sides and the foot, so the bed looks like it floats.</li>
       <li><b>Buy and measure the mattresses first.</b> Each frame is made to its own mattress: frame width = measured mattress width + 1 cm (0.5 each side), frame length = measured length + 2.5 cm (2 at the head to clear the hinges, 0.5 at the foot). The bed and the frame then look like one block. Sizes in these drawings use the Wakefit label sizes; the welder adjusts every length by the same amounts.</li>
       <li><b>Bed sits close to the wall.</b> The frame head is only 3 cm from the head wall, so the mattress sits right against the headboard (added later). No ledge.</li>
       <li><b>Two barrel hinges at the head.</b> At each head corner a ready-made weld-on barrel hinge (bullet hinge, Ø20, the kind used on gates) joins the bed to a small steel bracket bolted on the wall. One half of the hinge (with the rod) is welded to the wall bracket, the other half (the pipe) to the bed corner.</li>
       <li><b>Locked by mirroring.</b> Both hinge rods point toward the middle of the bed. The left hinge could only come apart if the bed moved right, and the right hinge only if it moved left, so the bed cannot come off at all. Standing or jumping on a corner cannot lift it. No clips, keeper pins or cups.</li>
       <li><b>Cleaning (rare):</b> take the mattress off, lift the foot end; the hinges turn, up to 45°. A fold-down stay rod holds it open. The hinge axis is level with the plywood top at the head end, so the bare frame swings up clear of the wall even though it sits only 3 cm away.</li>
       <li><b>Headboard:</b> 12 mm ply + 25 mm foam + fabric, about 4 cm thick, hung on the wall with flat Z-clips from 42 to 122 cm. Its face meets the mattress, so the 3 cm hinge gap behind the bed is hidden. It stays on the wall when the bed is lifted. Made separately (carpenter or upholsterer), not by the welder.</li>
-      <li><b>Ready for an edge cover:</b> M5 rivet nuts every 30 cm on the outside of the side and foot rails, so a thin cover strip can be screwed on later if you want to hide the steel. Without it, the matt powder-coated rail is the minimalist look.</li>
+      <li><b>Edge cover (optional, later):</b> if you ever want to hide the steel, drill Ø6.5 holes every 30 cm in the outer faces of the side and foot rails, fit M5 rivet nuts and screw on a thin WPC or fabric strip. Not part of the budget build; the plain painted rail is the minimalist look.</li>
       <li><b>Mattress stays put:</b> an anti-slip grip mat on the ply, two small 15 mm stops on the outside of the foot corners, and the headboard at the head.</li>
       <li><b>Day to day</b> no lifting is needed: the frame is 26 cm off the floor with only 2 legs, so a flat mop or robot vacuum reaches under.</li>
       <li><b>Lowest cost.</b> No storage box, no full under-frame, no metal slats. Plywood needs fewer welds than slats and gives the foam mattress the near-solid base Wakefit asks for.</li>
@@ -140,11 +140,11 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
   </section>
 
   <section class="sheet">
-    <div class="sheet-head"><h2>Steel used</h2><span class="tag">What to buy · MS, powder coated</span></div>
+    <div class="sheet-head"><h2>Steel used</h2><span class="tag">What to buy · MS, enamel painted</span></div>
     <div class="tbl"><table id="steelUsed"></table></div>
     <ul class="verify">
       <li><b>Buy ISI-marked MS ERW hollow sections</b> (IS 4923) for the tubes, MS plate to IS 2062, and MS pipe medium class (IS 1239) for the stay rod. Ask for the wall thickness in mm, not only the gauge.</li>
-      <li><b>Why these sizes:</b> the 60×40×2 outer rails and the 40×40 cross rails every 39 cm make the frame stiff enough to sit, stand or jump on like a normal bed, with only 2 legs. The thinner 50×25×1.6 / 40×20 tubes from the first draft would bend at the foot edge if someone jumped there.</li>
+      <li><b>Why these sizes:</b> the 60×40×1.6 outer rails and the 40×40 cross rails every 39 cm, with the 12 mm ply glued on, make the frame firm for sitting, sleeping and standing, with only 2 legs. For a household where people jump on the bed a lot, order the outer rails in 2.0 mm (14 gauge) instead (same sizes).</li>
     </ul>
   </section>
 
@@ -170,7 +170,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <div class="draw" id="planK"></div>
     <div class="draw" id="planQ" hidden></div>
     <div class="legend">
-      <span><i class="sw"></i>60×40×2 perimeter tube (on edge)</span>
+      <span><i class="sw"></i>60×40×1.6 perimeter tube (on edge)</span>
       <span><i class="sw" style="background:none"></i>40×40×1.6 cross and centre rails</span>
       <span><i class="sw dash"></i>Legs and barrel hinges</span>
       <span><i class="sw" style="background:var(--open);border-color:var(--open)"></i>F9 foot stops</span>
@@ -219,7 +219,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       <li><b>Headboard panel:</b> 12 mm ply, bed frame width + 10 (King 197, Queen 182) × 80 high, 25 mm foam glued on the front, fabric stapled round to the back. About 4 cm thick. Bottom edge at 42 cm, top at 122 cm from the floor.</li>
       <li><b>Hanging:</b> 2 pairs of aluminium Z-clips (panel hangers, 6 mm thick, about 15 cm long). One half of each pair is screwed to the wall with anchors at about 105 cm, the other to the back of the panel; the panel drops onto them. Two 6 mm felt pads at the bottom back keep it straight. The face ends up about 4.3 cm from the wall, right against the mattress (which starts 5 cm from the wall).</li>
       <li><b>Why on the wall, not on the bed:</b> a headboard fixed to the bed frame would tilt with it when lifting and hit the wall at once. On the wall it stays put; take the mattress off, and the bare frame (below 36 cm at the head) swings up under the headboard's 42 cm bottom edge.</li>
-      <li><b>Edge cover holes (F1, F2):</b> Ø6.5 holes every 30 cm along the outer face of both side rails and the foot rail, at mid-height (29 cm from the floor), with M5 rivet nuts. Later screw on an 8 mm WPC or fabric-wrapped strip, 6–8 cm tall, to hide the steel. Leave them empty for the plain powder-coated look.</li>
+      <li><b>Edge cover (optional, later):</b> Ø6.5 holes every 30 cm along the outer face of both side rails and the foot rail, at mid-height (29 cm from the floor), with M5 rivet nuts, then an 8 mm WPC or fabric-wrapped strip 6–8 cm tall. Skip it for the budget build.</li>
       <li><b>Anti-slip summary:</b>
         <div class="tbl"><table>
           <thead><tr><th>What must not move</th><th>How</th><th>Shown in</th></tr></thead>
@@ -255,7 +255,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       <li>Weld the perimeter (mitred corners), then the cross rails and the centre rail. Check diagonals are equal (square frame) before the last welds.</li>
       <li>Weld the 2 legs with gussets under the 4th cross rail. Weld a lug plate on the back face of the head rail at each corner, then the pipe half of each barrel hinge along its top edge.</li>
       <li>Weld each arm plate square to its wall plate, then the rod half of the hinge on top of the arm, rod pointing toward the bed centre. Make one left and one right (mirror image). Dry-fit on the bench: slide the rods into the bed pipes and swing the frame to 45°.</li>
-      <li>Grind welds, prime, powder coat (or enamel). Keep the hinge barrels clean of paint; grease them through the nipples.</li>
+      <li>Grind welds, red-oxide primer, then 2 coats of matt enamel (black or gray). Keep the hinge barrels clean of paint; grease them through the nipples.</li>
       <li>On site: slide both brackets onto the bed's hinge pipes (loose). Place the bed on its legs, 3 cm from the wall, centred. Mark the bracket holes, drill, and bolt both brackets to the wall.</li>
       <li>Fit the stay rod and its clip. Lift the empty frame to 45° and check it clears the wall and the ceiling.</li>
       <li>Glue (PU construction adhesive) and screw the plywood panels to every rail, screws every 15 cm, and drill the vent holes. The glued ply makes the frame stiff and quiet.</li>
@@ -268,7 +268,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <ul class="verify">
       <li><b>Wall:</b> the head wall must be brick or RCC where the 2 hinge brackets go (2 anchors each). If it is a dry wall, use 4 legs instead (two more at the head) and skip the wall fixing.</li>
       <li><b>Lifting weight:</b> the mattress comes off first, so you lift only the frame and plywood (see the weights table). Two people make it easy. Lifting is only for occasional deep cleaning.</li>
-      <li><b>Strength and stability:</b> 60×40×2 outer rails, 40×40 cross rails every 39 cm, 50×50×2 legs with gussets under a cross rail, and 18 mm ply glued and screwed to every rail. Standing on a corner cannot tip it. Jumping on a corner cannot lift the head: the mirrored barrel hinges hold it in all directions. Rubber leg pads stop creeping; greased hinges stay quiet.</li>
+      <li><b>Strength and stability:</b> 60×40×1.6 outer rails (2.0 mm for heavy jumping), 40×40 cross rails every 39 cm, 50×50×2 legs with gussets under a cross rail, and 12 mm ply glued and screwed to every rail. Standing on a corner cannot tip it. Jumping on a corner cannot lift the head: the mirrored barrel hinges hold it in all directions. Rubber leg pads stop creeping; greased hinges stay quiet.</li>
       <li><b>Headboard:</b> keep its bottom edge at 42 cm or higher and its face within 5 cm of the wall; the bare frame swings up below it. The hinge brackets sit at 26–41 cm from the floor at the bed corners; wall-hung side tables can go above them at 45–50 cm.</li>
     </ul>
   </section>
@@ -280,7 +280,7 @@ const IN = 2.54;
 const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
 const MS = 0.5, MH = 2, MF = 0.5;              // frame margin round the MEASURED mattress: sides, head (clears the hinges), foot
 const M = MH;                                  // mattress offset from the frame head end
-const FR = { bot: 26, top: 32, ply: 1.8 };     // frame underside, frame top, ply thickness
+const FR = { bot: 26, top: 32, ply: 1.2 };     // frame underside, frame top, ply thickness
 const WG = 3;                                  // frame head to wall, closed
 const PIN = { fromHead: 0.3, y: 34.3 };        // barrel hinge axis: 0.3 behind the frame head (33 from wall), level with the ply top
 const HG = { r: 1.3, half: 5 };                // Ø20 weld-on barrel hinge: body Ø26, two halves of 50
@@ -295,7 +295,7 @@ const ROOMS = [
   { id: 'GF-S', name: 'Ground floor, secondary bedroom', w: 360, d: 330, bed: 'Q', mt: 6 },
   { id: 'FF-S', name: 'First floor, secondary bedroom', w: 360, d: 330, bed: 'Q', mt: 6 },
 ];
-const KGM = { '60×40×2': 2.95, '50×50×2': 2.93, '40×40×1.6': 1.88, '20 NB pipe': 1.38, 'Ø16 bar': 1.58, '25×25×3 angle': 1.12 };
+const KGM = { '60×40×1.6': 2.40, '60×40×2': 2.95, '50×50×2': 2.93, '40×40×1.6': 1.88, '20 NB pipe': 1.38, 'Ø16 bar': 1.58, '25×25×3 angle': 1.12 };
 const frame = k => ({ W: Math.round((MATT[k].w + 2 * MS) * 10) / 10, L: Math.round((MATT[k].l + MH + MF) * 10) / 10 });
 const fmt = n => String(Math.round(n * 10) / 10);
 
@@ -303,8 +303,8 @@ function steel(k) {
   const { W, L } = frame(k), crossN = CROSS_N, span = SPAN;
   return [
     { grp: 'Bed frame (moves)' },
-    { code: 'F1', part: 'Side rail', sec: '60×40×2', qty: 2, len: L, note: 'On edge (60 high, 40 wide). 45° mitre both ends. Ø6.5 holes every 30 on the outer face at mid-height for M5 rivet nuts' },
-    { code: 'F2', part: 'Head and foot rail', sec: '60×40×2', qty: 2, len: W, note: 'On edge (60 high). 45° mitre both ends. Foot rail only: Ø6.5 holes every 30 on the outer face for M5 rivet nuts' },
+    { code: 'F1', part: 'Side rail', sec: '60×40×1.6', qty: 2, len: L, note: 'On edge (60 high, 40 wide). 45° mitre both ends. (2.0 mm wall for heavy use)' },
+    { code: 'F2', part: 'Head and foot rail', sec: '60×40×1.6', qty: 2, len: W, note: 'On edge (60 high). 45° mitre both ends' },
     { code: 'F3', part: 'Cross rail', sec: '40×40×1.6', qty: crossN, len: W - 2 * RW, note: `Centres every ${fmt(span)} along the length. Top flush with F1` },
     { code: 'F4', part: 'Centre rail segment', sec: '40×40×1.6', qty: crossN + 1, len: span - 4, note: 'Between head rail, cross rails and foot rail, on the centre line' },
     { code: 'F5', part: 'Leg', sec: '50×50×2', qty: 2, len: FR.bot, note: `Centred under the 4th cross rail: ${LEG.inSide} in from sides, ${LEG.inFoot} from foot. Base plate 70×70×4 + rubber pad. 2 gussets each` },
@@ -527,7 +527,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   lab(sv, ZA * K + 10, Y(PIN.y + 2.2), 'BARREL HINGE Ø20 (axis level with the ply top)');
   lab(sv, 4, Y(24.5), 'WALL PLATE');
   lab(sv, (WG + 5) * K, Y(28), 'HEAD RAIL 60×40 (SECTION)');
-  lab(sv, (WG + 10) * K, Y(FR.top + FR.ply) - 3, 'PLY 18, STARTS 2 CM IN');
+  lab(sv, (WG + 10) * K, Y(FR.top + FR.ply) - 3, 'PLY 12, STARTS 2 CM IN');
   lab(sv, (WG - 0.6) * K - 2, Y(27), 'LUG', 'end');
   lab(sv, 2, Y(35.3), 'ARM');
   dimV(sv, Y(PIN.y), Y(26), 285, `${fmt(PIN.y * 10)} from floor`, null, 6);
@@ -574,7 +574,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
 // ---- Steel used (summary by section) ----
 (function () {
   const INFO = {
-    '60×40×2': ['Rectangular hollow tube', '2.0 mm (14 gauge)', 'Outer frame: side, head and foot rails'],
+    '60×40×1.6': ['Rectangular hollow tube', '1.6 mm (16 gauge)', 'Outer frame: side, head and foot rails'],
     '40×40×1.6': ['Square hollow tube', '1.6 mm (16 gauge)', 'Cross rails and centre rail'],
     '50×50×2': ['Square hollow tube', '2.0 mm (14 gauge)', 'The 2 legs'],
     '20 NB pipe': ['MS pipe, medium (OD 26.9)', '2.65 mm', 'Stay rod'],
@@ -609,15 +609,13 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   el('rect', { x: WG + M, y: Y(FR.top + FR.ply + mt), width: SHOW - M, height: mt, rx: 2, ...st.matt }, sv);
   el('line', { x1: WG + 2, y1: Y(FR.top + FR.ply) - 0.3, x2: WG + SHOW, y2: Y(FR.top + FR.ply) - 0.3, stroke: 'var(--ink)', 'stroke-width': 0.5, 'stroke-dasharray': '1 1' }, sv);
   el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: HG.r, ...st.steel }, sv);
-  for (let z = 15; z < SHOW; z += 30) el('circle', { cx: WG + z, cy: Y((FR.top + FR.bot) / 2), r: 0.6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.3 }, sv);
   // labels on the right with leaders
   const LX = SHOW + 14;
   lab(LX, Y(110), 'HEADBOARD: 12 PLY + 25 FOAM + FABRIC, ≈4 CM'); lead(LX - 1, Y(110) - 1, 4.3, Y(100));
   lab(LX, Y(103), 'Z-CLIPS (2 PAIRS), WALL HALF AT ≈105'); lead(LX - 1, Y(103) - 1, 0.6, Y(105));
   lab(LX, Y(70), 'MATTRESS (STARTS 5 CM FROM THE WALL)'); lead(LX - 1, Y(70) - 1, SHOW - 4, Y(FR.top + FR.ply + mt / 2));
-  lab(LX, Y(40), 'ANTI-SLIP GRIP MAT ON THE PLY (DOTTED)'); lead(LX - 1, Y(40) - 1, SHOW - 4, Y(FR.top + FR.ply) - 0.3);
+  lab(LX, Y(40), 'ANTI-SLIP RUBBER MESH ON THE PLY (DOTTED)'); lead(LX - 1, Y(40) - 1, SHOW - 4, Y(FR.top + FR.ply) - 0.3);
   lab(LX, Y(33), 'BARREL HINGE (3 CM GAP, HIDDEN BY THE HEADBOARD)'); lead(LX - 1, Y(33) - 1, WG + PIN.fromHead + 1.3, Y(PIN.y));
-  lab(LX, Y(22), 'M5 RIVET NUTS EVERY 30 (EDGE COVER LATER)'); lead(LX - 1, Y(22) - 1, WG + 45, Y(29));
   lab(LX, Y(46), 'FELT PAD'); lead(LX - 1, Y(46) - 1, 0.6, Y(45));
   dimV(sv, Y(122), Y(42), -12, '80', null, 4);
   dimV(sv, Y(42), Y(0), -12, '42', null, 4);
@@ -646,15 +644,14 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
 // ---- Plywood, hardware, weights ----
 (function () {
   const rows = [
-    ['Plywood top', '18 mm BWR plywood (glue + screws on every rail), 3 panels per bed (cut across the width at the cross rails). King: 2 sheets of 8 × 4 ft, Queen: 2 sheets. Drill Ø25 vent holes on a 15 cm grid.', '1 set'],
+    ['Plywood top', '12 mm MR plywood (PU glue + screws every 15 cm on every rail), 3 panels per bed (cut across the width at the cross rails). King: 2 sheets of 8 × 4 ft, Queen: 2 sheets. Drill Ø25 vent holes on a 15 cm grid.', '1 set'],
     ['Anchor bolts', 'M10 × 100 sleeve anchors, 2 per wall bracket', '4'],
-    ['Rivet nuts', 'M5 steel rivet nuts in the Ø6.5 holes on the side and foot rails (for an edge cover later)', '~20'],
-    ['Mattress grip mat', 'Anti-slip rubber mesh mat, bed size, on the plywood', '1'],
+    ['Mattress grip mat', 'Plain anti-slip rubber mesh roll, cut to bed size, on the plywood', '1'],
     ['Barrel hinges', 'Weld-on bullet hinge Ø20 × 100, heavy duty, with grease nipple (rod half + pipe half)', '2'],
     ['Rubber pads', '70 × 70 × 5 under the leg plates, so the bed grips the tile', '2'],
     ['Stay rod parts', 'Hinge lug + rubber cap + spring hook clip', '1 set'],
     ['Screws', 'Self-drilling screws for ply on steel, every 20 cm', '~60'],
-    ['Finish', 'Powder coat matt black or gray (or primer + enamel)', '1 bed'],
+    ['Finish', 'Red-oxide primer + 2 coats matt enamel, black or gray (powder coat optional)', '1 bed'],
   ];
   const t = document.getElementById('hw');
   t.innerHTML = '<thead><tr><th>Item</th><th>Spec</th><th>Qty per bed</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('') + '</tbody>';

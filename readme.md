@@ -585,21 +585,22 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [ ] **Colours.**
 - [ ] **LED strip** under C6 and the uppers (optional).
 
-## Floating beds (Rev 6, draft for the welder)
+## Floating beds (Rev 7, budget build, draft for the welder)
 
 - **Rooms:** ground floor and first floor main bedrooms 360 × 360 (King 78″ × 72″), ground floor and first floor secondary 360 × 330, bed head on the 360 wall (Queen 78″ × 66″). Mattresses: Wakefit ShapeSense Orthopedic, 8″ in the ground floor main, 6″ elsewhere.
-- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×2 rectangular tube on edge; 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 44–46 kg steel per bed (King 45.9, Queen 43.9).
-- **Top:** 18 mm BWR plywood in 3 panels, glued (PU adhesive) and screwed every 15 cm to every rail, Ø25 vent holes on a 15 cm grid.
+- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×1.6 rectangular tube on edge (2.0 mm for heavy jumping); 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 38–40 kg steel per bed (King 39.9, Queen 38.0).
+- **Top:** 12 mm MR plywood in 3 panels, glued (PU adhesive) and screwed every 15 cm to every rail, Ø25 vent holes on a 15 cm grid.
 - **Why this strength:** the first draft (50×25×1.6 rails, 40×20 cross rails, 12 mm ply) would bend at the 40–45 cm foot overhang if someone jumped on the foot edge and would feel springy. The upgraded frame stays within safe stress when jumping and feels like a normal solid bed. It cannot tip: the bed's weight holds the head pins down and the legs sit right under a cross rail.
 - **Head:** the frame sits **3 cm from the wall**. Two **mirrored weld-on barrel hinges** (bullet hinge Ø20 × 100, heavy duty, grease nipple): the rod half on a wall bracket (6 mm wall plate 100 × 150 with 2 × M10 anchors + 33 × 35 arm), the pipe half on a 50 × 30 lug on the head rail back face. Axis 3.3 cm from the wall, 34.3 cm from the floor (level with the ply top). Both rods point to the bed centre, so the bed cannot come off or lift on a jump. Fit: slide the brackets onto the bed's pipes, then bolt them to the wall. Ply starts 2 cm in from the head end, clear of the pipes.
 - **Cleaning (rare):** take the mattress off, lift the foot end up to 45°, fold the stay rod down. Because the hinge axis is level with the ply top, the bare frame swings up clear of the wall. Day to day, a flat mop or robot vacuum reaches under the 26 cm gap. Lifting the bare frame needs two people (about 43 kg at the foot end for a King).
 - **Headboard (separate, carpenter/upholsterer):** 12 mm ply + 25 mm foam + fabric, about 4 cm thick, bed width + 10 × 80, from 42 to 122 cm, hung on 2 pairs of aluminium Z-clips (wall half at about 105 cm). Its face meets the mattress, hiding the 3 cm hinge gap. On the wall, not on the bed: a bed-mounted headboard would hit the wall when lifting.
-- **Edge cover later:** M5 rivet nuts every 30 cm on the outer faces of the side and foot rails, for a thin WPC or fabric strip if you ever want to hide the steel.
+- **Edge cover (optional, later):** drill Ø6.5 holes every 30 cm in the outer faces of the side and foot rails, fit M5 rivet nuts and screw on a thin WPC or fabric strip. Not in the budget build.
 - **Mattress grip:** anti-slip rubber mesh mat on the ply, plus 2 foot corner stops on the **outer face** of the foot rail (25×25×3 angle, 5 long, 15 mm above the ply).
 - **Made to the measured mattress:** buy the mattresses first and measure each one. Frame width = mattress width + 1 cm (0.5 each side); frame length = mattress length + 2.5 cm (2 at the head so the mattress clears the hinge pipes, 0.5 at the foot). The drawings use Wakefit label sizes (King frame 183.9 × 200.6, Queen 168.6 × 200.6); the welder adjusts every length by the measured difference.
-- **Heights:** frame underside 26, frame top 32, ply top 33.8. Mattress top 54.1 (8″) or 49.0 (6″).
+- **Heights:** frame underside 26, frame top 32, ply top 33.2. Mattress top 53.5 (8″) or 48.4 (6″).
 - **Rejected options:** a 16 cm wall ledge (bed far from the headboard), an 18 cm pull-out slot (extra cost), an open-top hook cup (can lift on a hard jump, needs keeper pins), a headboard fixed to the bed (hits the wall when lifting).
-- **Cost (rough, kept off the site):** about ₹12,000–17,000 per bed with the stronger frame and 18 mm ply, about ₹48,000–68,000 for all four. Mattresses not included.
+- **Cost (rough, kept off the site):** budget build about ₹9,000–12,000 per frame (King ₹9,100–11,900, Queen ₹9,000–11,700): steel ₹2,900–3,700, 2 barrel hinges ₹200–300, 12 mm MR ply ₹2,200–3,000, hardware + grip mat ₹700–1,000, welding ₹2,500–3,000, enamel paint ₹600–900. Headboard extra ₹3,700–6,100. The earlier spec (2.0 mm rails, 18 mm BWR ply, powder coat) was about ₹14,000–20,700 per frame.
+- **Finish:** red-oxide primer + 2 coats matt enamel (black or gray). Powder coat optional.
 - **Open:** wall type at each bed head (needs brick or RCC for the hinge brackets), door and window positions, headboard design (keep it within 2 cm of the wall).
 
 ## Sources
