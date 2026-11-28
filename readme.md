@@ -102,7 +102,6 @@ Every kitchen page has a header with **Drawings**, **3D view**, **Download PDF**
 | P1 | Partition closing K2 |
 | F-B, F-C | Top fillers to the false ceiling |
 | SK-B, SK-C, SK-I | Skirting pieces |
-| IF1–IF3 | Island backing frame for the stone cladding |
 
 ### How to read the drawings
 
@@ -402,26 +401,26 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
 
-#### IC1 · Island shutter cabinet · 47.5 W × 73.5 H × 54.3 D · Island, 56 – 103.5 from wall C · IB1 hinge R (drawer side)
+#### IC1 · Island shutter cabinet · 47.5 W × 73.5 H × 72.8 D · Island, 56 – 103.5 from wall C · IB1 hinge R (drawer side)
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 73.5 | 53.5 | 17 | Front |  |
-| Bottom | 1 | 44.1 | 53.5 | 17 | Front |  |
+| Side | 2 | 73.5 | 71.1 | 17 | Front |  |
+| Bottom | 1 | 44.1 | 71.1 | 17 | Front |  |
 | Top rail, front (set back 3) | 1 | 44.1 | 10 | 17 | — | Set back for the finger grip |
 | Top rail, back | 1 | 44.1 | 10 | 17 | — |  |
-| Shelf, adjustable | 1 | 43.9 | 50.5 | 17 | Front |  |
-| Back panel | 1 | 47.5 | 73.5 | 8 | — |  |
+| Shelf, adjustable | 1 | 43.9 | 68.1 | 17 | Front |  |
+| Back panel | 1 | 47.5 | 73.5 | 17 | — | 17 mm: also the backing for the island back stone (glue the stone on its outside) |
 
-#### IC2 · Island drawer cabinet · 50 W × 73.5 H × 54.3 D · Island, 103.5 – 153.5 from wall C · IB2, IB3, IB4 on 500 mm soft-close channels
+#### IC2 · Island drawer cabinet · 50 W × 73.5 H × 72.8 D · Island, 103.5 – 153.5 from wall C · IB2, IB3, IB4 on 500 mm soft-close channels
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 73.5 | 53.5 | 17 | Front |  |
-| Bottom | 1 | 46.6 | 53.5 | 17 | Front |  |
+| Side | 2 | 73.5 | 71.1 | 17 | Front |  |
+| Bottom | 1 | 46.6 | 71.1 | 17 | Front |  |
 | Top rail, front (set back 3) | 1 | 46.6 | 10 | 17 | — | Set back for the finger grip |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
-| Back panel | 1 | 50 | 73.5 | 8 | — |  |
+| Back panel | 1 | 50 | 73.5 | 17 | — | 17 mm: also the backing for the island back stone (glue the stone on its outside) |
 | IB2 drawer box side | 2 | 50 | 10 | 17 | Top | Box 44 wide × 50 deep × 10 high |
 | IB2 drawer box front + back | 2 | 40.6 | 10 | 17 | Top |  |
 | IB2 drawer box bottom | 1 | 44 | 50 | 8 | — | Screwed under the box |
@@ -432,15 +431,15 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | IB4 drawer box front + back | 2 | 40.6 | 20 | 17 | Top |  |
 | IB4 drawer box bottom | 1 | 44 | 50 | 8 | — | Screwed under the box |
 
-#### IC3 · Oil pull-out cabinet · 25 W × 73.5 H × 54.3 D · Island, 153.5 – 178.5 (free end) · IB5 on the basket frame
+#### IC3 · Oil pull-out cabinet · 25 W × 73.5 H × 72.8 D · Island, 153.5 – 178.5 (free end) · IB5 on the basket frame
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 73.5 | 53.5 | 17 | Front | Outer side is behind the end slab cladding |
-| Bottom | 1 | 21.6 | 53.5 | 17 | Front |  |
+| Side | 2 | 73.5 | 71.1 | 17 | Front | Outer side is also the backing for the end stone cladding |
+| Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
 | Top rail, front (set back 3) | 1 | 21.6 | 10 | 17 | — | Set back for the finger grip |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
-| Back panel | 1 | 25 | 73.5 | 8 | — |  |
+| Back panel | 1 | 25 | 73.5 | 17 | — | 17 mm: also the backing for the island back stone (glue the stone on its outside) |
 | Oil pull-out basket | 1 | — | — | — | — | 3-tier basket for 250 mm cabinet, inner 21.6 |
 
 #### UB1 · Above-fridge cabinet · 100 W × 68.5 H × 40 D · Wall B, 0 – 100, 195.5 – 264 from tile · B1 hinge L, B2 hinge R
@@ -515,21 +514,18 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
 | SK-C | Skirting, wall C | 1 | 121 | 10 | 17 | Top | Set back 5. Butts against SK-B and SK-I faces, no gap at either corner |
 | SK-I | Skirting, island front | 1 | 127.5 | 10 | 17 | Top | Set back 5. Runs from the end cladding to the SK-C line |
-| IF1 | Island back substrate (for slab cladding) | 1 | 178.5 | 83.5 | 17 | — | Slab glued on the outside |
-| IF2 | Island back ribs | 3 | 83.5 | 16.8 | 17 | — | Between cabinet backs and substrate, at both ends and middle |
-| IF3 | Island end strip (for end cladding) | 1 | 83.5 | 18.5 | 17 | — | Behind the end slab where there is no cabinet |
 
 ## Board and hardware totals
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 12 | 28.8 m² incl. shutters and panels, +20 % waste |
-| 8 mm WPC, 8 × 4 ft sheets | 3 | 7.1 m² backs and drawer bottoms, +20 % waste |
+| 17 mm WPC, 8 × 4 ft sheets | 12 | 28.7 m² incl. shutters and panels, +20 % waste |
+| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.2 m² backs and drawer bottoms, +20 % waste |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
-| Adjustable cabinet leg 100 mm | 30 | 6 under cabinets over 60 wide, else 4 |
-| Skirting clips | 15 | For SK-B, SK-C, SK-I |
+| Adjustable cabinet leg 100 mm | 18 | 6 under cabinets over 60 wide, else 4 |
+| Skirting clips | 9 | For SK-B, SK-C, SK-I |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
 | Shelf supports | 36 | 9 adjustable shelves |
 | Undermount sink clips + epoxy / silicone | 1 set | BC1 |
@@ -551,7 +547,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5. Screw neighbours together.
-4. Fix partition P1, fillers CB0 and CB3, the island back frame and the end strip.
+4. Fix partition P1 and fillers CB0 and CB3. The island cabinets' 17 mm backs and the end side of IC3 are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout, hob cutout 73 × 43, drip groove, stainless bar under the sink front strip.
 6. Place the slab. Fix the undermount sink from below with clips and epoxy or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
@@ -583,7 +579,7 @@ All shelves stay adjustable on pins.
 
 The cabinet budget is ₹1.5 lakh. The estimate is about ₹1.12 lakh, so these are optional. None is applied yet.
 
-1. **Island back and end in WPC, not stone.** This mostly saves on the stone/tile budget, which is separate. The backing frame IF1–IF3 stays either way.
+1. **Island back and end in WPC, not stone.** This mostly saves on the stone/tile budget, which is separate. The island cabinets' 17 mm backs act as the backing either way.
 2. **Normal hinges instead of soft-close** on uppers, which are opened less often. Keep soft-close on the base shutters.
 3. **Ball-bearing telescopic drawer channels** (local brands) instead of premium tandem runners.
 4. **Fewer adjustable shelves:** use fixed shelves screwed in place, so no shelf-support pins are needed.
