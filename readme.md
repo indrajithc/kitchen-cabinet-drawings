@@ -7,6 +7,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | File | What it is |
 |---|---|
 | `kitchen-plan.html` | The drawings. Open in any browser. Sections: plan view; wall A, B, C elevations (hinge side marked with a dashed V); island elevation and cladding; handle-free details A–C; shutter schedule; WPC rules; cabinet cut list; panels list; board and hardware totals; sink cabinet section; carcass views with shutters removed (walls B, C, island); drawer cabinet section; oil pull-out front and side; shutter overlay top view; install order. |
+| `kitchen-3d.html` | Rotatable 3D model built from the same measurements. View presets (corner, wall B, wall C, island, top), base colour swatches, uppers on/off. Live copy: https://claude.ai/artifact/LF25SB1dsRscFGbEw33ecR |
 | `index.html` | Redirects to `kitchen-plan.html`, so the GitHub Pages root URL works. |
 | `kitchen-plan.pdf` | Print set: 29 A4 landscape pages. Pages 1–4 project context, codes, key decisions, decision log; then plan, elevations, details, schedule, cut list, hardware, box views, install order, check list. For the carpenter and the stone fabricator. |
 | `readme.md` | This file: the full context, every decision and every size in text form. |
@@ -69,7 +70,7 @@ Double-click `kitchen-plan.html`. No server or install needed.
 1. Create a repository on GitHub. Free Pages needs a **public** repository. A private repository needs a paid plan. A public repository shows your house layout to anyone.
 2. Push this folder:
    ```bash
-   git add kitchen-plan.html kitchen-plan.pdf index.html readme.md
+   git add kitchen-plan.html kitchen-3d.html kitchen-plan.pdf index.html readme.md
    git commit -m "Kitchen cabinet drawings"
    git branch -M main
    git remote add origin https://github.com/<your-user>/<repo>.git
@@ -153,6 +154,7 @@ C-shaped counter plus an island:
 - **Depth:** **60** on walls B and C. Island **80**.
 - **Overhang:** shutter faces sit **4** behind the slab edge.
 - **Drip groove:** **5 × 4 mm** under the slab, 15 mm from the front edge, so water drips off the groove and not onto the shutters.
+- **Backsplash, wall C (hob and chimney wall):** the same slab on the wall between the counter and the upper cabinets, **85 to 164** (79 high), the full **243** of wall C. It runs behind the hob and under the chimney hood.
 - **Island cladding:** the same slab on the island top, the back (facing side D, 180 × 85) and the free end (facing wall A, 80 × 85).
 - **Suggested slab pieces:**
 
@@ -163,8 +165,9 @@ C-shaped counter plus an island:
 | Island top | 180 × 80 |
 | Island back | 180 × 83.5 |
 | Island end | 80 × 83.5 |
+| Backsplash, wall C | 243 × 79 (one 80 × 240 slab plus a 3 cm strip, or two pieces) |
 
-About **4 to 5 slabs**. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
+About **5 to 6 slabs** with the backsplash. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
 
 ---
 
@@ -211,6 +214,7 @@ In order, with the reason for each change:
 17. Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.
 18. Print layout added. `kitchen-plan.pdf` is the set for the carpenter.
 19. Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.
+20. Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.
 
 ## Handle-free system
 

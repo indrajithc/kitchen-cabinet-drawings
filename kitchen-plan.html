@@ -158,7 +158,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <div class="sheet-head"><h2>Decision log</h2><span class="tag">How the plan got here</span></div>
     <p class="note">In order, with the reason for each change:</p>
-<ol class="verify"><li>The room was measured, side D is open, and the wall C opening is 113.</li><li>Fridge in the A/B corner. C-shaped counter plus an island from wall C, about 100 walkway.</li><li>Undermount sink on wall B near the fridge. Hob and chimney on wall C.</li><li>Real models chosen: Faber Superia HT763 BR AI hob and Silencio BLDC 90-T chimney. 15 mm Calacatta slab. Counter 85.</li><li>Upper cabinets set from the window top to the ceiling (164–264). The chimney bottom lines up with them.</li><li>Chimney top fully boxed with shutters.</li><li>Shutter plan from the owner, then adjusted for proportion: about 47 modules, with edges lined up top and bottom.</li><li>Island cabinets turned to open toward the room centre. Back and end clad.</li><li>Handle-free throughout:<ul><li>Base: 3 grip gap with a half bevel. A full bevel chips, so only the back half is bevelled.</li><li>Uppers: a lip.</li></ul></li><li>Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.</li><li>Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.</li><li>Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.</li><li>Upper lip reduced from 3 to 2.5.</li><li>Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).</li><li>Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.</li><li>Budget fixed: cabinet work under ₹1.5 lakh, with stone and appliances separate.</li><li>Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.</li><li>Print layout added. <code>kitchen-plan.pdf</code> is the set for the carpenter.</li><li>Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.</li></ol>
+<ol class="verify"><li>The room was measured, side D is open, and the wall C opening is 113.</li><li>Fridge in the A/B corner. C-shaped counter plus an island from wall C, about 100 walkway.</li><li>Undermount sink on wall B near the fridge. Hob and chimney on wall C.</li><li>Real models chosen: Faber Superia HT763 BR AI hob and Silencio BLDC 90-T chimney. 15 mm Calacatta slab. Counter 85.</li><li>Upper cabinets set from the window top to the ceiling (164–264). The chimney bottom lines up with them.</li><li>Chimney top fully boxed with shutters.</li><li>Shutter plan from the owner, then adjusted for proportion: about 47 modules, with edges lined up top and bottom.</li><li>Island cabinets turned to open toward the room centre. Back and end clad.</li><li>Handle-free throughout:<ul><li>Base: 3 grip gap with a half bevel. A full bevel chips, so only the back half is bevelled.</li><li>Uppers: a lip.</li></ul></li><li>Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.</li><li>Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.</li><li>Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.</li><li>Upper lip reduced from 3 to 2.5.</li><li>Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).</li><li>Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.</li><li>Budget fixed: cabinet work under ₹1.5 lakh, with stone and appliances separate.</li><li>Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.</li><li>Print layout added. <code>kitchen-plan.pdf</code> is the set for the carpenter.</li><li>Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.</li><li>Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.</li></ol>
   </section>
 
   <section class="sheet">
@@ -596,6 +596,12 @@ function elevation(id, wallLen, feats, boxes) {
       dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w - 10, String(f.h), f.x + f.w);
       dimV(s, Y(f.y), Y(CTR_H), f.x + f.w - 10, '19', f.x + f.w);
     }
+    if (f.kind === 'splash') {
+      el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--top)', 'fill-opacity': 0.55, stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+      [[0.15, 0.35], [0.55, 0.7], [0.8, 0.25]].forEach(([a, b]) => el('line', { x1: f.x + f.w * a, y1: Y(f.y + f.h * 0.9), x2: f.x + f.w * b, y2: Y(f.y + f.h * 0.15), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
+      el('text', { x: f.x + 4, y: Y(f.y + f.h) + 8, class: 'small' }, s, f.label);
+      dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w + 34, String(f.h), f.x + f.w);
+    }
     if (f.kind === 'opening') {
       el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
       el('text', { x: f.x + f.w / 2, y: H / 2, 'text-anchor': 'middle', class: 'openTxt' }, s, f.label || 'OPEN');
@@ -734,7 +740,7 @@ function uppers(s, list, H = ROOM.h) {
 
 // ---- Wall C ----
 (function () {
-  const s = elevation('elevC', 356, [{ kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
+  const s = elevation('elevC', 356, [{ kind: 'splash', x: 0, w: 243, y: CTR_H, h: UP.bottom - CTR_H, label: 'BACKSPLASH · SAME CALACATTA SLAB, 85 TO 164' }, { kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
     { kind: 'base', x: 0, w: 163, label: '', hdim: false },
     { kind: 'ghost', x: 163, w: 80, label: 'ISLAND ENDS HERE · RUNS 180 TOWARD VIEWER' }
   ]);
