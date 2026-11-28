@@ -172,6 +172,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       <span><i class="sw"></i>60×40×2 perimeter tube (on edge)</span>
       <span><i class="sw" style="background:none"></i>40×40×1.6 cross and centre rails</span>
       <span><i class="sw dash"></i>Legs and barrel hinges</span>
+      <span><i class="sw" style="background:var(--open);border-color:var(--open)"></i>F9 foot stops</span>
     </div>
   </section>
 
@@ -218,6 +219,18 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       <li><b>Hanging:</b> 2 pairs of aluminium Z-clips (panel hangers, 6 mm thick, about 15 cm long). One half of each pair is screwed to the wall with anchors at about 105 cm, the other to the back of the panel; the panel drops onto them. Two 6 mm felt pads at the bottom back keep it straight. The face ends up about 4.3 cm from the wall, right against the mattress (which starts 5 cm from the wall).</li>
       <li><b>Why on the wall, not on the bed:</b> a headboard fixed to the bed frame would tilt with it when lifting and hit the wall at once. On the wall it stays put; take the mattress off, and the bare frame (below 36 cm at the head) swings up under the headboard's 42 cm bottom edge.</li>
       <li><b>Edge cover holes (F1, F2):</b> Ø6.5 holes every 30 cm along the outer face of both side rails and the foot rail, at mid-height (29 cm from the floor), with M5 rivet nuts. Later screw on an 8 mm WPC or fabric-wrapped strip, 6–8 cm tall, to hide the steel. Leave them empty for the plain powder-coated look.</li>
+      <li><b>Anti-slip summary:</b>
+        <div class="tbl"><table>
+          <thead><tr><th>What must not move</th><th>How</th><th>Shown in</th></tr></thead>
+          <tbody>
+            <tr><td>Mattress sliding to the foot</td><td>2 foot corner stops F9 (25×25×3 angle, 15 mm above the ply)</td><td>Frame plan, side view, cut list F9</td></tr>
+            <tr><td>Mattress sliding sideways or creeping</td><td>Anti-slip rubber mesh grip mat on the ply</td><td>This sheet (dotted line), hardware list</td></tr>
+            <tr><td>Mattress sliding to the head</td><td>Wall headboard (its face meets the mattress)</td><td>This sheet</td></tr>
+            <tr><td>Whole bed sliding or lifting</td><td>2 mirrored barrel hinges to the wall</td><td>Barrel hinge sheet (views 1–4)</td></tr>
+            <tr><td>Legs creeping on the tile</td><td>5 mm rubber pads under the leg plates</td><td>Leg detail, hardware list</td></tr>
+          </tbody>
+        </table></div>
+      </li>
       <li><b>Mattress grip:</b> one anti-slip mattress grip mat (rubber mesh) on the plywood. Two foot corner stops (F9): 25×25×3 angle, 5 cm long, welded on the inside of the foot corners, standing 15 mm above the ply. Low and hidden under the mattress edge.</li>
     </ul>
   </section>
@@ -385,6 +398,9 @@ function framePlan(k, id) {
   });
   el('text', { x: W / 2, y: y0 + L - LEG.inFoot + 9, 'text-anchor': 'middle', class: 'small' }, s, 'LEGS (2) CENTRED UNDER THE 4TH CROSS RAIL');
   el('text', { x: W + 7, y: y0 + 2, class: 'small' }, s, 'BARREL HINGE (2), RODS POINT INWARD');
+  // foot corner stops F9 (mattress cannot slide off the foot)
+  [RW, W - RW - 5].forEach(x => el('rect', { x, y: y0 + L - RW - 2.5, width: 5, height: 2.5, fill: 'var(--open)' }, s));
+  el('text', { x: W + 7, y: y0 + L - 2, class: 'warn' }, s, 'F9 FOOT STOPS (2)');
   // stay
   el('line', { x1: W - 1.25, y1: y0 + 100, x2: W - 1.25, y2: y0 + 220 > y0 + L ? y0 + L - 5 : y0 + 220, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
   el('text', { x: W + 6, y: y0 + 105, class: 'warn' }, s, 'STAY ROD (FOLDED)');
@@ -430,6 +446,8 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   el('text', { x: sx + 34, y: Y(10), class: 'warn' }, s, 'STAY ROD');
   // closed
   const g1 = el('g', {}, s); bed(g1, 1, WG, FR.top);
+  el('rect', { x: WG + L - RW - 2.5, y: Y(FR.top + FR.ply + 1.5), width: 2.5, height: 1.5, fill: 'var(--open)' }, s);
+  el('text', { x: WG + L - 4, y: Y(FR.top + FR.ply + mt) - 4, 'text-anchor': 'end', class: 'warn' }, s, 'F9 FOOT STOP (15 MM)');
   el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: 0.9, fill: 'var(--dim)' }, s);
   el('text', { x: WG + 6, y: Y(FR.top) - 26, class: 'small' }, s, 'BARREL HINGE');
   // dims
