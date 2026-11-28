@@ -215,6 +215,8 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       box(x < bx ? x - 4.4 : x, x < bx ? x + 0.6 : x + 5, 26, 41, 0, 0.6, MT.steel, world);    // wall plate 100 x 150
       const sx = x < bx ? x - 0.02 : x + 0.62;
       box(sx - 0.01, sx + 0.01, PIN.y, 38, WG + PIN.z - 0.85, WG + PIN.z + 0.85, MT.rubber, world);   // open-top U-cup
+      const kp = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 3.2, 12), MT.stay); kp.rotation.z = Math.PI / 2;
+      kp.position.set(x + 0.3 + (x < bx ? -0.9 : 0.9), PIN.y + 2.4, WG + PIN.z); world.add(kp);       // keeper pin across the cup
     });
 
     // Moving bed, pivot at (x, 32, 16)
