@@ -15,6 +15,7 @@ kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install 
 kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones)
 kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
 readme.md               This file: full context, every decision and size
+tools/                  Helper scripts to sync the readme, tables and PDF
 .nojekyll               Tells GitHub Pages to serve files as they are
 ```
 
@@ -106,7 +107,14 @@ Both can keep the site private behind a password on paid plans. On free plans, a
 
 ### Claude artifact copies
 
-Private preview copies exist at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEenr (drawings) and https://claude.ai/artifact/LF25SB1dsRscFGbEw33ecR (3D). They are older snapshots. The site files in this folder are the master copy.
+Private preview copies exist at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEenr (drawings) and https://claude.ai/artifact/LF25SB1dsRscFGbEw33ecR (3D). They are copies of the site pages without the site header. The site files in this folder are the master copy.
+
+### Helper scripts (`tools/`)
+
+- `tools/sync.py`: copies the project context, key decisions and decision log from this readme into `kitchen/index.html`, keeps the budget out of the site, refreshes the readme tables from the page, and regenerates `kitchen/kitchen-plan.pdf`. Needs Python 3, Chromium and `pdfinfo`.
+- `tools/preview.py`: makes stand-alone copies of the kitchen pages (no site header) for the Claude preview links.
+
+Run `python3 tools/sync.py` after any change to the kitchen data or this readme.
 
 ### Make the PDF again
 

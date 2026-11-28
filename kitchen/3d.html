@@ -255,7 +255,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(114.5, 193, 83.5, 85, 103.5, 282, M.slab);
   // Gray veins on the slab (thin rotated strips)
   [[322, 85, 205, 40, 0.5, 0.5], [330, 85, 230, 50, -0.4, 0.4], [245, 85, 252, 90, 0.15, 0.5], [230, 85, 266, 60, -0.25, 0.35],
-   [153, 85, 150, 120, 1.35, 0.6], [140, 85, 230, 70, 1.1, 0.4], [170, 85, 120, 50, 1.9, 0.35]].forEach(([x, y, z, len, rot, w]) => {
+   [153, 85, 160, 90, 1.35, 0.6], [140, 85, 230, 70, 1.1, 0.4], [170, 85, 135, 50, 1.9, 0.35]].forEach(([x, y, z, len, rot, w]) => {
     const v = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, w), M.vein);
     v.position.set(x, y + 0.03, z); v.rotation.y = rot; scene.add(v);
   });
