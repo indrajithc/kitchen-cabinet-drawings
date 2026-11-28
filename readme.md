@@ -12,7 +12,8 @@ This folder is a **static website**. Upload the whole folder to any static host 
 index.html              Home page: list of projects (kitchen now, TV unit and wardrobes later)
 assets/site.css         Shared header and nav for every page
 kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install order (prints to PDF)
-kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones)
+kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones).
+                        Link options: ?full-screen=true opens it filling the screen, ?view=corner|b|c|island|top picks the start view
 kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF

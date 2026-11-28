@@ -326,7 +326,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     corner: { pos: [-150, 250, -150], tgt: [230, 95, 170] },
     b: { pos: [30, 150, 150], tgt: [356, 130, 150] },
     c: { pos: [215, 150, -120], tgt: [215, 130, 282] },
-    island: { pos: [300, 150, 40], tgt: [160, 55, 190] },
+    island: { pos: [255, 150, 60], tgt: [160, 55, 190] },
     top: { pos: [178, 720, 141.1], tgt: [178, 0, 141] },
   };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -432,6 +432,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     setFull(on);
   });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+
+  // ---- Link options: ?full-screen=true opens the model filling the screen; ?view=corner|b|c|island|top picks the start view ----
+  const qs = new URLSearchParams(location.search);
+  const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
+  if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  const vq = String(qs.get('view') || '').toLowerCase();
+  if (VIEWS[vq]) requestAnimationFrame(() => setView(vq, true));
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
 })();
 </script>
