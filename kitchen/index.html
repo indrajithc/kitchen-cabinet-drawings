@@ -190,6 +190,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
       <span><i class="sw fridge"></i>Fridge / chimney</span>
       <span><i class="sw duct"></i>Duct above false ceiling</span>
     </div>
+    <p class="note">Cabinet depth = box + 1.7 door. Wall runs: 60 slab = 56 cabinet + 4 overhang. Island: 80 slab = 1.5 back stone + 74.5 cabinet + 4 overhang.</p>
   </section>
 
   <section class="sheet">
@@ -589,9 +590,20 @@ function dimV(s, y1, y2, x, label, ext) {
   dimH(s, bx, w, 210, '60');
   dimV(s, cy, d, 300, '60');
   dimH(s, ISL.x, ix2, iy - 10, '80', iy);
+  // Cabinet depth (box + 1.7 door) inside the slab: 4 overhang at the front, island also 1.5 back stone
+  const ISL_CAB = 80 - 1.5 - OVERHANG;   // 74.5 (ISL_D is defined later)
+  dimH(s, ISL.x, ISL.x + 1.5, iy - 24, '', iy);
+  el('text', { x: ISL.x - 1, y: iy - 26, 'text-anchor': 'end', class: 'dimtxt' }, s, '1.5');
+  dimH(s, ISL.x + 1.5, ISL.x + 1.5 + ISL_CAB, iy - 24, fmt(ISL_CAB) + ' cabinet', iy);
+  dimH(s, ix2 - OVERHANG, ix2, iy - 24, '', iy);
+  el('text', { x: ix2 + 1, y: iy - 26, class: 'dimtxt' }, s, '4');
+  dimH(s, w - BASE_D, w, 196, fmt(BASE_D) + ' cabinet', FRIDGE.w + 2);
+  dimH(s, bx, w - BASE_D, 196, '4');
+  dimV(s, d - BASE_D, d, ix2 + 12, fmt(BASE_D) + ' cabinet');
+  dimV(s, cy, d - BASE_D, ix2 + 12, '4');
   dimV(s, iy, d, ISL.x - 12, '180', ISL.x);
   dimH(s, ix2, bx, 140, '103 walkway');
-  dimV(s, 0, iy, ISL.x + ISL.w / 2, '102');
+  dimV(s, 0, iy, ISL.x + ISL.w - 14, '102');
   dimH(s, 0, ISL.x, 60, '113');
 })();
 
