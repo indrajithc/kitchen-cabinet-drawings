@@ -4,6 +4,34 @@ A static website with build drawings for the home interior work. The **kitchen**
 
 All dimensions are in **cm**, measured from the tile floor, unless a line says **mm**.
 
+## Live site
+
+**https://indrajithc.github.io/kitchen-cabinet-drawings/**
+
+| Page | Link |
+|---|---|
+| Home (all projects) | https://indrajithc.github.io/kitchen-cabinet-drawings/ |
+| Kitchen drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/ |
+| Kitchen 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/3d.html |
+| Kitchen PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/kitchen-plan.pdf |
+| Bed drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/ |
+| Bed 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/3d.html |
+| Bed PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/beds-plan.pdf |
+
+Handy 3D links (add to the end of a 3D page link):
+
+| Opens | Add |
+|---|---|
+| Full screen | `?full-screen=true` |
+| Kitchen from a given side | `?view=corner` · `b` · `c` · `island` · `top` |
+| A given bedroom | `?room=GF-M` · `FF-M` · `GF-S` · `FF-S` |
+| Bed lifted | `?lift=45` |
+| Bed hinge close-up | `?view=hinge` |
+
+Example: https://indrajithc.github.io/kitchen-cabinet-drawings/beds/3d.html?room=GF-S&view=hinge&full-screen=true
+
+The live site updates about a minute after each `git push`. Hard-refresh (Ctrl+Shift+R) if a page still shows the old version.
+
 ## Site layout
 
 This folder is a **static website**. Upload the whole folder to any static host and it works. There is no build step and no server code.
