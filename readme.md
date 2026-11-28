@@ -473,9 +473,9 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | P1 | Partition closing K2 | 1 | 83.5 | 54.3 | 17 | Front | Floor to slab, at 167 from wall B. Carries slab, closes the island corner |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
-| SK-B | Skirting, wall B | 1 | 126 | 10 | 17 | Top | Set back 5 from shutter face |
-| SK-C | Skirting, wall C | 1 | 111 | 10 | 17 | Top | Set back 5 |
-| SK-I | Skirting, island front | 1 | 122.5 | 10 | 17 | Top | Set back 5 |
+| SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
+| SK-C | Skirting, wall C | 1 | 121 | 10 | 17 | Top | Set back 5. Butts against SK-B and SK-I faces, no gap at either corner |
+| SK-I | Skirting, island front | 1 | 127.5 | 10 | 17 | Top | Set back 5. Runs from the end cladding to the SK-C line |
 | IF1 | Island back substrate (for slab cladding) | 1 | 178.5 | 83.5 | 17 | — | Slab glued on the outside |
 | IF2 | Island back ribs | 3 | 83.5 | 16.8 | 17 | — | Between cabinet backs and substrate, at both ends and middle |
 | IF3 | Island end strip (for end cladding) | 1 | 83.5 | 18.5 | 17 | — | Behind the end slab where there is no cabinet |

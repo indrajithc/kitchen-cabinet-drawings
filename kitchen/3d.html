@@ -225,20 +225,20 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(301.7, 356, 63.5, 83.5, SZ2, 282, M.baseCarcass);
   box(301.7, SX1, 63.5, 83.5, SZ1, SZ2, M.baseCarcass);
   box(SX2, 356, 63.5, 83.5, SZ1, SZ2, M.baseCarcass);
-  box(305, 356, 0, 10, 100, 226, M.plinth);
+  box(305, 356, 0, 10, 100, 231, M.plinth);            // B skirting runs to the C skirting line
   [[B0, B0 + BMOD], [B0 + BMOD, B0 + 2 * BMOD], [B0 + 2 * BMOD, 226]].forEach(([a, b]) =>
     bevelDoor('top', 'B', 300, a + G, b - G, 10.5, 80.5, M.base));
 
   // ---- Base: wall C run (shutter face at z = 226) ----
   box(189, 300, 10, 83.5, 227.7, 282, M.baseCarcass);
-  box(189, 300, 0, 10, 231, 282, M.plinth);
+  box(184, 305, 0, 10, 231, 282, M.plinth);            // C skirting meets B and island skirting
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
   [[249, 296], [202, 249]].forEach(([a, b]) => bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base));   // CB1, CB2
   box(189, 202, 10.5, 80.5, 226, 227.7, M.base);                                // CB3
 
   // ---- Island: cabinets face the walkway (shutter face at x = 189) ----
   box(114.5, 187.3, 10, 83.5, 103.5, 282, M.baseCarcass);
-  box(133, 184, 0, 10, 103.5, 226, M.plinth);
+  box(133, 184, 0, 10, 103.5, 231, M.plinth);          // island skirting runs to the C skirting line
   bevelDoor('top', 'I', 189, 178.5 + G, 226 - G, 10.5, 80.5, M.base);            // IB1
   [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) =>
     bevelDoor('top', 'I', 189, 128.5 + G, 178.5 - G, a, b, M.base));              // IB2–IB4 drawers
