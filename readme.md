@@ -17,6 +17,8 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | Bed drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/ |
 | Bed 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/3d.html |
 | Bed PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/beds-plan.pdf |
+| TV unit drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/ |
+| TV unit PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/tv-unit-plan.pdf |
 
 Handy 3D links (add to the end of a 3D page link):
 
@@ -46,6 +48,8 @@ kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works o
 kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
 beds/3d.html            Bed 3D model: room picker, lift slider (0–45°, mattress off), dimensions, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
+tv/index.html           TV unit: wall elevation, side section, mitre detail, sheet cutting layout, cut list, hardware
+tv/tv-unit-plan.pdf     8-page A4 print set for the carpenter
 beds/beds-plan.pdf      16-page A4 print set for the welder
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF
@@ -630,6 +634,19 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - **Cost (rough, kept off the site):** budget build about ₹9,000–12,000 per frame (King ₹9,100–11,900, Queen ₹9,000–11,700): steel ₹2,900–3,700, 2 barrel hinges ₹200–300, 12 mm MR ply ₹2,200–3,000, hardware + grip mat ₹700–1,000, welding ₹2,500–3,000, enamel paint ₹600–900. Headboard extra ₹3,700–6,100. The earlier spec (2.0 mm rails, 18 mm BWR ply, powder coat) was about ₹14,000–20,700 per frame.
 - **Finish:** red-oxide primer + 2 coats matt enamel (black or gray). Powder coat optional.
 - **Open:** wall type at each bed head (needs brick or RCC for the hinge brackets), door and window positions, headboard design (keep it within 2 cm of the wall).
+
+## TV unit (Rev 1)
+
+- **Wall:** 350 wide. Unit centred, 53 free each side.
+- **Box:** 244 long × 30 deep (wall to front edge) × 25 high, floating, bottom 30 cm off the floor (top at 55). Open front, no back panel, no shutters.
+- **Board:** one 8 × 4 ft sheet of 17 mm prelam WPC gives everything: top and bottom 244 × 30, 2 sides 25 × 30, 2 dividers 21.6 × 26.6, 2 cleat strips 220 × 8, with a spare offcut.
+- **Joints:** all 4 outer corners mitred at 45° with PU glue and a 25 × 25 L-bracket inside each. Front edges edge-banded.
+- **Bays:** 2 dividers, 3 equal bays of 79.1. Dividers stop 3.4 short of the wall, leaving a cable channel along the whole back.
+- **Hanging:** French cleat (two 45° WPC strips) inside, under the top at the back, wall strip on 6 anchors. 2 anti-tilt L-brackets at the bottom back.
+- **Cables:** 32 mm PVC conduit in the wall from a box behind the TV (about 105 cm) down to a box in the middle bay (about 40 cm). Socket board in the middle bay and one behind the TV.
+- **TV:** drawn as 55″ (123 × 71) on its own wall bracket, bottom at 70 cm. For 65″ keep the bottom at 70.
+- **Cost (rough, kept off the site):** WPC sheet ₹4,500–7,500, edge band + glue + brackets + screws + anchors ₹600–1,000, carpenter about ₹1,500–3,000. About ₹6,600–11,500. Conduit, boxes and sockets are electrician's work, extra.
+- **Options later:** glass flap or sliding doors (needs a vent slot along the top back), LED strip under the top.
 
 ## Sources
 

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Floating TV Unit</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same drafting sheet as the kitchen and bed sets. */
+:root {
+  --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3;
+  --wall: #3a4a4f; --wallfill: #e3e8e8; --dim: #1f6f78; --open: #b7791f;
+  --board: #d9d4cc; --boardline: #6f675c; --tv: #2a2f33; --pipe: #1f6f78;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+    --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --open: #e0a54a; --board: #4a453e; --boardline: #cfc5b5; --tv: #0b0e10; --pipe: #5cc2cc; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+  --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --open: #e0a54a; --board: #4a453e; --boardline: #cfc5b5; --tv: #0b0e10; --pipe: #5cc2cc; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+.intro { display: grid; gap: 6px; }
+h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.meta { font-family: var(--mono); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.draw { overflow-x: auto; }
+.draw svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.small-draw svg { max-width: 680px; min-width: 0; margin: 0 auto; }
+ul.verify, ol.verify { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 78ch; }
+.verify b { font-weight: 600; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: .88rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.code { font-family: var(--mono); font-weight: 500; }
+svg text { font-family: var(--mono); fill: var(--ink); }
+svg .dimtxt { fill: var(--dim); }
+@page { size: A4 landscape; margin: 10mm 10mm 12mm;
+  @bottom-left { content: "Floating TV Unit · Rev 1 · cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; } }
+@media print {
+  :root, :root[data-theme="dark"] { --paper: #fff; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --wall: #3a4a4f; --wallfill: #eef1f1;
+    --dim: #1f6f78; --open: #b7791f; --board: #e3ddd3; --boardline: #6f675c; --tv: #2a2f33; --pipe: #1f6f78; color-scheme: light; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 9.5pt; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  .sheet { border: none; padding: 0; break-before: page; gap: 3mm; }
+  .intro + .sheet { break-before: auto; }
+  .draw { overflow: visible; break-inside: avoid; }
+  .draw svg { min-width: 0; max-height: 140mm; }
+  .tbl { overflow: visible; } table { min-width: 0; font-size: 8pt; } th, td { padding: 3px 6px; }
+  thead { display: table-header-group; } tr { break-inside: avoid; }
+  ul.verify, ol.verify { max-width: none; font-size: 8.5pt; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="TV unit pages">
+      <span class="crumb">TV unit</span>
+      <a href="index.html" aria-current="page">Drawings</a>
+      <a class="btn-dl" href="tv-unit-plan.pdf" download="Floating-TV-Unit.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <span class="tag">Sheet set · Floating TV unit · Rev 1 · for the carpenter</span>
+    <h1>Floating TV Unit</h1>
+    <div class="meta"><span>Units: cm</span><span>Box 244 × 30 × 25 · open front</span><span>One 8 × 4 ft sheet of 17 mm prelam WPC</span><span>Wall-hung, 30 cm off the floor</span></div>
+  </header>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>What we are building</h2><span class="tag">Read first</span></div>
+    <ul class="verify">
+      <li><b>A floating open box</b>, 244 long × 30 deep (wall to front edge) × 25 high, centred on the 350 cm TV wall. 53 cm of wall stays free on each side.</li>
+      <li><b>All from one 8 × 4 ft sheet</b> of 17 mm prelaminated WPC (same board as the kitchen): top, bottom, 2 sides, 2 dividers and the 2 hanging strips.</li>
+      <li><b>Mitred corners:</b> the 4 outer corners are cut at 45° and glued, so no board edges show on the sides. Small steel L-brackets inside each corner hold the mitres.</li>
+      <li><b>Open front, no shutters, no back panel:</b> cheapest, set-top box remotes work, devices stay cool, and the wall sockets inside stay reachable.</li>
+      <li><b>2 dividers</b> make 3 equal bays of about 79 cm, so the long top does not sag.</li>
+      <li><b>Hidden hanging:</b> a French cleat (two 45° strips) inside the box under the top, at the back. The box sits tight against the wall; 2 L-brackets at the bottom stop it tilting.</li>
+      <li><b>Hidden cables:</b> a PVC conduit in the wall runs from behind the TV down into the middle bay. The dividers stop 3.4 cm short of the wall, leaving a cable channel along the whole back.</li>
+      <li><b>TV assumed 55″</b> (about 123 × 71) on a wall bracket. Change the drawing values for your real TV.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Wall elevation</h2><span class="tag">Facing the TV wall · cm from the floor</span></div>
+    <div class="draw" id="elev"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Side section and mitre detail</h2><span class="tag">Cut through the middle bay · cm</span></div>
+    <div class="draw small-draw" id="section"></div>
+    <ul class="verify">
+      <li><b>Cleat:</b> two 17 mm WPC strips, 8 wide, 220 long, each cut lengthwise at 45°. Wall strip: bevel up, facing the wall, screwed with 6 anchors with its top 1.7 below the box top. Box strip: bevel down, glued and screwed under the top panel at the back. Lift the box on and it locks down by its own weight.</li>
+      <li><b>Anti-tilt:</b> 2 small L-brackets (50 × 50) inside the bottom bays at the back, screwed to the bottom panel and the wall.</li>
+      <li><b>Mitres:</b> 45° on all 4 outer corners, PU glue, then one 25 × 25 L-bracket inside each corner at the back (hidden behind the dividers' cable gap).</li>
+      <li><b>Dividers:</b> 26.6 deep, flush with the front, so 3.4 cm stays free at the back for cables and the cleat. Fixed with 2 small L-brackets each (top and bottom, at the back).</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Sheet cutting layout</h2><span class="tag">One 244 × 122 sheet, 17 mm · saw kerf allowed</span></div>
+    <div class="draw" id="layout"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Cut list</h2><span class="tag">17 mm prelam WPC · cm</span></div>
+    <div class="tbl"><table id="cut"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Cables, sockets and hardware</h2></div>
+    <div class="tbl"><table id="hw"></table></div>
+    <ul class="verify">
+      <li><b>Conduit:</b> 32 mm PVC (large enough for an HDMI plug), recessed in the wall from a box behind the TV (about 105 cm, TV centre) straight down to a box inside the middle bay (about 40 cm). Pull the HDMI and the TV power cable through before mounting the TV.</li>
+      <li><b>Sockets:</b> one 6 A switch + socket board inside the middle bay for the set-top box, router and soundbar, and one socket behind the TV. Electrician's work, before the unit goes up.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <h2>Making and fitting order</h2>
+    <ol class="verify">
+      <li>Electrician: chase and fit the 32 mm conduit, the box behind the TV and the socket box in the middle bay. Plaster and paint the wall.</li>
+      <li>Cut all parts from the sheet as in the layout. Mitre the top, bottom and side ends at 45° (table saw or track saw for clean joints).</li>
+      <li>Edge-band all front edges (1 mm PVC, sheet colour). The mitred ends need no band.</li>
+      <li>Glue the 4 mitres (PU glue), clamp square, check diagonals, fit the 4 corner L-brackets.</li>
+      <li>Fit the 2 dividers 79 cm apart (equal bays), flush with the front, with their L-brackets.</li>
+      <li>Glue and screw the box cleat strip under the top at the back.</li>
+      <li>Screw the wall cleat strip: level, its top 1.7 cm below the box top line (55 cm), centred on the wall, 6 anchors.</li>
+      <li>Lift the box onto the cleat, push it to the wall, then screw the 2 bottom anti-tilt brackets.</li>
+      <li>Run the cables along the back channel; mount the TV.</li>
+    </ol>
+  </section>
+
+  <section class="sheet">
+    <h2>Check these</h2>
+    <ul class="verify">
+      <li><b>Wall:</b> brick or RCC behind the cleat line. For a dry wall, use the stud positions or a full-length metal angle instead of the WPC cleat.</li>
+      <li><b>TV size:</b> drawn as 55″. For a 65″ (about 145 × 83), keep the bottom of the TV at 70 cm; the box stays the same.</li>
+      <li><b>Load:</b> devices and a soundbar are fine. Do not sit on it or stand a heavy TV on top; the TV goes on its own wall bracket.</li>
+      <li><b>Glass front later:</b> possible with 2 glass flap doors or a sliding track, plus a 10 mm vent slot along the top back. Not in this budget version.</li>
+      <li><b>Finish:</b> choose a prelam colour that matches the kitchen or bed fronts (gray) for one look across the house.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+// ---- Data (cm) ----
+const WALL = { w: 350, h: 270 };
+const BOX = { L: 244, D: 30, H: 25, bot: 30 };
+const T = 1.7, CLEAT = 3.4, KERF = 0.4;
+const TV = { w: 123, h: 71, bot: 70, label: '55″ TV (about 123 × 71)' };
+const PIPE = { topY: 105, botY: 40 };
+const DIV_N = 2, BAY = (BOX.L - 2 * T - DIV_N * T) / (DIV_N + 1);
+const fmt = n => String(Math.round(n * 10) / 10);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, a, p, t) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+function svgIn(id, vb) { const s = el('svg', { viewBox: vb.join(' '), role: 'img' }); document.getElementById(id).appendChild(s); return s; }
+function dimH(s, x1, x2, y, label, fs = 5) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.4, fill: 'none' }, s);
+  el('line', { x1, y1: y, x2, y2: y }, g); [x1, x2].forEach(x => el('line', { x1: x - 1.5, y1: y + 1.5, x2: x + 1.5, y2: y - 1.5 }, g));
+  el('text', { x: (x1 + x2) / 2, y: y - 1.5, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${fs}px` }, s, label);
+}
+function dimV(s, y1, y2, x, label, fs = 5) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.4, fill: 'none' }, s);
+  el('line', { x1: x, y1, x2: x, y2 }, g); [y1, y2].forEach(y => el('line', { x1: x - 1.5, y1: y + 1.5, x2: x + 1.5, y2: y - 1.5 }, g));
+  el('text', { x: x - 2, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${fs}px`, transform: `rotate(-90 ${x - 2} ${(y1 + y2) / 2})` }, s, label);
+}
+const lab = (s, x, y, t, fs = 4.5, a = 'start', fill) => el('text', { x, y, 'text-anchor': a, style: `font-size:${fs}px${fill ? ';fill:' + fill : ''}` }, s, t);
+const board = { fill: 'var(--board)', stroke: 'var(--boardline)', 'stroke-width': 0.4 };
+
+// ---- Wall elevation ----
+(function () {
+  const H = WALL.h, Y = v => H - v, x0 = (WALL.w - BOX.L) / 2;
+  const s = svgIn('elev', [-30, -10, WALL.w + 60, H + 30]);
+  el('rect', { x: 0, y: 0, width: WALL.w, height: H, fill: 'var(--wallfill)', stroke: 'var(--wall)', 'stroke-width': 0.8 }, s);
+  el('line', { x1: -10, y1: Y(0), x2: WALL.w + 10, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.4 }, s);
+  // TV
+  const tx = (WALL.w - TV.w) / 2;
+  el('rect', { x: tx, y: Y(TV.bot + TV.h), width: TV.w, height: TV.h, rx: 1, fill: 'var(--tv)' }, s);
+  lab(s, WALL.w / 2, Y(TV.bot + TV.h / 2), TV.label, 5, 'middle', '#cfd6d8');
+  // conduit
+  el('line', { x1: WALL.w / 2, y1: Y(PIPE.topY), x2: WALL.w / 2, y2: Y(PIPE.botY), stroke: 'var(--pipe)', 'stroke-width': 2.2, 'stroke-dasharray': '4 2', opacity: 0.85 }, s);
+  [PIPE.topY, PIPE.botY].forEach(y => el('rect', { x: WALL.w / 2 - 4, y: Y(y) - 4, width: 8, height: 8, fill: 'none', stroke: 'var(--pipe)', 'stroke-width': 0.8 }, s));
+  lab(s, WALL.w / 2 + 6, Y(PIPE.topY) + 1.5, 'BOX BEHIND THE TV');
+  // box
+  el('rect', { x: x0, y: Y(BOX.bot + BOX.H), width: BOX.L, height: BOX.H, ...board }, s);
+  el('rect', { x: x0 + T, y: Y(BOX.bot + BOX.H - T), width: BOX.L - 2 * T, height: BOX.H - 2 * T, fill: 'var(--sheet)', stroke: 'var(--boardline)', 'stroke-width': 0.3 }, s);
+  for (let i = 1; i <= DIV_N; i++) { const x = x0 + T + i * BAY + (i - 1) * T; el('rect', { x, y: Y(BOX.bot + BOX.H - T), width: T, height: BOX.H - 2 * T, ...board }, s); }
+  // mitre lines
+  [[x0, BOX.bot + BOX.H, 1, -1], [x0 + BOX.L, BOX.bot + BOX.H, -1, -1], [x0, BOX.bot, 1, 1], [x0 + BOX.L, BOX.bot, -1, 1]].forEach(([x, y, dx, dy]) =>
+    el('line', { x1: x, y1: Y(y), x2: x + dx * T, y2: Y(y) + (dy < 0 ? T : -T), stroke: 'var(--boardline)', 'stroke-width': 0.4 }, s));
+  el('rect', { x: WALL.w / 2 - 6, y: Y(BOX.bot + 12), width: 12, height: 7, fill: 'none', stroke: 'var(--pipe)', 'stroke-width': 0.6 }, s);
+  lab(s, WALL.w / 2, Y(BOX.bot + 4), 'SOCKETS + CONDUIT', 3.6, 'middle');
+  // dims
+  dimH(s, 0, WALL.w, H + 16, `${WALL.w} wall`);
+  dimH(s, x0, x0 + BOX.L, Y(BOX.bot) + 8, `${BOX.L} unit`);
+  dimH(s, 0, x0, Y(BOX.bot) + 8, fmt(x0));
+  dimH(s, x0 + BOX.L, WALL.w, Y(BOX.bot) + 8, fmt(x0));
+  for (let i = 0; i <= DIV_N; i++) { const xa = x0 + T + i * (BAY + T); dimH(s, xa, xa + BAY, Y(BOX.bot + BOX.H) - 4, `${fmt(BAY)} bay`, 4); }
+  dimV(s, Y(BOX.bot), Y(0), x0 - 8, `${BOX.bot} floor`);
+  dimV(s, Y(BOX.bot + BOX.H), Y(BOX.bot), x0 - 8, String(BOX.H));
+  dimV(s, Y(TV.bot), Y(0), tx - 8, `${TV.bot} TV bottom`);
+  dimV(s, Y(PIPE.topY), Y(PIPE.botY), WALL.w / 2 - 10, 'conduit 32 mm', 4);
+})();
+
+// ---- Side section (left) and mitre detail (right) ----
+(function () {
+  const s = svgIn('section', [-12, -6, 130, 52]);
+  const Y = v => 40 - (v - BOX.bot + 5);  // shows 25..60 from floor
+  el('rect', { x: -6, y: -6, width: 6, height: 52, fill: 'var(--wall)' }, s);
+  // top, bottom, front gap (side panel shown behind as outline)
+  el('rect', { x: 0, y: Y(BOX.bot + BOX.H), width: BOX.D, height: T, ...board }, s);
+  el('rect', { x: 0, y: Y(BOX.bot + T), width: BOX.D, height: T, ...board }, s);
+  el('rect', { x: 0, y: Y(BOX.bot + BOX.H), width: BOX.D, height: BOX.H, fill: 'none', stroke: 'var(--boardline)', 'stroke-width': 0.3, 'stroke-dasharray': '1.5 1' }, s);
+  // divider (behind, dashed) set 3.4 off the wall
+  el('rect', { x: CLEAT, y: Y(BOX.bot + BOX.H - T), width: BOX.D - CLEAT, height: BOX.H - 2 * T, fill: 'none', stroke: 'var(--boardline)', 'stroke-width': 0.3, 'stroke-dasharray': '1 1' }, s);
+  // cleats
+  const ct = BOX.bot + BOX.H - T;
+  el('path', { d: `M0 ${Y(ct - 8)} L${T} ${Y(ct - 8 + T)} L${T} ${Y(ct - T)} L0 ${Y(ct - T)} Z`, ...board }, s);                 // wall strip
+  el('path', { d: `M${T} ${Y(ct)} L${2 * T} ${Y(ct)} L${2 * T} ${Y(ct - 8 + T)} L${T} ${Y(ct - 8 + 2 * T)} Z`, ...board }, s);    // box strip
+  // anti-tilt bracket
+  el('path', { d: `M0 ${Y(BOX.bot + T + 4)} L0 ${Y(BOX.bot + T)} L4 ${Y(BOX.bot + T)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.5 }, s);
+  // cable in the back channel
+  el('circle', { cx: 2.6, cy: Y(BOX.bot + 8), r: 0.8, fill: 'var(--pipe)' }, s);
+  lab(s, 8, Y(ct - 3.5), 'FRENCH CLEAT (2 × 45° STRIPS)', 2.4);
+  lab(s, 8, Y(BOX.bot + 9), 'CABLE CHANNEL 3.4 BEHIND THE DIVIDERS', 2.4);
+  lab(s, 8, Y(BOX.bot + 5.5), 'ANTI-TILT L-BRACKET', 2.4);
+  lab(s, 8, Y(BOX.bot + 15), 'OPEN FRONT →', 2.4);
+  dimH(s, 0, BOX.D, Y(BOX.bot) + 4, '30 wall to front', 2.6);
+  dimV(s, Y(BOX.bot + BOX.H), Y(BOX.bot), BOX.D + 4, '25', 2.6);
+  dimH(s, 0, CLEAT, Y(BOX.bot + BOX.H) - 1.5, '3.4', 2.2);
+  // mitre detail (corner, mm-ish enlarged 4×)
+  const ox = 62, oy = 4, k = 4;
+  el('path', { d: `M${ox} ${oy} L${ox + 40} ${oy} L${ox + 40} ${oy + T * k} L${ox + T * k} ${oy + T * k} Z`, ...board }, s);
+  el('path', { d: `M${ox} ${oy} L${ox + T * k} ${oy + T * k} L${ox + T * k} ${oy + 36} L${ox} ${oy + 36} Z`, ...board }, s);
+  el('path', { d: `M${ox + T * k + 0.5} ${oy + T * k + 7} L${ox + T * k + 0.5} ${oy + T * k + 0.5} L${ox + T * k + 7} ${oy + T * k + 0.5}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.6 }, s);
+  lab(s, ox + 10, oy + 14, 'MITRE 45° + PU GLUE', 2.4);
+  lab(s, ox + 10, oy + 18, 'L-BRACKET 25 × 25 INSIDE', 2.4);
+  lab(s, ox, oy + 42, 'CORNER DETAIL (ENLARGED)', 2.4);
+})();
+
+// ---- Sheet cutting layout (244 × 122) ----
+const PARTS = [
+  { code: 'T1', name: 'Top', qty: 1, l: BOX.L, w: BOX.D, note: '45° mitre both ends. Edge-band the front edge' },
+  { code: 'T2', name: 'Bottom', qty: 1, l: BOX.L, w: BOX.D, note: '45° mitre both ends. Edge-band the front edge' },
+  { code: 'T3', name: 'Side', qty: 2, l: BOX.H, w: BOX.D, note: '45° mitre top and bottom ends. Edge-band the front edge' },
+  { code: 'T4', name: 'Divider', qty: 2, l: BOX.H - 2 * T, w: BOX.D - CLEAT, note: 'Flush with the front, 3.4 short of the wall. Edge-band the front edge' },
+  { code: 'T5', name: 'Cleat strip', qty: 2, l: 220, w: 8, note: 'Cut lengthwise at 45°: one for the wall, one under the box top' },
+];
+(function () {
+  const s = svgIn('layout', [-10, -10, 270, 145]);
+  el('rect', { x: 0, y: 0, width: 244, height: 122, fill: 'var(--wallfill)', stroke: 'var(--ink)', 'stroke-width': 0.6 }, s);
+  const R = (x, y, w, h, t) => { el('rect', { x, y, width: w, height: h, ...board }, s); lab(s, x + w / 2, y + h / 2 + 1.5, t, 4, 'middle'); };
+  R(0, 0, 244, 30, 'T1 TOP 244 × 30');
+  R(0, 30 + KERF, 244, 30, 'T2 BOTTOM 244 × 30');
+  let x = 0; const y3 = 60 + 2 * KERF;
+  [['T3 SIDE', 25, 30], ['T3 SIDE', 25, 30], ['T4 DIV', BOX.H - 2 * T, BOX.D - CLEAT], ['T4 DIV', BOX.H - 2 * T, BOX.D - CLEAT]].forEach(([t, w, h]) => { R(x, y3, w, h, t); x += w + KERF; });
+  R(0, y3 + 30 + KERF, 220, 8, 'T5 CLEAT STRIP 220 × 8');
+  R(0, y3 + 38 + 2 * KERF, 220, 8, 'T5 CLEAT STRIP 220 × 8');
+  lab(s, 170, y3 + 15, 'OFFCUT (spare)', 4, 'middle', 'var(--muted)');
+  dimH(s, 0, 244, 130, '244 (8 ft)');
+  dimV(s, 0, 122, -4, '122 (4 ft)');
+})();
+
+// ---- Cut list ----
+(function () {
+  const t = document.getElementById('cut');
+  t.innerHTML = '<thead><tr><th>Code</th><th>Part</th><th>Qty</th><th>Length</th><th>Width</th><th>Note</th></tr></thead><tbody>' +
+    PARTS.map(p => `<tr><td class="code">${p.code}</td><td>${p.name}</td><td class="num">${p.qty}</td><td class="num">${fmt(p.l)}</td><td class="num">${fmt(p.w)}</td><td>${p.note}</td></tr>`).join('') + '</tbody>';
+})();
+
+// ---- Hardware ----
+(function () {
+  const rows = [
+    ['17 mm prelam WPC sheet, 8 × 4 ft', 'Colour to match the other rooms', '1'],
+    ['PVC edge band 1 mm', 'Front edges of top, bottom, sides, dividers', 'about 6 m'],
+    ['PU wood glue', 'Mitres and cleat', '1 small bottle'],
+    ['Corner L-brackets 25 × 25', 'Inside the 4 mitres', '4'],
+    ['Divider L-brackets 25 × 25', '2 per divider', '4'],
+    ['Anti-tilt L-brackets 50 × 50', 'Bottom back, to the wall', '2'],
+    ['Wall anchors + screws', 'Cleat (6) and anti-tilt brackets (2)', '8'],
+    ['WPC screws 35 mm', 'Brackets and cleat', 'about 40'],
+    ['32 mm PVC conduit + 2 boxes', 'Electrician: TV to middle bay', '1 run'],
+    ['Switch + socket board', 'Inside the middle bay, and behind the TV', '2'],
+  ];
+  document.getElementById('hw').innerHTML = '<thead><tr><th>Item</th><th>Use</th><th>Qty</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('') + '</tbody>';
+})();
+</script>
+</body>
+</html>
