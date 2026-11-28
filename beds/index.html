@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Floating Bed Frames</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same drafting sheet as the kitchen set. Context, rooms, frame plan, side views, details, cut list, cost. */
+:root {
+  --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3;
+  --wall: #3a4a4f; --wallfill: #e3e8e8; --dim: #1f6f78; --open: #b7791f;
+  --steel: #4b5558; --steelfill: #c9cfd2; --ply: #e7d3b0; --plyline: #a7834e; --matt: #eef2f6; --mattline: #8a9bb0;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+    --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --open: #e0a54a;
+    --steel: #c3cdd0; --steelfill: #3b4548; --ply: #5a4632; --plyline: #d8b48c; --matt: #26313a; --mattline: #8fa4bd; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+  --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --open: #e0a54a;
+  --steel: #c3cdd0; --steelfill: #3b4548; --ply: #5a4632; --plyline: #d8b48c; --matt: #26313a; --mattline: #8fa4bd; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+.intro { display: grid; gap: 6px; }
+h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+h3.sub { font-size: .95rem; font-weight: 600; margin: 6px 0 0; }
+.meta { font-family: var(--mono); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.draw { overflow-x: auto; }
+.draw svg { display: block; width: 100%; min-width: 560px; height: auto; }
+#pivot svg, #legs svg { max-width: 760px; min-width: 0; margin: 0 auto; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.rooms figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.rooms svg { width: 100%; height: auto; display: block; }
+.rooms figcaption { font-size: .85rem; color: var(--muted); }
+.rooms figcaption b { color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 10px; display: inline-block; border: 1.5px solid var(--steel); background: var(--steelfill); }
+.sw.ply { background: var(--ply); border-color: var(--plyline); }
+.sw.matt { background: var(--matt); border-color: var(--mattline); }
+.sw.dash { background: none; border-style: dashed; border-color: var(--dim); }
+ul.verify, ol.verify { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 78ch; }
+.verify b { font-weight: 600; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .88rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.code { font-family: var(--mono); font-weight: 500; }
+tr.grp td { background: var(--paper); font-weight: 600; padding-top: 12px; }
+tr.tot td { font-weight: 600; border-top: 2px solid var(--line); }
+.toggle { display: flex; gap: 6px; flex-wrap: wrap; }
+.toggle button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.toggle button[aria-pressed="true"] { border-color: var(--dim); color: var(--dim); font-weight: 600; }
+svg text { font-family: var(--mono); fill: var(--ink); }
+svg .dimtxt { fill: var(--dim); font-size: 7px; }
+svg .lbl { font-size: 9px; font-family: var(--sans); font-weight: 600; }
+svg .item { font-size: 7.5px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
+svg .small { font-size: 6px; fill: var(--muted); }
+svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
+
+@page { size: A4 landscape; margin: 10mm 10mm 12mm;
+  @bottom-left { content: "Floating Bed Frames · Rev 2 · cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; } }
+@media print {
+  :root, :root[data-theme="dark"] { --paper: #fff; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --wall: #3a4a4f; --wallfill: #eef1f1; --dim: #1f6f78; --open: #b7791f;
+    --steel: #4b5558; --steelfill: #d5dadc; --ply: #efe0c4; --plyline: #a7834e; --matt: #f2f5f8; --mattline: #8a9bb0; color-scheme: light; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 9.5pt; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  .sheet { border: none; padding: 0; break-before: page; gap: 3mm; }
+  .intro + .sheet { break-before: auto; }
+  .toggle { display: none; }
+  .draw { overflow: visible; break-inside: avoid; }
+  .draw svg { min-width: 0; max-height: 150mm; }
+  .tbl { overflow: visible; } table { min-width: 0; font-size: 7.5pt; } th, td { padding: 3px 6px; }
+  thead { display: table-header-group; } tr { break-inside: avoid; }
+  ul.verify, ol.verify { max-width: none; font-size: 8.5pt; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Bed pages">
+      <span class="crumb">Beds</span>
+      <a href="index.html" aria-current="page">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a class="btn-dl" href="beds-plan.pdf" download="Floating-Bed-Frames.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <span class="tag">Sheet set · Floating bed frames · Rev 2 · for the welder</span>
+    <h1>Floating Bed Frames</h1>
+    <div class="meta"><span>Units: cm (tube sizes in mm)</span><span>4 beds: 2 King, 2 Queen</span><span>MS tube, powder coated · 12 mm BWR ply top</span><span>Pull out 18 cm, then lift for cleaning</span></div>
+  </header>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>What we are building</h2><span class="tag">Read first</span></div>
+    <ul class="verify">
+      <li><b>One simple design for all 4 rooms.</b> A rectangular frame of MS square tube with a 12 mm plywood top. Only <b>2 legs</b>, set in from the sides and the foot, so the bed looks like it floats.</li>
+      <li><b>Bed sits close to the wall.</b> The frame head is only 3 cm from the head wall, so the mattress sits right against the headboard (added later). No ledge.</li>
+      <li><b>Two slotted wall brackets.</b> At each head corner a 6 mm steel plate with an 18 cm slot is welded to a small plate bolted on the wall. A Ø16 pin welded on each side rail rides in the slot.</li>
+      <li><b>Cleaning (rare):</b> pull the bed forward 18 cm (the pins slide along the slots), then lift the foot end up to 45°. A fold-down stay rod holds it open. Lower it, push it back. Not a storage bed.</li>
+      <li><b>Why pull first.</b> When the foot end lifts, the top of the mattress at the head swings toward the wall. At the front of the slot the pivot is 23.5 cm from the wall, so the mattress clears it up to 45°.</li>
+      <li><b>No creeping.</b> At the back of each slot the pin drops into a 1 cm step, so the bed cannot slide forward in normal use. Pulling the foot end lifts the pins over the step.</li>
+      <li><b>Lowest cost.</b> No storage box, no full under-frame, no metal slats. Plywood needs fewer welds than slats and gives the foam mattress the near-solid base Wakefit asks for.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Room</th><th>Room size</th><th>Mattress (Wakefit ShapeSense)</th><th>Frame</th><th>Mattress top from floor</th></tr></thead>
+      <tbody id="roomTable"></tbody>
+    </table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Room placement</h2><span class="tag">Bed centred on the head wall · plan view</span></div>
+    <div class="rooms" id="rooms"></div>
+    <div class="legend">
+      <span><i class="sw"></i>Slotted wall brackets</span>
+      <span><i class="sw ply"></i>Bed frame + ply top</span>
+      <span><i class="sw dash"></i>Legs (set in) · pulled-out position</span>
+    </div>
+    <ul class="verify">
+      <li>Door, window and wardrobe positions are not yet drawn. Check that the foot end can be pulled 18 cm and then lifted: it rises to about 175 cm and needs nothing above it.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Frame plan · top view, plywood removed</h2>
+      <div class="toggle" role="group" aria-label="Bed size">
+        <button id="sz-K" type="button" aria-pressed="true">King 72″ (main rooms)</button>
+        <button id="sz-Q" type="button" aria-pressed="false">Queen 66″ (secondary rooms)</button>
+      </div></div>
+    <div class="draw" id="planK"></div>
+    <div class="draw" id="planQ" hidden></div>
+    <div class="legend">
+      <span><i class="sw"></i>50×25 perimeter tube (on edge)</span>
+      <span><i class="sw" style="background:none"></i>40×20 cross and centre rails</span>
+      <span><i class="sw dash"></i>Legs, slotted brackets and pins</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Side view · closed and lifted</h2><span class="tag">Looking along the bed · head wall on the left · King, 8″ · closed, then pulled 18 and lifted 45°</span></div>
+    <div class="draw" id="side"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Slotted wall bracket detail</h2><span class="tag">Side view of one bracket · mm · 2 per bed</span></div>
+    <div class="draw" id="pivot"></div>
+    <ul class="verify">
+      <li><b>Wall plate</b> 6 mm MS, 100 wide × 150 high, 2 anchor bolts M10 × 100 into brick or RCC. Not into gypsum or plaster only.</li>
+      <li><b>Slot plate</b> 6 mm MS, 260 long × 70 high, welded square to the wall plate with a 6 mm gusset underneath. Its inner face sits 1 mm outside the bed side rail.</li>
+      <li><b>Slot</b> 17 wide for the Ø16 pin. Closed position: pin centre 55 from the wall, 295 from the floor. A short 45° ramp lifts it 10 mm into the run. Open position: 235 from the wall.</li>
+      <li><b>Pin</b> Ø16 bright bar, 40 long, welded square on the outer face of each side rail, 25 from the head end, at the rail centre (295 from the floor). Washer and split pin on the outside of the slot plate.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Leg and stay detail</h2><span class="tag">cm</span></div>
+    <div class="draw" id="legs"></div>
+    <ul class="verify">
+      <li><b>Legs</b>, 2 per bed: 40×40×1.6 tube, 27 high (floor to frame underside), welded under the foot-side cross rail, 25 in from each side and 45 from the foot. 60×60×3 base plate with a <b>nylon glide pad</b>, so the bed slides on the tile when pulled out.</li>
+      <li><b>Gussets</b>: two 75×75×3 triangle plates on each leg (front and side) so the leg does not wobble.</li>
+      <li><b>Stay rod</b>, 1 per bed: 20 NB pipe, 120 long, hinged under one side rail at 100 from the head. Fold it down to the floor when the bed is lifted. Rubber cap at the bottom. A hook clip holds it up when closed.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Cut list · steel</h2><span class="tag">Per bed · lengths in cm · mitre the perimeter corners at 45°</span></div>
+    <div class="tbl"><table id="cut"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Plywood, hardware and weights</h2><span class="tag">Per bed</span></div>
+    <div class="tbl"><table id="hw"></table></div>
+    <ul class="verify" id="liftNote"></ul>
+  </section>
+
+  <section class="sheet">
+    <h2>Fabrication and fitting order</h2>
+    <ol class="verify">
+      <li>Mark the bed centre line on the head wall and a level line at 32 cm (frame top) from the floor tile.</li>
+      <li>Weld the perimeter (mitred corners), then the cross rails and the centre rail. Check diagonals are equal (square frame) before the last welds.</li>
+      <li>Weld the 2 legs with gussets under the foot-side cross rail. Weld the 2 Ø16 pins on the outer faces of the side rails, 25 from the head end.</li>
+      <li>Cut the 2 slot plates (slot, step and ramp as drawn) and weld each to its wall plate with a gusset. Dry-fit the frame pins in the slots on the bench: the frame must slide the full 18 cm and lift freely.</li>
+      <li>Grind welds, prime, powder coat (or enamel). Keep the pins and slots clean of paint; grease them.</li>
+      <li>On site: place the frame on its legs, 3 cm from the wall. Hold each bracket over its pin, mark the wall, drill, and bolt the brackets. Fit washers and split pins.</li>
+      <li>Fit the stay rod and its clip. Pull the empty frame out 18 cm, lift it to 45° and check it clears the wall and the ceiling.</li>
+      <li>Screw the plywood panels to the frame (cross-head screws every 20 cm) and drill the vent holes.</li>
+      <li>Place the mattress. Pull out and lift once with the mattress to check the stay holds, then lower and push it back into the step.</li>
+    </ol>
+  </section>
+
+  <section class="sheet">
+    <h2>Check these</h2>
+    <ul class="verify">
+      <li><b>Wall:</b> the head wall must be brick or RCC where the 2 brackets go (2 anchors each). If it is a dry wall, use 4 legs instead (two more at the head) and skip the wall fixing.</li>
+      <li><b>Lifting weight:</b> see the weights table. With the mattress on, lifting the foot end needs about the force shown. If that is too heavy, lift with two people or take the mattress off first. Lifting is only for occasional deep cleaning.</li>
+      <li><b>Cleaning without lifting:</b> the frame underside is 27 cm above the floor and there are only 2 legs, so a flat mop or a robot vacuum reaches most of the floor without lifting at all.</li>
+      <li><b>Mattress slide:</b> when lifted, the mattress slides toward the head. A 25×25 angle lip (F7) on the head rail, 3 cm above the ply, stops it.</li>
+      <li><b>Headboard later:</b> keep it thin (up to 2 cm on the wall) so the mattress still clears it when lifting. The brackets sit at 26–37 cm from the floor at the bed corners; wall-hung side tables can go above them at 45–50 cm.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+// ---- Data (cm) ----
+const IN = 2.54;
+const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
+const M = 2;                                   // frame margin around mattress, each side
+const FR = { bot: 27, top: 32, ply: 1.2 };     // frame underside, frame top, ply thickness
+const WG = 3;                                  // frame head to wall, closed
+const PULL = 18;                               // pull-out travel before lifting
+const PIN = { fromHead: 2.5, y: 29.5, step: 1 }; // pin on side rail; 1 cm step at the back of the slot
+const LEDGE = WG;                              // head offset used by the drawings
+const LEG = { inSide: 25, inFoot: 45, size: 4 };
+const ROOMS = [
+  { id: 'GF-M', name: 'Ground floor, main bedroom', w: 360, d: 360, bed: 'K', mt: 8 },
+  { id: 'FF-M', name: 'First floor, main bedroom', w: 360, d: 360, bed: 'K', mt: 6 },
+  { id: 'GF-S', name: 'Ground floor, secondary bedroom', w: 360, d: 330, bed: 'Q', mt: 6 },
+  { id: 'FF-S', name: 'First floor, secondary bedroom', w: 360, d: 330, bed: 'Q', mt: 6 },
+];
+const KGM = { '50×25×1.6': 1.81, '40×20×1.6': 1.42, '40×40×1.6': 1.88, '20 NB pipe': 1.38, 'Ø16 bar': 1.58, '25×25×3 angle': 1.12 };
+const frame = k => ({ W: Math.round((MATT[k].w + 2 * M) * 10) / 10, L: Math.round((MATT[k].l + 2 * M) * 10) / 10 });
+const fmt = n => String(Math.round(n * 10) / 10);
+
+function steel(k) {
+  const { W, L } = frame(k), crossN = 3, span = (L - 5) / (crossN + 1);
+  return [
+    { grp: 'Bed frame (moves)' },
+    { code: 'F1', part: 'Side rail', sec: '50×25×1.6', qty: 2, len: L, note: 'On edge (50 high). 45° mitre both ends' },
+    { code: 'F2', part: 'Head and foot rail', sec: '50×25×1.6', qty: 2, len: W, note: 'On edge. 45° mitre both ends' },
+    { code: 'F3', part: 'Cross rail', sec: '40×20×1.6', qty: crossN, len: W - 5, note: `Equal spacing, about every ${fmt(span)} along the length. Top flush with F1` },
+    { code: 'F4', part: 'Centre rail segment', sec: '40×20×1.6', qty: crossN + 1, len: span - 2, note: 'Between head rail, cross rails and foot rail, on the centre line' },
+    { code: 'F5', part: 'Leg', sec: '40×40×1.6', qty: 2, len: FR.bot, note: `${LEG.inSide} in from sides, ${LEG.inFoot} from foot. Base plate 60×60×3 + rubber pad` },
+    { code: 'F6', part: 'Stay rod', sec: '20 NB pipe', qty: 1, len: 120, note: 'Hinged under one side rail at 100 from head. Rubber cap' },
+    { code: 'F7', part: 'Mattress stop lip', sec: '25×25×3 angle', qty: 1, len: W - 5, note: 'On the head rail, standing 3 above the ply, so the mattress does not slide off when lifted' },
+    { code: 'F8', part: 'Pivot pin', sec: 'Ø16 bar', qty: 2, len: 4, note: 'Welded on the outer face of each side rail, 2.5 from the head end, at rail centre (29.5 from floor). Drill Ø4 for a split pin' },
+    { grp: 'Slotted wall brackets (fixed, 2 per bed)' },
+    { code: 'W1', part: 'Slot plate', sec: '6 mm plate', qty: 2, len: 26, wd: 7, note: '260 × 70. Slot 17 wide: back step at 55 from wall, ramp up 10, run to 235. See bracket detail' },
+    { code: 'W2', part: 'Wall plate', sec: '6 mm plate', qty: 2, len: 10, wd: 15, note: '100 × 150. 2 holes Ø12 for M10 anchors' },
+    { code: 'W3', part: 'Gusset', sec: '6 mm plate', qty: 2, len: 8, wd: 8, note: 'Triangle 80 × 80 under the slot plate' },
+  ];
+}
+function steelKg(k) { return steel(k).filter(r => r.code).reduce((s, r) => s + r.qty * (r.wd ? r.len * r.wd * 0.6 * 7.85 / 1000 : r.len / 100 * KGM[r.sec]), 0); }
+function plyArea(k) { const { W, L } = frame(k); return W * L / 10000; }
+
+// ---- SVG helpers ----
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, a, p, t) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+function svgIn(host, vb) { const s = el('svg', { viewBox: vb.join(' '), role: 'img' }); host.appendChild(s); return s; }
+function dimH(s, x1, x2, y, label, ext, size = 7) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
+  el('line', { x1, y1: y, x2, y2: y }, g);
+  [x1, x2].forEach(x => { el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
+    if (ext != null) el('line', { x1: x, y1: ext, x2: x, y2: y + (y > ext ? 3 : -3), 'stroke-dasharray': '1.5 1.5' }, g); });
+  el('text', { x: (x1 + x2) / 2, y: y - 2, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${size}px` }, s, label);
+}
+function dimV(s, y1, y2, x, label, ext, size = 7) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
+  el('line', { x1: x, y1, x2: x, y2 }, g);
+  [y1, y2].forEach(y => { el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
+    if (ext != null) el('line', { x1: ext, y1: y, x2: x + (x > ext ? 3 : -3), y2: y, 'stroke-dasharray': '1.5 1.5' }, g); });
+  el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${size}px`, transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
+}
+const st = { steel: { fill: 'var(--steelfill)', stroke: 'var(--steel)', 'stroke-width': 0.8 }, ply: { fill: 'var(--ply)', stroke: 'var(--plyline)', 'stroke-width': 0.8 },
+  matt: { fill: 'var(--matt)', stroke: 'var(--mattline)', 'stroke-width': 0.8 }, dash: { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.7, 'stroke-dasharray': '3 2' } };
+
+// ---- Room table ----
+(function () {
+  const tb = document.getElementById('roomTable');
+  ROOMS.forEach(r => {
+    const f = frame(r.bed), mt = r.mt * IN;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.name}</td><td class="num">${r.w} × ${r.d}</td><td>${r.bed === 'K' ? 'King 78″ × 72″' : 'Queen 78″ × 66″'} × ${r.mt}″ (${fmt(MATT[r.bed].l)} × ${fmt(MATT[r.bed].w)} × ${fmt(mt)})</td><td class="num">${fmt(f.W)} × ${fmt(f.L)}</td><td class="num">${fmt(FR.top + FR.ply + mt)}</td>`;
+    tb.appendChild(tr);
+  });
+})();
+
+// ---- Room plans ----
+(function () {
+  const host = document.getElementById('rooms');
+  ROOMS.forEach(r => {
+    const f = frame(r.bed), fig = document.createElement('figure');
+    host.appendChild(fig);
+    const s = svgIn(fig, [-30, -30, r.w + 60, r.d + 60]);
+    el('rect', { x: -6, y: -6, width: r.w + 12, height: r.d + 12, fill: 'var(--wall)' }, s);
+    el('rect', { x: 0, y: 0, width: r.w, height: r.d, fill: 'var(--wallfill)' }, s);
+    const bx = (r.w - f.W) / 2;
+    [bx - 0.6, bx + f.W].forEach(x => el('rect', { x, y: 0.6, width: 0.6, height: 26, ...st.steel }, s));
+    el('rect', { x: bx, y: LEDGE + PULL, width: f.W, height: f.L, ...st.dash }, s);
+    el('rect', { x: bx, y: LEDGE, width: f.W, height: f.L, ...st.ply }, s);
+    el('rect', { x: bx + M, y: LEDGE + M, width: MATT[r.bed].w, height: MATT[r.bed].l, ...st.matt, 'fill-opacity': 0.6 }, s);
+    [bx + LEG.inSide, bx + f.W - LEG.inSide - LEG.size].forEach(x => el('rect', { x, y: LEDGE + f.L - LEG.inFoot - LEG.size, width: LEG.size, height: LEG.size, ...st.dash }, s));
+    el('text', { x: r.w / 2, y: -12, 'text-anchor': 'middle', class: 'small', style: 'font-size:9px' }, s, 'HEAD WALL');
+    dimH(s, 0, bx, LEDGE + f.L / 2, fmt(bx), null, 10);
+    dimH(s, bx + f.W, r.w, LEDGE + f.L / 2, fmt(bx), null, 10);
+    dimV(s, LEDGE + f.L, r.d, r.w / 2 + 30, fmt(r.d - LEDGE - f.L), null, 10);
+    dimH(s, bx, bx + f.W, LEDGE + 14, fmt(f.W), null, 10);
+    const cap = document.createElement('figcaption');
+    cap.innerHTML = `<b>${r.name}</b> · ${r.w} × ${r.d} · ${r.bed === 'K' ? 'King' : 'Queen'}, ${r.mt}″ mattress`;
+    fig.appendChild(cap);
+  });
+})();
+
+// ---- Frame plan ----
+function framePlan(k, id) {
+  const { W, L } = frame(k), host = document.getElementById(id);
+  const s = svgIn(host, [-50, -40, W + 110, L + LEDGE + 90]);
+  const y0 = LEDGE;
+  el('rect', { x: -8, y: -6, width: W + 16, height: 6, fill: 'var(--wall)' }, s);
+  el('text', { x: W / 2, y: -12, 'text-anchor': 'middle', class: 'small', style: 'font-size:8px' }, s, 'HEAD WALL');
+  // slotted wall brackets at the head corners (outside the side rails)
+  [[-0.7, -1.6], [W + 0.1, W]].forEach(([px, bx2]) => {
+    el('rect', { x: px, y: 0.6, width: 0.6, height: 26, fill: 'var(--steel)' }, s);
+    el('rect', { x: Math.min(px, bx2) - 4, y: 0, width: 10, height: 0.6, fill: 'var(--steel)' }, s);
+  });
+  // frame perimeter (2.5 wide in plan for 50x25 on edge)
+  el('rect', { x: 0, y: y0, width: W, height: L, fill: 'none', stroke: 'var(--steel)', 'stroke-width': 5, 'stroke-linejoin': 'miter' }, s);
+  el('rect', { x: 1.25, y: y0 + 1.25, width: W - 2.5, height: L - 2.5, fill: 'none', stroke: 'var(--steelfill)', 'stroke-width': 2.2 }, s);
+  const crossN = 3, span = (L - 5) / (crossN + 1);
+  for (let i = 1; i <= crossN; i++) { const y = y0 + 2.5 + span * i; el('rect', { x: 2.5, y: y - 1, width: W - 5, height: 2, ...st.steel }, s); }
+  el('rect', { x: W / 2 - 1, y: y0 + 2.5, width: 2, height: L - 5, ...st.steel }, s);
+  // legs
+  [LEG.inSide, W - LEG.inSide - LEG.size].forEach(x => {
+    el('rect', { x, y: y0 + L - LEG.inFoot - LEG.size, width: LEG.size, height: LEG.size, fill: 'var(--steel)' }, s);
+  });
+  el('text', { x: W / 2, y: y0 + L - LEG.inFoot + 9, 'text-anchor': 'middle', class: 'small' }, s, 'LEGS (2) WELDED UNDER THIS CROSS RAIL ZONE');
+  // pins
+  [-0.4, W + 0.4].forEach(x => el('circle', { cx: x, cy: y0 + PIN.fromHead, r: 0.9, fill: 'var(--dim)' }, s));
+  el('text', { x: W + 6, y: y0 + 4, class: 'small' }, s, 'SLOT BRACKET + PIN (2)');
+  // stay
+  el('line', { x1: W - 1.25, y1: y0 + 100, x2: W - 1.25, y2: y0 + 220 > y0 + L ? y0 + L - 5 : y0 + 220, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
+  el('text', { x: W + 6, y: y0 + 105, class: 'warn' }, s, 'STAY ROD (FOLDED)');
+  // dims
+  dimH(s, 0, W, y0 + L + 16, `${fmt(W)} frame`);
+  dimH(s, LEG.inSide, W - LEG.inSide, y0 + L - 20, fmt(W - 2 * LEG.inSide) + ' between legs');
+  dimH(s, 0, LEG.inSide, y0 + L - 30, String(LEG.inSide));
+  dimV(s, y0, y0 + L, -14, `${fmt(L)} frame`);
+  dimV(s, 0, y0, -28, String(WG) + ' to wall');
+  dimV(s, y0 + L - LEG.inFoot, y0 + L, W + 26, String(LEG.inFoot));
+  for (let i = 0; i <= crossN; i++) dimV(s, y0 + 2.5 + span * i, y0 + 2.5 + span * (i + 1), W + 14, fmt(span));
+  el('text', { x: W / 2, y: y0 + L / 2, 'text-anchor': 'middle', class: 'item' }, s, `${k === 'K' ? 'KING' : 'QUEEN'} FRAME · MATTRESS ${fmt(MATT[k].w)} × ${fmt(MATT[k].l)}`);
+}
+framePlan('K', 'planK'); framePlan('Q', 'planQ');
+['K', 'Q'].forEach(k => document.getElementById('sz-' + k).addEventListener('click', () => {
+  ['K', 'Q'].forEach(n => { document.getElementById('plan' + n).hidden = n !== k; document.getElementById('sz-' + n).setAttribute('aria-pressed', String(n === k)); });
+}));
+
+// ---- Side view: closed, then pulled 18 and lifted 45° ----
+(function () {
+  const { L } = frame('K'), mt = 8 * IN, H = 260, Y = v => H - v;
+  const s = svgIn(document.getElementById('side'), [-40, -10, L + PULL + 120, H + 40]);
+  el('line', { x1: -20, y1: Y(0), x2: L + PULL + 60, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  el('rect', { x: -6, y: Y(H), width: 6, height: H, fill: 'var(--wall)' }, s);
+  el('text', { x: -10, y: Y(150), 'text-anchor': 'middle', class: 'small', transform: `rotate(-90 -10 ${Y(150)})` }, s, 'HEAD WALL');
+  // slot bracket (fixed)
+  el('rect', { x: 0, y: Y(37), width: 0.6, height: 15, ...st.steel }, s);
+  el('rect', { x: 0.6, y: Y(33), width: 26, height: 7, ...st.steel, opacity: 0.8 }, s);
+  el('path', { d: `M${WG + PIN.fromHead} ${Y(PIN.y)} L${WG + PIN.fromHead + 1} ${Y(PIN.y)} L${WG + PIN.fromHead + 2} ${Y(PIN.y + 1)} L${WG + PIN.fromHead + PULL} ${Y(PIN.y + 1)}`, fill: 'none', stroke: 'var(--sheet)', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, s);
+  const bed = (g, op, z0, top) => {
+    el('rect', { x: z0, y: Y(top), width: L, height: 5, ...st.steel, opacity: op }, g);
+    el('rect', { x: z0, y: Y(top + FR.ply), width: L, height: FR.ply, ...st.ply, opacity: op }, g);
+    el('rect', { x: z0 + M, y: Y(top + FR.ply + mt), width: MATT.K.l, height: mt, rx: 3, ...st.matt, opacity: op }, g);
+    el('rect', { x: z0 + L - LEG.inFoot - LEG.size, y: Y(top - 5), width: LEG.size, height: top - 5, ...st.steel, opacity: op }, g);
+  };
+  // pulled + lifted ghost (pivot at the front of the slot)
+  const pz = WG + PIN.fromHead + PULL, py = PIN.y + PIN.step, z0 = pz - PIN.fromHead, top = py + 2.5;
+  const g2 = el('g', { transform: `rotate(-45 ${pz} ${Y(py)})` }, s);
+  bed(g2, 0.35, z0, top);
+  el('text', { x: z0 + L / 2, y: Y(top + 40), 'text-anchor': 'middle', class: 'warn' }, g2, 'PULLED 18, LIFTED 45° FOR CLEANING');
+  const sx = pz + 100 * Math.cos(Math.PI / 4), sy = py + 100 * Math.sin(Math.PI / 4);
+  el('line', { x1: sx, y1: Y(sy), x2: sx + 30, y2: Y(0), stroke: 'var(--open)', 'stroke-width': 1.4 }, s);
+  el('text', { x: sx + 34, y: Y(10), class: 'warn' }, s, 'STAY ROD');
+  // closed
+  const g1 = el('g', {}, s); bed(g1, 1, WG, FR.top);
+  el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: 0.9, fill: 'var(--dim)' }, s);
+  el('text', { x: WG + 6, y: Y(FR.top) - 26, class: 'small' }, s, 'PIN IN SLOT');
+  // dims
+  dimV(s, Y(FR.bot), Y(0), WG + L + 12, String(FR.bot), WG + L);
+  dimV(s, Y(FR.top + FR.ply), Y(FR.bot), WG + L + 12, fmt(FR.top + FR.ply - FR.bot), WG + L);
+  dimV(s, Y(FR.top + FR.ply + mt), Y(FR.top + FR.ply), WG + L + 12, fmt(mt), WG + L);
+  dimV(s, Y(FR.top + FR.ply + mt), Y(0), WG + L + 28, fmt(FR.top + FR.ply + mt) + ' to mattress top', WG + L);
+  dimH(s, 0, WG, Y(0) + 14, String(WG));
+  dimH(s, WG, WG + L, Y(0) + 14, fmt(L));
+  dimH(s, WG + L - LEG.inFoot, WG + L, Y(0) + 26, String(LEG.inFoot));
+  dimH(s, WG + PIN.fromHead, pz, Y(0) + 38, PULL + ' pull-out');
+  const footY = py + L * Math.sin(Math.PI / 4);
+  dimV(s, Y(footY), Y(0), pz + L * Math.cos(Math.PI / 4) + 10, `${fmt(footY)} foot end when lifted`);
+})();
+
+// ---- Slotted bracket, side view (mm) ----
+(function () {
+  const s = svgIn(document.getElementById('pivot'), [-30, 0, 340, 185]);
+  const Y = v => 390 - v;
+  const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small', style: 'font-size:5.5px' }, s, t);
+  el('rect', { x: -12, y: 0, width: 12, height: 185, fill: 'var(--wall)' }, s);
+  lab(-6, 182, 'WALL', 'middle');
+  el('line', { x1: -12, y1: Y(220), x2: 330, y2: Y(220), stroke: 'var(--line)', 'stroke-width': 0.5, 'stroke-dasharray': '3 2' }, s);
+  el('rect', { x: 0, y: Y(370), width: 6, height: 150, ...st.steel }, s);                           // wall plate
+  [Y(340), Y(250)].forEach(y => el('circle', { cx: 3, cy: y, r: 3, fill: 'var(--sheet)', stroke: 'var(--steel)', 'stroke-width': 0.6 }, s));
+  el('rect', { x: 6, y: Y(330), width: 260, height: 70, ...st.steel }, s);                         // slot plate
+  el('path', { d: `M6 ${Y(260)} L86 ${Y(260)} L6 ${Y(180 + 80)} Z`, ...st.steel }, s);
+  el('path', { d: `M6 ${Y(260)} L86 ${Y(260)} L6 ${Y(180)} Z`, ...st.steel }, s);                 // gusset
+  el('path', { d: `M55 ${Y(295)} L65 ${Y(295)} L75 ${Y(305)} L235 ${Y(305)}`, fill: 'none', stroke: 'var(--sheet)', 'stroke-width': 17, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s);
+  // bed side rail (dashed) and pin, closed position
+  el('rect', { x: 30, y: Y(320), width: 300, height: 50, fill: 'none', stroke: 'var(--steel)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+  el('circle', { cx: 55, cy: Y(295), r: 8, fill: 'var(--dim)' }, s);
+  el('circle', { cx: 235, cy: Y(305), r: 8, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1, 'stroke-dasharray': '2 1.5' }, s);
+  lab(40, Y(325) - 2, 'BED SIDE RAIL 50×25 (BEHIND)');
+  lab(12, Y(240), 'GUSSET 6 MM');
+  lab(140, Y(262), 'SLOT PLATE 6 MM, 260 × 70');
+  lab(55, Y(272), 'CLOSED: PIN IN STEP', 'middle');
+  lab(235, Y(282), 'OPEN: PIVOT HERE', 'middle');
+  lab(-2, Y(375), 'WALL PLATE 6 MM, 100 × 150, 2 × M10');
+  dimH(s, 0, 55, Y(360), '55', null, 5.5);
+  dimH(s, 55, 235, Y(350), '180 pull-out', null, 5.5);
+  dimH(s, 6, 266, Y(205), '260', null, 5.5);
+  dimV(s, Y(295), Y(220), 290, '295 from floor', null, 5.5);
+  dimV(s, Y(305), Y(295), 95, '10', null, 5.5);
+  lab(140, Y(200), 'PIN Ø16 × 40 WELDED ON THE RAIL · SLOT 17 WIDE · WASHER + SPLIT PIN OUTSIDE', 'middle');
+})();
+
+// ---- Leg and stay ----
+(function () {
+  const s = svgIn(document.getElementById('legs'), [-20, -10, 240, 70]);
+  const Y = v => 50 - v;
+  // Leg front view
+  el('line', { x1: -10, y1: Y(0), x2: 200, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.2 }, s);
+  el('rect', { x: 0, y: Y(FR.top), width: 60, height: 5, ...st.steel }, s);
+  el('rect', { x: 28, y: Y(FR.bot), width: 4, height: FR.bot, ...st.steel }, s);
+  el('rect', { x: 27, y: Y(0.3), width: 6, height: 0.3, fill: 'var(--steel)' }, s);
+  el('path', { d: `M24 ${Y(FR.bot)} L28 ${Y(FR.bot)} L28 ${Y(FR.bot - 7.5)} Z M36 ${Y(FR.bot)} L32 ${Y(FR.bot)} L32 ${Y(FR.bot - 7.5)} Z`, ...st.steel }, s);
+  el('text', { x: 30, y: Y(FR.top) - 3, 'text-anchor': 'middle', class: 'small', style: 'font-size:5px' }, s, 'CROSS / SIDE RAIL');
+  el('text', { x: 36, y: Y(12), class: 'small', style: 'font-size:5px' }, s, 'LEG 40×40×1.6');
+  el('text', { x: 36, y: Y(18), class: 'small', style: 'font-size:5px' }, s, 'GUSSETS 75×75×3');
+  el('text', { x: 36, y: Y(3), class: 'small', style: 'font-size:5px' }, s, 'PLATE 60×60×3 + NYLON GLIDE');
+  dimV(s, Y(FR.bot), Y(0), 20, String(FR.bot), 28, 6);
+  // Stay rod
+  el('rect', { x: 100, y: Y(FR.top), width: 90, height: 5, ...st.steel }, s);
+  el('line', { x1: 110, y1: Y(FR.bot), x2: 180, y2: Y(FR.bot - 1), stroke: 'var(--open)', 'stroke-width': 1.4 }, s);
+  el('circle', { cx: 110, cy: Y(FR.bot), r: 1.2, fill: 'var(--open)' }, s);
+  el('text', { x: 145, y: Y(FR.bot - 5), 'text-anchor': 'middle', class: 'warn', style: 'font-size:5px' }, s, 'STAY ROD 20 NB × 120, FOLDED UNDER THE RAIL');
+  el('text', { x: 100, y: Y(16), class: 'small', style: 'font-size:5px' }, s, 'Swings down to the floor to hold the bed at 45°');
+})();
+
+// ---- Cut list ----
+(function () {
+  const t = document.getElementById('cut');
+  t.innerHTML = '<thead><tr><th>Code</th><th>Part</th><th>Section (mm)</th><th>Qty</th><th>King length</th><th>Queen length</th><th>Note</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  const q = steel('Q');
+  steel('K').forEach((r, i) => {
+    const tr = document.createElement('tr');
+    if (r.grp) { tr.className = 'grp'; tr.innerHTML = `<td colspan="7">${r.grp}</td>`; }
+    else tr.innerHTML = `<td class="code">${r.code}</td><td>${r.part}</td><td class="num">${r.sec}</td><td class="num">${r.qty}</td><td class="num">${r.wd ? fmt(r.len) + ' × ' + fmt(r.wd) : fmt(r.len)}</td><td class="num">${r.wd ? 'same' : fmt(q[i].len)}</td><td>${r.note}</td>`;
+    tb.appendChild(tr);
+  });
+  const tot = document.createElement('tr'); tot.className = 'tot';
+  tot.innerHTML = `<td colspan="4">Steel weight per bed (approx.)</td><td class="num">${fmt(steelKg('K'))} kg</td><td class="num">${fmt(steelKg('Q'))} kg</td><td>All 4 beds: about ${Math.round(2 * steelKg('K') + 2 * steelKg('Q'))} kg</td>`;
+  tb.appendChild(tot); t.appendChild(tb);
+})();
+
+// ---- Plywood, hardware, weights ----
+(function () {
+  const rows = [
+    ['Plywood top', '12 mm BWR plywood, 3 panels per bed (cut across the width at the cross rails). King: 2 sheets of 8 × 4 ft, Queen: 2 sheets. Drill Ø25 vent holes on a 15 cm grid.', '1 set'],
+    ['Anchor bolts', 'M10 × 100 sleeve anchors, 2 per wall bracket', '4'],
+    ['Pin fittings', 'Washer M16 + split pin 4 mm', '2 sets'],
+    ['Nylon glide pads', '60 × 60, under the leg plates, so the bed slides on the tile', '2'],
+    ['Stay rod parts', 'Hinge lug + rubber cap + spring hook clip', '1 set'],
+    ['Screws', 'Self-drilling screws for ply on steel, every 20 cm', '~60'],
+    ['Finish', 'Powder coat matt black or gray (or primer + enamel)', '1 bed'],
+  ];
+  const t = document.getElementById('hw');
+  t.innerHTML = '<thead><tr><th>Item</th><th>Spec</th><th>Qty per bed</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('') + '</tbody>';
+  const ply = k => plyArea(k) * 0.012 * 600, mattKg = { K8: 30, K6: 22, Q6: 20 };
+  const note = document.getElementById('liftNote');
+  [['King, 8″ (ground floor main)', 'K', 'K8'], ['King, 6″ (first floor main)', 'K', 'K6'], ['Queen, 6″ (secondary)', 'Q', 'Q6']].forEach(([name, k, m]) => {
+    const moving = steelKg(k) - 0, total = moving + ply(k) + mattKg[m];
+    const li = document.createElement('li');
+    li.innerHTML = `<b>${name}:</b> frame about ${fmt(steelKg(k))} kg steel + ${fmt(ply(k))} kg ply + about ${mattKg[m]} kg mattress = <b>${Math.round(total)} kg</b>. Lifting the foot end takes about <b>${Math.round(total / 2)} kg</b> at the start, less as it rises.`;
+    note.appendChild(li);
+  });
+  const li = document.createElement('li');
+  li.innerHTML = '<b>Practical:</b> one adult can lift about 25–30 kg comfortably. For the beds above, lift with two people or take the mattress off first. Lifting is only for occasional deep cleaning.';
+  note.appendChild(li);
+})();
+
+</script>
+</body>
+</html>

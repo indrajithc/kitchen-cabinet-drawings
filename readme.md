@@ -15,6 +15,9 @@ kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install 
 kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones).
                         Link options: ?full-screen=true opens it filling the screen, ?view=corner|b|c|island|top picks the start view
 kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
+beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
+beds/3d.html            Bed 3D model: room picker, lift slider (0–45°), dimensions, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
+beds/beds-plan.pdf      10-page A4 print set for the welder
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF
 .nojekyll               Tells GitHub Pages to serve files as they are
@@ -580,6 +583,18 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [ ] **Gas:** cylinder under the hob or piped gas? A cylinder needs a ventilated cabinet.
 - [ ] **Colours.**
 - [ ] **LED strip** under C6 and the uppers (optional).
+
+## Floating beds (Rev 2, draft for the welder)
+
+- **Rooms:** ground floor and first floor main bedrooms 360 × 360 (King 78″ × 72″), ground floor and first floor secondary 360 × 330, bed head on the 360 wall (Queen 78″ × 66″). Mattresses: Wakefit ShapeSense Orthopedic, 8″ in the ground floor main, 6″ elsewhere.
+- **Frame:** MS tube (50×25×1.6 perimeter on edge, 40×20×1.6 cross and centre rails), 12 mm BWR ply top in 3 panels with vent holes, only 2 legs (40×40) set 25 in from the sides and 45 from the foot, nylon glides under them. A 25×25 angle lip on the head rail stops the mattress sliding when lifted.
+- **Head:** the frame sits **3 cm from the wall** (mattress right against the future headboard). No ledge. Two **slotted wall brackets** (6 mm plate 260 × 70 with an 18 cm slot, on a 100 × 150 wall plate with 2 × M10 anchors) take a Ø16 pin welded on each side rail, 2.5 from the head end, 29.5 from the floor.
+- **Cleaning (rare):** pull the bed out 18 cm (pins slide in the slots), then lift the foot end up to 45°; a fold-down stay rod holds it. At the front of the slot the pivot is 23.5 from the wall, so the mattress top clears the wall. A 1 cm step at the back of each slot stops the bed creeping forward in normal use.
+- **Why not a pivot at the wall:** the mattress top swings toward the wall when the foot lifts; with the pivot at the wall it would hit the wall after a few degrees.
+- **Heights:** frame underside 27, frame top 32, ply top 33.2. Mattress top 53.5 (8″) or 48.4 (6″). The frame underside is 27 clear, so a flat mop or robot vacuum reaches under it without lifting.
+- **Weight:** about 32–33 kg steel per bed. With ply and mattress the foot lift is about 35–40 kg: two people, or mattress off first.
+- **Cost (rough, kept off the site):** ₹10,000–15,000 per bed, about ₹40,000–60,000 for all four. Mattresses not included.
+- **Open:** wall type at each bed head (needs brick or RCC for the brackets), door and window positions, headboard design (keep it within 2 cm of the wall).
 
 ## Sources
 

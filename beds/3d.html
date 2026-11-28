@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Floating Bed 3D View</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same 3D stage as the kitchen view; room picker, lift slider and toggles above it. */
+:root {
+  --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 12px; }
+.intro { display: grid; gap: 4px; }
+h1 { margin: 0; font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.label { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+button, select { font: inherit; font-size: .85rem; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="range"] { width: 160px; accent-color: var(--accent); }
+.val { font-family: var(--mono); font-size: .85rem; min-width: 3.5ch; font-variant-numeric: tabular-nums; }
+#stage { position: relative; width: 100%; height: min(70vh, 660px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #dfe4e3; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.full { position: fixed; inset: 0; z-index: 30; height: 100%; border: none; border-radius: 0; }
+#err[hidden] { display: none; }
+#err { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #1d2a2e; }
+.fs { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 2;
+  background: rgba(255,255,255,.85); color: #1d2a2e; border-color: rgba(29,42,46,.18); font-size: .8rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 16px; font-size: .88rem; }
+.facts div { display: grid; gap: 2px; }
+.facts b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); font-size: .78rem; }
+.note { font-size: .85rem; color: var(--muted); margin: 0; max-width: 75ch; line-height: 1.5; }
+@media (max-width: 640px) {
+  h1 { font-size: 1.25rem; }
+  .meta span:last-child { display: none; }
+  button, select { min-height: 38px; }
+  #stage { height: max(380px, calc(100svh - 300px)); }
+}
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Bed pages">
+      <span class="crumb">Beds</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html" aria-current="page">3D view</a>
+      <a class="btn-dl" href="beds-plan.pdf" download="Floating-Bed-Frames.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Floating Bed 3D View</h1>
+    <div class="meta"><span>MS tube frame · 12 mm ply · 2 legs · slotted wall brackets</span><span>Drag to rotate · scroll or pinch to zoom · right-drag to pan</span></div>
+  </div>
+
+  <div class="bar">
+    <div class="group">
+      <label class="label" for="room">Room</label>
+      <select id="room">
+        <option value="GF-M">Ground floor main · King 8″</option>
+        <option value="FF-M">First floor main · King 6″</option>
+        <option value="GF-S">Ground floor secondary · Queen 6″</option>
+        <option value="FF-S">First floor secondary · Queen 6″</option>
+      </select>
+    </div>
+    <div class="group">
+      <label class="label" for="pull">Pull out</label>
+      <input id="pull" type="range" min="0" max="18" step="1" value="0">
+      <span class="val" id="pullVal">0 cm</span>
+    </div>
+    <div class="group">
+      <label class="label" for="lift">Lift</label>
+      <input id="lift" type="range" min="0" max="45" step="1" value="0">
+      <span class="val" id="liftVal">0°</span>
+      <button id="b-lift" type="button">Pull out and lift</button>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="group" role="group" aria-label="Show">
+      <span class="label">Show</span>
+      <button id="t-dims" type="button" aria-pressed="true">Dimensions</button>
+      <button id="t-matt" type="button" aria-pressed="true">Mattress</button>
+      <button id="t-ply" type="button" aria-pressed="true">Plywood</button>
+    </div>
+    <div class="group" role="group" aria-label="Camera view">
+      <span class="label">View</span>
+      <button id="v-corner" type="button" aria-pressed="true">Corner</button>
+      <button id="v-side" type="button" aria-pressed="false">Side</button>
+      <button id="v-low" type="button" aria-pressed="false">Underneath</button>
+      <button id="v-top" type="button" aria-pressed="false">Top</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
+    <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
+  </div>
+
+  <div class="facts" id="facts"></div>
+  <p class="note">Hide the plywood to see the steel frame, cross rails, centre rail, the 2 legs and the 3 pivots. To clean under it, the bed first slides out 18 cm on its slotted wall brackets, then the foot end lifts up to 45°. Use the Pull out and Lift sliders, or the button, to see it, with the stay rod that holds it. Link options: <code>?room=GF-M|FF-M|GF-S|FF-S</code>, <code>&amp;lift=45</code>, <code>&amp;full-screen=true</code>.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
+
+  // ---- Same numbers as beds/index.html (cm) ----
+  const IN = 2.54, M = 2, WG = 3, PULL = 18, PIN = { y: 29.5, h: 2.5, step: 1 }, LEDGE = WG, FR = { bot: 27, top: 32, ply: 1.2 }, LEG = { inSide: 25, inFoot: 45, size: 4 };
+  const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
+  const ROOMS = {
+    'GF-M': { name: 'Ground floor main', w: 360, d: 360, bed: 'K', mt: 8 },
+    'FF-M': { name: 'First floor main', w: 360, d: 360, bed: 'K', mt: 6 },
+    'GF-S': { name: 'Ground floor secondary', w: 360, d: 330, bed: 'Q', mt: 6 },
+    'FF-S': { name: 'First floor secondary', w: 360, d: 330, bed: 'Q', mt: 6 },
+  };
+  const H = 268;
+  const fmt = n => String(Math.round(n * 10) / 10);
+
+  const scene = new THREE.Scene();
+  const lin = c => new THREE.Color(c).convertSRGBToLinear();
+  scene.background = lin(0xdfe4e3);
+  const camera = new THREE.PerspectiveCamera(42, 1, 5, 5000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const small = window.matchMedia('(max-width: 640px)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.screenSpacePanning = true;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9387, 0.55));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.55);
+  sun.position.set(-200, 450, 400); sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 10, far: 1500 });
+  sun.target.position.set(180, 0, 150); scene.add(sun, sun.target);
+
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.75, metalness: 0 }, o, { color: lin(c) }));
+  const MT = {
+    wall: mat(0xeef0ee), floor: mat(0xd8d2c6), steel: mat(0x2b2f31, { roughness: 0.55, metalness: 0.3 }),
+    ply: mat(0xd9bf8f), matt: mat(0xeef1f4, { roughness: 0.95 }), mattSide: mat(0xb8c3cf, { roughness: 0.95 }),
+    ledgeTop: mat(0x8b8f91), pin: mat(0xb6bdc2, { metalness: 0.6, roughness: 0.35 }), rubber: mat(0x111111), stay: mat(0xb7791f),
+  };
+
+  function box(x1, x2, y1, y2, z1, z2, m, parent) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1)), m);
+    mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+    mesh.castShadow = true; mesh.receiveShadow = true; (parent || scene).add(mesh); return mesh;
+  }
+  function cylX(x1, x2, y, z, r, m, parent) {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, x2 - x1, 20), m);
+    c.rotation.z = Math.PI / 2; c.position.set((x1 + x2) / 2, y, z); c.castShadow = true; (parent || scene).add(c); return c;
+  }
+  // Text label sprite (for dimensions)
+  function label(text, pos, parent, scale = 1) {
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 44;
+    ctx.font = `600 ${fs}px IBM Plex Mono, monospace`;
+    const w = Math.ceil(ctx.measureText(text).width) + 24; cv.width = w; cv.height = fs + 20;
+    ctx.font = `600 ${fs}px IBM Plex Mono, monospace`;
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#1f6f78'; ctx.textBaseline = 'middle'; ctx.fillText(text, 12, cv.height / 2 + 2);
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+    const h = 9 * scale; sp.scale.set(h * cv.width / cv.height, h, 1); sp.position.copy(pos); sp.renderOrder = 10;
+    parent.add(sp); return sp;
+  }
+  function dimLine(a, b, text, parent) {
+    const g = new THREE.BufferGeometry().setFromPoints([a, b]);
+    const line = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x1f6f78, depthTest: false }));
+    line.renderOrder = 9; parent.add(line);
+    [a, b].forEach(p => { const t = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 8), new THREE.MeshBasicMaterial({ color: 0x1f6f78, depthTest: false })); t.position.copy(p); t.renderOrder = 9; parent.add(t); });
+    label(text, a.clone().add(b).multiplyScalar(0.5), parent);
+  }
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  const liftIn = document.getElementById('lift'), pullIn = document.getElementById('pull');
+  let inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
+
+  function build(key) {
+    if (world) scene.remove(world);
+    world = new THREE.Group(); scene.add(world);
+    mattMesh = []; plyMesh = [];
+    const r = ROOMS[key], mw = MATT[r.bed].w, ml = MATT[r.bed].l, W = mw + 2 * M, L = ml + 2 * M, mt = r.mt * IN;
+    const bx = (r.w - W) / 2;
+    cur = { r, W, L, mt, bx };
+
+    // Room: floor + one-sided walls (head wall at z = 0)
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(r.w, r.d), MT.floor);
+    floor.rotation.x = -Math.PI / 2; floor.position.set(r.w / 2, 0, r.d / 2); floor.receiveShadow = true; world.add(floor);
+    const wall = (w, pos, ry) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, H), MT.wall); p.position.set(...pos); p.rotation.y = ry; p.receiveShadow = true; world.add(p); };
+    wall(r.w, [r.w / 2, H / 2, 0], 0);
+    wall(r.d, [0, H / 2, r.d / 2], Math.PI / 2);
+    wall(r.d, [r.w, H / 2, r.d / 2], -Math.PI / 2);
+
+    // Slotted wall brackets at the head corners (outside the side rails)
+    [bx - 0.65, bx + W + 0.05].forEach(x => {
+      box(x, x + 0.6, 26, 33, 0.6, 26.6, MT.steel, world);                       // slot plate 260 x 70
+      box(x - 4.2 + (x < bx ? 0 : 4.2), x + 0.6 + (x < bx ? 0 : 4.2), 22, 37, 0, 0.6, MT.steel, world);   // wall plate
+      const sx = x < bx ? x - 0.02 : x + 0.62;
+      box(sx - 0.01, sx + 0.01, PIN.y - 0.85, PIN.y + 0.85, WG + PIN.h - 0.85, WG + PIN.h + 1, MT.rubber, world);            // step
+      box(sx - 0.01, sx + 0.01, PIN.y + 0.15, PIN.y + 1.85, WG + PIN.h + 1, WG + PIN.h + PULL + 0.85, MT.rubber, world);      // slot run
+    });
+
+    // Moving bed, pivot at (x, 32, 16)
+    bedGroup = new THREE.Group(); world.add(bedGroup);                         // pivot = pin centre
+    const B = new THREE.Group(); B.position.set(0, FR.top - PIN.y, -PIN.h); bedGroup.add(B); inner = B;
+    const y0 = -5, y1 = 0;
+    box(bx, bx + 2.5, y0, y1, 0, L, MT.steel, B); box(bx + W - 2.5, bx + W, y0, y1, 0, L, MT.steel, B);    // side rails
+    box(bx, bx + W, y0, y1, 0, 2.5, MT.steel, B); box(bx, bx + W, y0, y1, L - 2.5, L, MT.steel, B);        // head and foot rails
+    const crossN = 3, span = (L - 5) / (crossN + 1);
+    for (let i = 1; i <= crossN; i++) { const z = 2.5 + span * i; box(bx + 2.5, bx + W - 2.5, -4, 0, z - 1, z + 1, MT.steel, B); }
+    box(bx + W / 2 - 1, bx + W / 2 + 1, -4, 0, 2.5, L - 2.5, MT.steel, B);                                   // centre rail
+    // legs (lift with the bed)
+    const lz = L - LEG.inFoot - LEG.size;
+    [bx + LEG.inSide, bx + W - LEG.inSide - LEG.size].forEach(x => {
+      box(x, x + LEG.size, -FR.top, y0, lz, lz + LEG.size, MT.steel, B);
+      box(x - 1, x + LEG.size + 1, -FR.top, -FR.top + 0.3, lz - 1, lz + LEG.size + 1, MT.steel, B);
+      box(x - 1, x + LEG.size + 1, -FR.top - 0.5, -FR.top, lz - 1, lz + LEG.size + 1, MT.rubber, B);
+    });
+    cylX(bx - 1.6, bx, -2.5, PIN.h, 0.8, MT.pin, B); cylX(bx + W, bx + W + 1.6, -2.5, PIN.h, 0.8, MT.pin, B);   // Ø16 pins on the side rails
+    box(bx + 2.5, bx + W - 2.5, 1.2, 4.2, 0, 0.3, MT.steel, B);                                            // mattress stop lip
+    // plywood: 3 panels
+    const pz = [0, L / 3, 2 * L / 3, L];
+    for (let i = 0; i < 3; i++) plyMesh.push(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B));
+    // mattress
+    const mm = new THREE.Mesh(new THREE.BoxGeometry(mw, mt, ml), [MT.mattSide, MT.mattSide, MT.matt, MT.mattSide, MT.mattSide, MT.mattSide]);
+    mm.position.set(bx + M + mw / 2, FR.ply + mt / 2, M + ml / 2); mm.castShadow = true; mm.receiveShadow = true; B.add(mm); mattMesh.push(mm);
+    // stay rod (shown when lifted)
+    stay = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 1, 12), MT.stay); stay.castShadow = true; world.add(stay);
+
+    // Dimensions: fixed ones in world, bed ones in the bed group
+    dims = new THREE.Group(); world.add(dims);
+    bedDims = new THREE.Group(); B.add(bedDims);
+    const zf = L + 8;
+    dimLine(V(bx, 2, LEDGE + L + 12), V(bx + W, 2, LEDGE + L + 12), `${fmt(W)} frame`, dims);
+    dimLine(V(bx + W + 12, 2, LEDGE), V(bx + W + 12, 2, LEDGE + L), `${fmt(L)} frame`, dims);
+    dimLine(V(bx - 12, 2, 0), V(bx - 12, 2, LEDGE), '3 to wall', dims);
+    dimLine(V(bx + W + 12, 0, LEDGE + L - LEG.inFoot), V(bx + W + 12, FR.bot, LEDGE + L - LEG.inFoot), `${FR.bot} clear`, dims);
+    dimLine(V(bx - 8, 0, LEDGE + L - 2), V(bx - 8, FR.top + FR.ply + mt, LEDGE + L - 2), `${fmt(FR.top + FR.ply + mt)} top`, dims);
+    dimLine(V(0, 1, r.d - 8), V(r.w, 1, r.d - 8), `${r.w} room`, dims);
+    dimLine(V(r.w - 8, 1, 0), V(r.w - 8, 1, r.d), `${r.d} room`, dims);
+    dimLine(V(0, 1, LEDGE + L / 2), V(bx, 1, LEDGE + L / 2), fmt(bx), dims);
+    dimLine(V(bx + W, 1, LEDGE + L - LEG.inFoot - 15), V(bx + W - LEG.inSide, 1, LEDGE + L - LEG.inFoot - 15), `${LEG.inSide}`, dims);
+    dims.visible = bedDims.visible = document.getElementById('t-dims').getAttribute('aria-pressed') === 'true';
+    mattMesh.forEach(m => m.visible = document.getElementById('t-matt').getAttribute('aria-pressed') === 'true');
+    plyMesh.forEach(m => m.visible = document.getElementById('t-ply').getAttribute('aria-pressed') === 'true');
+
+    // Facts panel
+    document.getElementById('facts').innerHTML = [
+      ['Room', `${r.w} × ${r.d}`, r.name],
+      ['Mattress', `${r.bed === 'K' ? 'King' : 'Queen'} ${fmt(mw)} × ${fmt(ml)} × ${fmt(mt)}`, `${r.bed === 'K' ? '72' : '66'}″ × 78″ × ${r.mt}″`],
+      ['Frame', `${fmt(W)} × ${fmt(L)}`, '2 cm round the mattress'],
+      ['Mattress top', `${fmt(FR.top + FR.ply + mt)} cm`, 'from the floor'],
+      ['Under the frame', `${FR.bot} cm clear`, '2 legs, 25 in, 45 from foot'],
+      ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)} (${fmt(r.d - LEDGE - L - PULL)} when pulled out)`],
+      ['Head', `${WG} cm from the wall`, `slides out ${PULL} cm before lifting`],
+    ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
+    setState();
+  }
+
+  function setState() {
+    const pull = Number(pullIn.value), deg = Number(liftIn.value), t = deg * Math.PI / 180;
+    const rise = Math.min(1, Math.max(0, (pull - 1) / 1)) * PIN.step;            // ramp out of the back step
+    bedGroup.position.set(0, PIN.y + rise, WG + PIN.h + pull);
+    bedGroup.rotation.x = -t;
+    document.getElementById('pullVal').textContent = pull + ' cm';
+    document.getElementById('liftVal').textContent = deg + '°';
+    if (deg < 8) { stay.visible = false; return; }
+    stay.visible = true;
+    bedGroup.updateMatrixWorld(true);
+    const top = inner.localToWorld(V(cur.bx + cur.W - 1.25, -5, 100)), bot = V(top.x, 0, top.z + 25);
+    stay.scale.set(1, top.distanceTo(bot), 1);
+    stay.position.copy(top.clone().add(bot).multiplyScalar(0.5));
+    stay.quaternion.setFromUnitVectors(V(0, 1, 0), top.clone().sub(bot).normalize());
+  }
+
+  // ---- Views ----
+  const VIEWS = () => {
+    const { r } = cur;
+    return {
+      corner: { pos: [r.w + 160, 230, r.d + 200], tgt: [r.w / 2, 40, r.d / 2 - 20] },
+      side: { pos: [r.w + 260, 70, r.d / 2], tgt: [r.w / 2, 40, r.d / 2] },
+      low: { pos: [r.w / 2 + 120, 18, r.d + 60], tgt: [r.w / 2, 15, r.d / 2] },
+      top: { pos: [r.w / 2, 650, r.d / 2 + 0.1], tgt: [r.w / 2, 0, r.d / 2] },
+    };
+  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tween = null, curView = 'corner';
+  function setView(k, instant) {
+    curView = k;
+    const v = VIEWS()[k], t1 = V(...v.tgt), p1 = V(...v.pos);
+    if (camera.aspect < 1) p1.sub(t1).multiplyScalar(Math.min(1.8, 1 / camera.aspect)).add(t1);
+    if (instant || reduce) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); }
+    else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, start: performance.now(), dur: 750 };
+    ['corner', 'side', 'low', 'top'].forEach(n => document.getElementById('v-' + n).setAttribute('aria-pressed', String(n === k)));
+  }
+  ['corner', 'side', 'low', 'top'].forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
+  controls.addEventListener('start', () => { tween = null; });
+
+  // ---- Controls ----
+  liftIn.addEventListener('input', () => { if (Number(liftIn.value) > 0 && Number(pullIn.value) < PULL) pullIn.value = String(PULL); setState(); });
+  pullIn.addEventListener('input', () => { if (Number(pullIn.value) < PULL) liftIn.value = '0'; setState(); });
+  let anim = null;
+  const bLift = document.getElementById('b-lift');
+  bLift.addEventListener('click', () => {
+    const up = Number(liftIn.value) < 22;
+    bLift.textContent = up ? 'Lower and push back' : 'Pull out and lift';
+    anim = { up, start: performance.now(), p0: Number(pullIn.value), l0: Number(liftIn.value) };
+  });
+  const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on); }); };
+  toggle('t-dims', on => { dims.visible = bedDims.visible = on; });
+  toggle('t-matt', on => mattMesh.forEach(m => m.visible = on));
+  toggle('t-ply', on => plyMesh.forEach(m => m.visible = on));
+  const roomSel = document.getElementById('room');
+  roomSel.addEventListener('change', () => { build(roomSel.value); setView(curView, true); });
+
+  // Full screen
+  const fsBtn = document.getElementById('t-full');
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function setFull(on) { stage.classList.toggle('full', on); fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.textContent = on ? '✕ Exit' : '⤢ Full screen'; requestAnimationFrame(resize); }
+  fsBtn.addEventListener('click', () => {
+    const on = !stage.classList.contains('full');
+    if (on && stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    setFull(on);
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+  // ---- Start (link options) ----
+  const qs = new URLSearchParams(location.search);
+  const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
+  const rq = String(qs.get('room') || '').toUpperCase();
+  if (ROOMS[rq]) roomSel.value = rq;
+  const lq = Number(qs.get('lift')); if (lq > 0 && lq <= 45) { liftIn.value = String(Math.round(lq)); pullIn.value = String(PULL); }
+  resize(); build(roomSel.value); setView('corner', true);
+  if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+
+  (function loop(now) {
+    now = now || performance.now();
+    if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
+    if (anim) {
+      const T1 = reduce ? 1 : 700, T2 = reduce ? 1 : 1200, el2 = now - anim.start, ease = u => 0.5 - Math.cos(Math.min(1, u) * Math.PI) / 2;
+      if (anim.up) {
+        pullIn.value = String(Math.round(anim.p0 + (PULL - anim.p0) * ease(el2 / T1)));
+        liftIn.value = String(Math.round(el2 > T1 ? 45 * ease((el2 - T1) / T2) : anim.l0));
+      } else {
+        liftIn.value = String(Math.round(anim.l0 * (1 - ease(el2 / T2))));
+        pullIn.value = String(Math.round(el2 > T2 ? anim.p0 * (1 - ease((el2 - T2) / T1)) : anim.p0));
+      }
+      setState(); if (el2 > T1 + T2) anim = null;
+    }
+    controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
