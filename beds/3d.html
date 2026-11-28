@@ -124,7 +124,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
 
   // ---- Same numbers as beds/index.html (cm) ----
-  const IN = 2.54, M = 2, WG = 3, PIN = { y: 34.3, z: 0.3 }, HG = { r: 1.3, half: 5 }, LEDGE = WG, FR = { bot: 26, top: 32, ply: 1.8 }, RW = 4, RH = 6, CROSS_N = 4, LEG = { inSide: 25, size: 5 };
+  const IN = 2.54, MS = 0.5, MH = 2, MF = 0.5, M = MH, WG = 3, PIN = { y: 34.3, z: 0.3 }, HG = { r: 1.3, half: 5 }, LEDGE = WG, FR = { bot: 26, top: 32, ply: 1.8 }, RW = 4, RH = 6, CROSS_N = 4, LEG = { inSide: 25, size: 5 };
   const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
   const ROOMS = {
     'GF-M': { name: 'Ground floor main', w: 360, d: 360, bed: 'K', mt: 8 },
@@ -199,7 +199,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     if (world) scene.remove(world);
     world = new THREE.Group(); scene.add(world);
     mattMesh = []; plyMesh = [];
-    const r = ROOMS[key], mw = MATT[r.bed].w, ml = MATT[r.bed].l, W = mw + 2 * M, L = ml + 2 * M, mt = r.mt * IN;
+    const r = ROOMS[key], mw = MATT[r.bed].w, ml = MATT[r.bed].l, W = mw + 2 * MS, L = ml + MH + MF, mt = r.mt * IN;
     const bx = (r.w - W) / 2;
     cur = { r, W, L, mt, bx };
 
@@ -246,12 +246,12 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     });
     // plywood: 3 panels
     const pz = [0, L / 3, 2 * L / 3, L];
-    [bx + RW, bx + W - RW - 5].forEach(x => box(x, x + 5, 0, FR.ply + 1.5, L - RW - 2.5, L - RW, MT.steel, B));   // foot corner stops
+    [bx, bx + W - 5].forEach(x => box(x, x + 5, -2.5, FR.ply + 1.5, L, L + 0.3, MT.steel, B));   // foot corner stops on the outer face of the foot rail
     pz[0] = 2;                                                                     // ply starts 2 cm in, clear of the hinges
     for (let i = 0; i < 3; i++) plyMesh.push(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B));
     // mattress
     const mm = new THREE.Mesh(new THREE.BoxGeometry(mw, mt, ml), [MT.mattSide, MT.mattSide, MT.matt, MT.mattSide, MT.mattSide, MT.mattSide]);
-    mm.position.set(bx + M + mw / 2, FR.ply + mt / 2, M + ml / 2); mm.castShadow = true; mm.receiveShadow = true; B.add(mm); mattMesh.push(mm);
+    mm.position.set(bx + MS + mw / 2, FR.ply + mt / 2, MH + ml / 2); mm.castShadow = true; mm.receiveShadow = true; B.add(mm); mattMesh.push(mm);
     // stay rod (shown when lifted)
     stay = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 1, 12), MT.stay); stay.castShadow = true; world.add(stay);
 
@@ -276,7 +276,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     document.getElementById('facts').innerHTML = [
       ['Room', `${r.w} × ${r.d}`, r.name],
       ['Mattress', `${r.bed === 'K' ? 'King' : 'Queen'} ${fmt(mw)} × ${fmt(ml)} × ${fmt(mt)}`, `${r.bed === 'K' ? '72' : '66'}″ × 78″ × ${r.mt}″`],
-      ['Frame', `${fmt(W)} × ${fmt(L)}`, '2 cm round the mattress'],
+      ['Frame', `${fmt(W)} × ${fmt(L)}`, 'mattress + 1 wide, + 2.5 long'],
       ['Mattress top', `${fmt(FR.top + FR.ply + mt)} cm`, 'from the floor'],
       ['Under the frame', `${FR.bot} cm clear`, '2 legs, 25 in, about 40 from foot'],
       ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)}`],

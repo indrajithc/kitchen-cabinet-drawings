@@ -122,13 +122,14 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <div class="sheet-head"><h2>What we are building</h2><span class="tag">Read first</span></div>
     <ul class="verify">
       <li><b>One simple design for all 4 rooms.</b> A rectangular frame of MS square tube with an 18 mm plywood top. Only <b>2 legs</b>, set in from the sides and the foot, so the bed looks like it floats.</li>
+      <li><b>Buy and measure the mattresses first.</b> Each frame is made to its own mattress: frame width = measured mattress width + 1 cm (0.5 each side), frame length = measured length + 2.5 cm (2 at the head to clear the hinges, 0.5 at the foot). The bed and the frame then look like one block. Sizes in these drawings use the Wakefit label sizes; the welder adjusts every length by the same amounts.</li>
       <li><b>Bed sits close to the wall.</b> The frame head is only 3 cm from the head wall, so the mattress sits right against the headboard (added later). No ledge.</li>
       <li><b>Two barrel hinges at the head.</b> At each head corner a ready-made weld-on barrel hinge (bullet hinge, Ø20, the kind used on gates) joins the bed to a small steel bracket bolted on the wall. One half of the hinge (with the rod) is welded to the wall bracket, the other half (the pipe) to the bed corner.</li>
       <li><b>Locked by mirroring.</b> Both hinge rods point toward the middle of the bed. The left hinge could only come apart if the bed moved right, and the right hinge only if it moved left, so the bed cannot come off at all. Standing or jumping on a corner cannot lift it. No clips, keeper pins or cups.</li>
       <li><b>Cleaning (rare):</b> take the mattress off, lift the foot end; the hinges turn, up to 45°. A fold-down stay rod holds it open. The hinge axis is level with the plywood top at the head end, so the bare frame swings up clear of the wall even though it sits only 3 cm away.</li>
       <li><b>Headboard:</b> 12 mm ply + 25 mm foam + fabric, about 4 cm thick, hung on the wall with flat Z-clips from 42 to 122 cm. Its face meets the mattress, so the 3 cm hinge gap behind the bed is hidden. It stays on the wall when the bed is lifted. Made separately (carpenter or upholsterer), not by the welder.</li>
       <li><b>Ready for an edge cover:</b> M5 rivet nuts every 30 cm on the outside of the side and foot rails, so a thin cover strip can be screwed on later if you want to hide the steel. Without it, the matt powder-coated rail is the minimalist look.</li>
-      <li><b>Mattress stays put:</b> an anti-slip grip mat on the ply, two small 15 mm stops at the foot corners, and the headboard at the head.</li>
+      <li><b>Mattress stays put:</b> an anti-slip grip mat on the ply, two small 15 mm stops on the outside of the foot corners, and the headboard at the head.</li>
       <li><b>Day to day</b> no lifting is needed: the frame is 26 cm off the floor with only 2 legs, so a flat mop or robot vacuum reaches under.</li>
       <li><b>Lowest cost.</b> No storage box, no full under-frame, no metal slats. Plywood needs fewer welds than slats and gives the foam mattress the near-solid base Wakefit asks for.</li>
     </ul>
@@ -223,7 +224,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
         <div class="tbl"><table>
           <thead><tr><th>What must not move</th><th>How</th><th>Shown in</th></tr></thead>
           <tbody>
-            <tr><td>Mattress sliding to the foot</td><td>2 foot corner stops F9 (25×25×3 angle, 15 mm above the ply)</td><td>Frame plan, side view, cut list F9</td></tr>
+            <tr><td>Mattress sliding to the foot</td><td>2 foot corner stops F9 on the outside of the foot rail (25×25×3 angle, 15 mm above the ply)</td><td>Frame plan, side view, cut list F9</td></tr>
             <tr><td>Mattress sliding sideways or creeping</td><td>Anti-slip rubber mesh grip mat on the ply</td><td>This sheet (dotted line), hardware list</td></tr>
             <tr><td>Mattress sliding to the head</td><td>Wall headboard (its face meets the mattress)</td><td>This sheet</td></tr>
             <tr><td>Whole bed sliding or lifting</td><td>2 mirrored barrel hinges to the wall</td><td>Barrel hinge sheet (views 1–4)</td></tr>
@@ -231,7 +232,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
           </tbody>
         </table></div>
       </li>
-      <li><b>Mattress grip:</b> one anti-slip mattress grip mat (rubber mesh) on the plywood. Two foot corner stops (F9): 25×25×3 angle, 5 cm long, welded on the inside of the foot corners, standing 15 mm above the ply. Low and hidden under the mattress edge.</li>
+      <li><b>Mattress grip:</b> one anti-slip mattress grip mat (rubber mesh) on the plywood. Two foot corner stops (F9): 25×25×3 angle, 5 cm long, welded on the outer face of the foot rail at both corners, standing 15 mm above the ply. They hold the mattress foot edge from outside and barely show.</li>
     </ul>
   </section>
 
@@ -249,6 +250,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
   <section class="sheet">
     <h2>Fabrication and fitting order</h2>
     <ol class="verify">
+      <li>Measure each mattress on the floor (length and width at the base, 3 places each, take the largest). Frame = width + 1, length + 2.5. Adjust every length in the cut list by the same difference from the drawn sizes.</li>
       <li>Mark the bed centre line on the head wall and a level line at 32 cm (frame top) from the floor tile.</li>
       <li>Weld the perimeter (mitred corners), then the cross rails and the centre rail. Check diagonals are equal (square frame) before the last welds.</li>
       <li>Weld the 2 legs with gussets under the 4th cross rail. Weld a lug plate on the back face of the head rail at each corner, then the pipe half of each barrel hinge along its top edge.</li>
@@ -276,7 +278,8 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
 // ---- Data (cm) ----
 const IN = 2.54;
 const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
-const M = 2;                                   // frame margin around mattress, each side
+const MS = 0.5, MH = 2, MF = 0.5;              // frame margin round the MEASURED mattress: sides, head (clears the hinges), foot
+const M = MH;                                  // mattress offset from the frame head end
 const FR = { bot: 26, top: 32, ply: 1.8 };     // frame underside, frame top, ply thickness
 const WG = 3;                                  // frame head to wall, closed
 const PIN = { fromHead: 0.3, y: 34.3 };        // barrel hinge axis: 0.3 behind the frame head (33 from wall), level with the ply top
@@ -284,7 +287,7 @@ const HG = { r: 1.3, half: 5 };                // Ø20 weld-on barrel hinge: bod
 const LEDGE = WG;                              // head offset used by the drawings
 const LEG = { inSide: 25, inFoot: 0, size: 5 };
 // Rails: 60×40 perimeter (4 wide in plan, 6 high); 4 cross rails; legs centred under the 4th cross rail
-const RW = 4, CROSS_N = 4, L0 = 78 * IN + 2 * M, SPAN = (L0 - 2 * RW) / (CROSS_N + 1);
+const RW = 4, CROSS_N = 4, L0 = 78 * IN + MH + MF, SPAN = (L0 - 2 * RW) / (CROSS_N + 1);
 LEG.inFoot = Math.round((L0 - (RW + CROSS_N * SPAN) - LEG.size / 2) * 10) / 10;
 const ROOMS = [
   { id: 'GF-M', name: 'Ground floor, main bedroom', w: 360, d: 360, bed: 'K', mt: 8 },
@@ -293,7 +296,7 @@ const ROOMS = [
   { id: 'FF-S', name: 'First floor, secondary bedroom', w: 360, d: 330, bed: 'Q', mt: 6 },
 ];
 const KGM = { '60×40×2': 2.95, '50×50×2': 2.93, '40×40×1.6': 1.88, '20 NB pipe': 1.38, 'Ø16 bar': 1.58, '25×25×3 angle': 1.12 };
-const frame = k => ({ W: Math.round((MATT[k].w + 2 * M) * 10) / 10, L: Math.round((MATT[k].l + 2 * M) * 10) / 10 });
+const frame = k => ({ W: Math.round((MATT[k].w + 2 * MS) * 10) / 10, L: Math.round((MATT[k].l + MH + MF) * 10) / 10 });
 const fmt = n => String(Math.round(n * 10) / 10);
 
 function steel(k) {
@@ -306,7 +309,7 @@ function steel(k) {
     { code: 'F4', part: 'Centre rail segment', sec: '40×40×1.6', qty: crossN + 1, len: span - 4, note: 'Between head rail, cross rails and foot rail, on the centre line' },
     { code: 'F5', part: 'Leg', sec: '50×50×2', qty: 2, len: FR.bot, note: `Centred under the 4th cross rail: ${LEG.inSide} in from sides, ${LEG.inFoot} from foot. Base plate 70×70×4 + rubber pad. 2 gussets each` },
     { code: 'F6', part: 'Stay rod', sec: '20 NB pipe', qty: 1, len: 120, note: 'Hinged under one side rail at 100 from head. Rubber cap' },
-    { code: 'F9', part: 'Foot corner stop', sec: '25×25×3 angle', qty: 2, len: 5, note: 'Inside the two foot corners, standing 15 mm above the ply, so the mattress cannot slide off the foot' },
+    { code: 'F9', part: 'Foot corner stop', sec: '25×25×3 angle', qty: 2, len: 5, note: 'On the OUTER face of the foot rail at both corners, one leg flat on the rail face, the other standing 15 mm above the ply. Holds the mattress foot edge from outside' },
     { code: 'F7', part: 'Hinge lug', sec: '6 mm plate', qty: 2, len: 5, wd: 3, note: '50 × 30, on the back face of the head rail at each corner. Pipe half of the hinge welded on its top edge' },
     { grp: 'Wall hinge brackets (fixed, 2 per bed: one left, one right)' },
     { code: 'W1', part: 'Arm plate', sec: '6 mm plate', qty: 2, len: 3.3, wd: 3.5, note: '33 × 35, welded square to the wall plate. Rod half of the hinge welded on its top edge, rod pointing to the bed centre' },
@@ -343,7 +346,7 @@ const st = { steel: { fill: 'var(--steelfill)', stroke: 'var(--steel)', 'stroke-
   ROOMS.forEach(r => {
     const f = frame(r.bed), mt = r.mt * IN;
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${r.name}</td><td class="num">${r.w} × ${r.d}</td><td>${r.bed === 'K' ? 'King 78″ × 72″' : 'Queen 78″ × 66″'} × ${r.mt}″ (${fmt(MATT[r.bed].l)} × ${fmt(MATT[r.bed].w)} × ${fmt(mt)})</td><td class="num">${fmt(f.W)} × ${fmt(f.L)}</td><td class="num">${fmt(FR.top + FR.ply + mt)}</td>`;
+    tr.innerHTML = `<td>${r.name}</td><td class="num">${r.w} × ${r.d}</td><td>${r.bed === 'K' ? 'King 78″ × 72″' : 'Queen 78″ × 66″'} × ${r.mt}″ (${fmt(MATT[r.bed].l)} × ${fmt(MATT[r.bed].w)} × ${fmt(mt)})</td><td class="num">${fmt(f.W)} × ${fmt(f.L)} (adjust to measured mattress)</td><td class="num">${fmt(FR.top + FR.ply + mt)}</td>`;
     tb.appendChild(tr);
   });
 })();
@@ -360,7 +363,7 @@ const st = { steel: { fill: 'var(--steelfill)', stroke: 'var(--steel)', 'stroke-
     const bx = (r.w - f.W) / 2;
     [bx - HG.half, bx + f.W].forEach(x => el('rect', { x, y: 2, width: HG.half, height: 2.6, ...st.steel }, s));
     el('rect', { x: bx, y: LEDGE, width: f.W, height: f.L, ...st.ply }, s);
-    el('rect', { x: bx + M, y: LEDGE + M, width: MATT[r.bed].w, height: MATT[r.bed].l, ...st.matt, 'fill-opacity': 0.6 }, s);
+    el('rect', { x: bx + MS, y: LEDGE + MH, width: MATT[r.bed].w, height: MATT[r.bed].l, ...st.matt, 'fill-opacity': 0.6 }, s);
     [bx + LEG.inSide, bx + f.W - LEG.inSide - LEG.size].forEach(x => el('rect', { x, y: LEDGE + f.L - LEG.inFoot - LEG.size, width: LEG.size, height: LEG.size, ...st.dash }, s));
     el('text', { x: r.w / 2, y: -12, 'text-anchor': 'middle', class: 'small', style: 'font-size:9px' }, s, 'HEAD WALL');
     dimH(s, 0, bx, LEDGE + f.L / 2, fmt(bx), null, 10);
@@ -399,7 +402,7 @@ function framePlan(k, id) {
   el('text', { x: W / 2, y: y0 + L - LEG.inFoot + 9, 'text-anchor': 'middle', class: 'small' }, s, 'LEGS (2) CENTRED UNDER THE 4TH CROSS RAIL');
   el('text', { x: W + 7, y: y0 + 2, class: 'small' }, s, 'BARREL HINGE (2), RODS POINT INWARD');
   // foot corner stops F9 (mattress cannot slide off the foot)
-  [RW, W - RW - 5].forEach(x => el('rect', { x, y: y0 + L - RW - 2.5, width: 5, height: 2.5, fill: 'var(--open)' }, s));
+  [0, W - 5].forEach(x => el('rect', { x, y: y0 + L, width: 5, height: 1.2, fill: 'var(--open)' }, s));   // on the outer face of the foot rail
   el('text', { x: W + 7, y: y0 + L - 2, class: 'warn' }, s, 'F9 FOOT STOPS (2)');
   // stay
   el('line', { x1: W - 1.25, y1: y0 + 100, x2: W - 1.25, y2: y0 + 220 > y0 + L ? y0 + L - 5 : y0 + 220, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
@@ -446,7 +449,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   el('text', { x: sx + 34, y: Y(10), class: 'warn' }, s, 'STAY ROD');
   // closed
   const g1 = el('g', {}, s); bed(g1, 1, WG, FR.top);
-  el('rect', { x: WG + L - RW - 2.5, y: Y(FR.top + FR.ply + 1.5), width: 2.5, height: 1.5, fill: 'var(--open)' }, s);
+  el('rect', { x: WG + L, y: Y(FR.top + FR.ply + 1.5), width: 0.6, height: FR.ply + 1.5 + 2.5, fill: 'var(--open)' }, s);
   el('text', { x: WG + L - 4, y: Y(FR.top + FR.ply + mt) - 4, 'text-anchor': 'end', class: 'warn' }, s, 'F9 FOOT STOP (15 MM)');
   el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: 0.9, fill: 'var(--dim)' }, s);
   el('text', { x: WG + 6, y: Y(FR.top) - 26, class: 'small' }, s, 'BARREL HINGE');
