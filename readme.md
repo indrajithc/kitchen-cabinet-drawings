@@ -18,6 +18,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | Bed 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/3d.html |
 | Bed PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/beds-plan.pdf |
 | TV unit drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/ |
+| TV unit 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/3d.html |
 | TV unit PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/tv-unit-plan.pdf |
 
 Handy 3D links (add to the end of a 3D page link):
@@ -49,6 +50,7 @@ kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
 beds/3d.html            Bed 3D model: room picker, lift slider (0–45°, mattress off), dimensions, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
 tv/index.html           TV unit: wall elevation, side section, mitre detail, sheet cutting layout, cut list, hardware
+tv/3d.html              TV unit 3D: TV 55″/65″, colours, see-through, cables. Link options ?view=front|corner|side|top&tv=65&full-screen=true
 tv/tv-unit-plan.pdf     8-page A4 print set for the carpenter
 beds/beds-plan.pdf      16-page A4 print set for the welder
 readme.md               This file: full context, every decision and size

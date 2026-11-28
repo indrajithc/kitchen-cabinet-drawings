@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV Unit 3D View</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same 3D stage as the kitchen and bed views. */
+:root { --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 12px; }
+.intro { display: grid; gap: 4px; }
+h1 { margin: 0; font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.label { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+button { font: inherit; font-size: .85rem; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sw { width: 26px; height: 26px; padding: 0; border-radius: 50%; }
+#stage { position: relative; width: 100%; height: min(70vh, 660px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #dfe4e3; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.full { position: fixed; inset: 0; z-index: 30; height: 100%; border: none; border-radius: 0; }
+#err[hidden] { display: none; }
+#err { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #1d2a2e; }
+.fs { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 2;
+  background: rgba(255,255,255,.85); color: #1d2a2e; border-color: rgba(29,42,46,.18); font-size: .8rem; }
+.note { font-size: .85rem; color: var(--muted); margin: 0; max-width: 75ch; line-height: 1.5; }
+@media (max-width: 640px) { h1 { font-size: 1.25rem; } .meta span:last-child { display: none; } button { min-height: 38px; } .sw { min-height: 0; width: 32px; height: 32px; }
+  #stage { height: max(380px, calc(100svh - 300px)); } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="TV unit pages">
+      <span class="crumb">TV unit</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html" aria-current="page">3D view</a>
+      <a class="btn-dl" href="tv-unit-plan.pdf" download="Floating-TV-Unit.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>TV Unit 3D View</h1>
+    <div class="meta"><span>244 × 30 × 25 · open front · 30 cm off the floor</span><span>Drag to rotate · scroll or pinch to zoom · double-click to centre</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" role="group" aria-label="TV size">
+      <span class="label">TV</span>
+      <button id="tv-55" type="button" aria-pressed="true">55″</button>
+      <button id="tv-65" type="button" aria-pressed="false">65″</button>
+      <button id="tv-off" type="button" aria-pressed="false">Hide TV</button>
+    </div>
+    <div class="group" role="group" aria-label="Unit colour">
+      <span class="label">Colour</span>
+      <button id="c-gray" class="sw" type="button" aria-pressed="true" title="Gray" style="background:#8b8f91"></button>
+      <button id="c-white" class="sw" type="button" aria-pressed="false" title="Matte white" style="background:#e9e5dc"></button>
+      <button id="c-walnut" class="sw" type="button" aria-pressed="false" title="Walnut" style="background:#6b4a32"></button>
+    </div>
+    <div class="group" role="group" aria-label="Show">
+      <span class="label">Show</span>
+      <button id="t-dims" type="button" aria-pressed="true">Dimensions</button>
+      <button id="t-cable" type="button" aria-pressed="true">Cables</button>
+      <button id="t-xray" type="button" aria-pressed="false">See-through</button>
+    </div>
+    <div class="group" role="group" aria-label="Camera view">
+      <span class="label">View</span>
+      <button id="v-front" type="button" aria-pressed="true">Front</button>
+      <button id="v-corner" type="button" aria-pressed="false">Corner</button>
+      <button id="v-side" type="button" aria-pressed="false">Side</button>
+      <button id="v-top" type="button" aria-pressed="false">Top</button>
+    </div>
+  </div>
+  <div id="stage">
+    <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
+    <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
+  </div>
+  <p class="note">The unit hangs on a hidden cleat under its top. The conduit (dashed) runs inside the wall from behind the TV into the middle bay. Turn on See-through to see the cleat, the corner brackets and the cable channel behind the dividers. Link options: <code>?view=front|corner|side|top</code>, <code>&amp;tv=65</code>, <code>&amp;full-screen=true</code>.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../assets/nav3d.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
+  // ---- Same numbers as tv/index.html (cm). x along the wall, y up, z out from the wall ----
+  const WALL = { w: 350, h: 270, d: 320 }, BOX = { L: 244, D: 30, H: 25, bot: 30 }, T = 1.7, CLEAT = 3.4;
+  const TVS = { 55: { w: 123, h: 71 }, 65: { w: 145, h: 83 } }, TVBOT = 70, PIPE = { top: 105, bot: 40 };
+  const BAY = (BOX.L - 4 * T) / 3, x0 = (WALL.w - BOX.L) / 2;
+  const small = window.matchMedia('(max-width: 640px)').matches;
+  const lin = c => new THREE.Color(c).convertSRGBToLinear();
+  const scene = new THREE.Scene(); scene.background = lin(0xdfe4e3);
+  const camera = new THREE.PerspectiveCamera(42, 1, 2, 4000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.screenSpacePanning = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9387, 0.55));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(120, 380, 360); sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -250, right: 250, top: 250, bottom: -250, near: 10, far: 1200 });
+  sun.target.position.set(175, 40, 0); scene.add(sun, sun.target);
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.75, metalness: 0 }, o, { color: lin(c) }));
+  const MT = { wall: mat(0xeef0ee), floor: mat(0xd8d2c6), board: mat(0x8b8f91), edge: mat(0x6c7072), tv: mat(0x111417, { roughness: 0.25 }),
+    screen: mat(0x1c2a33, { roughness: 0.15, metalness: 0.2 }), steel: mat(0x2b2f31, { metalness: 0.3, roughness: 0.5 }), cleat: mat(0xb9a789),
+    pipe: mat(0x1f6f78), dev: mat(0x2c3033), led: mat(0x5cc2cc), socket: mat(0xf4f4f2) };
+  function box(x1, x2, y1, y2, z1, z2, m, p) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1)), m);
+    mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); mesh.castShadow = true; mesh.receiveShadow = true; (p || scene).add(mesh); return mesh;
+  }
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function label(text, pos, parent) {
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 44;
+    ctx.font = `600 ${fs}px IBM Plex Mono, monospace`; cv.width = Math.ceil(ctx.measureText(text).width) + 24; cv.height = fs + 20;
+    ctx.font = `600 ${fs}px IBM Plex Mono, monospace`; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#1f6f78'; ctx.textBaseline = 'middle'; ctx.fillText(text, 12, cv.height / 2 + 2);
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false })); const h = 7;
+    sp.scale.set(h * cv.width / cv.height, h, 1); sp.position.copy(pos); sp.renderOrder = 10; parent.add(sp);
+  }
+  function dimLine(a, b, text, parent) {
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: 0x1f6f78, depthTest: false }));
+    line.renderOrder = 9; parent.add(line); label(text, a.clone().add(b).multiplyScalar(0.5), parent);
+  }
+  // Room
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(WALL.w, WALL.d), MT.floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(WALL.w / 2, 0, WALL.d / 2); floor.receiveShadow = true; scene.add(floor);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL.w, WALL.h), MT.wall); wall.position.set(WALL.w / 2, WALL.h / 2, 0); wall.receiveShadow = true; scene.add(wall);
+  // Unit: mitred box (drawn as 4 boards), 2 dividers 3.4 short of the wall
+  const unit = new THREE.Group(); scene.add(unit);
+  const yb = BOX.bot, yt = BOX.bot + BOX.H;
+  const boards = [
+    box(x0, x0 + BOX.L, yt - T, yt, 0, BOX.D, MT.board, unit), box(x0, x0 + BOX.L, yb, yb + T, 0, BOX.D, MT.board, unit),
+    box(x0, x0 + T, yb + T, yt - T, 0, BOX.D, MT.board, unit), box(x0 + BOX.L - T, x0 + BOX.L, yb + T, yt - T, 0, BOX.D, MT.board, unit),
+  ];
+  for (let i = 1; i <= 2; i++) { const x = x0 + T + i * BAY + (i - 1) * T; boards.push(box(x, x + T, yb + T, yt - T, CLEAT, BOX.D, MT.board, unit)); }
+  // front edge band lines
+  [[yt - 0.15], [yb + 0.15]].forEach(([y]) => box(x0, x0 + BOX.L, y - 0.15, y + 0.15, BOX.D - 0.05, BOX.D + 0.02, MT.edge, unit));
+  // cleat (hidden inside, under the top at the back)
+  const xc = WALL.w / 2 - 110;
+  box(xc, xc + 220, yt - T - 8, yt - T - 1, 0, T, MT.cleat, unit);
+  box(xc, xc + 220, yt - T - 6.5, yt - T, T, 2 * T, MT.cleat, unit);
+  // corner L-brackets and anti-tilt brackets
+  [x0 + T, x0 + BOX.L - T - 2.5].forEach(x => { box(x, x + 2.5, yt - T - 2.5, yt - T, CLEAT + 0.5, CLEAT + 0.8, MT.steel, unit); box(x, x + 2.5, yb + T, yb + T + 2.5, CLEAT + 0.5, CLEAT + 0.8, MT.steel, unit); });
+  [x0 + 30, x0 + BOX.L - 35].forEach(x => { box(x, x + 5, yb + T, yb + T + 0.3, 0, 5, MT.steel, unit); box(x, x + 5, yb + T, yb + T + 5, 0, 0.3, MT.steel, unit); });
+  // devices in the bays
+  box(x0 + T + 15, x0 + T + 55, yb + T, yb + T + 6, 6, 25, MT.dev, unit);               // set-top box
+  box(x0 + T + 22, x0 + T + 24, yb + T + 4, yb + T + 4.6, 25, 25.1, MT.led, unit);
+  box(x0 + BOX.L - T - 50, x0 + BOX.L - T - 22, yb + T, yb + T + 4, 6, 22, MT.dev, unit); // router
+  // socket board in the middle bay
+  box(WALL.w / 2 - 6, WALL.w / 2 + 6, PIPE.bot - 4, PIPE.bot + 4, 0, 0.6, MT.socket, unit);
+  // cables: conduit in the wall + cable channel at the back
+  const cables = new THREE.Group(); scene.add(cables);
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, PIPE.top - PIPE.bot, 16), new THREE.MeshBasicMaterial({ color: 0x1f6f78, transparent: true, opacity: 0.45, depthTest: false }));
+  pipe.position.set(WALL.w / 2, (PIPE.top + PIPE.bot) / 2, 0.2); pipe.renderOrder = 5; cables.add(pipe);
+  const run = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, BOX.L - 30, 10), MT.pipe); run.rotation.z = Math.PI / 2;
+  run.position.set(WALL.w / 2, yb + T + 0.6, 1.5); cables.add(run);
+  box(WALL.w / 2 - 4, WALL.w / 2 + 4, PIPE.top - 4, PIPE.top + 4, 0, 0.4, MT.socket, cables);
+  // TV
+  const tvGroup = new THREE.Group(); scene.add(tvGroup);
+  function buildTV(k) {
+    while (tvGroup.children.length) tvGroup.remove(tvGroup.children[0]);
+    const t = TVS[k], tx = (WALL.w - t.w) / 2;
+    box(tx, tx + t.w, TVBOT, TVBOT + t.h, 4, 6.5, MT.tv, tvGroup);
+    box(tx + 1, tx + t.w - 1, TVBOT + 1, TVBOT + t.h - 1, 6.5, 6.6, MT.screen, tvGroup);
+    box(WALL.w / 2 - 20, WALL.w / 2 + 20, TVBOT + t.h / 2 - 15, TVBOT + t.h / 2 + 15, 0, 4, MT.steel, tvGroup);   // wall bracket
+    if (dims) { dims.children.filter(c => c.userData.tv).forEach(c => dims.remove(c)); }
+  }
+  // Dimensions
+  const dims = new THREE.Group(); scene.add(dims);
+  dimLine(V(x0, yb - 6, BOX.D + 4), V(x0 + BOX.L, yb - 6, BOX.D + 4), `${BOX.L} unit`, dims);
+  dimLine(V(x0 + BOX.L + 6, yb, BOX.D + 2), V(x0 + BOX.L + 6, yt, BOX.D + 2), `${BOX.H}`, dims);
+  dimLine(V(x0 + BOX.L + 6, 0, BOX.D + 2), V(x0 + BOX.L + 6, yb, BOX.D + 2), `${BOX.bot} floor`, dims);
+  dimLine(V(x0 - 6, yb, 0), V(x0 - 6, yb, BOX.D), `${BOX.D} deep`, dims);
+  dimLine(V(0, 2, BOX.D + 20), V(x0, 2, BOX.D + 20), `${(WALL.w - BOX.L) / 2}`, dims);
+  dimLine(V(x0 + BOX.L, 2, BOX.D + 20), V(WALL.w, 2, BOX.D + 20), `${(WALL.w - BOX.L) / 2}`, dims);
+  dimLine(V(0, 1, BOX.D + 40), V(WALL.w, 1, BOX.D + 40), `${WALL.w} wall`, dims);
+  dimLine(V(WALL.w / 2 + 12, PIPE.bot, 1), V(WALL.w / 2 + 12, PIPE.top, 1), 'conduit 32 mm', dims);
+  buildTV(55);
+
+  // Controls
+  const setPressed = (ids, on) => ids.forEach(id => document.getElementById(id).setAttribute('aria-pressed', String(id === on)));
+  document.getElementById('tv-55').addEventListener('click', () => { buildTV(55); tvGroup.visible = true; setPressed(['tv-55', 'tv-65', 'tv-off'], 'tv-55'); });
+  document.getElementById('tv-65').addEventListener('click', () => { buildTV(65); tvGroup.visible = true; setPressed(['tv-55', 'tv-65', 'tv-off'], 'tv-65'); });
+  document.getElementById('tv-off').addEventListener('click', () => { tvGroup.visible = false; setPressed(['tv-55', 'tv-65', 'tv-off'], 'tv-off'); });
+  const COL = { gray: [0x8b8f91, 0x6c7072], white: [0xe9e5dc, 0xcfc9bd], walnut: [0x6b4a32, 0x4f3524] };
+  Object.keys(COL).forEach(k => document.getElementById('c-' + k).addEventListener('click', () => {
+    MT.board.color.copy(lin(COL[k][0])); MT.edge.color.copy(lin(COL[k][1])); setPressed(Object.keys(COL).map(n => 'c-' + n), 'c-' + k);
+  }));
+  const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on); }); };
+  toggle('t-dims', on => { dims.visible = on; });
+  toggle('t-cable', on => { cables.visible = on; });
+  toggle('t-xray', on => { MT.board.transparent = on; MT.board.opacity = on ? 0.35 : 1; MT.board.depthWrite = !on; MT.board.needsUpdate = true; });
+
+  // Views
+  const VIEWS = {
+    front: { pos: [WALL.w / 2, 110, 330], tgt: [WALL.w / 2, 75, 0] },
+    corner: { pos: [WALL.w + 80, 140, 260], tgt: [WALL.w / 2, 55, 10] },
+    side: { pos: [WALL.w + 160, 50, 40], tgt: [WALL.w / 2 + 80, 45, 15] },
+    top: { pos: [WALL.w / 2, 330, 60], tgt: [WALL.w / 2, 40, 15] },
+  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tween = null;
+  function setView(k, instant) {
+    const v = VIEWS[k], t1 = V(...v.tgt), p1 = V(...v.pos);
+    if (camera.aspect < 1) p1.sub(t1).multiplyScalar(Math.min(1.8, 1 / camera.aspect)).add(t1);
+    if (instant || reduce) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); }
+    else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, start: performance.now(), dur: 750 };
+    setPressed(Object.keys(VIEWS).map(n => 'v-' + n), 'v-' + k);
+  }
+  Object.keys(VIEWS).forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
+  controls.addEventListener('start', () => { tween = null; });
+
+  // Full screen
+  const fsBtn = document.getElementById('t-full');
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function setFull(on) { stage.classList.toggle('full', on); fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.textContent = on ? '✕ Exit' : '⤢ Full screen'; requestAnimationFrame(resize); }
+  fsBtn.addEventListener('click', () => { const on = !stage.classList.contains('full');
+    if (on && stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); setFull(on); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+  // Start with link options
+  const qs = new URLSearchParams(location.search);
+  const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
+  if (qs.get('tv') === '65') document.getElementById('tv-65').click();
+  resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'front', true);
+  if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
+  if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  (function loop(now) {
+    now = now || performance.now();
+    if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
+    controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
