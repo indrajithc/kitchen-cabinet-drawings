@@ -68,7 +68,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
 <main class="wrap">
   <div class="intro">
     <h1>Floating Bed 3D View</h1>
-    <div class="meta"><span>MS tube frame · 12 mm ply · 2 legs · slotted wall brackets</span><span>Drag to rotate · scroll or pinch to zoom · right-drag to pan</span></div>
+    <div class="meta"><span>MS tube frame · 18 mm ply · 2 legs · wall hook rests</span><span>Drag to rotate · scroll or pinch to zoom · right-drag to pan</span></div>
   </div>
 
   <div class="bar">
@@ -82,15 +82,10 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       </select>
     </div>
     <div class="group">
-      <label class="label" for="pull">Pull out</label>
-      <input id="pull" type="range" min="0" max="18" step="1" value="0">
-      <span class="val" id="pullVal">0 cm</span>
-    </div>
-    <div class="group">
       <label class="label" for="lift">Lift</label>
       <input id="lift" type="range" min="0" max="45" step="1" value="0">
       <span class="val" id="liftVal">0°</span>
-      <button id="b-lift" type="button">Pull out and lift</button>
+      <button id="b-lift" type="button">Mattress off and lift</button>
     </div>
   </div>
   <div class="bar">
@@ -115,7 +110,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   </div>
 
   <div class="facts" id="facts"></div>
-  <p class="note">Hide the plywood to see the steel frame, cross rails, centre rail, the 2 legs and the 3 pivots. To clean under it, the bed first slides out 18 cm on its slotted wall brackets, then the foot end lifts up to 45°. Use the Pull out and Lift sliders, or the button, to see it, with the stay rod that holds it. Link options: <code>?room=GF-M|FF-M|GF-S|FF-S</code>, <code>&amp;lift=45</code>, <code>&amp;full-screen=true</code>.</p>
+  <p class="note">Hide the plywood to see the steel frame: 60×40 outer rails, 40×40 cross and centre rails, the 2 legs and the pins resting in the wall hook rests. To clean under it, the mattress comes off and the foot end lifts on the hook rests up to 45°: use the Lift slider or the button. Link options: <code>?room=GF-M|FF-M|GF-S|FF-S</code>, <code>&amp;lift=45</code>, <code>&amp;full-screen=true</code>.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -126,7 +121,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
 
   // ---- Same numbers as beds/index.html (cm) ----
-  const IN = 2.54, M = 2, WG = 3, PULL = 18, PIN = { y: 29.5, h: 2.5, step: 1 }, LEDGE = WG, FR = { bot: 27, top: 32, ply: 1.2 }, LEG = { inSide: 25, inFoot: 45, size: 4 };
+  const IN = 2.54, M = 2, WG = 3, PIN = { y: 33.5, z: 1 }, LEDGE = WG, FR = { bot: 26, top: 32, ply: 1.8 }, RW = 4, RH = 6, CROSS_N = 4, LEG = { inSide: 25, size: 5 };
   const MATT = { K: { w: 72 * IN, l: 78 * IN }, Q: { w: 66 * IN, l: 78 * IN } };
   const ROOMS = {
     'GF-M': { name: 'Ground floor main', w: 360, d: 360, bed: 'K', mt: 8 },
@@ -194,7 +189,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   }
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-  const liftIn = document.getElementById('lift'), pullIn = document.getElementById('pull');
+  const liftIn = document.getElementById('lift');
   let inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
 
   function build(key) {
@@ -213,33 +208,37 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     wall(r.d, [0, H / 2, r.d / 2], Math.PI / 2);
     wall(r.d, [r.w, H / 2, r.d / 2], -Math.PI / 2);
 
-    // Slotted wall brackets at the head corners (outside the side rails)
-    [bx - 0.65, bx + W + 0.05].forEach(x => {
-      box(x, x + 0.6, 26, 33, 0.6, 26.6, MT.steel, world);                       // slot plate 260 x 70
-      box(x - 4.2 + (x < bx ? 0 : 4.2), x + 0.6 + (x < bx ? 0 : 4.2), 22, 37, 0, 0.6, MT.steel, world);   // wall plate
+    // Wall hook rests at the head corners (outside the side rails and pin lugs)
+    [bx - 1.25, bx + W + 0.65].forEach(x => {
+      box(x, x + 0.6, 29, 38, 0.6, 8.6, MT.steel, world);                         // hook plate 80 x 90
+      box(x < bx ? x - 4.4 : x, x < bx ? x + 0.6 : x + 5, 26, 41, 0, 0.6, MT.steel, world);    // wall plate 100 x 150
       const sx = x < bx ? x - 0.02 : x + 0.62;
-      box(sx - 0.01, sx + 0.01, PIN.y - 0.85, PIN.y + 0.85, WG + PIN.h - 0.85, WG + PIN.h + 1, MT.rubber, world);            // step
-      box(sx - 0.01, sx + 0.01, PIN.y + 0.15, PIN.y + 1.85, WG + PIN.h + 1, WG + PIN.h + PULL + 0.85, MT.rubber, world);      // slot run
+      box(sx - 0.01, sx + 0.01, PIN.y, 38, WG + PIN.z - 0.85, WG + PIN.z + 0.85, MT.rubber, world);   // open-top U-cup
     });
 
     // Moving bed, pivot at (x, 32, 16)
     bedGroup = new THREE.Group(); world.add(bedGroup);                         // pivot = pin centre
-    const B = new THREE.Group(); B.position.set(0, FR.top - PIN.y, -PIN.h); bedGroup.add(B); inner = B;
-    const y0 = -5, y1 = 0;
-    box(bx, bx + 2.5, y0, y1, 0, L, MT.steel, B); box(bx + W - 2.5, bx + W, y0, y1, 0, L, MT.steel, B);    // side rails
-    box(bx, bx + W, y0, y1, 0, 2.5, MT.steel, B); box(bx, bx + W, y0, y1, L - 2.5, L, MT.steel, B);        // head and foot rails
-    const crossN = 3, span = (L - 5) / (crossN + 1);
-    for (let i = 1; i <= crossN; i++) { const z = 2.5 + span * i; box(bx + 2.5, bx + W - 2.5, -4, 0, z - 1, z + 1, MT.steel, B); }
-    box(bx + W / 2 - 1, bx + W / 2 + 1, -4, 0, 2.5, L - 2.5, MT.steel, B);                                   // centre rail
+    const B = new THREE.Group(); B.position.set(0, FR.top - PIN.y, -PIN.z); bedGroup.add(B); inner = B;
+    const y0 = -RH, y1 = 0;
+    box(bx, bx + RW, y0, y1, 0, L, MT.steel, B); box(bx + W - RW, bx + W, y0, y1, 0, L, MT.steel, B);      // side rails 60x40
+    box(bx, bx + W, y0, y1, 0, RW, MT.steel, B); box(bx, bx + W, y0, y1, L - RW, L, MT.steel, B);          // head and foot rails
+    const crossN = CROSS_N, span = (L - 2 * RW) / (crossN + 1);
+    for (let i = 1; i <= crossN; i++) { const z = RW + span * i; box(bx + RW, bx + W - RW, -4, 0, z - 2, z + 2, MT.steel, B); }   // 40x40 cross rails
+    box(bx + W / 2 - 2, bx + W / 2 + 2, -4, 0, RW, L - RW, MT.steel, B);                                     // centre rail
     // legs (lift with the bed)
-    const lz = L - LEG.inFoot - LEG.size;
+    const lz = RW + crossN * span - LEG.size / 2;    // legs centred under the 4th cross rail
+    LEG.inFoot = Math.round((L - lz - LEG.size) * 10) / 10;
     [bx + LEG.inSide, bx + W - LEG.inSide - LEG.size].forEach(x => {
       box(x, x + LEG.size, -FR.top, y0, lz, lz + LEG.size, MT.steel, B);
       box(x - 1, x + LEG.size + 1, -FR.top, -FR.top + 0.3, lz - 1, lz + LEG.size + 1, MT.steel, B);
       box(x - 1, x + LEG.size + 1, -FR.top - 0.5, -FR.top, lz - 1, lz + LEG.size + 1, MT.rubber, B);
     });
-    cylX(bx - 1.6, bx, -2.5, PIN.h, 0.8, MT.pin, B); cylX(bx + W, bx + W + 1.6, -2.5, PIN.h, 0.8, MT.pin, B);   // Ø16 pins on the side rails
-    box(bx + 2.5, bx + W - 2.5, 1.2, 4.2, 0, 0.3, MT.steel, B);                                            // mattress stop lip
+    const py = PIN.y - FR.top;                                                     // pin height above the frame top
+    [[bx - 0.6, bx, bx - 1.7, bx], [bx + W, bx + W + 0.6, bx + W, bx + W + 1.7]].forEach(([l1, l2, p1, p2]) => {
+      box(l1, l2, -3, 3, 0, 5, MT.steel, B);                                                    // pin lug 50 x 60
+      cylX(p1, p2, py, PIN.z, 0.8, MT.pin, B);                                                   // Ø16 pin
+      cylX(l1 < bx ? p1 - 0.4 : p2, l1 < bx ? p1 : p2 + 0.4, py, PIN.z, 1.5, MT.pin, B);           // end washer
+    });
     // plywood: 3 panels
     const pz = [0, L / 3, 2 * L / 3, L];
     for (let i = 0; i < 3; i++) plyMesh.push(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B));
@@ -272,24 +271,24 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       ['Mattress', `${r.bed === 'K' ? 'King' : 'Queen'} ${fmt(mw)} × ${fmt(ml)} × ${fmt(mt)}`, `${r.bed === 'K' ? '72' : '66'}″ × 78″ × ${r.mt}″`],
       ['Frame', `${fmt(W)} × ${fmt(L)}`, '2 cm round the mattress'],
       ['Mattress top', `${fmt(FR.top + FR.ply + mt)} cm`, 'from the floor'],
-      ['Under the frame', `${FR.bot} cm clear`, '2 legs, 25 in, 45 from foot'],
-      ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)} (${fmt(r.d - LEDGE - L - PULL)} when pulled out)`],
-      ['Head', `${WG} cm from the wall`, `slides out ${PULL} cm before lifting`],
+      ['Under the frame', `${FR.bot} cm clear`, '2 legs, 25 in, about 40 from foot'],
+      ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)}`],
+      ['Head', `${WG} cm from the wall`, 'pins rest in 2 wall hook rests'],
     ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
     setState();
   }
 
   function setState() {
-    const pull = Number(pullIn.value), deg = Number(liftIn.value), t = deg * Math.PI / 180;
-    const rise = Math.min(1, Math.max(0, (pull - 1) / 1)) * PIN.step;            // ramp out of the back step
-    bedGroup.position.set(0, PIN.y + rise, WG + PIN.h + pull);
+    const deg = Number(liftIn.value), t = deg * Math.PI / 180;
+    bedGroup.position.set(0, PIN.y, WG + PIN.z);
     bedGroup.rotation.x = -t;
-    document.getElementById('pullVal').textContent = pull + ' cm';
     document.getElementById('liftVal').textContent = deg + '°';
+    const mattOn = document.getElementById('t-matt').getAttribute('aria-pressed') === 'true';
+    mattMesh.forEach(m => m.visible = mattOn && deg === 0);                       // mattress comes off before lifting
     if (deg < 8) { stay.visible = false; return; }
     stay.visible = true;
     bedGroup.updateMatrixWorld(true);
-    const top = inner.localToWorld(V(cur.bx + cur.W - 1.25, -5, 100)), bot = V(top.x, 0, top.z + 25);
+    const top = inner.localToWorld(V(cur.bx + cur.W - 2, -RH, 100)), bot = V(top.x, 0, top.z + 25);
     stay.scale.set(1, top.distanceTo(bot), 1);
     stay.position.copy(top.clone().add(bot).multiplyScalar(0.5));
     stay.quaternion.setFromUnitVectors(V(0, 1, 0), top.clone().sub(bot).normalize());
@@ -319,18 +318,17 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   controls.addEventListener('start', () => { tween = null; });
 
   // ---- Controls ----
-  liftIn.addEventListener('input', () => { if (Number(liftIn.value) > 0 && Number(pullIn.value) < PULL) pullIn.value = String(PULL); setState(); });
-  pullIn.addEventListener('input', () => { if (Number(pullIn.value) < PULL) liftIn.value = '0'; setState(); });
+  liftIn.addEventListener('input', setState);
   let anim = null;
   const bLift = document.getElementById('b-lift');
   bLift.addEventListener('click', () => {
     const up = Number(liftIn.value) < 22;
-    bLift.textContent = up ? 'Lower and push back' : 'Pull out and lift';
-    anim = { up, start: performance.now(), p0: Number(pullIn.value), l0: Number(liftIn.value) };
+    bLift.textContent = up ? 'Lower and put the mattress back' : 'Mattress off and lift';
+    anim = { up, start: performance.now(), l0: Number(liftIn.value) };
   });
   const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on); }); };
   toggle('t-dims', on => { dims.visible = bedDims.visible = on; });
-  toggle('t-matt', on => mattMesh.forEach(m => m.visible = on));
+  toggle('t-matt', () => setState());
   toggle('t-ply', on => plyMesh.forEach(m => m.visible = on));
   const roomSel = document.getElementById('room');
   roomSel.addEventListener('change', () => { build(roomSel.value); setView(curView, true); });
@@ -355,7 +353,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
   const rq = String(qs.get('room') || '').toUpperCase();
   if (ROOMS[rq]) roomSel.value = rq;
-  const lq = Number(qs.get('lift')); if (lq > 0 && lq <= 45) { liftIn.value = String(Math.round(lq)); pullIn.value = String(PULL); }
+  const lq = Number(qs.get('lift')); if (lq > 0 && lq <= 45) { liftIn.value = String(Math.round(lq)); }
   resize(); build(roomSel.value); setView('corner', true);
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
 
@@ -364,15 +362,9 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
     if (anim) {
-      const T1 = reduce ? 1 : 700, T2 = reduce ? 1 : 1200, el2 = now - anim.start, ease = u => 0.5 - Math.cos(Math.min(1, u) * Math.PI) / 2;
-      if (anim.up) {
-        pullIn.value = String(Math.round(anim.p0 + (PULL - anim.p0) * ease(el2 / T1)));
-        liftIn.value = String(Math.round(el2 > T1 ? 45 * ease((el2 - T1) / T2) : anim.l0));
-      } else {
-        liftIn.value = String(Math.round(anim.l0 * (1 - ease(el2 / T2))));
-        pullIn.value = String(Math.round(el2 > T2 ? anim.p0 * (1 - ease((el2 - T2) / T1)) : anim.p0));
-      }
-      setState(); if (el2 > T1 + T2) anim = null;
+      const T = reduce ? 1 : 1200, u = Math.min(1, (now - anim.start) / T), e = 0.5 - Math.cos(u * Math.PI) / 2;
+      liftIn.value = String(Math.round(anim.up ? anim.l0 + (45 - anim.l0) * e : anim.l0 * (1 - e)));
+      setState(); if (u >= 1) anim = null;
     }
     controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
   })();
