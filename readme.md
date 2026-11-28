@@ -100,6 +100,7 @@ Every kitchen page has a header with **Drawings**, **3D view**, **Download PDF**
 | K1 | Hidden base corner (56 × 56), part of box BC2, reached through BB3 |
 | K2 | Closed space under the island where it meets the C run (76 × 56), closed by partition P1 |
 | P1 | Partition closing K2 |
+| P2 | K2 back panel, backing for the island back stone behind K2 |
 | F-B, F-C | Top fillers to the false ceiling |
 | SK-B, SK-C, SK-I | Skirting pieces |
 
@@ -410,7 +411,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Top rail, front (set back 3) | 1 | 44.1 | 10 | 17 | — | Set back for the finger grip |
 | Top rail, back | 1 | 44.1 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 43.9 | 68.1 | 17 | Front |  |
-| Back panel | 1 | 47.5 | 73.5 | 17 | — | 17 mm: also the backing for the island back stone (glue the stone on its outside) |
+| Back panel (down to the floor) | 1 | 47.5 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
 
 #### IC2 · Island drawer cabinet · 50 W × 73.5 H × 72.8 D · Island, 103.5 – 153.5 from wall C · IB2, IB3, IB4 on 500 mm soft-close channels
 
@@ -420,7 +421,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 46.6 | 71.1 | 17 | Front |  |
 | Top rail, front (set back 3) | 1 | 46.6 | 10 | 17 | — | Set back for the finger grip |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
-| Back panel | 1 | 50 | 73.5 | 17 | — | 17 mm: also the backing for the island back stone (glue the stone on its outside) |
+| Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
 | IB2 drawer box side | 2 | 50 | 10 | 17 | Top | Box 44 wide × 50 deep × 10 high |
 | IB2 drawer box front + back | 2 | 40.6 | 10 | 17 | Top |  |
 | IB2 drawer box bottom | 1 | 44 | 50 | 8 | — | Screwed under the box |
@@ -435,11 +436,12 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 73.5 | 71.1 | 17 | Front | Outer side is also the backing for the end stone cladding |
+| Side, inner | 1 | 73.5 | 71.1 | 17 | Front |  |
+| Side, outer (down to the floor) | 1 | 83.5 | 71.1 | 17 | Front | Runs past the legs to the floor. Backing for the island end stone |
 | Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
 | Top rail, front (set back 3) | 1 | 21.6 | 10 | 17 | — | Set back for the finger grip |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
-| Back panel | 1 | 25 | 73.5 | 17 | — | 17 mm: also the backing for the island back stone (glue the stone on its outside) |
+| Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
 | Oil pull-out basket | 1 | — | — | — | — | 3-tier basket for 250 mm cabinet, inner 21.6 |
 
 #### UB1 · Above-fridge cabinet · 100 W × 68.5 H × 40 D · Wall B, 0 – 100, 195.5 – 264 from tile · B1 hinge L, B2 hinge R
@@ -508,6 +510,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
 | CB0 | Corner filler, base | 1 | 70 | 4 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side |
 | CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed between CC1 and P1 |
+| P2 | K2 back panel | 1 | 83.5 | 56 | 17 | — | Floor to slab, island back line, wall C to IC1. Backing for the island back stone behind K2 |
 | P1 | Partition closing K2 | 1 | 83.5 | 54.3 | 17 | Front | Floor to slab, at 167 from wall B. Carries slab, closes the island corner |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
@@ -519,7 +522,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 12 | 28.7 m² incl. shutters and panels, +20 % waste |
+| 17 mm WPC, 8 × 4 ft sheets | 12 | 29.3 m² incl. shutters and panels, +20 % waste |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.2 m² backs and drawer bottoms, +20 % waste |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
@@ -547,7 +550,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5. Screw neighbours together.
-4. Fix partition P1 and fillers CB0 and CB3. The island cabinets' 17 mm backs and the end side of IC3 are the backing for the island stone cladding.
+4. Fix partition P1, K2 back panel P2 and fillers CB0 and CB3. P2, the island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout, hob cutout 73 × 43, drip groove, stainless bar under the sink front strip.
 6. Place the slab. Fix the undermount sink from below with clips and epoxy or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
