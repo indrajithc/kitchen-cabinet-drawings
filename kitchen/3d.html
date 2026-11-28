@@ -128,6 +128,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../assets/nav3d.js"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -408,6 +409,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   }
   window.addEventListener('resize', resize);
   resize(); setView('corner', true);
+  if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   controls.addEventListener('start', () => { tween = null; });
   (function loop(now) {
