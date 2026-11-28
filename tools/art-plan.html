@@ -1,0 +1,1380 @@
+<title>Kitchen Cabinet Drawings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: drafting sheet. Plan view, one elevation per wall, door schedule, items to verify. */
+:root {
+  --paper: #f4f6f5;
+  --sheet: #ffffff;
+  --ink: #1d2a2e;
+  --muted: #5d6b6f;
+  --line: #c9d2d3;
+  --wall: #3a4a4f;
+  --wallfill: #e3e8e8;
+  --dim: #1f6f78;
+  --glass: #bcdbe6;
+  --open: #b7791f;
+  --cab: #7a5c3e;
+  --cabfill: #efe4d6;
+  --top: #d9c6ad;
+  --fixed: #e6dccd;
+  --fridge: #dfe3ea;
+  --fridgeline: #4a5670;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+    --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --glass: #24505e; --open: #e0a54a;
+    --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fixed: #2c251d; --fridge: #2a3140; --fridgeline: #a9b6d6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+  --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --glass: #24505e; --open: #e0a54a;
+  --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fixed: #2c251d; --fridge: #2a3140; --fridgeline: #a9b6d6; color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.meta { font-family: var(--mono); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.draw { overflow-x: auto; }
+.draw svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 10px; display: inline-block; border: 1.5px solid var(--wall); background: var(--wall); }
+.sw.glass { background: var(--glass); border-color: var(--dim); }
+.sw.open { background: none; border: 1.5px dashed var(--open); }
+.sw.cab { background: var(--top); border-color: var(--cab); }
+.sw.door { background: var(--cabfill); border-color: var(--cab); }
+.sw.fixed { background: var(--fixed); border-color: var(--cab); }
+.sw.shelf { background: var(--sheet); border-color: var(--cab); }
+.sw.fridge { background: var(--fridge); border-color: var(--fridgeline); }
+.sw.duct { background: none; border: 1.5px dashed var(--dim); }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.details figure { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.details svg { display: block; width: 100%; height: auto; }
+.details figcaption { font-size: .85rem; color: var(--muted); }
+.details figcaption b { color: var(--ink); font-weight: 600; }
+h3.sub { font-size: .95rem; font-weight: 600; margin: 6px 0 0; }
+tr.grp td { background: var(--paper); font-weight: 600; padding-top: 12px; }
+tr.grp td span { font-weight: 400; color: var(--muted); }
+ol.verify { margin: 0; padding-left: 22px; display: grid; gap: 6px; max-width: 74ch; }
+ul.verify { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 74ch; }
+.verify b { font-weight: 600; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .88rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.code { font-family: var(--mono); font-weight: 500; }
+.pill { font-family: var(--mono); font-size: .72rem; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--cab); white-space: nowrap; }
+.pill.todo { border-color: var(--open); color: var(--open); }
+svg text { font-family: var(--mono); fill: var(--ink); }
+svg .dimtxt { fill: var(--dim); font-size: 7px; }
+svg .lbl { font-size: 9px; font-family: var(--sans); font-weight: 600; }
+svg .item { font-size: 7.5px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
+svg .small { font-size: 6px; fill: var(--muted); }
+svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
+/* ---- Print / PDF: A4 landscape, one section per page ---- */
+@page {
+  size: A4 landscape;
+  margin: 10mm 10mm 12mm;
+  @bottom-left { content: "Kitchen Cabinet Drawings · Rev 4 · all sizes in cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+}
+@media print {
+  :root, :root[data-theme="dark"] {
+    --paper: #ffffff; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3;
+    --wall: #3a4a4f; --wallfill: #eef1f1; --dim: #1f6f78; --glass: #cfe5ed; --open: #b7791f;
+    --cab: #7a5c3e; --cabfill: #f3ebe0; --top: #e3d4c0; --fixed: #ece4d8; --fridge: #e6e9ef; --fridgeline: #4a5670;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 9.5pt; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  header { margin-bottom: 4mm; }
+  h1 { font-size: 16pt; }
+  .sheet { border: none; border-radius: 0; padding: 0; break-before: page; gap: 3mm; }
+  header + .sheet { break-before: auto; }
+  .draw { overflow: visible; break-inside: avoid; }
+  .draw svg { min-width: 0; width: 100%; max-height: 165mm; }
+  #plan svg { max-height: 140mm; }
+  #carB svg, #carC svg { max-height: 145mm; }
+  #elevI svg, #elevI2 svg, #carI svg, #detDrawer svg, #detPull svg, #detSink svg, #detOverlay svg { max-height: 130mm; }
+  .carc-head ~ h3.sub { break-before: page; }
+  .carc-head ~ h3.sub:first-of-type { break-before: auto; }
+  #context .tbl table { font-size: 7pt; }
+  #context ul.verify, #context p.note { font-size: 8pt; }
+  .tbl { overflow: visible; }
+  table { min-width: 0; font-size: 7.5pt; }
+  th, td { padding: 3px 6px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  tr.grp { break-after: avoid; }
+  .details { grid-template-columns: repeat(3, 1fr); }
+  .details svg { max-height: 85mm; }
+  ul.verify, ol.verify { max-width: none; font-size: 8.5pt; gap: 2px; }
+  .legend { font-size: 7.5pt; }
+}
+</style>
+<div class="wrap">
+  <header>
+    <span class="tag">Sheet set · Layout, WPC build, cut list · Rev 4</span>
+    <h1>Kitchen Cabinet Drawings</h1>
+    <div class="meta">
+      <span>Units: cm</span>
+      <span>Room: 356 × 282</span>
+      <span>Tile to false ceiling: 268</span>
+      <span>Counter 60 deep · Upper 40 deep</span>
+      <span>Shutter gap: 3 mm</span>
+    </div>
+  </header>
+
+  <section class="sheet" id="context">
+    <div class="sheet-head"><h2>Project context</h2><span class="tag">Read first · scope, rules, codes</span></div>
+    <p class="note"><b>Read this first.</b> It explains the whole plan, so anyone (or any AI assistant) can pick it up from here.</p>
+<ul class="verify"><li><b>What:</b> a handle-free modular kitchen in <b>17 mm three-layer prelaminated WPC</b>, for an Indian home kitchen. Cooking is on gas, with a wall-mounted tap and an undermount sink.</li><li><b>Who builds it:</b> a <b>local WPC carpenter</b>, working from this drawing set (<code>kitchen/kitchen-plan.pdf</code> or the hosted site). The stone/tile fabricator, plumber, gas and electrical work are <b>separate contractors</b> with their own budget.</li><li><b>Main user:</b> about <b>160 cm</b> tall. Upper shelf heights are set for this reach.</li><li><b>Look:</b> calm, classic, proportioned. Shutters are about <b>47 wide</b> everywhere. Shutter edges line up between upper and base cabinets. There is one top line (264) and one bottom line for the uppers (164, also the window top).</li><li><b>Hard rules from the owner:</b><ul><li>No handles.</li><li>No push-to-open latches: every shutter closes fully on a soft-close hinge.</li><li>Upper cabinets 40 deep everywhere.</li><li>Counter 60 deep, with base cabinets 4 cm back for a drip groove.</li></ul></li><li><b>Status:</b> drawings, cut list and hardware list are complete (Rev 4). Some items are still open; see <b>Open items</b> at the end.</li></ul>
+<h3 class="sub">Names and codes used everywhere</h3>
+<div class="tbl"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>Walls A, B, C, side D</td><td>Clockwise. A = plain wall (356). B = window wall (282). C = hob wall (243 solid + 113 opening). D = open side</td></tr><tr><td>B1–B5</td><td>Wall B upper shutters (B1, B2 above the fridge)</td></tr><tr><td>C1–C6</td><td>Wall C uppers: C1 fixed panel, C2/C3 chimney box, C4/C5 shutters, C6 open bottle shelf</td></tr><tr><td>BB1–BB3</td><td>Wall B base shutters (sink unit, blind corner)</td></tr><tr><td>CB0–CB3</td><td>Wall C base: CB0 filler, CB1/CB2 under the hob, CB3 fixed panel</td></tr><tr><td>IB1–IB5</td><td>Island fronts: IB1 shutter, IB2–IB4 drawers, IB5 oil pull-out</td></tr><tr><td>BC1, BC2, CC1, IC1–IC3</td><td>Base cabinet boxes (carcasses)</td></tr><tr><td>UB1–UB3, CU1–CU3</td><td>Upper cabinet boxes</td></tr><tr><td>40A</td><td>Hidden upper corner (41.7 × 40), part of box UB3, reached through B5</td></tr><tr><td>K1</td><td>Hidden base corner (56 × 56), part of box BC2, reached through BB3</td></tr><tr><td>K2</td><td>Closed space under the island where it meets the C run (76 × 56), closed by partition P1</td></tr><tr><td>P1</td><td>Partition closing K2</td></tr><tr><td>F-B, F-C</td><td>Top fillers to the false ceiling</td></tr><tr><td>SK-B, SK-C, SK-I</td><td>Skirting pieces</td></tr><tr><td>IF1–IF3</td><td>Island backing frame for the stone cladding</td></tr></tbody></table></div>
+<h3 class="sub">How to read the drawings</h3>
+<ul class="verify"><li><b>Elevation x:</b> measured from the <b>left end of that wall as you face it</b>. Wall B: from the wall A corner. Wall C: from the wall B corner. Island: from wall C.</li><li><b>Heights:</b> from the tile floor.</li><li><b>Plan:</b> x from side D toward wall B, y from wall A toward wall C.</li><li><b>Shutters:</b> a dashed V points to the hinge side. Small circles are hinge cups.</li></ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Key geometry decisions</h2><span class="tag">Why each main size is what it is</span></div>
+    <div class="tbl"><table><thead><tr><th>Decision</th><th>Value</th><th>Why</th></tr></thead><tbody><tr><td>Upper line</td><td>Shutter bottoms at <b>164</b>, tops at <b>264</b>, 4 filler to the false ceiling (268)</td><td>164 = window top. Same line on wall B, the chimney hood and the C6 shelf</td></tr><tr><td>Upper depth</td><td>Box <b>40</b>, shutter face <b>41.7</b> from wall</td><td>Owner rule. Matches the 41 deep hood</td></tr><tr><td>Wall B modules</td><td>B3, B4 and BB1, BB2 all <b>47.3</b>, sharing edges</td><td>142 between the fridge space and the corner, split in three</td></tr><tr><td>B5</td><td><b>45.6</b>, 1.7 narrower</td><td>Its edge must stop at the wall C shutter face (41.7), or it hits C1</td></tr><tr><td>Wall C lines</td><td>Upper and base edges share <b>60, 107, 154</b></td><td>Chimney box 60–154, hob and hood centred at 107</td></tr><tr><td>C1</td><td><b>18.3</b> fixed panel</td><td>Fills 41.7 to 60</td></tr><tr><td>C2, C3</td><td>176.5 – 264 (87.5)</td><td>2.5 finger gap above the hood canopy (174), same lip as others, no push latch</td></tr><tr><td>C4, C5</td><td>44.5 each, 181 – 264</td><td>Room for the C6 bottle shelf (15.3 open at the front)</td></tr><tr><td>Fridge side</td><td>No side panel. Fridge stands free in its 100 space</td><td>Owner decision: panel not needed. BC1 and UB2 sides facing the fridge are prelam, edge banded</td></tr><tr><td>Base</td><td>Box 54.3 + shutter 1.7 = 56, slab 60</td><td>4 overhang with a drip groove</td></tr><tr><td>Base fronts</td><td>70 high (10.5 – 80.5), 3 grip gap under the slab</td><td>Handle-free with a half bevel</td></tr><tr><td>Upper lip</td><td><b>2.5</b> below the box bottom, back bevel</td><td>Owner chose 2.5 over 3, for a cleaner line</td></tr><tr><td>Island</td><td>Cabinets open toward the walkway. Back and end are clad</td><td>Usable front 122.5: IB1 47.5, drawers 50, oil pull-out 25</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Decision log</h2><span class="tag">How the plan got here</span></div>
+    <p class="note">In order, with the reason for each change:</p>
+<ol class="verify"><li>The room was measured, side D is open, and the wall C opening is 113.</li><li>Fridge in the A/B corner. C-shaped counter plus an island from wall C, about 100 walkway.</li><li>Undermount sink on wall B near the fridge. Hob and chimney on wall C.</li><li>Real models chosen: Faber Superia HT763 BR AI hob and Silencio BLDC 90-T chimney. 15 mm Calacatta slab. Counter 85.</li><li>Upper cabinets set from the window top to the ceiling (164–264). The chimney bottom lines up with them.</li><li>Chimney top fully boxed with shutters.</li><li>Shutter plan from the owner, then adjusted for proportion: about 47 modules, with edges lined up top and bottom.</li><li>Island cabinets turned to open toward the room centre. Back and end clad.</li><li>Handle-free throughout:<ul><li>Base: 3 grip gap with a half bevel. A full bevel chips, so only the back half is bevelled.</li><li>Uppers: a lip.</li></ul></li><li>Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.</li><li>Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.</li><li>Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.</li><li>Upper lip reduced from 3 to 2.5.</li><li>Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).</li><li>Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.</li><li>Budget set for the cabinet work, with stone and appliances separate.</li><li>Hinge positions added: 9 from each end, plus a third hinge in the middle on 100-high shutters.</li><li>Print layout added. <code>kitchen/kitchen-plan.pdf</code> is the set for the carpenter.</li><li>Fridge side panel TP removed: not needed. The wall B run starts right at the fridge space (100). Modules went back to 47.3, B5 to 45.6, BB3 to 31.3, and the sink to 109.3–185.3.</li><li>Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.</li><li>Turned into a static site to host and share with workers: home page with projects, kitchen drawings and 3D in <code>kitchen/</code>, Download PDF and Print buttons on every page. TV unit and room wardrobes will be added as new folders.</li><li>Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).</li></ol>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Plan view (from above)</h2><span class="tag">Interior dimensions</span></div>
+    <div class="draw" id="plan"></div>
+    <div class="legend">
+      <span><i class="sw"></i>Solid wall</span>
+      <span><i class="sw glass"></i>Fixed glass window</span>
+      <span><i class="sw open"></i>Open side</span>
+      <span><i class="sw cab"></i>Counter top</span>
+      <span><i class="sw fridge"></i>Fridge / chimney</span>
+      <span><i class="sw duct"></i>Duct above false ceiling</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Wall A elevation</h2><span class="tag">Facing wall A · D side on left, B on right</span></div>
+    <div class="draw" id="elevA"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Wall B elevation</h2><span class="tag">Facing wall B · A on left, C on right</span></div>
+    <div class="draw" id="elevB"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Wall C elevation</h2><span class="tag">Facing wall C · B on left, D side on right</span></div>
+    <div class="draw" id="elevC"></div>
+    <div class="legend">
+      <span><i class="sw door"></i>Shutter (opens)</span>
+      <span><i class="sw fixed"></i>Fixed panel</span>
+      <span><i class="sw shelf"></i>Open shelf / niche</span>
+      <span><i class="sw open"></i>Space not yet decided</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Island elevation · working face</h2><span class="tag">Facing island from the room centre · wall C on left, A end on right</span></div>
+    <div class="draw" id="elevI"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Island cladding · back and end</h2><span class="tag">Same slab as the counter top · all corners 45° mitred</span></div>
+    <div class="draw" id="elevI2"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Handle-free details</h2><span class="tag">Side sections · mm · 17 mm WPC · front on right</span></div>
+    <div class="details">
+      <figure><div id="detA"></div><figcaption><b>A · Base shutter top.</b> Shutter face 40 behind the slab edge. Drip groove 5 × 4 under the slab, 15 from the edge. 30 grip gap. Top edge: 8.5 flat at the front, then 45° on the back 8.5, so the front edge stays strong.</figcaption></figure>
+      <figure><div id="detB"></div><figcaption><b>B · Upper shutter bottom.</b> Shutter drops 25 below the carcass bottom, with a back bevel. Pull the lip from below.</figcaption></figure>
+      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 30 grip gap between fronts, same as under the slab. Each lower front has the same half bevel: 8.5 flat, then 45° on the back 8.5.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Shutter schedule</h2><span class="tag">Opening = space · Shutter = cut size with 3 mm gap</span></div>
+    <div class="tbl"><table id="sched"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>WPC construction rules</h2><span class="tag">Applies to every cabinet below</span></div>
+    <ul class="verify">
+      <li><b>Board.</b> 17 mm three-layer prelaminated WPC for carcasses, shutters and panels. 8 mm WPC for backs and drawer bottoms. Density 0.65 g/cc or more.</li>
+      <li><b>Carcass joint.</b> Sides run full height. Top, bottom, rails and fixed shelves fit between the sides. Back panel screws onto the rear of the carcass.</li>
+      <li><b>Base carcass.</b> 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on adjustable legs. Top edges exactly at 83.5 and level: the slab sits on them.</li>
+      <li><b>Upper carcass.</b> 40 deep including the 8 mm back. Hung on concealed adjustable hangers.</li>
+      <li><b>Shutters.</b> Full overlay, 35 mm cup soft-close hinges. Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.</li>
+      <li><b>Hinge marks.</b> In the elevations, the dashed V points to the hinge side. Small circles show each hinge cup.</li>
+      <li><b>Hinge positions.</b> Cup centre 21.5 mm from the hinge edge. Top and bottom hinges 9 cm from the shutter ends. Shutters over 90 high (B3, B4, B5) get a third hinge in the middle.</li>
+      <li><b>Hinge fixing in WPC.</b> Screw-fixed cups (not press-in), 35 mm hole, 12 mm deep. Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.</li>
+      <li><b>Tall shutters.</b> Cut along the sheet length, band all four edges, store flat until fitting. Retighten screws and reset the 3 mm gaps after 2–3 weeks.</li>
+      <li><b>Edge band.</b> 1 mm PVC, laminate colour, on every visible edge. All four shutter edges, except the bevelled top edge, which is sanded and sealed.</li>
+      <li><b>Water.</b> Seal all cut edges in the sink cabinet with silicone or edge band. Put an aluminium liner on the sink cabinet bottom.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Cabinet cut list</h2><span class="tag">Piece by piece · length × width in cm · thickness in mm</span></div>
+    <div class="tbl"><table id="cut"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Panels, fillers, skirting, island frame</h2><span class="tag">Loose pieces · cm</span></div>
+    <div class="tbl"><table id="loose"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Board and hardware totals</h2><span class="tag">Order list</span></div>
+    <div class="tbl"><table id="hw"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Sink cabinet section</h2><span class="tag">Side cut through BC1 · undermount sink under the slab · cm</span></div>
+    <div class="draw" id="detSink"></div>
+    <ul class="verify">
+      <li><b>Ready for the undermount sink.</b> No front rail and no shelf. Only a 6 back rail and two 4 high side cleats under the slab. The bowl (76 × 46, hanging 20) fits inside the 90.1 clear width with 7 to spare each side.</li>
+      <li><b>Slab front strip.</b> Only 7 of stone remains in front of the bowl. The fabricator bonds a stainless flat bar (25 × 5 mm) under it before fitting.</li>
+      <li><b>Below the bowl.</b> 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.</li>
+      <li><b>Pipes.</b> Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head carc-head"><h2>Carcass views · shutters removed</h2><span class="tag">Boxes, boards, rails, shelves · cm from tile</span></div>
+    <h3 class="sub">Wall B</h3><div class="draw" id="carB"></div>
+    <h3 class="sub">Wall C</h3><div class="draw" id="carC"></div>
+    <h3 class="sub">Island working face</h3><div class="draw" id="carI"></div>
+    <div class="legend">
+      <span><i class="sw door"></i>17 mm board (sides, top, bottom, rails, shelves)</span>
+      <span><i class="sw fixed"></i>8 mm back panel</span>
+      <span><i class="sw duct"></i>Hidden part, appliance or fitting</span>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Drawer cabinet IC2 · side section</h2><span class="tag">Front on right · cm</span></div>
+    <div class="draw" id="detDrawer"></div>
+    <ul class="verify">
+      <li><b>Channels.</b> 500 mm side-mount soft-close channels, one pair per drawer, screwed to the carcass sides at the box centre line.</li>
+      <li><b>Boxes.</b> 44 wide outside (12.7 mm channel each side in the 46.6 opening), 50 deep. Heights 20, 16, 10 from bottom to top.</li>
+      <li><b>Fronts.</b> 27, 22, 15 high with 3 grip gaps. Fixed to the box with 4 screws from inside after the gaps are set.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Oil pull-out IC3 · front and side</h2><span class="tag">Front shown without IB5 · cm</span></div>
+    <div class="draw" id="detPull"></div>
+    <ul class="verify">
+      <li><b>Basket.</b> Three-tier stainless basket for a 250 mm cabinet (opening 21.6). Bottom runner screws to the cabinet bottom, top guide under the front rail.</li>
+      <li><b>Front IB5.</b> 24.7 × 70, screwed to the basket frame. Its top edge has the same half bevel as the other fronts.</li>
+      <li><b>Free end.</b> The outer side of IC3 is covered by the island end slab cladding.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Shutter closing and overlay · top view</h2><span class="tag">Two neighbouring cabinets · mm</span></div>
+    <div class="draw" id="detOverlay"></div>
+    <ul class="verify">
+      <li><b>Full overlay.</b> Each shutter covers its own carcass side, less 1.5 mm. Two shutters meet with a 3 mm gap over the joint of two sides.</li>
+      <li><b>Hinge cup.</b> Ø35, 12 deep, cup edge 4 mm from the shutter edge. Mounting plate on the side, 37 mm back from the front edge.</li>
+      <li><b>Closing.</b> Soft-close hinges pull every shutter shut. No latches, no magnets, no push-to-open.</li>
+      <li><b>Wall end.</b> Where a shutter meets a wall or panel (B1 at wall A, C5 at the opening), keep 3 mm to the wall face or use a 1.5 cm scribe filler if the wall is not straight.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <h2>Install order</h2>
+    <ol class="verify">
+      <li>Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.</li>
+      <li>Finish gas, water, waste and electrical points before any carcass goes in.</li>
+      <li>Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5. Screw neighbours together.</li>
+      <li>Fix partition P1, fillers CB0 and CB3, the island back frame and the end strip.</li>
+      <li>Fabricator templates the slab on the fixed carcasses: sink cutout, hob cutout 73 × 43, drip groove, stainless bar under the sink front strip.</li>
+      <li>Place the slab. Fix the undermount sink from below with clips and epoxy or silicone. Wait 24 hours before load.</li>
+      <li>Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.</li>
+      <li>Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.</li>
+      <li>Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. All shutters close fully on soft-close hinges.</li>
+      <li>Fit skirting (set back 5), top fillers (scribed to the false ceiling), and silicone along slab and walls.</li>
+    </ol>
+  </section>
+
+  <section class="sheet">
+    <h2>Check these</h2>
+    <ul class="verify">
+      <li><b>Upper shelf heights for a 160 cm user.</b> UB2, UB3: shelves at 205 and 235. Below 205 (37 clear) is the daily zone, easy to reach. The 205 shelf takes light items, reached on fingertips. Above 235 needs a step stool. CU3: shelf at 222, daily spices on its floor at 185. UB1 above the fridge: stool only, shelf at 230. All shelves stay adjustable.</li>
+      <li><b>Three hidden corner boxes.</b> 40A: upper B/C corner, 40 × 40, reached through B5. K1: base B/C corner, 56 × 56, reached through BB3. It shows on wall B (right end) and wall C (left end), same box. K2: island corner, where the island meets the C run, 76 × 56 under the island slab. It shows on wall C (right end) and the island (left end), same box. K2 is closed for now.</li>
+      <li><b>Corners are hidden.</b> Upper corner 40A (40 × 40) and base corner (56 × 56) sit behind the inside corner line. You never see them from the room. The elevations show them dashed. Upper corner is reached through B5 (blind storage). Base corner is reached through BB3 (blind corner shutter). Visible fixed pieces at the corner: C1 (20, upper) and CB0 (4, base).</li>
+      <li><b>Depth fix.</b> With base boxes at 56, the base corner is 56. Wall B base: BB1, BB2 at 47.3, edges in line with uppers B3, B4. BB3 is a 31.3 blind-corner shutter, its box runs into the 56 hidden corner. Wall C base: 4 filler at the corner, two 47 shutters, 13 fixed at the island corner. Sink centred on its unit: 109.3 to 185.3.</li>
+      <li><b>Wall B shutters.</b> 142 between the fridge space and the corner, split into three modules of 47.3. Uppers B3, B4 and base BB1, BB2 share the same edges. B5 is 45.6: 1.7 narrower so its edge stops at the wall C shutter face (41.7 from wall C) and does not hit C1. B5's box runs on into the hidden corner.</li>
+      <li><b>Wall C shutters.</b> C1 back to 20. C2, C3 47 (cut 46.7). C4, C5 44.5 (cut 44.2), the only narrower pair, so the edges line up.</li>
+      <li><b>Shutter gap.</b> Every shutter and drawer is cut 3 mm smaller than its space in width and height, so 1.5 mm each edge. The schedule lists both sizes.</li>
+      <li><b>Common top line.</b> All shutters stop at 264. A 4 filler strip closes the gap up to the false ceiling (268). This matches your 100 and 15 + 85 heights.</li>
+      <li><b>Above fridge.</b> You said 75 high. The space from the fridge top (190) to 264 is 74, and the fridge needs a gap on top. Drawn as 71 shutters with a 3 gap above the fridge. For a full 75, the top line here would be 4 higher than the rest.</li>
+      <li><b>Wall C lines up.</b> Upper and base shutter edges share 60, 107 and 154. Chimney box 60–154 (two 47 shutters). Hood centred at 107, 2 inside the box each side. Hob centred on the same line: 69 to 145 from wall B, 22 from the island. Base CB1, CB2 (47 each) sit right under C2, C3.</li>
+      <li><b>Chimney box depth.</b> The hood is 41 deep and the uppers are 40. The hood canopy stands 1 proud. Check the depth of the hood's upper body before closing it behind shutters C2 and C3.</li>
+      <li><b>Chimney height.</b> Hood bottom at 164 is 79 above the counter. Gas hobs usually want 65–75. Check the Silencio manual.</li>
+      <li><b>Fridge side.</b> No fridge side panel. The fridge stands free in its 100 space between wall A and the B run. The first sink cabinet side (BC1) and UB2 side face the fridge: prelam both sides, edge banded. All uppers are 40 deep, so the fridge (75) stands 35 in front of B1, B2. Check the fridge needs no more than the 100 including side ventilation gaps.</li>
+      <li><b>Slab joints.</b> Suggested pieces: B 122 × 60 (fridge to corner front), C 163 × 60 (wall B to island), island 180 × 80. Each fits one 80 × 240 slab and keeps joints away from the hob cutout.</li>
+      <li><b>Handle-free base.</b> Skirting 10, then 0.5 gap, shutter 70, grip gap 3 under the slab, slab 1.5 = 85. The top edge has 8.5 flat at the front and a 45° slope on the back 8.5 only, so the front edge does not chip. Fixed panels and fillers stop at the same line, so the grip groove runs unbroken.</li>
+      <li><b>Base depth.</b> Slab 60. Shutter face 4 behind the slab edge, so box plus shutter = 56 (carcass 54.3 + shutter 1.7). A drip groove under the slab overhang keeps water off the shutters. Same on the island working face. The walkway is 103 slab to slab and 111 shutter to shutter.</li>
+      <li><b>Island drawers.</b> Fronts 27 (bottom), 22 (middle), 15 (top). A 3 grip gap sits between fronts and under the slab, so every drawer opens the same way. Each front has the half bevel on top.</li>
+      <li><b>Grip sizes.</b> Base: 3 gap under the slab and between drawers. Uppers: shutter drops 2.5 below the carcass. Side gaps between shutters: 3 mm.</li>
+      <li><b>Handle-free uppers.</b> Each shutter drops 2.5 below its carcass bottom to make a finger lip, with a back bevel on the lip. Shutter bottoms stay on the 164 line on wall B. The carcass bottom sits at 166.5.</li>
+      <li><b>Chimney shutters C2, C3.</b> Run 176.5 to 264 (87.5). They open like every other upper: a 2.5 finger gap above the hood canopy (174) and the same back-bevelled lip. No push latches, so every shutter closes fully on its soft-close hinge. C4 and C5 run 181 to 264 (83).</li>
+      <li><b>Hood canopy thickness.</b> Drawn 10. The Faber listing gives only 49.5 total height. Measure the real canopy at the showroom or from the install sheet. C2 and C3 follow it: shutter bottom = canopy top + 0.5.</li>
+      <li><b>Bottle shelf C6.</b> Outside 164 to 181. Bottom board 1.7 thick, so 15.3 clear at the front (under the C4/C5 lip) and 17.8 clear inside (under their floor at 183.5). Fits most spice and oil bottles. C4 and C5 became 83 high (181 to 264). It sits next to the hob, so use a wipeable laminate inside, and add a centre support for the 89 span.</li>
+      <li><b>Step under the uppers.</b> Shutter bottoms on wall C: chimney C2/C3 at 176.5, C4/C5 at 181. The bottle shelf bottom stays on the 164 line with wall B and the hood.</li>
+      <li><b>Sink unit.</b> The bowl drops about 20 below the slab, into the 3 grip gap zone. The sink unit needs a cut-down top rail. Tell the carpenter.</li>
+      <li><b>Sink moved.</b> The 76 bowl did not fit inside the 90 sink unit (100–190) when it started at 120. Bowl now centered over the unit: 107 to 183, 7 from the counter start. The fridge stands 15 proud next to it, so check elbow room.</li>
+      <li><b>Wall tap.</b> On the wall just below the sill, about 98 from tile. The space between the counter top and the sill is only 19, so pick a compact wall mixer.</li>
+      <li><b>C base, 13 left over.</b> Two 45 shutters under the hob (60–150) leave 13 before the island. Options: a 13 filler, or two 51.5 shutters.</li>
+      <li><b>Island front.</b> Cabinets open toward the room centre (walkway, sink side). The first 56 from wall C sits behind the C run. Usable front 122.5: shutter IB1 47.5, drawers 50, oil pull-out 25 at the free end, then the 1.5 end cladding. No filler.</li>
+      <li><b>Island inside corner.</b> IB1 sits right at the corner with no filler. Hinge it on the drawer side so it swings away from the C run. Hinged on the corner side, it would hit CB3 when opened. The 13 fixed CB3 on the C run gives the clearance.</li>
+      <li><b>Oil pull-out 25.</b> Changed from 23 to 25, a standard hardware size (250 mm cabinet). Check the basket model.</li>
+      <li><b>Island cladding.</b> Top, back (side D, 180 × 85) and free end (wall A side, 80 × 85) in the same 15 mm slab. Every island corner is a 45° mitre joint: top to back, top to end, and back to end. The stone wraps the island with no visible edges. The back is 85 high but the slab is 80 wide, so it needs a 5 strip at the floor. The end panel is cut along the slab length, so it fits in one piece.</li>
+      <li><b>Slab count.</b> Pieces: B 122 × 60, C 163 × 60, island top 180 × 80, back 180 × 83.5, end 80 × 83.5. About 4 to 5 slabs of 80 × 240. Confirm with the fabricator.</li>
+      <li><b>Island depth.</b> 60 deep cabinets from the front leave about 18.5 behind, inside the back cladding.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+// ---- Data (cm). Plan coords: x from side D toward wall B, y from wall A toward wall C. ----
+const ROOM = { w: 356, d: 282, h: 268, t: 12 };
+const CTR_H = 85, PLINTH = 10, TOP_T = 1.5;     // 15 mm Calacatta White slab
+const FRIDGE = { w: 100, d: 75, h: 190 };
+// Tall side panel framing the fridge (between fridge and B counter), 75 deep, floor to 264.
+const T = 1.7, BK = 0.8;               // 17 mm 3-layer prelam WPC; 8 mm WPC back panels
+const TP = 0, BRUN0 = FRIDGE.w + TP, BMOD = (242 - BRUN0) / 3; // no fridge side panel; B run starts at the fridge space
+const UFACE = 40 + T;                  // upper shutter face from wall: 40 carcass + 1.7 shutter
+const ISL = { x: 113, w: 80, len: 180 };
+const SINK = { y: BRUN0 + BMOD - 38, len: 76, dep: 46, front: 7, bowl: 20 }; // centered over sink unit 100–190
+const HOOD = { e: 62, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
+const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
+HOB.e = HOOD.e + (HOOD.w - HOB.w) / 2;
+const UP = { bottom: 164, top: 264, depth: 40 };
+const FTOP = { bottom: 193 };
+const GAP = 0.3;
+const DUCT = { y: 269, dia: 15 };
+
+// Upper units per wall. x = from left of that elevation. y1/y2 = from tile.
+const UPPER_B = [
+  { code: 'B1', part: 'Above fridge, left, 40 deep', kind: 'door', hinge: 'L', x: 0, w: 50, y1: 193, y2: 264 },
+  { code: 'B2', part: 'Above fridge, right, 40 deep', kind: 'door', hinge: 'R', x: 50, w: 50, y1: 193, y2: 264 },
+  { code: 'B3', part: 'Upper run', kind: 'door', hinge: 'L', x: BRUN0, w: BMOD, y1: 164, y2: 264 },
+  { code: 'B4', part: 'Upper run', kind: 'door', hinge: 'R', x: BRUN0 + BMOD, w: BMOD, y1: 164, y2: 264 },
+  { code: 'B5', part: 'Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane', kind: 'door', hinge: 'L', x: BRUN0 + 2 * BMOD, w: BMOD - T, y1: 164, y2: 264 },
+  { code: '40A', part: 'Hidden corner 40 × 41.7, reached through B5', kind: 'side', note: 'VIA B5', x: 282 - UFACE, w: UFACE, y1: 164, y2: 264 },
+  { code: 'F-B', part: 'Top filler to false ceiling, wall A to inside corner', kind: 'filler', x: 0, w: 282 - UFACE, y1: 264, y2: 268 },
+];
+const TPANEL = []; // fridge side panel removed (owner decision)
+const UPPER_C = [
+  { code: '40A', part: 'Hidden corner 40 × 41.7, reached through B5', kind: 'side', note: 'VIA B5', x: 0, w: UFACE, y1: 164, y2: 264 },
+  { code: 'C1', part: 'Fixed panel (front of box CU1)', kind: 'fixed', x: UFACE, w: 60 - UFACE, y1: 164, y2: 264 },
+  { code: 'C2', part: 'Chimney box, left', kind: 'door', hinge: 'L', x: 60, w: 47, y1: 176.5, y2: 264 },
+  { code: 'C3', part: 'Chimney box, right', kind: 'door', hinge: 'R', x: 107, w: 47, y1: 176.5, y2: 264 },
+  { code: 'C4', part: 'Shutter right of chimney', kind: 'door', hinge: 'L', x: 154, w: 44.5, y1: 181, y2: 264 },
+  { code: 'C5', part: 'Shutter at run end', kind: 'door', hinge: 'R', x: 198.5, w: 44.5, y1: 181, y2: 264 },
+  { code: 'C6', part: 'Open bottle shelf: 15.3 clear at front, 17.8 inside', kind: 'open', x: 154, w: 89, y1: 164, y2: 181 },
+  { code: 'F-C', part: 'Top filler to false ceiling, inside corner to run end', kind: 'filler', x: UFACE, w: 243 - UFACE, y1: 264, y2: 268 },
+];
+
+// Handle-free uppers: shutter drops 2.5 below the carcass bottom, pull from below.
+const LIP = 2.5;
+[...UPPER_B, ...UPPER_C].forEach(u => { if (u.kind === 'door' && !u.push) u.lip = LIP; });
+// Handle-free base: shutter top edge 45° bevel, 3 grip gap under the slab, 0.5 above skirting.
+// Front zone 10.5 to 80.5 = 70. Slab underside at 83.5.
+const GRIP = 3;
+// Base depth: slab 60, shutter face 4 behind slab edge (drip groove under the overhang). Box incl. shutter = 56.
+const OVERHANG = 4, BOARD = T, BASE_D = 60 - OVERHANG;
+const BF = { y1: PLINTH + 0.5, y2: CTR_H - TOP_T - GRIP };
+const BASE_B = [
+  // Same 47.3 widths and edges as the uppers B3, B4 above
+  { code: 'BB1', part: 'Sink unit, left', kind: 'door', hinge: 'L', x: BRUN0, w: BMOD },
+  { code: 'BB2', part: 'Sink unit, right', kind: 'door', hinge: 'R', x: BRUN0 + BMOD, w: BMOD },
+  { code: 'BB3', part: 'Blind corner shutter, box runs into hidden corner', kind: 'door', hinge: 'L', x: BRUN0 + 2 * BMOD, w: 226 - BRUN0 - 2 * BMOD },
+  { code: 'K1', part: 'Base corner 56 × 56 (same box as on wall C), reached through BB3', kind: 'side', note: 'CORNER · VIA BB3', x: 226, w: 56 },
+];
+const BASE_C = [
+  { code: 'K1', part: 'Base corner 56 × 56 (same box as on wall B), reached through BB3', kind: 'side', note: 'CORNER · VIA BB3', x: 0, w: 56 },
+  { code: 'CB0', part: 'Filler at inside corner', kind: 'filler', x: 56, w: 4 },
+  { code: 'CB1', part: 'Under hob, left', kind: 'door', hinge: 'L', x: 60, w: 47 },
+  { code: 'CB2', part: 'Under hob, right', kind: 'door', hinge: 'R', x: 107, w: 47 },
+  { code: 'CB3', part: 'Filler at island corner', kind: 'fixed', x: 154, w: 13 },
+  { code: 'K2', part: 'Island corner 76 × 56, under the island slab, behind the C run (closed)', kind: 'side', note: 'ISLAND CORNER', x: 167, w: 76 },
+];
+// Island working face toward the room centre (walkway). x from wall C (left) to the free A end (right).
+// First 60 is behind the C run (blind corner). Usable front 120.
+const BASE_I = [
+  { code: 'K2', part: 'Island corner 76 × 56 (same box as on wall C), closed', kind: 'side', note: 'ISLAND CORNER', x: 0, w: 56 },
+  { code: 'IB1', part: 'Island shutter, hinge on drawer side', kind: 'door', hinge: 'R', x: 56, w: 47.5 },
+  { code: 'IB2', part: 'Drawer, top', kind: 'drawer', x: 103.5, w: 50, y1: 65.5, y2: 80.5 },
+  { code: 'IB3', part: 'Drawer, middle', kind: 'drawer', x: 103.5, w: 50, y1: 40.5, y2: 62.5 },
+  { code: 'IB4', part: 'Drawer, bottom', kind: 'drawer', x: 103.5, w: 50, y1: 10.5, y2: 37.5 },
+  { code: 'IB5', part: 'Oil pull-out (25 standard), free end', kind: 'pullout', x: 153.5, w: 25 },
+  { code: '—', part: 'End cladding', kind: 'filler', x: 178.5, w: 1.5 },
+];
+const HINGE_END = 9; // hinge centre from shutter top and bottom (cm)
+const hingeQty = u => ((u.y2 - u.y1) > 90 ? 3 : 2);
+const withBF = list => list.map(u => ({ y1: BF.y1, y2: BF.y2, exactH: true,
+  bevel: ['door', 'drawer', 'pullout'].includes(u.kind), ...u }));
+function baseDims(s, x, ext, H = ROOM.h) {
+  const Y = v => H - v;
+  dimV(s, Y(CTR_H - TOP_T), Y(BF.y2), x, String(GRIP), ext);
+  dimV(s, Y(BF.y2), Y(BF.y1), x, fmt(BF.y2 - BF.y1), ext);
+  dimV(s, Y(PLINTH), H, x, String(PLINTH), ext);
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svg(id, vb) {
+  const s = el('svg', { viewBox: vb.join(' '), role: 'img' });
+  document.getElementById(id).appendChild(s);
+  return s;
+}
+const fmt = n => String(Math.round(n * 10) / 10);
+function dimH(s, x1, x2, y, label, ext) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
+  el('line', { x1, y1: y, x2, y2: y }, g);
+  [x1, x2].forEach(x => {
+    el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
+    if (ext != null) el('line', { x1: x, y1: ext, x2: x, y2: y + (y > ext ? 3 : -3), 'stroke-dasharray': '1.5 1.5' }, g);
+  });
+  el('text', { x: (x1 + x2) / 2, y: y - 2, 'text-anchor': 'middle', class: 'dimtxt' }, s, label);
+}
+function dimV(s, y1, y2, x, label, ext) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
+  el('line', { x1: x, y1, x2: x, y2 }, g);
+  [y1, y2].forEach(y => {
+    el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
+    if (ext != null) el('line', { x1: ext, y1: y, x2: x + (x > ext ? 3 : -3), y2: y, 'stroke-dasharray': '1.5 1.5' }, g);
+  });
+  el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt',
+    transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
+}
+
+// ---- Plan ----
+(function plan() {
+  const { w, d, t } = ROOM;
+  const s = svg('plan', [-70, -70, w + 160, d + 150]);
+  const wall = { fill: 'var(--wall)' };
+  el('rect', { x: 0, y: -t, width: w + t, height: t, ...wall }, s);
+  el('rect', { x: w, y: -t, width: t, height: d + 2 * t, ...wall }, s);
+  el('rect', { x: w - 243, y: d, width: 243 + t, height: t, ...wall }, s);
+  el('rect', { x: w + 2, y: 102, width: t - 4, height: 180, fill: 'var(--glass)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  el('line', { x1: 0, y1: 0, x2: 0, y2: d, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, s);
+  el('line', { x1: 0, y1: d + t / 2, x2: w - 243, y2: d + t / 2, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }, s);
+
+  // Fridge
+  const fx = w - FRIDGE.d;
+  el('rect', { x: fx, y: 0, width: FRIDGE.d, height: FRIDGE.w, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1 }, s);
+  el('line', { x1: fx + 4, y1: FRIDGE.w / 2, x2: fx + FRIDGE.d, y2: FRIDGE.w / 2, stroke: 'var(--fridgeline)', 'stroke-width': 0.5 }, s);
+  el('path', { d: `M${fx} 0 A50 50 0 0 0 ${fx - 50} 50 L${fx} 50`, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 2' }, s);
+  el('path', { d: `M${fx} ${FRIDGE.w} A50 50 0 0 1 ${fx - 50} 50`, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 2' }, s);
+  el('text', { x: fx + FRIDGE.d / 2, y: 30, 'text-anchor': 'middle', class: 'item' }, s, 'FRIDGE');
+  el('text', { x: fx + FRIDGE.d / 2, y: 78, 'text-anchor': 'middle', class: 'small' }, s, '100 × 75');
+
+  // Counter
+  const bx = w - 60, cy = d - 60, ix2 = ISL.x + ISL.w, iy = d - ISL.len;
+  const pts = [[bx, FRIDGE.w], [w, FRIDGE.w], [w, d], [ISL.x, d], [ISL.x, iy], [ix2, iy], [ix2, cy], [bx, cy]];
+  el('path', { d: 'M' + pts.map(p => p.join(' ')).join(' L') + ' Z', fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+  el('line', { x1: bx, y1: cy, x2: w, y2: cy, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
+  el('line', { x1: ix2, y1: cy, x2: ix2, y2: d, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
+  // Base shutter face line, 4 behind slab edge
+  el('path', { d: `M${w - BASE_D} ${FRIDGE.w} V${d - BASE_D} H${ix2 - OVERHANG} V${iy}`, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '1.5 1.5' }, s);
+  el('text', { x: bx + 30, y: 165, 'text-anchor': 'middle', class: 'item', transform: `rotate(90 ${bx + 30} 165)` }, s, 'B COUNTER');
+  el('text', { x: ISL.x + ISL.w / 2, y: 170, 'text-anchor': 'middle', class: 'item', transform: `rotate(-90 ${ISL.x + ISL.w / 2} 170)` }, s, 'ISLAND');
+  // Island cladding on D side and A end; working face toward the walkway
+  el('path', { d: `M${ISL.x} ${d} V${iy} H${ix2}`, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 2.4 }, s);
+  el('text', { x: ISL.x - 3, y: 250, 'text-anchor': 'end', class: 'small' }, s, 'CLAD');
+  el('text', { x: ix2 + 3, y: 180, class: 'small' }, s, '◂ CABINETS OPEN THIS SIDE');
+
+  // Sink
+  const sx = w - 60 + SINK.front;
+  el('rect', { x: sx, y: SINK.y, width: SINK.dep, height: SINK.len, rx: 4, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.9 }, s);
+  el('circle', { cx: sx + SINK.dep / 2, cy: SINK.y + SINK.len / 2, r: 2, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.6 }, s);
+  el('circle', { cx: w - 4, cy: SINK.y + SINK.len / 2, r: 1.8, fill: 'var(--ink)' }, s);
+  el('text', { x: sx + SINK.dep / 2, y: SINK.y + 16, 'text-anchor': 'middle', class: 'item' }, s, 'SINK');
+  el('text', { x: sx + SINK.dep / 2, y: SINK.y + SINK.len - 10, 'text-anchor': 'middle', class: 'small' }, s, '76×46');
+
+  // Hob
+  const hx = w - HOB.e - HOB.w, hy = d - (60 - HOB.dep) / 2 - HOB.dep;
+  el('rect', { x: hx, y: hy, width: HOB.w, height: HOB.dep, rx: 2, fill: 'var(--ink)', 'fill-opacity': 0.85 }, s);
+  el('rect', { x: hx + (HOB.w - HOB.cutW) / 2, y: hy + (HOB.dep - HOB.cutD) / 2, width: HOB.cutW, height: HOB.cutD, fill: 'none', stroke: 'var(--sheet)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }, s);
+  [[0.2, 6], [0.5, 9], [0.8, 6]].forEach(([a, r]) =>
+    el('circle', { cx: hx + HOB.w * a, cy: hy + HOB.dep / 2, r, fill: 'none', stroke: 'var(--sheet)', 'stroke-width': 0.8 }, s));
+
+  // Chimney footprint
+  const cx0 = w - HOOD.e - HOOD.w;
+  el('rect', { x: cx0, y: d - HOOD.dep, width: HOOD.w, height: HOOD.dep, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+  el('text', { x: cx0 + HOOD.w / 2, y: 216, 'text-anchor': 'middle', class: 'small' }, s, 'HOB 76×45 · CHIMNEY 90×41 ABOVE');
+
+  // Upper cabinet footprints (40 deep)
+  const up = { fill: 'var(--cabfill)', 'fill-opacity': 0.3, stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '5 3' };
+  el('rect', { x: w - UP.depth, y: BRUN0, width: UP.depth, height: d - BRUN0, ...up }, s);
+  el('rect', { x: w - UP.depth, y: 0, width: UP.depth, height: FRIDGE.w, ...up }, s);
+  // Tall side panel between fridge and B counter
+  el('rect', { x: ISL.x, y: d - UP.depth, width: 243 - UP.depth, height: UP.depth, ...up }, s);
+
+  // Duct
+  el('path', { d: `M${cx0 + HOOD.w / 2} ${DUCT.y} H${w + t}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
+  el('circle', { cx: cx0 + HOOD.w / 2, cy: DUCT.y, r: 2, fill: 'var(--dim)' }, s);
+
+  // Labels
+  el('text', { x: w / 2, y: -t - 30, 'text-anchor': 'middle', class: 'lbl' }, s, 'WALL A');
+  el('text', { x: w + t + 58, y: d / 2, 'text-anchor': 'middle', class: 'lbl', transform: `rotate(90 ${w + t + 58} ${d / 2})` }, s, 'WALL B');
+  el('text', { x: w - 243 / 2, y: d + t + 44, 'text-anchor': 'middle', class: 'lbl' }, s, 'WALL C');
+  el('text', { x: -40, y: d / 2, 'text-anchor': 'middle', class: 'openTxt', transform: `rotate(-90 -40 ${d / 2})` }, s, 'SIDE D · FULLY OPEN');
+  el('text', { x: (w - 243) / 2, y: d + t + 44, 'text-anchor': 'middle', class: 'openTxt' }, s, 'OPEN TO NEXT ROOM');
+
+  // Dims
+  dimH(s, 0, w, -t - 14, '356');
+  dimV(s, 0, d, w + t + 36, '282');
+  dimV(s, 0, FRIDGE.w, w + t + 18, '100 fridge');
+  dimV(s, FRIDGE.w, SINK.y, w + t + 18, fmt(SINK.y - FRIDGE.w));
+  dimV(s, SINK.y, SINK.y + SINK.len, w + t + 18, '76 sink');
+  dimV(s, SINK.y + SINK.len, d, w + t + 18, fmt(d - SINK.y - SINK.len));
+  dimH(s, w - 243, w, d + t + 16, '243');
+  dimH(s, 0, w - 243, d + t + 16, '113');
+  dimH(s, ISL.x, w, d + t + 30, '243 C counter');
+  dimV(s, 0, d, -18, '282');
+  dimH(s, fx, w, FRIDGE.w + 12, '75', FRIDGE.w);
+  dimH(s, bx, w, 210, '60');
+  dimV(s, cy, d, 300, '60');
+  dimH(s, ISL.x, ix2, iy - 10, '80', iy);
+  dimV(s, iy, d, ISL.x - 12, '180', ISL.x);
+  dimH(s, ix2, bx, 140, '103 walkway');
+  dimV(s, 0, iy, ISL.x + ISL.w / 2, '102');
+  dimH(s, 0, ISL.x, 60, '113');
+})();
+
+// ---- Elevation shell + base items ----
+function elevation(id, wallLen, feats, boxes) {
+  const H = ROOM.h;
+  const s = svg(id, [-60, -45, wallLen + 120, H + 115]);
+  const Y = v => H - v;
+  el('rect', { x: 0, y: 0, width: wallLen, height: H, fill: 'var(--wallfill)', stroke: 'var(--wall)', 'stroke-width': 1.2 }, s);
+  el('line', { x1: -20, y1: H, x2: wallLen + 20, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  el('text', { x: -22, y: H + 3, 'text-anchor': 'end', class: 'small' }, s, 'TILE');
+  el('line', { x1: -20, y1: 0, x2: wallLen + 20, y2: 0, stroke: 'var(--wall)', 'stroke-width': 0.8, 'stroke-dasharray': '6 3' }, s);
+  el('text', { x: -22, y: 3, 'text-anchor': 'end', class: 'small' }, s, 'FALSE CLG');
+
+  feats.forEach(f => {
+    if (f.kind === 'window') {
+      el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--glass)', stroke: 'var(--dim)', 'stroke-width': 1 }, s);
+      el('text', { x: f.x + f.w / 2 + 30, y: Y(f.y + f.h / 2) + 3, 'text-anchor': 'middle', class: 'small' }, s, 'FIXED GLASS');
+      dimH(s, f.x, f.x + f.w, Y(f.y) + 9, String(f.w));
+      dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w - 10, String(f.h), f.x + f.w);
+      dimV(s, Y(f.y), Y(CTR_H), f.x + f.w - 10, '19', f.x + f.w);
+    }
+    if (f.kind === 'splash') {
+      el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--top)', 'fill-opacity': 0.55, stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+      [[0.15, 0.35], [0.55, 0.7], [0.8, 0.25]].forEach(([a, b]) => el('line', { x1: f.x + f.w * a, y1: Y(f.y + f.h * 0.9), x2: f.x + f.w * b, y2: Y(f.y + f.h * 0.15), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
+      el('text', { x: f.x + 4, y: Y(f.y + f.h) + 8, class: 'small' }, s, f.label);
+      dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w + 34, String(f.h), f.x + f.w);
+    }
+    if (f.kind === 'opening') {
+      el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
+      el('text', { x: f.x + f.w / 2, y: H / 2, 'text-anchor': 'middle', class: 'openTxt' }, s, f.label || 'OPEN');
+    }
+  });
+
+  boxes.forEach(b => {
+    if (b.kind === 'fridge') {
+      el('rect', { x: b.x, y: Y(b.h), width: b.w, height: b.h, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1.2 }, s);
+      if (b.doors) el('line', { x1: b.x + b.w / 2, y1: Y(b.h), x2: b.x + b.w / 2, y2: H, stroke: 'var(--fridgeline)', 'stroke-width': 0.6 }, s);
+      el('text', { x: b.x + b.w / 2, y: Y(b.h / 2), 'text-anchor': 'middle', class: 'item' }, s, b.label);
+      dimV(s, Y(b.h), H, b.x - 10, String(b.h), b.x);
+    }
+    if (b.kind === 'base') {
+      el('rect', { x: b.x, y: Y(CTR_H - TOP_T), width: b.w, height: CTR_H - TOP_T - PLINTH, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+      el('rect', { x: b.x, y: Y(PLINTH), width: b.w, height: PLINTH, fill: 'var(--wallfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+      el('rect', { x: b.x, y: Y(CTR_H - TOP_T), width: b.w, height: GRIP, fill: 'var(--ink)', 'fill-opacity': 0.3 }, s);
+      el('rect', { x: b.x - 1, y: Y(CTR_H), width: b.w + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+      el('text', { x: b.x + b.w / 2, y: Y(CTR_H / 2) + 3, 'text-anchor': 'middle', class: 'item' }, s, b.label);
+      if (b.hdim) dimV(s, Y(CTR_H), H, b.x + b.w + 10, String(CTR_H), b.x + b.w);
+    }
+    if (b.kind === 'ghost') {
+      el('rect', { x: b.x, y: Y(CTR_H), width: b.w, height: CTR_H, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
+      el('text', { x: b.x + b.w / 2, y: Y(CTR_H) - 6, 'text-anchor': 'middle', class: 'small' }, s, b.label);
+    }
+    if (b.kind !== 'side') dimH(s, b.x, b.x + b.w, H + 38, fmt(b.w));
+  });
+
+  dimH(s, 0, wallLen, H + 22, String(wallLen), H);
+  dimV(s, 0, H, wallLen + 22, String(H), wallLen);
+  return s;
+}
+
+// ---- Upper units ----
+function uppers(s, list, H = ROOM.h) {
+  const Y = v => H - v;
+  list.forEach(u => {
+    const x = u.x, w = u.w, top = Y(u.y2), h = u.y2 - u.y1;
+    const st = { stroke: 'var(--cab)', 'stroke-width': 0.9 };
+    if (u.kind === 'door' || u.kind === 'drawer' || u.kind === 'pullout') {
+      el('rect', { x: x + GAP / 2, y: top + GAP / 2, width: w - GAP, height: h - GAP, fill: 'var(--cabfill)', ...st }, s);
+      if (u.hinge) {
+        const hx = u.hinge === 'L' ? x + 1 : x + w - 1, ox = u.hinge === 'L' ? x + w - 1 : x + 1;
+        el('path', { d: `M${ox} ${top + 1.5} L${hx} ${top + h / 2} L${ox} ${top + h - 1.5}`, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.35, 'stroke-dasharray': '2 1.5' }, s);
+        // Hinge cups: centre 2.15 from hinge edge, 9 from top and bottom, third in the middle over 90 high
+        const cx = u.hinge === 'L' ? x + 2.15 : x + w - 2.15;
+        const hs = [top + HINGE_END, top + h - HINGE_END];
+        if (h > 90) hs.push(top + h / 2);
+        hs.forEach(cy => el('circle', { cx, cy, r: 1.75, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.5 }, s));
+      }
+      if (u.bevel) el('rect', { x: x + GAP / 2, y: top + GAP / 2, width: w - GAP, height: 1.8, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.3 }, s);
+      if (u.lip) el('line', { x1: x + 1, y1: Y(u.y1 + u.lip), x2: x + w - 1, y2: Y(u.y1 + u.lip), stroke: 'var(--cab)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }, s);
+    } else if (u.kind === 'fixed') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--fixed)', ...st }, s);
+      el('path', { d: `M${x} ${top + h} L${x + w} ${top}`, stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
+    } else if (u.kind === 'open') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--sheet)', ...st }, s);
+      el('line', { x1: x, y1: top + h, x2: x + w, y2: top + h, stroke: 'var(--cab)', 'stroke-width': 1.8 }, s);
+    } else if (u.kind === 'side') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--cabfill)', 'fill-opacity': 0.4, stroke: 'var(--cab)', 'stroke-width': 0.7, 'stroke-dasharray': '3 2' }, s);
+    } else if (u.kind === 'todo') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
+    } else if (u.kind === 'filler') {
+      el('rect', { x, y: top, width: w, height: h, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+      if (h < 10 || w < 3) return;
+    }
+    const cxm = x + w / 2, cym = top + h / 2;
+    const cls = u.kind === 'todo' ? 'openTxt' : 'item';
+    if (w < 15) {
+      el('text', { x: cxm, y: cym, 'text-anchor': 'middle', class: 'small', transform: `rotate(-90 ${cxm} ${cym})` }, s, `${u.code} ${fmt(w)}`);
+    } else if (h >= 24) {
+      el('text', { x: cxm, y: cym - 1, 'text-anchor': 'middle', class: cls }, s, u.code);
+      el('text', { x: cxm, y: cym + 7, 'text-anchor': 'middle', class: 'small' }, s, `${fmt(w)}×${fmt(h)}`);
+      if (u.kind === 'side') el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small' }, s, u.note || 'B RUN END');
+      if (u.kind === 'pullout') el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small' }, s, 'OIL');
+    } else {
+      el('text', { x: cxm, y: cym + 2.5, 'text-anchor': 'middle', class: 'small' }, s, `${u.code} · ${fmt(w)}×${fmt(h)}${u.kind === 'open' ? ' OPEN' : ''}`);
+    }
+  });
+}
+
+// ---- Wall A ----
+(function () {
+  const s = elevation('elevA', 356, [], []);
+  const H = ROOM.h, Y = v => H - v, x0 = 356 - FRIDGE.d;
+  // Tall side panel face (fridge and above-fridge cabinet hidden behind it)
+  const xu = 356 - UFACE;
+  uppers(s, [
+    { code: 'UB1', kind: 'side', note: 'SIDE, 40 DEEP', x: xu, w: UFACE, y1: FTOP.bottom + LIP, y2: UP.top },
+    { kind: 'filler', x: xu, w: UFACE, y1: UP.top, y2: H },
+  ]);
+  el('rect', { x: x0, y: Y(FRIDGE.h), width: FRIDGE.d, height: FRIDGE.h, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1 }, s);
+  el('text', { x: x0 + FRIDGE.d / 2, y: Y(95), 'text-anchor': 'middle', class: 'item' }, s, 'FRIDGE SIDE');
+  dimH(s, x0, 356, H + 38, '75');
+  dimH(s, xu, 356, -6, fmt(UFACE));
+  dimV(s, Y(FRIDGE.h), H, x0 - 10, String(FRIDGE.h), x0);
+  el('text', { x: 140, y: H / 2, 'text-anchor': 'middle', class: 'small' }, s, 'PLAIN WALL · NOTHING PLANNED');
+})();
+
+// ---- Wall B ----
+(function () {
+  const s = elevation('elevB', 282, [{ kind: 'window', x: 102, w: 180, y: 104, h: 60 }], [
+    { kind: 'fridge', x: 0, w: FRIDGE.w, h: FRIDGE.h, label: 'FRIDGE', doors: true },
+    { kind: 'base', x: FRIDGE.w, w: 182, label: '', hdim: true }
+  ]);
+  const H = ROOM.h, Y = v => H - v, x1 = SINK.y, x2 = SINK.y + SINK.len, mid = (x1 + x2) / 2;
+  uppers(s, withBF(BASE_B));
+  el('rect', { x: x1, y: Y(CTR_H - TOP_T), width: SINK.len, height: SINK.bowl, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '3 2' }, s);
+  el('text', { x: mid, y: Y(CTR_H - TOP_T) + 26, 'text-anchor': 'middle', class: 'small' }, s, 'BOWL BEHIND');
+  // Wall-mounted tap just below window sill
+  el('rect', { x: mid - 4, y: Y(101), width: 8, height: 5, fill: 'var(--ink)' }, s);
+  el('path', { d: `M${mid} ${Y(96)} V${Y(91)}`, stroke: 'var(--ink)', 'stroke-width': 2 }, s);
+  el('text', { x: mid + 8, y: Y(97), class: 'small' }, s, 'WALL TAP @ ~98');
+  dimH(s, FRIDGE.w, x1, Y(88), fmt(SINK.y - FRIDGE.w));
+  dimH(s, x1, x2, Y(88), '76 sink');
+  // Base width chain + skirting
+  BASE_B.forEach(u => dimH(s, u.x, u.x + u.w, H + 54, fmt(u.w)));
+  baseDims(s, FRIDGE.w - 8, FRIDGE.w);
+  el('text', { x: 160, y: Y(5) + 2, 'text-anchor': 'middle', class: 'small' }, s, 'SKIRTING 10');
+
+  uppers(s, UPPER_B);
+  uppers(s, TPANEL);
+  // Width chain above ceiling
+  UPPER_B.filter(u => u.kind !== 'filler').forEach(u => dimH(s, u.x, u.x + u.w, -6, fmt(u.w)));
+  dimV(s, Y(UP.top), Y(UP.bottom), 282 + 10, '100', 282);
+  dimV(s, 0, Y(UP.top), 282 + 10, '4', 282);
+  dimV(s, Y(UP.top), Y(FTOP.bottom), -10, '71', 0);
+  dimV(s, Y(FTOP.bottom), Y(FRIDGE.h), -10, '3', 0);
+  dimV(s, Y(UP.bottom + LIP), Y(UP.bottom), 282 + 10, `${LIP} LIP`, 282);
+  dimV(s, Y(FTOP.bottom + LIP), Y(FTOP.bottom), FRIDGE.w + 8, `${LIP} LIP`, FRIDGE.w);
+  // Duct exit
+  el('circle', { cx: DUCT.y, cy: -28, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
+  el('path', { d: `M${DUCT.y - 5} -28 H${DUCT.y + 5} M${DUCT.y} -33 V-23`, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
+  el('text', { x: DUCT.y - 12, y: -26, 'text-anchor': 'end', class: 'small' }, s, 'DUCT EXIT Ø15 · ABOVE FALSE CLG');
+})();
+
+// ---- Wall C ----
+(function () {
+  const s = elevation('elevC', 356, [{ kind: 'splash', x: 0, w: 243, y: CTR_H, h: UP.bottom - CTR_H, label: 'BACKSPLASH · SAME CALACATTA SLAB, 85 TO 164' }, { kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
+    { kind: 'base', x: 0, w: 163, label: '', hdim: false },
+    { kind: 'ghost', x: 163, w: 80, label: 'ISLAND ENDS HERE · RUNS 180 TOWARD VIEWER' }
+  ]);
+  const H = ROOM.h, Y = v => H - v;
+  uppers(s, withBF(BASE_C));
+  BASE_C.forEach(u => dimH(s, u.x, u.x + u.w, H + 54, fmt(u.w)));
+  baseDims(s, 163 + 8, 163);
+  // Hob
+  el('rect', { x: HOB.e, y: Y(CTR_H) - 2.5, width: HOB.w, height: 2.5, fill: 'var(--ink)' }, s);
+  [0.2, 0.5, 0.8].forEach(a => el('rect', { x: HOB.e + HOB.w * a - 5, y: Y(CTR_H) - 5, width: 10, height: 2.5, fill: 'var(--ink)' }, s));
+  el('text', { x: HOB.e + HOB.w / 2, y: Y(CTR_H) - 9, 'text-anchor': 'middle', class: 'item' }, s, 'HOB HT763 · 76');
+  dimH(s, 0, HOB.e, Y(CTR_H) - 30, fmt(HOB.e));
+  dimH(s, HOB.e, HOB.e + HOB.w, Y(CTR_H) - 30, '76');
+  dimH(s, HOB.e + HOB.w, 163, Y(CTR_H) - 30, fmt(163 - HOB.e - HOB.w));
+
+  // Hood canopy (visible) + body and duct (hidden, dashed)
+  const dx = HOOD.e + (HOOD.w - HOOD.duct) / 2;
+  uppers(s, UPPER_C);
+  el('rect', { x: dx, y: Y(HOOD.bottom + HOOD.h), width: HOOD.duct, height: HOOD.h - HOOD.canopy, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.6, 'stroke-dasharray': '2 2' }, s);
+  el('line', { x1: dx + HOOD.duct / 2, y1: 0, x2: dx + HOOD.duct / 2, y2: Y(HOOD.bottom + HOOD.h), stroke: 'var(--dim)', 'stroke-width': 0.6, 'stroke-dasharray': '2 2' }, s);
+  el('rect', { x: HOOD.e, y: Y(HOOD.bottom + HOOD.canopy), width: HOOD.w, height: HOOD.canopy, fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 1.2 }, s);
+  el('text', { x: HOOD.e + HOOD.w / 2, y: Y(HOOD.bottom) - 3, 'text-anchor': 'middle', class: 'item' }, s, 'SILENCIO 90-T FRONT');
+
+  // Width chain above ceiling
+  [[0, UFACE], [UFACE, 60 - UFACE], [60, 47], [107, 47], [154, 44.5], [198.5, 44.5]].forEach(([x, w]) => dimH(s, x, x + w, -6, fmt(w)));
+  // Height chains
+  const R = 243 + 10;
+  dimV(s, Y(181), Y(164), R, '17', 243);
+  dimV(s, Y(264), Y(181), R, '83', 243);
+  dimV(s, Y(181 + LIP), Y(181), R + 14, `${LIP} LIP`, 243);
+  dimV(s, Y(181), Y(164 + BOARD), R + 28, '15.3 CLEAR', 243);
+  el('line', { x1: 154, y1: Y(164 + BOARD), x2: 243, y2: Y(164 + BOARD), stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+  dimV(s, 0, Y(264), R, '4', 243);
+  dimV(s, Y(264), Y(176.5), HOOD.e - 6, '87.5', HOOD.e);
+  dimV(s, Y(176.5), Y(174), HOOD.e - 14, '2.5 GRIP', HOOD.e);
+  dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
+  dimV(s, Y(HOOD.bottom), Y(CTR_H), HOOD.e - 6, String(HOOD.bottom - CTR_H), HOOD.e);
+  // Duct route
+  el('path', { d: `M${dx + HOOD.duct / 2} 0 V-26 H0`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
+  el('text', { x: dx + HOOD.duct / 2 + 6, y: -28, class: 'small' }, s, 'DUCT IN FALSE CLG VOID TO WALL B');
+})();
+
+// ---- Island, face toward side D ----
+(function () {
+  const L = ISL.len, H = 100, Y = v => H - v;
+  const s = svg('elevI', [-45, -25, L + 95, H + 95]);
+  el('line', { x1: -20, y1: H, x2: L + 20, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: L, height: CTR_H - TOP_T - PLINTH, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+  el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: L, height: GRIP, fill: 'var(--ink)', 'fill-opacity': 0.3 }, s);
+  el('rect', { x: 0, y: Y(PLINTH), width: L, height: PLINTH, fill: 'var(--wallfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: -1, y: Y(CTR_H), width: L + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+  el('rect', { x: -6, y: -10, width: 6, height: H + 10, fill: 'var(--wall)' }, s);
+  el('text', { x: -8, y: -12, class: 'small' }, s, 'WALL C');
+  el('rect', { x: L, y: Y(CTR_H), width: TOP_T, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 }, s);
+  el('text', { x: L, y: -12, 'text-anchor': 'end', class: 'small' }, s, 'A END · CLAD · 102 FROM WALL A');
+  uppers(s, withBF(BASE_I), H);
+  el('text', { x: L / 2, y: Y(5) + 2, 'text-anchor': 'middle', class: 'small' }, s, 'SKIRTING 10');
+  BASE_I.filter(u => u.kind !== 'drawer' || u.code === 'IB2').forEach(u => dimH(s, u.x, u.x + u.w, H + 14, fmt(u.w)));
+  dimH(s, 0, L, H + 30, String(L));
+  dimV(s, Y(CTR_H), H, L + 24, String(CTR_H), L);
+  baseDims(s, -14, undefined, H);
+  [[62.5, 65.5], [37.5, 40.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 153.5 + 6, '3 GAP', 153.5));
+  [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 103.5 - 5, fmt(b - a), 103.5));
+})();
+
+// ---- Island back (side D) and free end (wall A side): clad in 15 mm slab ----
+(function () {
+  const H = 100, Y = v => H - v, L = ISL.len, E = ISL.w, gx = L + 50;
+  const s = svg('elevI2', [-30, -22, gx + E + 60, H + 62]);
+  el('line', { x1: -15, y1: H, x2: gx + E + 15, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  [[0, L, 'BACK · FACING SIDE D'], [gx, E, 'END · FACING WALL A']].forEach(([x, w, t]) => {
+    el('rect', { x, y: Y(CTR_H), width: w, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
+    // 45° mitre lines at the top edge and at the outer vertical corner
+    el('line', { x1: x, y1: Y(CTR_H - TOP_T), x2: x + w, y2: Y(CTR_H - TOP_T), stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5' }, s);
+    [[0.12, 0.3], [0.45, 0.62], [0.75, 0.9]].forEach(([a, b]) => el('line', { x1: x + w * a, y1: Y(CTR_H * 0.92), x2: x + w * b, y2: Y(CTR_H * 0.18), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
+    el('text', { x: x + w / 2, y: Y(48), 'text-anchor': 'middle', class: 'item' }, s, t);
+    el('text', { x: x + w / 2, y: Y(48) + 9, 'text-anchor': 'middle', class: 'small' }, s, 'CALACATTA SLAB 15 MM');
+    dimH(s, x, x + w, H + 14, String(w));
+    dimV(s, Y(CTR_H), H, x + w + 10, String(CTR_H), x + w);
+  });
+  // Back panel is 85 high, slab only 80 wide: 5 strip at the floor
+  el('line', { x1: 0, y1: Y(5), x2: L, y2: Y(5), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+  el('text', { x: 4, y: Y(5) - 3, class: 'openTxt' }, s, 'SLAB 80 WIDE · 5 STRIP AT FLOOR');
+  dimV(s, Y(5), H, -10, '5');
+  // Mitre callouts
+  el('text', { x: 4, y: Y(CTR_H) - 4, class: 'openTxt' }, s, '45° MITRE TO TOP SLAB');
+  el('text', { x: gx + E, y: Y(CTR_H) - 4, 'text-anchor': 'end', class: 'openTxt' }, s, '45° MITRE TO TOP');
+  el('text', { x: L + 25, y: Y(40), 'text-anchor': 'middle', class: 'openTxt', transform: `rotate(-90 ${L + 25} ${Y(40)})` }, s, 'BACK ↔ END: 45° MITRE');
+  el('text', { x: 0, y: -10, class: 'small' }, s, 'A END');
+  el('text', { x: L, y: -10, 'text-anchor': 'end', class: 'small' }, s, 'WALL C');
+})();
+
+// ---- Handle-free details (side sections, mm, front of cabinet to the right) ----
+(function details() {
+  const mk = id => { const s = el('svg', { viewBox: '0 0 190 170', role: 'img' }); document.getElementById(id).appendChild(s); return s; };
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const slab = { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const hid = { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.5, 'stroke-dasharray': '3 2' };
+  const lab = (s, x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
+  const lead = (s, x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 0.4 }, s);
+
+  // A: base shutter top grip
+  let s = mk('detA');
+  el('rect', { x: 5, y: 20, width: 170, height: 15, ...slab }, s);
+  el('rect', { x: 155, y: 31, width: 5, height: 4, fill: 'var(--sheet)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: 20, y: 35, width: 65, height: 18, ...board }, s);
+  el('line', { x1: 115, y1: 35, x2: 115, y2: 165, ...hid }, s);
+  el('polygon', { points: '117,74 126,65 135,65 135,165 117,165', ...board }, s);
+  lab(s, 8, 31, 'SLAB 15');
+  lab(s, 22, 64, 'TOP RAIL SET BACK');
+  dimV(s, 35, 65, 148, '30 GRIP');
+  dimH(s, 135, 175, 12, '40 OVERHANG');
+  lab(s, 172, 52, 'DRIP GROOVE', 'end'); lab(s, 172, 59, '5 × 4', 'end'); lead(s, 157.5, 47, 157.5, 36);
+  lab(s, 126, 61, '8.5 + 8.5', 'middle');
+  lab(s, 104, 96, '45° FROM MID', 'end'); lead(s, 105, 94, 121, 71);
+  lab(s, 113, 140, 'SHUTTER 17', 'end');
+
+  // B: upper shutter lip
+  s = mk('detB');
+  el('rect', { x: 20, y: 5, width: 110, height: 83, ...hid }, s);
+  el('rect', { x: 20, y: 70, width: 110, height: 18, ...board }, s);
+  el('polygon', { points: '132,5 150,5 150,113 141,113 132,104', ...board }, s);
+  lab(s, 24, 82, 'CARCASS BOTTOM 17');
+  lab(s, 24, 40, 'UPPER CARCASS 400 DEEP');
+  dimV(s, 88, 113, 166, '25 LIP', 150);
+  lab(s, 128, 114, 'OPTIONAL BACK BEVEL', 'end'); lead(s, 129, 112, 136, 113);
+  lab(s, 150, 140, 'PULL FROM BELOW', 'end');
+  el('path', { d: 'M150 150 V124 M146 128 L150 123 L154 128', fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+
+  // C: drawer fronts
+  s = mk('detC');
+  el('rect', { x: 40, y: 15, width: 88, height: 45, ...hid }, s);
+  el('rect', { x: 40, y: 115, width: 88, height: 45, ...hid }, s);
+  el('rect', { x: 132, y: 5, width: 18, height: 62, ...board }, s);
+  el('polygon', { points: '132,106 141,97 150,97 150,165 132,165', ...board }, s);
+  dimV(s, 67, 97, 168, '30 GAP', 150);
+  lab(s, 120, 112, '45° FROM MID', 'end'); lead(s, 121, 110, 136, 102);
+  lab(s, 44, 40, 'DRAWER BOX');
+  lab(s, 44, 140, 'DRAWER BOX');
+})();
+
+
+// ---- WPC carcass cut list ----
+const B_H = CTR_H - TOP_T - PLINTH;   // 73.5
+const B_D = BASE_D - T;               // 54.3 incl. back
+const U_D = 40;                       // upper carcass incl. back
+const CABS = [
+  { id: 'BC1', name: 'Sink cabinet', where: 'Wall B base, 100 – 194.7 from wall A', W: 2 * BMOD, H: B_H, D: B_D, kind: 'sink', fronts: 'BB1 hinge L, BB2 hinge R' },
+  { id: 'BC2', name: 'Blind corner cabinet (K1)', where: 'Wall B base, 194.7 – 282, runs into the corner', W: 282 - BRUN0 - 2 * BMOD, H: B_H, D: B_D, kind: 'base', fronts: 'BB3 hinge L' },
+  { id: 'CC1', name: 'Hob cabinet', where: 'Wall C base, 60 – 154 from wall B', W: 94, H: B_H, D: B_D, kind: 'hob', fronts: 'CB1 hinge L, CB2 hinge R' },
+  { id: 'IC1', name: 'Island shutter cabinet', where: 'Island, 56 – 103.5 from wall C', W: 47.5, H: B_H, D: B_D, kind: 'base', fronts: 'IB1 hinge R (drawer side)' },
+  { id: 'IC2', name: 'Island drawer cabinet', where: 'Island, 103.5 – 153.5 from wall C', W: 50, H: B_H, D: B_D, kind: 'drawer', fronts: 'IB2, IB3, IB4 on 500 mm soft-close channels' },
+  { id: 'IC3', name: 'Oil pull-out cabinet', where: 'Island, 153.5 – 178.5 (free end)', W: 25, H: B_H, D: B_D, kind: 'pullout', fronts: 'IB5 on the basket frame' },
+  { id: 'UB1', name: 'Above-fridge cabinet', where: 'Wall B, 0 – 100, 195.5 – 264 from tile', W: 100, H: UP.top - FTOP.bottom - LIP, D: U_D, kind: 'upper', fronts: 'B1 hinge L, B2 hinge R' },
+  { id: 'UB2', name: 'Upper B3 + B4', where: 'Wall B, 100 – 194.7, 166.5 – 264', W: 2 * BMOD, H: UP.top - UP.bottom - LIP, D: U_D, kind: 'upper', fronts: 'B3 hinge L, B4 hinge R' },
+  { id: 'UB3', name: 'Upper B5, blind corner (40A)', where: 'Wall B, 194.7 – 282, 166.5 – 264', W: 282 - BRUN0 - 2 * BMOD, H: UP.top - UP.bottom - LIP, D: U_D, kind: 'upper', fronts: 'B5 hinge L' },
+  { id: 'CU1', name: 'C1 closed box', where: 'Wall C, 41.7 – 60 from wall B, 164 – 264', W: 60 - UFACE, H: UP.top - UP.bottom, D: U_D, kind: 'closed', fronts: 'C1 fixed panel' },
+  { id: 'CU2', name: 'Chimney box', where: 'Wall C, 60 – 154, 164 – 264', W: 94, H: UP.top - UP.bottom, D: U_D, kind: 'chimney', fronts: 'C2 hinge L, C3 hinge R, 2.5 lip like the others' },
+  { id: 'CU3', name: 'C4 / C5 with bottle shelf C6', where: 'Wall C, 154 – 243, 164 – 264', W: 89, H: UP.top - UP.bottom, D: U_D, kind: 'upperC6', fronts: 'C4 hinge L, C5 hinge R' },
+];
+// Shelf heights (bottom face, cm from tile). Uppers: daily zone below 205, stool zone above.
+const SHELF_H = { BC2: [45], CC1: [40], IC1: [45], UB1: [230], UB2: [205, 235], UB3: [205, 235], CU3: [222] };
+const DRAWERS = [ // IC2 drawer boxes for 500 mm side-mount channels (12.7 mm each side)
+  { code: 'IB2', front: 15, h: 10 }, { code: 'IB3', front: 22, h: 16 }, { code: 'IB4', front: 27, h: 20 },
+];
+function cabPieces(c) {
+  const iw = c.W - 2 * T, sd = c.D - BK, P = [];
+  const add = (name, qty, L, W, th, eb, note = '') => P.push({ name, qty, L, W, th, eb, note });
+  const isBase = ['sink', 'base', 'hob', 'drawer', 'pullout'].includes(c.kind);
+  if (isBase) {
+    add('Side', 2, c.H, sd, 17, 'Front', c.kind === 'pullout' && c.id === 'IC3' ? 'Outer side is behind the end slab cladding' : '');
+    add('Bottom', 1, iw, sd, 17, 'Front', c.kind === 'sink' ? 'Aluminium liner on top' : '');
+    if (c.kind === 'sink') {
+      add('Back rail, flat at top', 1, iw, 6, 17, '—', 'Carries slab behind the bowl');
+      add('Slab cleat, inside top of each side', 2, sd, 4, 17, '—', 'Carries slab at the sides. No front rail, no shelf');
+    } else if (c.kind === 'hob') {
+      add('Back rail, flat at top', 1, iw, 8, 17, '—', 'Stays clear of hob cutout (8.5 – 51.5 from slab front)');
+      add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front', 'Keep 15 or more below the hob base');
+    } else {
+      add('Top rail, front (set back 3)', 1, iw, 10, 17, '—', 'Set back for the finger grip');
+      add('Top rail, back', 1, iw, 10, 17, '—');
+      if (c.kind === 'base') add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front');
+    }
+    add('Back panel', 1, c.W, c.H, 8, '—', c.kind === 'sink' ? 'Cut-outs for waste (Ø5 at 40) and water (at 55)' : c.kind === 'hob' ? 'Hole Ø5 for the gas hose' : '');
+    if (c.kind === 'drawer') {
+      const bw = Math.floor((iw - 2.54) * 10) / 10;
+      DRAWERS.forEach(d => {
+        add(`${d.code} drawer box side`, 2, 50, d.h, 17, 'Top', `Box ${fmt(bw)} wide × 50 deep × ${d.h} high`);
+        add(`${d.code} drawer box front + back`, 2, bw - 2 * T, d.h, 17, 'Top');
+        add(`${d.code} drawer box bottom`, 1, bw, 50, 8, '—', 'Screwed under the box');
+      });
+    }
+    if (c.kind === 'pullout') add('Oil pull-out basket', 1, '—', '—', '—', '—', `3-tier basket for 250 mm cabinet, inner ${fmt(iw)}`);
+  } else {
+    add('Side', 2, c.H, sd, 17, 'Front', c.id === 'CU3' ? 'Right side is the visible run end: band front and bottom' : '');
+    if (c.kind === 'chimney') {
+      add('Top, duct hole Ø16 at centre', 1, iw, sd, 17, 'Front', `No full bottom, no back. Inner width ${fmt(iw)} takes the 90 hood`);
+      add('Front bottom rail', 1, iw, 10, 17, 'Front', `Bottom face at ${176.5 + LIP}. Hood body passes behind it`);
+    } else {
+      add('Top', 1, iw, sd, 17, 'Front');
+      add('Bottom', 1, iw, sd, 17, 'Front', c.kind === 'upperC6' ? 'Bottle shelf floor, bottom face at 164' : '');
+    }
+    if (c.kind === 'upperC6') {
+      add('Fixed floor for C4/C5, roof of C6', 1, iw, sd, 17, 'Front', `Bottom face at ${181 + LIP}`);
+      add('C6 centre support', 1, 181 + LIP - UP.bottom - T, sd, 17, 'Front', 'Middle of the bottle shelf');
+      add('Shelf, adjustable', 1, iw - 0.2, sd - 2, 17, 'Front', `At ${SHELF_H[c.id].join(', ')} from tile`);
+    } else if (c.kind === 'upper') {
+      add('Shelf, adjustable', SHELF_H[c.id].length, iw - 0.2, sd - 2, 17, 'Front', `At ${SHELF_H[c.id].join(' and ')} from tile`);
+    }
+    if (c.kind !== 'chimney') add('Back panel', 1, c.W, c.H, 8, '—');
+  }
+  return P;
+}
+const LOOSE = [
+  { code: 'C1', name: 'Fixed front of CU1', qty: 1, L: UP.top - UP.bottom, W: 60 - UFACE, th: 17, eb: 'All' },
+  { code: 'CB0', name: 'Corner filler, base', qty: 1, L: 70, W: 4, th: 17, eb: 'Front', note: 'Fixed on a 3 × 70 batten to CC1 side' },
+  { code: 'CB3', name: 'Island corner panel, base', qty: 1, L: 70, W: 13, th: 17, eb: 'All', note: 'Fixed between CC1 and P1' },
+  { code: 'P1', name: 'Partition closing K2', qty: 1, L: CTR_H - TOP_T, W: B_D, th: 17, eb: 'Front', note: 'Floor to slab, at 167 from wall B. Carries slab, closes the island corner' },
+  { code: 'F-B', name: 'Top filler, wall B', qty: 1, L: 282 - UFACE, W: 4, th: 17, eb: 'Front', note: 'Scribe to false ceiling' },
+  { code: 'F-C', name: 'Top filler, wall C', qty: 1, L: 243 - UFACE, W: 4, th: 17, eb: 'Front', note: 'Scribe to false ceiling' },
+  { code: 'SK-B', name: 'Skirting, wall B', qty: 1, L: 226 - BRUN0, W: 10, th: 17, eb: 'Top', note: 'Set back 5 from shutter face' },
+  { code: 'SK-C', name: 'Skirting, wall C', qty: 1, L: 167 - 56, W: 10, th: 17, eb: 'Top', note: 'Set back 5' },
+  { code: 'SK-I', name: 'Skirting, island front', qty: 1, L: 178.5 - 56, W: 10, th: 17, eb: 'Top', note: 'Set back 5' },
+  { code: 'IF1', name: 'Island back substrate (for slab cladding)', qty: 1, L: 178.5, W: CTR_H - TOP_T, th: 17, eb: '—', note: 'Slab glued on the outside' },
+  { code: 'IF2', name: 'Island back ribs', qty: 3, L: CTR_H - TOP_T, W: 16.8, th: 17, eb: '—', note: 'Between cabinet backs and substrate, at both ends and middle' },
+  { code: 'IF3', name: 'Island end strip (for end cladding)', qty: 1, L: CTR_H - TOP_T, W: 18.5, th: 17, eb: '—', note: 'Behind the end slab where there is no cabinet' },
+];
+
+(function cutList() {
+  const t = document.getElementById('cut');
+  t.innerHTML = '<thead><tr><th>Piece</th><th>Qty</th><th>Length</th><th>Width</th><th>Thk mm</th><th>Edge band</th><th>Note</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  CABS.forEach(c => {
+    const g = document.createElement('tr'); g.className = 'grp';
+    g.innerHTML = `<td colspan="7">${c.id} · ${c.name} <span>· ${fmt(c.W)} W × ${fmt(c.H)} H × ${fmt(c.D)} D · ${c.where} · ${c.fronts}</span></td>`;
+    tb.appendChild(g);
+    cabPieces(c).forEach(p => {
+      const tr = document.createElement('tr');
+      const f = v => (typeof v === 'number' ? fmt(v) : v);
+      tr.innerHTML = `<td>${p.name}</td><td class="num">${p.qty}</td><td class="num">${f(p.L)}</td><td class="num">${f(p.W)}</td><td class="num">${p.th}</td><td>${p.eb}</td><td>${p.note}</td>`;
+      tb.appendChild(tr);
+    });
+  });
+  t.appendChild(tb);
+
+  const l = document.getElementById('loose');
+  l.innerHTML = '<thead><tr><th>Code</th><th>Piece</th><th>Qty</th><th>Length</th><th>Width</th><th>Thk mm</th><th>Edge band</th><th>Note</th></tr></thead>';
+  const lb = document.createElement('tbody');
+  LOOSE.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="code">${p.code}</td><td>${p.name}</td><td class="num">${p.qty}</td><td class="num">${fmt(p.L)}</td><td class="num">${fmt(p.W)}</td><td class="num">${p.th}</td><td>${p.eb}</td><td>${p.note || ''}</td>`;
+    lb.appendChild(tr);
+  });
+  l.appendChild(lb);
+
+  // Totals
+  const fronts = [...UPPER_B, ...UPPER_C, ...withBF(BASE_B), ...withBF(BASE_C), ...withBF(BASE_I)]
+    .filter(u => ['door', 'drawer', 'pullout'].includes(u.kind));
+  let a17 = 0, a8 = 0;
+  CABS.forEach(c => cabPieces(c).forEach(p => {
+    if (typeof p.L !== 'number') return;
+    const a = p.qty * p.L * p.W / 10000;
+    if (p.th === 17) a17 += a; else a8 += a;
+  }));
+  LOOSE.forEach(p => { a17 += p.qty * p.L * p.W / 10000; });
+  fronts.forEach(u => { a17 += (u.w - GAP) * (u.y2 - u.y1) / 10000; });
+  const sheet = 2.44 * 1.22, sheets = a => Math.ceil(a * 1.2 / sheet);
+  const doors = fronts.filter(u => u.hinge);
+  const hinges = doors.filter(u => !u.push).reduce((n, u) => n + hingeQty(u), 0);
+  const legs = CABS.filter(c => c.D === B_D).reduce((n, c) => n + (c.W > 60 ? 6 : 4), 0);
+  const shelves = CABS.reduce((n, c) => n + cabPieces(c).filter(p => p.name.startsWith('Shelf')).reduce((m, p) => m + p.qty, 0), 0);
+  const uppersN = CABS.filter(c => c.D === U_D).length;
+  const rows = [
+    ['17 mm WPC, 8 × 4 ft sheets', `${sheets(a17)}`, `${a17.toFixed(1)} m² incl. shutters and panels, +20 % waste`],
+    ['8 mm WPC, 8 × 4 ft sheets', `${sheets(a8)}`, `${a8.toFixed(1)} m² backs and drawer bottoms, +20 % waste`],
+    ['Concealed hinge 35 mm, soft-close, full overlay', `${hinges}`, `${doors.length} shutters. Self-closing, keeps every shutter shut`],
+    ['Drawer channel 500 mm, soft-close, pair', '3', 'IB2, IB3, IB4'],
+    ['Oil pull-out basket, 250 mm cabinet', '1', 'IB5'],
+    ['Adjustable cabinet leg 100 mm', `${legs}`, '6 under cabinets over 60 wide, else 4'],
+    ['Skirting clips', `${Math.ceil(legs / 2)}`, 'For SK-B, SK-C, SK-I'],
+    ['Upper cabinet hanger, concealed adjustable (pair)', `${uppersN}`, 'One pair per upper cabinet'],
+    ['Shelf supports', `${shelves * 4}`, `${shelves} adjustable shelves`],
+    ['Undermount sink clips + epoxy / silicone', '1 set', 'BC1'],
+    ['Stainless flat 25 × 5 mm, about 95 long', '1', 'Under slab front strip at the sink (fabricator)'],
+    ['Aluminium liner for sink cabinet floor', '1', `${fmt(2 * BMOD - 2 * T)} × ${fmt(B_D - BK)}`],
+    ['Aluminium duct Ø150, wall collar, non-return flap', '1 set', 'About 1.5 m run through the false ceiling to wall B'],
+    ['PVC edge band 1 mm, laminate colour', 'about 60 m', 'Visible edges'],
+    ['WPC screws 50 mm and 35 mm', '2 boxes', 'Use full-thread WPC screws'],
+  ];
+  const h = document.getElementById('hw');
+  h.innerHTML = '<thead><tr><th>Item</th><th>Qty</th><th>Note</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody>';
+})();
+
+// ---- Sink cabinet side section (wall on left, front on right), 1 cm = 3 units ----
+(function sinkSection() {
+  const k = 3, TOPH = 108, X = c => c * k, Y = h => (TOPH - h) * k;
+  const s = svg('detSink', [-60, -12, 300, 372]);
+  const box = (x1, h1, x2, h2, st) => el('rect', { x: X(x1), y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const hid = { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
+  const slab = { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const lab = (x, h, t, a = 'start') => el('text', { x: X(x), y: Y(h), 'text-anchor': a, class: 'small' }, s, t);
+  const front = BASE_D, cd = B_D;   // 56 door face, 54.3 carcass
+  box(-4, 0, 0, TOPH, { fill: 'var(--wall)' });
+  el('line', { x1: X(-4), y1: Y(0), x2: X(64), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  // Window sill and wall tap above
+  el('line', { x1: X(-4), y1: Y(104), x2: X(3), y2: Y(104), stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
+  lab(4, 104.5, 'WINDOW SILL 104');
+  el('path', { d: `M${X(0)} ${Y(98)} H${X(8)} V${Y(95)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 }, s);
+  lab(9, 97, 'WALL TAP ~98');
+  // Legs, skirting
+  box(6, 0, 9, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
+  box(44, 0, 47, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
+  box(front - 5 - T, 0, front - 5, 10, board);
+  lab(front - 6, 4, 'SKIRTING', 'end');
+  // Carcass
+  box(0, 10, BK, B_H + 10, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 });
+  box(BK, 10, cd, B_H + 10, hid);
+  box(BK, 10, cd, 10 + T, board);
+  box(BK, 83.5 - T, BK + 6, 83.5, board);
+  box(BK, 79.5, cd, 83.5, { ...hid, 'stroke-dasharray': '1.5 1.5' });
+  lab(10, 78, 'SIDE CLEAT 4 (BEHIND)');
+  lab(1.5, 30, 'BACK 8 MM');
+  // Door with half bevel
+  el('polygon', { points: `${X(cd)},${Y(80.5 - T / 2)} ${X(cd + T / 2)},${Y(80.5)} ${X(front)},${Y(80.5)} ${X(front)},${Y(10.5)} ${X(cd)},${Y(10.5)}`, ...board }, s);
+  // Slab with sink cutout
+  box(0, 83.5, 60 - 53, 85, slab);
+  box(60 - 7, 83.5, 60, 85, slab);
+  el('rect', { x: X(58), y: Y(83.5), width: 0.5 * k, height: 0.4 * k, fill: 'var(--sheet)' }, s);
+  box(54, 83, 56.5, 83.5, { fill: 'var(--fridgeline)' });
+  lab(61, 82, 'SS FLAT 25×5');
+  // Bowl
+  el('path', { d: `M${X(7)} ${Y(83.5)} H${X(53)} M${X(8)} ${Y(83.5)} V${Y(66.5)} Q${X(8)} ${Y(63.5)} ${X(11)} ${Y(63.5)} H${X(49)} Q${X(52)} ${Y(63.5)} ${X(52)} ${Y(66.5)} V${Y(83.5)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, s);
+  lab(30, 72, 'UNDERMOUNT BOWL 76 × 46', 'middle');
+  // Waste and water
+  el('path', { d: `M${X(30)} ${Y(63.5)} V${Y(50)} Q${X(30)} ${Y(44)} ${X(24)} ${Y(44)} Q${X(18)} ${Y(44)} ${X(18)} ${Y(50)} V${Y(40)} H${X(0)}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
+  lab(20, 37, 'WASTE OUT ~40');
+  el('circle', { cx: X(2.5), cy: Y(55), r: 3, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1 }, s);
+  lab(5, 56, 'WATER ~55');
+  // Dims
+  dimH(s, X(0), X(cd), Y(0) + 22, `${fmt(cd)} carcass`);
+  dimH(s, X(cd), X(60), Y(0) + 22, '5.7');
+  dimH(s, X(0), X(60), Y(0) + 36, '60 slab');
+  dimH(s, X(7), X(53), Y(85) - 10, '46 bowl', Y(85));
+  dimH(s, X(53), X(60), Y(85) - 10, '7', Y(85));
+  dimV(s, Y(85), Y(0), X(60) + 30, '85', X(60));
+  dimV(s, Y(83.5), Y(80.5), X(60) + 16, '3', X(56));
+  dimV(s, Y(80.5), Y(10.5), X(60) + 16, '70', X(56));
+  dimV(s, Y(10), Y(0), X(60) + 16, '10', X(56));
+  dimV(s, Y(83.5), Y(63.5), X(40), '20');
+  dimV(s, Y(63.5), Y(10 + T), X(40), '51.8 clear');
+})();
+
+
+// ---- Cabinet positions for carcass views ----
+const POS = {
+  BC1: { el: 'B', ex: BRUN0, by: PLINTH, shelves: [] },
+  BC2: { el: 'B', ex: BRUN0 + 2 * BMOD, by: PLINTH, shelves: SHELF_H.BC2, hidFrom: 226 },
+  CC1: { el: 'C', ex: 60, by: PLINTH, shelves: SHELF_H.CC1 },
+  IC1: { el: 'I', ex: 56, by: PLINTH, shelves: SHELF_H.IC1 },
+  IC2: { el: 'I', ex: 103.5, by: PLINTH, shelves: [] },
+  IC3: { el: 'I', ex: 153.5, by: PLINTH, shelves: [] },
+  UB1: { el: 'B', ex: 0, by: FTOP.bottom + LIP, shelves: SHELF_H.UB1 },
+  UB2: { el: 'B', ex: BRUN0, by: UP.bottom + LIP, shelves: SHELF_H.UB2 },
+  UB3: { el: 'B', ex: BRUN0 + 2 * BMOD, by: UP.bottom + LIP, shelves: SHELF_H.UB3, hidFrom: 282 - UFACE },
+  CU1: { el: 'C', ex: UFACE, by: UP.bottom, shelves: [] },
+  CU2: { el: 'C', ex: 60, by: UP.bottom, shelves: [] },
+  CU3: { el: 'C', ex: 154, by: UP.bottom, shelves: SHELF_H.CU3 },
+};
+CABS.forEach(c => Object.assign(c, POS[c.id]));
+
+function drawCarcass(s, c, H) {
+  const Y = v => H - v, x = c.ex, w = c.W, b = c.by, top = b + c.H;
+  const bd = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 };
+  const hid = { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
+  const r = (x1, h1, x2, h2, st) => el('rect', { x: x1, y: Y(h2), width: x2 - x1, height: h2 - h1, ...st }, s);
+  if (c.kind !== 'chimney') r(x, b, x + w, top, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.4 });
+  r(x, b, x + T, top, bd); r(x + w - T, b, x + w, top, bd);
+  const ix1 = x + T, ix2 = x + w - T;
+  if (c.kind !== 'chimney') r(ix1, b, ix2, b + T, bd);
+  if (c.D === U_D) {
+    r(ix1, top - T, ix2, top, bd);
+  } else if (c.kind === 'sink' || c.kind === 'hob') {
+    r(ix1, top - T, ix2, top, { ...bd, 'fill-opacity': 0.4, 'stroke-dasharray': '2 1.5' });
+  } else {
+    r(ix1, top - T, ix2, top, bd);
+  }
+  (c.shelves || []).forEach(h => r(ix1 + 0.1, h, ix2 - 0.1, h + T, bd));
+  if (c.kind === 'upperC6') {
+    const f = 181 + LIP;
+    r(ix1, f, ix2, f + T, bd);
+    r((ix1 + ix2) / 2 - T / 2, b + T, (ix1 + ix2) / 2 + T / 2, f, bd);
+    el('text', { x: (ix1 + ix2) / 2, y: Y(b + 10), 'text-anchor': 'middle', class: 'small' }, s, 'C6 BOTTLE SHELF');
+  }
+  if (c.kind === 'chimney') {
+    r(ix1, 176.5 + LIP, ix2, 176.5 + LIP + 10, bd);
+    r(HOOD.e, HOOD.bottom, HOOD.e + HOOD.w, HOOD.bottom + HOOD.canopy, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.8 });
+    const dx = HOOD.e + (HOOD.w - HOOD.duct) / 2;
+    r(dx, HOOD.bottom + HOOD.canopy, dx + HOOD.duct, HOOD.bottom + HOOD.h, hid);
+    el('circle', { cx: HOOD.e + HOOD.w / 2, cy: Y(top - T / 2), r: 8, ...hid }, s);
+    el('text', { x: HOOD.e + HOOD.w / 2, y: Y(top) - 3, 'text-anchor': 'middle', class: 'small' }, s, 'DUCT HOLE Ø16');
+  }
+  if (c.kind === 'sink') {
+    r(SINK.y, CTR_H - TOP_T - SINK.bowl, SINK.y + SINK.len, CTR_H - TOP_T, hid);
+    el('text', { x: SINK.y + SINK.len / 2, y: Y(72), 'text-anchor': 'middle', class: 'small' }, s, 'BOWL 76');
+    el('path', { d: `M${SINK.y + SINK.len / 2} ${Y(63.5)} V${Y(45)} H${ix1 + 4} V${Y(40)}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+    el('text', { x: ix1 + 3, y: Y(30), class: 'small' }, s, 'WASTE / LINER ON FLOOR');
+  }
+  if (c.kind === 'hob') {
+    r(HOB.e + 1.5, CTR_H - TOP_T - 4, HOB.e + HOB.w - 1.5, CTR_H - TOP_T, hid);
+    el('text', { x: HOB.e + HOB.w / 2, y: Y(74), 'text-anchor': 'middle', class: 'small' }, s, 'HOB BODY + GAS HOSE');
+  }
+  if (c.kind === 'drawer') {
+    [[12.5, 32.5], [43, 59], [67.5, 77.5]].forEach(([a, z]) => {
+      r(ix1 + 1.27, a, ix2 - 1.27, z, hid);
+      el('line', { x1: ix1, y1: Y((a + z) / 2), x2: ix1 + 1.27, y2: Y((a + z) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+      el('line', { x1: ix2 - 1.27, y1: Y((a + z) / 2), x2: ix2, y2: Y((a + z) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+    });
+  }
+  if (c.kind === 'pullout') {
+    [[14, 26], [38, 50], [62, 74]].forEach(([a, z]) => r(ix1 + 0.8, a, ix2 - 0.8, z, hid));
+  }
+  if (c.hidFrom) {
+    el('line', { x1: c.hidFrom, y1: Y(top), x2: c.hidFrom, y2: Y(b), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+    el('text', { x: (c.hidFrom + x + w) / 2, y: Y(b + c.H * 0.25), 'text-anchor': 'middle', class: 'openTxt' }, s, 'IN CORNER');
+  }
+  const ly = ['drawer', 'pullout'].includes(c.kind) ? b + c.H - 6 : b + c.H / 2;
+  el('text', { x: x + w / 2, y: Y(ly) - 2, 'text-anchor': 'middle', class: 'item' }, s, c.id);
+  if (w > 30) el('text', { x: x + w / 2, y: Y(ly) + 7, 'text-anchor': 'middle', class: 'small' }, s, `inner ${fmt(w - 2 * T)}`);
+}
+
+function carcassView(id, wall, len, H, extra) {
+  const Y = v => H - v;
+  const s = svg(id, [-60, -25, len + 110, H + 75]);
+  el('rect', { x: 0, y: 0, width: len, height: H, fill: 'var(--wallfill)', stroke: 'var(--wall)', 'stroke-width': 1 }, s);
+  el('line', { x1: -20, y1: H, x2: len + 20, y2: H, stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  if (H === ROOM.h) {
+    el('line', { x1: -20, y1: 0, x2: len + 20, y2: 0, stroke: 'var(--wall)', 'stroke-width': 0.8, 'stroke-dasharray': '6 3' }, s);
+    el('text', { x: -22, y: 3, 'text-anchor': 'end', class: 'small' }, s, 'FALSE CLG');
+  }
+  el('text', { x: -22, y: H + 3, 'text-anchor': 'end', class: 'small' }, s, 'TILE');
+  if (extra) extra(s, Y);
+  const list = CABS.filter(c => c.el === wall);
+  list.forEach(c => drawCarcass(s, c, H));
+  const base = list.filter(c => c.by < 20), upp = list.filter(c => c.by >= 20);
+  base.forEach(c => dimH(s, c.ex, c.ex + c.W, H + 16, fmt(c.W)));
+  upp.forEach(c => dimH(s, c.ex, c.ex + c.W, -8, fmt(c.W)));
+  // base heights
+  if (base.length) {
+    const bx = base[0].ex;
+    dimV(s, Y(CTR_H - TOP_T), Y(PLINTH), bx - 8, String(B_H), bx);
+    dimV(s, Y(PLINTH), H, bx - 8, 'LEGS 10', bx);
+  }
+  upp.forEach(c => dimV(s, Y(c.by + c.H), Y(c.by), c.ex + c.W + 6, fmt(c.H), c.ex + c.W));
+  return s;
+}
+
+carcassView('carB', 'B', 282, ROOM.h, (s, Y) => {
+  el('rect', { x: 102, y: Y(164), width: 180, height: 60, fill: 'var(--glass)', 'fill-opacity': 0.5, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: 2, y: Y(FRIDGE.h), width: FRIDGE.w - 4, height: FRIDGE.h, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' }, s);
+  el('text', { x: FRIDGE.w / 2, y: Y(95), 'text-anchor': 'middle', class: 'small' }, s, 'FRIDGE SPACE 100');
+  el('rect', { x: 0, y: Y(268), width: 282 - UFACE, height: 4, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
+  el('rect', { x: BRUN0, y: Y(CTR_H), width: 282 - BRUN0, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  // Reach zones for a 160 cm user
+  [[180, 'EASY REACH ≤ 180'], [205, 'FINGERTIP ≤ 205']].forEach(([h, t]) => {
+    el('line', { x1: 282, y1: Y(h), x2: 282 + 40, y2: Y(h), stroke: 'var(--open)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' }, s);
+    el('text', { x: 284, y: Y(h) - 2, class: 'openTxt', 'font-size': 5 }, s, t);
+  });
+  el('text', { x: 284, y: Y(240), class: 'openTxt', 'font-size': 5 }, s, 'STOOL ZONE');
+});
+carcassView('carC', 'C', 356, ROOM.h, (s, Y) => {
+  el('rect', { x: 243, y: 0, width: 113, height: ROOM.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 3' }, s);
+  el('text', { x: 300, y: ROOM.h / 2, 'text-anchor': 'middle', class: 'openTxt' }, s, 'OPEN · NEXT ROOM');
+  const hid = { fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.7, 'stroke-dasharray': '4 2' };
+  el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: 56, height: CTR_H - TOP_T - PLINTH, ...hid }, s);
+  el('text', { x: 28, y: Y(50), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K1 = BC2');
+  el('rect', { x: 0, y: Y(UP.top), width: UFACE, height: UP.top - UP.bottom - LIP, ...hid }, s);
+  el('text', { x: UFACE / 2, y: Y(215), 'text-anchor': 'middle', class: 'openTxt' }, s, '40A = UB3');
+  el('rect', { x: 56, y: Y(80.5), width: 4, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+  el('text', { x: 58, y: Y(5), 'text-anchor': 'middle', class: 'small' }, s, 'CB0');
+  el('rect', { x: 154, y: Y(80.5), width: 13, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
+  el('text', { x: 160.5, y: Y(45), 'text-anchor': 'middle', class: 'small' }, s, 'CB3');
+  el('rect', { x: 167 - T, y: Y(CTR_H - TOP_T), width: T, height: CTR_H - TOP_T, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('text', { x: 169, y: Y(60), class: 'small' }, s, 'P1');
+  el('rect', { x: 167, y: Y(CTR_H - TOP_T), width: 76, height: CTR_H - TOP_T, ...hid }, s);
+  el('text', { x: 205, y: Y(45), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K2 CLOSED (UNDER ISLAND)');
+  el('rect', { x: 0, y: Y(CTR_H), width: 243, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: UFACE, y: Y(268), width: 243 - UFACE, height: 4, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.4 }, s);
+});
+carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
+  const hid = { fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.7, 'stroke-dasharray': '4 2' };
+  el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: 56, height: CTR_H - TOP_T, ...hid }, s);
+  el('text', { x: 28, y: Y(45), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K2 CLOSED');
+  el('rect', { x: -1, y: Y(CTR_H), width: ISL.len + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('rect', { x: 178.5, y: Y(CTR_H), width: 1.5, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
+  el('text', { x: 0, y: -12, class: 'small' }, s, 'WALL C END');
+  el('text', { x: ISL.len, y: -12, 'text-anchor': 'end', class: 'small' }, s, 'FREE END · SLAB CLADDING');
+});
+
+// ---- Drawer cabinet side section ----
+(function drawerSection() {
+  const k = 3, TOPH = 92, X = c => c * k, Y = h => (TOPH - h) * k;
+  const s = svg('detDrawer', [-50, -10, 290, 300]);
+  const box = (x1, h1, x2, h2, st) => el('rect', { x: X(x1), y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const hid = { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
+  const lab = (x, h, t, a = 'start') => el('text', { x: X(x), y: Y(h), 'text-anchor': a, class: 'small' }, s, t);
+  el('line', { x1: X(-2), y1: Y(0), x2: X(64), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  box(6, 0, 9, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
+  box(44, 0, 47, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
+  box(BASE_D - 5 - T, 0, BASE_D - 5, 10, board);
+  box(0, 10, BK, 83.5, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 });
+  box(BK, 10, B_D, 83.5, hid);
+  box(BK, 10, B_D, 10 + T, board);
+  box(BK, 83.5 - T, BK + 10, 83.5, board);
+  box(B_D - 13, 83.5 - T, B_D - 3, 83.5, board);
+  box(0, 83.5, 60, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
+  el('rect', { x: X(58), y: Y(83.5), width: 0.5 * k, height: 0.4 * k, fill: 'var(--sheet)' }, s);
+  const D = [{ f: [10.5, 37.5], b: [12.5, 32.5], c: 'IB4' }, { f: [40.5, 62.5], b: [43, 59], c: 'IB3' }, { f: [65.5, 80.5], b: [67.5, 77.5], c: 'IB2' }];
+  D.forEach(d => {
+    box(B_D - 50, d.b[0], B_D, d.b[1], { fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.9 });
+    box(B_D - 50, d.b[0], B_D, d.b[0] + 0.8, board);
+    el('line', { x1: X(B_D - 50), y1: Y((d.b[0] + d.b[1]) / 2), x2: X(B_D), y2: Y((d.b[0] + d.b[1]) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+    const cd = B_D, f2 = d.f[1], f1 = d.f[0];
+    el('polygon', { points: `${X(cd)},${Y(f2 - T / 2)} ${X(cd + T / 2)},${Y(f2)} ${X(cd + T)},${Y(f2)} ${X(cd + T)},${Y(f1)} ${X(cd)},${Y(f1)}`, ...board }, s);
+    lab(B_D - 26, (d.b[0] + d.b[1]) / 2 + 1.5, `${d.c} BOX ${fmt(d.b[1] - d.b[0])} HIGH`, 'middle');
+    dimV(s, Y(f2), Y(f1), X(60) + 14, fmt(f2 - f1), X(BASE_D));
+  });
+  dimV(s, Y(83.5), Y(80.5), X(60) + 14, '3', X(BASE_D));
+  dimV(s, Y(65.5), Y(62.5), X(60) + 14, '3', X(BASE_D));
+  dimV(s, Y(40.5), Y(37.5), X(60) + 14, '3', X(BASE_D));
+  lab(B_D - 26, 39.5, 'CHANNEL 500 (BLUE LINE)', 'middle');
+  dimH(s, X(B_D - 50), X(B_D), Y(0) + 22, '50 box');
+  dimH(s, X(0), X(B_D), Y(0) + 36, `${fmt(B_D)} carcass`);
+  dimH(s, X(B_D), X(60), Y(0) + 36, '5.7');
+  lab(1, 50, 'BACK');
+  lab(B_D - 14, 86.5, 'FRONT RAIL');
+})();
+
+// ---- Oil pull-out front and side ----
+(function pullout() {
+  const k = 3, TOPH = 92, Y = h => (TOPH - h) * k;
+  const s = svg('detPull', [-40, -10, 330, 330]);
+  const R = (x1, h1, x2, h2, st) => el('rect', { x: x1 * k, y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const wire = { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1 };
+  const lab = (x, h, t, a = 'start') => el('text', { x: x * k, y: Y(h), 'text-anchor': a, class: 'small' }, s, t);
+  el('line', { x1: -10, y1: Y(0), x2: 320, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+  // Front view, x 0..25
+  R(0, 10, 25, 83.5, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.4 });
+  R(0, 10, T, 83.5, board); R(25 - T, 10, 25, 83.5, board);
+  R(T, 10, 25 - T, 10 + T, board); R(T, 83.5 - T, 25 - T, 83.5, board);
+  [[14, 26], [38, 50], [62, 74]].forEach(([a, z]) => {
+    R(T + 0.8, a, 25 - T - 0.8, z, wire);
+    for (let i = 1; i < 4; i++) el('line', { x1: (T + 0.8 + i * 4.5) * k, y1: Y(z), x2: (T + 0.8 + i * 4.5) * k, y2: Y(a), stroke: 'var(--dim)', 'stroke-width': 0.4 }, s);
+  });
+  el('line', { x1: (T + 1) * k, y1: Y(12), x2: (T + 1) * k, y2: Y(80), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+  el('line', { x1: (25 - T - 1) * k, y1: Y(12), x2: (25 - T - 1) * k, y2: Y(80), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
+  dimH(s, 0, 25 * k, Y(0) + 18, '25');
+  dimH(s, T * k, (25 - T) * k, Y(0) + 32, `${fmt(25 - 2 * T)} opening`);
+  lab(12.5, 88, 'FRONT (IB5 REMOVED)', 'middle');
+  // Side view, x 40..96
+  const o = 40;
+  R(o, 10, o + BK, 83.5, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 });
+  R(o + BK, 10, o + B_D, 83.5, { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' });
+  R(o + BK, 10, o + B_D, 10 + T, board);
+  R(o + B_D - 13, 83.5 - T, o + B_D - 3, 83.5, board);
+  R(o + BK, 83.5 - T, o + BK + 10, 83.5, board);
+  R(o, 83.5, o + 60, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
+  const bx1 = o + B_D - 47;
+  [[14, 26], [38, 50], [62, 74]].forEach(([a, z]) => R(bx1, a, o + B_D - 1, z, wire));
+  el('line', { x1: (o + B_D - 1) * k, y1: Y(12), x2: (o + B_D - 1) * k, y2: Y(80), stroke: 'var(--dim)', 'stroke-width': 1.6 }, s);
+  R(bx1, 10 + T, o + B_D, 10 + T + 1, { fill: 'var(--fridgeline)' });
+  R(bx1, 83.5 - T - 1, o + B_D - 3, 83.5 - T, { fill: 'var(--fridgeline)' });
+  el('polygon', { points: `${(o + B_D) * k},${Y(80.5 - T / 2)} ${(o + B_D + T / 2) * k},${Y(80.5)} ${(o + B_D + T) * k},${Y(80.5)} ${(o + B_D + T) * k},${Y(10.5)} ${(o + B_D) * k},${Y(10.5)}`, ...board }, s);
+  lab(o + 20, 13.8, 'BOTTOM RUNNER', 'middle');
+  lab(o + 30, 79, 'TOP GUIDE', 'middle');
+  lab(o + B_D + 4, 45, 'IB5');
+  dimH(s, bx1 * k, (o + B_D) * k, Y(0) + 18, '47 basket');
+  dimH(s, o * k, (o + B_D) * k, Y(0) + 32, `${fmt(B_D)} carcass`);
+  lab(o + 28, 88, 'SIDE (FRONT ON RIGHT)', 'middle');
+})();
+
+// ---- Shutter overlay, top view (mm) ----
+(function overlay() {
+  const s = svg('detOverlay', [-20, -30, 300, 150]);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
+  // Two carcass sides meeting at x = 130 (17 + 17), depth downwards (front at y = 20)
+  el('rect', { x: 113, y: 20, width: 17, height: 90, ...board }, s);
+  el('rect', { x: 130, y: 20, width: 17, height: 90, ...board }, s);
+  el('rect', { x: 10, y: 20, width: 103, height: 90, fill: 'var(--fixed)', 'fill-opacity': 0.25, stroke: 'none' }, s);
+  el('rect', { x: 147, y: 20, width: 113, height: 90, fill: 'var(--fixed)', 'fill-opacity': 0.25, stroke: 'none' }, s);
+  // Doors in front
+  el('rect', { x: 10, y: 3, width: 118.5, height: 17, ...board }, s);
+  el('rect', { x: 131.5, y: 3, width: 128.5, height: 17, ...board }, s);
+  // Hinge cups (35 wide, 12 deep), edge 4 from door edge
+  el('rect', { x: 128.5 - 4 - 35, y: 8, width: 35, height: 12, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  el('rect', { x: 131.5 + 4, y: 8, width: 35, height: 12, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  // Mounting plates on sides, 37 back
+  el('rect', { x: 108, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
+  el('rect', { x: 147, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
+  dimH(s, 128.5, 131.5, -6, '3 GAP');
+  dimH(s, 113, 128.5, -18, '15.5');
+  dimH(s, 131.5, 147, -18, '15.5');
+  dimV(s, 3, 20, 270, '17 SHUTTER');
+  dimV(s, 20, 57, 100, '37', 113);
+  lab(60, 130, 'CABINET 1 INSIDE', 'middle');
+  lab(205, 130, 'CABINET 2 INSIDE', 'middle');
+  lab(121.5, 125, 'SIDES 17 + 17', 'middle');
+  lab(90, 16, 'CUP Ø35', 'middle'); lab(170, 16, 'CUP Ø35', 'middle');
+  lab(10, -2, 'FRONT (ROOM SIDE) ↑');
+})();
+
+// ---- Schedule ----
+(function () {
+  const rows = [
+    ...TPANEL.map(u => ({ ...u, wall: 'B tall' })), ...UPPER_B.map(u => ({ ...u, wall: 'B upper' })), ...UPPER_C.map(u => ({ ...u, wall: 'C upper' })),
+    ...withBF(BASE_B).map(u => ({ ...u, wall: 'B base' })), ...withBF(BASE_C).map(u => ({ ...u, wall: 'C base' })),
+    ...withBF(BASE_I).map(u => ({ ...u, wall: 'Island' })),
+  ].filter(u => u.kind !== 'side' && !u.dup);
+  const type = { door: 'Shutter', drawer: 'Drawer', pullout: 'Oil pull-out', fixed: 'Fixed panel', open: 'Open', todo: 'To decide', filler: 'Filler' };
+  const t = document.getElementById('sched');
+  t.innerHTML = '<thead><tr><th>Code</th><th>Wall</th><th>Part</th><th>Type</th><th>Space W × H</th><th>Cut W × H</th><th>Grip edge</th><th>Hinge side · qty · from top</th><th>From tile</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  rows.forEach(u => {
+    const h = u.y2 - u.y1;
+    const cut = ['door', 'drawer', 'pullout'].includes(u.kind) ? `${fmt(u.w - GAP)} × ${fmt(h - (u.exactH ? 0 : GAP))}` : '—';
+    const edge = u.bevel ? 'Top 45°, back half' : u.push ? 'Push-to-open latch' : u.lip ? `Drops ${u.lip} below carcass` : '—';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="code">${u.code}</td><td>${u.wall}</td><td>${u.part}</td>
+      <td><span class="pill${u.kind === 'todo' ? ' todo' : ''}">${type[u.kind]}</span></td>
+      <td class="num">${fmt(u.w)} × ${fmt(h)}</td><td class="num">${cut}</td><td>${edge}</td><td>${u.hinge ? (u.hinge === 'L' ? 'Left' : 'Right') + ' · ' + hingeQty(u) + ' · ' + [HINGE_END, ...(hingeQty(u) === 3 ? [fmt(h / 2)] : []), fmt(h - HINGE_END)].join(', ') : '—'}</td><td class="num">${fmt(u.y1)} – ${fmt(u.y2)}</td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+})();
+</script>
