@@ -27,6 +27,7 @@ Handy 3D links (add to the end of a 3D page link):
 |---|---|
 | Full screen | `?full-screen=true` |
 | Kitchen from a given side | `?view=corner` · `b` · `c` · `island` · `top` |
+| Kitchen without the fridge | `?fridge=hide` |
 | A given bedroom | `?room=GF-M` · `FF-M` · `GF-S` · `FF-S` |
 | Bed lifted | `?lift=45` |
 | Bed hinge close-up | `?view=hinge` |

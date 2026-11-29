@@ -105,6 +105,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     </div>
     <div class="group">
       <button id="t-uppers" type="button" aria-pressed="true">Upper cabinets</button>
+      <button id="t-fridge" type="button" aria-pressed="true">Fridge</button>
     </div>
   </div>
 
@@ -173,8 +174,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     fridge: mat(0xd9dde2, { metalness: 0.25, roughness: 0.4 }), glass: mat(0x9fc6d4, { transparent: true, opacity: 0.35, roughness: 0.1 }),
     shadow: mat(0x0c0f10),
   };
-  const groups = { uppers: new THREE.Group() };
-  scene.add(groups.uppers);
+  const groups = { uppers: new THREE.Group(), fridge: new THREE.Group() };
+  scene.add(groups.uppers); scene.add(groups.fridge);
 
   function box(x1, x2, y1, y2, z1, z2, m, parent) {
     const g = new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1));
@@ -217,8 +218,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   plane(243, H, M.wall, [W - 121.5, H / 2, D], Math.PI);                      // wall C solid part
 
   // ---- Fridge ----
-  box(281, 356, 0, 190, 0, 100, M.fridge);
-  box(280.6, 281, 4, 186, 49.8, 50.2, M.dark);
+  box(281, 356, 0, 190, 0, 100, M.fridge, groups.fridge);
+  box(280.6, 281, 4, 186, 49.8, 50.2, M.dark, groups.fridge);
 
   // ---- Base: wall B run (shutter face at x = 300) ----
   box(301.7, 356, 10, 63.5, 100, 282, M.baseCarcass);                           // hollow above 63.5 around the bowl
@@ -402,6 +403,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   tU.addEventListener('click', () => {
     U.visible = !U.visible; tU.setAttribute('aria-pressed', String(U.visible));
   });
+  const tF = document.getElementById('t-fridge');
+  function showFridge(on) { groups.fridge.visible = on; tF.setAttribute('aria-pressed', String(on)); }
+  tF.addEventListener('click', () => showFridge(!groups.fridge.visible));
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -441,6 +445,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
   const vq = String(qs.get('view') || '').toLowerCase();
   if (VIEWS[vq]) requestAnimationFrame(() => setView(vq, true));
+  const fq = String(qs.get('fridge') || '').toLowerCase();
+  if (['false', '0', 'no', 'off', 'hide'].includes(fq)) showFridge(false);
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
 })();
 </script>
