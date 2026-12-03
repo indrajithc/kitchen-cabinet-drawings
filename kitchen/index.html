@@ -89,6 +89,13 @@ svg .lbl { font-size: 9px; font-family: var(--sans); font-weight: 600; }
 svg .item { font-size: 7.5px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
 svg .small { font-size: 6px; fill: var(--muted); }
 svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
+.nsheet { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+svg .nwaste { fill: var(--paper); stroke: var(--wall); stroke-width: 0.6; }
+svg .npart { fill: var(--cabfill); stroke: var(--cab); stroke-width: 0.4; }
+svg .nfront { fill: var(--top); stroke: var(--cab); stroke-width: 0.4; }
+svg .nnum { font-family: var(--sans); font-weight: 600; fill: var(--ink); }
+svg .nsize { font-size: 2.8px; fill: var(--muted); }
+#nest svg .dimtxt { font-size: 3.6px; }
 /* ---- Print / PDF: A4 landscape, one section per page ---- */
 @page {
   size: A4 landscape;
@@ -126,6 +133,8 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   tr { break-inside: avoid; }
   tr.grp { break-after: avoid; }
   .details { grid-template-columns: repeat(3, 1fr); }
+  .nsheet { break-before: page; border-top: none; padding-top: 0; }
+  .nsheet .draw svg { max-height: 95mm; }
   .details svg { max-height: 85mm; }
   ul.verify, ol.verify { max-width: none; font-size: 8.5pt; gap: 2px; }
   .legend { font-size: 7.5pt; }
@@ -268,6 +277,18 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
   <section class="sheet">
     <div class="sheet-head"><h2>Board and hardware totals</h2><span class="tag">Order list</span></div>
     <div class="tbl"><table id="hw"></table></div>
+  </section>
+
+  <section class="sheet nest-head">
+    <div class="sheet-head"><h2>Sheet cutting layout</h2><span class="tag">8 × 4 ft sheets · cm · 4 mm saw kerf · 5 mm edge trim</span></div>
+    <ul class="verify">
+      <li><b>How to read.</b> Each drawing is one full sheet seen from the good face, long side left to right. Every piece has a number. The table under it says where that piece goes.</li>
+      <li><b>Cutting order.</b> Rip each strip along the full sheet length first. Then crosscut the strip to lengths. Where a crosscut piece holds two or more parts, rip it again.</li>
+      <li><b>Mark every piece.</b> Write the sheet, the number and the cabinet code in pencil on the back face right after the cut.</li>
+      <li><b>Shutters and drawer fronts</b> (dark fill) keep their height along the sheet length. Other pieces may turn.</li>
+      <li><b>Check the real sheet size first.</b> Layouts use 244 × 122 with 5 mm trimmed off every edge. Edge band comes after cutting.</li>
+    </ul>
+    <div id="nest"></div>
   </section>
 
   <section class="sheet">
@@ -1002,6 +1023,126 @@ const LOOSE = [
   { code: 'SK-I', name: 'Skirting, island front', qty: 1, L: 178.5 - 51, W: 10, th: 17, eb: 'Top', note: 'Set back 5. Runs from the end cladding to the SK-C line' },
 ];
 
+// ---- Sheet nesting: every piece placed on 8 × 4 ft sheets, panel-saw order (rip strips, crosscut, rip stacks) ----
+const SHEET = { L: 244, W: 122, trim: 0.5, kerf: 0.4 };
+const FRONTS = [...UPPER_B, ...UPPER_C, ...withBF(BASE_B), ...withBF(BASE_C), ...withBF(BASE_I)]
+  .filter(u => ['door', 'drawer', 'pullout'].includes(u.kind));
+function allParts() {
+  const P = [];
+  const push = (n, o) => { for (let i = 0; i < n; i++) P.push({ ...o }); };
+  CABS.forEach(c => cabPieces(c).forEach(p => {
+    if (typeof p.L !== 'number') return;
+    push(p.qty, { th: p.th, a: p.L, b: p.W, code: c.id, tag: `${c.id} ${p.name.split(',')[0].replace(/ drawer box/, ' box').replace(/ \(.*\)/, '')}`,
+      name: p.name, to: `${c.id} · ${c.name}`, where: c.where, eb: p.eb, front: false });
+  }));
+  LOOSE.forEach(p => push(p.qty, { th: p.th, a: p.L, b: p.W, code: p.code, tag: p.code, name: p.name, to: p.code, where: p.note || '', eb: p.eb, front: p.code === 'C1' }));
+  FRONTS.forEach(u => {
+    const cab = CABS.find(c => new RegExp(`\\b${u.code}\\b`).test(c.fronts));
+    const w = u.w - GAP, h = (u.y2 - u.y1) - (u.exactH ? 0 : GAP);
+    push(1, { th: 17, a: h, b: w, code: u.code, tag: u.code, name: `Front ${u.code} · ${u.part}`, to: cab ? `${cab.id} · ${cab.name}` : '', where: cab ? cab.where : '',
+      eb: 'All', front: true, grain: true });
+  });
+  return P;
+}
+function nest(input, order = 0, turn = false) {
+  const U = SHEET.L - 2 * SHEET.trim, V = SHEET.W - 2 * SHEET.trim, k = SHEET.kerf;
+  // a = along sheet length, b = across. Fronts keep height along the sheet length; others may turn.
+  const parts = input.map(p => ({ ...p }));
+  parts.forEach(p => { if (!p.grain && (turn ? p.b < p.a : p.b > p.a) && p.a <= V) [p.a, p.b] = [p.b, p.a]; });
+  const keys = [(x, y) => y.b - x.b || y.a - x.a, (x, y) => y.a - x.a || y.b - x.b,
+    (x, y) => y.a * y.b - x.a * x.b, (x, y) => Math.max(y.a, y.b) - Math.max(x.a, x.b) || y.a * y.b - x.a * x.b];
+  parts.sort(keys[order]);
+  const sheets = [];
+  for (const p of parts) {
+    const ors = [[p.a, p.b]];
+    if (!p.grain && p.a !== p.b) ors.push([p.b, p.a]);
+    let best = null;
+    const offer = (score, fn) => { if (!best || score < best.score) best = { score, fn }; };
+    for (const s of sheets) {
+      for (const [l, w] of ors) {
+        if (l > U || w > V) continue;
+        for (const st of s.strips) {
+          if (w > st.w + 1e-9) continue;
+          for (const sg of st.segs) if (l <= sg.l + 1e-9 && sg.used + w <= st.w + 1e-9)
+            offer((sg.l - l) * w, () => { sg.items.push({ p, l, w, y: sg.used }); sg.used += w + k; });
+          if (st.used + l <= U + 1e-9)
+            offer(1e4 + (st.w - w) * l, () => { st.segs.push({ x: st.used, l, used: w + k, items: [{ p, l, w, y: 0 }] }); st.used += l + k; });
+        }
+        if (s.used + w <= V + 1e-9)
+          offer(1e6 + w, () => { s.strips.push({ y: s.used, w, used: l + k, segs: [{ x: 0, l, used: w + k, items: [{ p, l, w, y: 0 }] }] }); s.used += w + k; });
+      }
+    }
+    if (!best) {
+      const [l, w] = ors.find(([l, w]) => l <= U && w <= V) || ors[0];
+      sheets.push({ used: w + k, strips: [{ y: 0, w, used: l + k, segs: [{ x: 0, l, used: w + k, items: [{ p, l, w, y: 0 }] }] }] });
+    } else best.fn();
+  }
+  return sheets;
+}
+const NEST = (() => {
+  const P = allParts();
+  const fill = r => r.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0);
+  const best = list => {
+    let win = null;
+    for (let o = 0; o < 4; o++) for (const turn of [false, true]) {
+      const r = nest(list, o, turn);
+      // Fewest sheets, then the emptiest last sheet (largest usable offcut)
+      if (!win || r.length < win.length || (r.length === win.length && fill(r.at(-1)) < fill(win.at(-1)))) win = r;
+    }
+    return win;
+  };
+  return { 17: best(P.filter(p => p.th === 17)), 8: best(P.filter(p => p.th === 8)) };
+})();
+
+(function nestDraw() {
+  const host = document.getElementById('nest');
+  const t = SHEET.trim;
+  const sum = document.createElement('p'); sum.className = 'note';
+  const area = th => NEST[th].reduce((a, s) => a + s.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0), 0) / 1e4;
+  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²). Buy one spare 17 mm sheet for mistakes and the scribe fillers.`;
+  host.appendChild(sum);
+  [17, 8].forEach(th => NEST[th].forEach((s, si) => {
+    const box = document.createElement('div'); box.className = 'nsheet'; host.appendChild(box);
+    const items = [];
+    s.strips.forEach((st, a) => st.segs.forEach(sg => sg.items.forEach(it => { it.x = t + sg.x; it.yy = t + st.y + it.y; items.push(it); })));
+    items.forEach((it, i) => { it.n = i + 1; });
+    const used = items.reduce((a, it) => a + it.l * it.w, 0) / (SHEET.L * SHEET.W) * 100;
+    const h = document.createElement('h3'); h.className = 'sub';
+    h.textContent = `${th} mm sheet ${si + 1} of ${NEST[th].length} · ${items.length} pieces · ${Math.round(used)} % used`;
+    box.appendChild(h);
+    const d = document.createElement('div'); d.className = 'draw'; d.id = `nest${th}-${si}`; box.appendChild(d);
+    const sv = svg(d.id, [-10, -8, SHEET.L + 16, SHEET.W + 14]);
+    el('rect', { x: 0, y: 0, width: SHEET.L, height: SHEET.W, class: 'nwaste' }, sv);
+    items.forEach(it => {
+      el('rect', { x: it.x, y: it.yy, width: it.l, height: it.w, class: it.p.front ? 'nfront' : 'npart' }, sv);
+      const cx = it.x + it.l / 2, cy = it.yy + it.w / 2;
+      const big = it.w >= 9 && it.l >= 22;
+      const fs = Math.min(4.2, it.w * 0.45, it.l / 5);
+      el('text', { x: cx, y: big ? cy - 1.2 : cy + fs * 0.35, 'text-anchor': 'middle', class: 'nnum', 'font-size': fs }, sv, big ? `${it.n} · ${it.p.tag}` : String(it.n));
+      if (big) el('text', { x: cx, y: cy + 3.6, 'text-anchor': 'middle', class: 'nsize' }, sv, `${fmt(it.l)} × ${fmt(it.w)}`);
+    });
+    dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`);
+    dimV(sv, 0, SHEET.W, -3, `${SHEET.W}`);
+    // Cutting order
+    const ol = document.createElement('ol'); ol.className = 'verify';
+    s.strips.forEach((st, a) => {
+      const segs = st.segs.map(sg => {
+        const sub = sg.items.length > 1 || sg.items[0].w < st.w - 0.05
+          ? ` (rip to ${sg.items.map(it => `${fmt(it.w)} [${it.n}]`).join(' + ')})` : ` [${sg.items[0].n}]`;
+        return `${fmt(sg.l)}${sub}`;
+      }).join(', ');
+      const li = document.createElement('li');
+      li.innerHTML = `<b>Strip ${a + 1}:</b> rip ${fmt(st.w)} wide along the full length. Crosscut ${segs}.`;
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    const tw = document.createElement('div'); tw.className = 'tbl'; box.appendChild(tw);
+    const tb = document.createElement('table'); tw.appendChild(tb);
+    tb.innerHTML = '<thead><tr><th>#</th><th>Piece</th><th>Goes to</th><th>Cut L × W</th><th>Edge band</th><th>Where</th></tr></thead><tbody>' +
+      items.map(it => `<tr><td class="num">${it.n}</td><td>${it.p.name}</td><td class="code">${it.p.to}</td><td class="num">${fmt(it.p.grain ? it.l : Math.max(it.l, it.w))} × ${fmt(it.p.grain ? it.w : Math.min(it.l, it.w))}</td><td>${it.p.eb}</td><td>${it.p.where}</td></tr>`).join('') + '</tbody>';
+  }));
+})();
+
 (function cutList() {
   const t = document.getElementById('cut');
   t.innerHTML = '<thead><tr><th>Piece</th><th>Qty</th><th>Length</th><th>Width</th><th>Thk mm</th><th>Edge band</th><th>Note</th></tr></thead>';
@@ -1040,15 +1181,14 @@ const LOOSE = [
   }));
   LOOSE.forEach(p => { a17 += p.qty * p.L * p.W / 10000; });
   fronts.forEach(u => { a17 += (u.w - GAP) * (u.y2 - u.y1) / 10000; });
-  const sheet = 2.44 * 1.22, sheets = a => Math.ceil(a * 1.2 / sheet);
   const doors = fronts.filter(u => u.hinge);
   const hinges = doors.filter(u => !u.push).reduce((n, u) => n + hingeQty(u), 0);
   const legs = CABS.filter(c => c.D === B_D).reduce((n, c) => n + (c.W > 60 ? 6 : 4), 0);
   const shelves = CABS.reduce((n, c) => n + cabPieces(c).filter(p => p.name.startsWith('Shelf')).reduce((m, p) => m + p.qty, 0), 0);
   const uppersN = CABS.filter(c => c.D === U_D).length;
   const rows = [
-    ['17 mm WPC, 8 × 4 ft sheets', `${sheets(a17)}`, `${a17.toFixed(1)} m² incl. shutters and panels, +20 % waste`],
-    ['8 mm WPC, 8 × 4 ft sheets', `${sheets(a8)}`, `${a8.toFixed(1)} m² backs and drawer bottoms, +20 % waste`],
+    ['17 mm WPC, 8 × 4 ft sheets', `${NEST[17].length} + 1 spare`, `${a17.toFixed(1)} m² incl. shutters and panels. Count from the sheet cutting layout`],
+    ['8 mm WPC, 8 × 4 ft sheets', `${NEST[8].length}`, `${a8.toFixed(1)} m² backs and drawer bottoms. Count from the sheet cutting layout`],
     ['Concealed hinge 35 mm, soft-close, full overlay', `${hinges}`, `${doors.length} shutters. Self-closing, keeps every shutter shut`],
     ['Drawer channel 500 mm, soft-close, pair', '3', 'IB2, IB3, IB4'],
     ['Oil pull-out basket, 250 mm cabinet', '1', 'IB5'],

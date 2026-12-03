@@ -523,8 +523,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 12 | 28.9 m² incl. shutters and panels, +20 % waste |
-| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.2 m² backs and drawer bottoms, +20 % waste |
+| 17 mm WPC, 8 × 4 ft sheets | 12 + 1 spare | 28.9 m² incl. shutters and panels. Count from the sheet cutting layout |
+| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.2 m² backs and drawer bottoms. Count from the sheet cutting layout |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
@@ -538,6 +538,16 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Aluminium duct Ø150, wall collar, non-return flap | 1 set | About 1.5 m run through the false ceiling to wall B |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |
+
+
+## Sheet cutting layout
+
+The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws every 8 × 4 ft sheet with each piece numbered, and lists where each piece goes. The layout is computed from the same cut list, so it updates when any size changes.
+
+- Sheet 244 × 122, 5 mm trimmed off every edge, 4 mm saw kerf.
+- Panel-saw order: rip strips along the full length, crosscut to length, then rip any crosscut piece that holds two or more parts.
+- Shutters and drawer fronts keep their height along the sheet length. Other pieces may turn.
+- Result: 12 sheets of 17 mm (the last one is only about 30 % used, so the offcut covers mistakes) and 3 sheets of 8 mm.
 
 ## Sink cabinet (ready for the undermount sink)
 
