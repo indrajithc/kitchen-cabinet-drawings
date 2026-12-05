@@ -543,6 +543,10 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |
 
 
+## Buying list
+
+The drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹93,000 – ₹1,09,000, without labour, stone, sink, tap, hob and chimney.
+
 ## Sheet cutting layout
 
 The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws every 8 × 4 ft sheet with each piece numbered, and lists where each piece goes. The layout is computed from the same cut list, so it updates when any size changes.
