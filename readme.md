@@ -1,6 +1,6 @@
 # Home Interior Plans
 
-A static website with build drawings for the home interior work. The **kitchen** is complete: plan view, wall elevations, island views, handle-free details, shutter schedule, WPC cut list, hardware list, 3D model and a printable PDF. The TV unit and room wardrobes will follow as new folders. Every kitchen drawing is generated from a few numbers in one HTML file, so a size change updates every view at once.
+A static website with build drawings for the home interior work. The **kitchen** is complete: plan view, wall elevations, island views, handle-free details, shutter schedule, WPC cut list, hardware list, 3D model and a printable PDF. The TV unit, floating beds and pocket wardrobes have their own folders. Every kitchen drawing is generated from a few numbers in one HTML file, so a size change updates every view at once.
 
 All dimensions are in **cm**, measured from the tile floor, unless a line says **mm**.
 
@@ -54,6 +54,8 @@ tv/index.html           TV unit: wall elevation, side section, mitre detail, she
 tv/3d.html              TV unit 3D: TV 55″/65″, colours, see-through, cables. Link options ?view=front|corner|side|top&tv=65&full-screen=true
 tv/tv-unit-plan.pdf     8-page A4 print set for the carpenter
 beds/beds-plan.pdf      16-page A4 print set for the welder
+wardrobes/index.html    Pocket wardrobes: front and inside elevations, side section, plan, front schedule, cut list, sheet cutting layout
+wardrobes/wardrobes-plan.pdf   A4 print set for the carpenter
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF
 .nojekyll               Tells GitHub Pages to serve files as they are
@@ -672,6 +674,20 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 
   The WPC sheet is more than half the cost: compare 2–3 brands at 0.65 g/cc, ask for a fixed job price, and reuse a kitchen offcut if one is 240 × 90 or larger. Glass doors or an LED strip add about ₹2,000–5,000.
 - **Options later:** glass flap or sliding doors (needs a vent slot along the top back), LED strip under the top.
+
+## Pocket wardrobes (Rev 1, draft for review)
+
+Three wardrobes, each filling a small pocket with walls on three sides, floor to false ceiling. All sizes come from the DATA block at the top of the script in `wardrobes/index.html`.
+
+- **Pockets:** type W1 128 wide × 204 deep (assumed 2 of these), type W2 155 wide × 184 deep (1). To confirm: which size is doubled, and the false ceiling height (assumed 268).
+- **Three stacked boxes** because a sheet is only 244 long: drawer box 10 – 45, 85 deep; main box 45 – 220, 70 deep; loft box 220 – 266, 70 deep. Ceiling filler scribed to the false ceiling. Plinth 10 with skirting set back 5.
+- **Ledge:** the drawer box is 15 deeper than the main box, so its top makes a 15 cm ledge at 45. Chosen over a ledge at 75 (cuts the mirror short) and no ledge (cheapest).
+- **Width:** carcass = pocket − 2 × 2.5 wall fillers. Three equal shutters per zone (40.7 for W1, 49.7 for W2), 3 mm gaps.
+- **Inside:** one partition behind the S1/S2 joint. Left bay: safe at the bottom, shelves at 80, 115, 150, 185. Right bay: hanging rod at 212. Three drawers (600 mm channels) in the drawer box, lined up with the shutters.
+- **Mirror:** on the middle main shutter S2, 4 mm glass, 3 border, 50 – 215 from tile.
+- **Safe:** a bought steel safe about 35 × 25 × 30, bolted through the main box bottom.
+- **Handles:** drawn as aluminium bar handles (not decided; handle-free is an option).
+- **Boards (all three, from the sheet layout):** 20 sheets of 17 mm + 1 spare, 6 sheets of 8 mm.
 
 ## Sources
 

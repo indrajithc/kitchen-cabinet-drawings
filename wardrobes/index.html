@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Wardrobes</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same drafting sheet as the kitchen. Every drawing is generated from the DATA block in the script. */
+:root {
+  --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3;
+  --wall: #3a4a4f; --wallfill: #e3e8e8; --dim: #1f6f78; --glass: #bcdbe6; --open: #b7791f;
+  --cab: #7a5c3e; --cabfill: #efe4d6; --top: #d9c6ad; --fixed: #e6dccd; --steel: #8a949a;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+    --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --glass: #24505e; --open: #e0a54a;
+    --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fixed: #2c251d; --steel: #7d878c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e;
+  --wall: #b9c7c9; --wallfill: #1e292c; --dim: #5cc2cc; --glass: #24505e; --open: #e0a54a;
+  --cab: #d8b48c; --cabfill: #3a2f24; --top: #5a4632; --fixed: #2c251d; --steel: #7d878c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+h3.sub { font-size: .95rem; font-weight: 600; margin: 6px 0 0; }
+.meta { font-family: var(--mono); font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+.pair figure { margin: 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.pair figcaption { font-size: .85rem; color: var(--muted); }
+.pair figcaption b { color: var(--ink); font-weight: 600; }
+.pair svg { display: block; width: 100%; height: auto; max-height: 620px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 10px; display: inline-block; border: 1.5px solid var(--cab); background: var(--cabfill); }
+.sw.glass { background: var(--glass); border-color: var(--dim); }
+.sw.fixed { background: var(--fixed); }
+.sw.wall { background: var(--wallfill); border-color: var(--wall); }
+.sw.safe { background: var(--steel); border-color: var(--wall); }
+ul.verify, ol.verify { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 78ch; }
+.verify b { font-weight: 600; }
+.verify .todo { color: var(--open); font-weight: 600; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .88rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.code { font-family: var(--mono); font-weight: 500; }
+tr.grp td { background: var(--paper); font-weight: 600; padding-top: 12px; }
+tr.grp td span { font-weight: 400; color: var(--muted); }
+.draw { overflow-x: auto; }
+.draw svg { display: block; width: 100%; min-width: 560px; height: auto; }
+svg text { font-family: var(--mono); fill: var(--ink); }
+svg .dimtxt { fill: var(--dim); }
+svg .lbl { font-family: var(--sans); font-weight: 600; }
+svg .mut { fill: var(--muted); }
+svg .wallh { fill: var(--wallfill); stroke: var(--wall); stroke-width: 0.6; }
+svg .box { fill: var(--cabfill); stroke: var(--cab); stroke-width: 0.5; }
+svg .front { fill: var(--top); stroke: var(--cab); stroke-width: 0.5; }
+svg .fixed { fill: var(--fixed); stroke: var(--cab); stroke-width: 0.4; }
+svg .mirror { fill: var(--glass); stroke: var(--dim); stroke-width: 0.4; }
+svg .safe { fill: var(--steel); stroke: var(--wall); stroke-width: 0.5; }
+svg .hidden { fill: none; stroke: var(--muted); stroke-width: 0.4; stroke-dasharray: 2 1.5; }
+svg .swing { fill: none; stroke: var(--open); stroke-width: 0.4; stroke-dasharray: 2 1.5; }
+svg .handle { stroke: var(--ink); stroke-width: 1; stroke-linecap: round; }
+svg .rod { stroke: var(--steel); stroke-width: 1.4; stroke-linecap: round; }
+/* Sheet layout */
+.nsheet { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+svg .nwaste { fill: var(--paper); stroke: var(--wall); stroke-width: 0.6; }
+svg .npart { fill: var(--cabfill); stroke: var(--cab); stroke-width: 0.4; }
+svg .nfront { fill: var(--top); stroke: var(--cab); stroke-width: 0.4; }
+svg .nnum { font-family: var(--sans); font-weight: 600; fill: var(--ink); }
+svg .nsize { font-size: 2.8px; fill: var(--muted); }
+#nest svg .dimtxt { font-size: 3.6px; }
+@page {
+  size: A4 landscape; margin: 10mm 10mm 12mm;
+  @bottom-left { content: "Pocket Wardrobes · Rev 1 draft · all sizes in cm unless marked mm"; font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; }
+}
+@media print {
+  :root, :root[data-theme="dark"] {
+    --paper: #fff; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --wall: #3a4a4f; --wallfill: #eef1f1;
+    --dim: #1f6f78; --glass: #cfe5ed; --open: #b7791f; --cab: #7a5c3e; --cabfill: #f3ebe0; --top: #e3d4c0; --fixed: #ece4d8; --steel: #8a949a; color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 9.5pt; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  header { margin-bottom: 4mm; }
+  .sheet { border: none; border-radius: 0; padding: 0; break-before: page; gap: 3mm; }
+  header + .sheet { break-before: auto; }
+  .pair { grid-template-columns: repeat(4, 1fr); gap: 4mm; break-inside: avoid; }
+  .pair svg { max-height: 150mm; }
+  .draw { overflow: visible; break-inside: avoid; }
+  .draw svg { min-width: 0; width: 100%; max-height: 150mm; }
+  .tbl { overflow: visible; }
+  table { min-width: 0; font-size: 7.5pt; }
+  th, td { padding: 3px 6px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  ul.verify, ol.verify { max-width: none; font-size: 8.5pt; gap: 2px; }
+  .nsheet { break-before: page; border-top: none; padding-top: 0; }
+  .nsheet .draw svg { max-height: 95mm; }
+}
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Wardrobe pages">
+      <span class="crumb">Wardrobes</span>
+      <a href="index.html" aria-current="page">Drawings</a>
+      <a class="btn-dl" href="wardrobes-plan.pdf" download="Pocket-Wardrobes.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+  </div>
+</div>
+<div class="wrap">
+  <header>
+    <span class="tag">Sheet set · Pocket wardrobes · Rev 1 draft · for review before cutting</span>
+    <h1>Pocket Wardrobes</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>What we are building</h2><span class="tag">Read first</span></div>
+    <ul class="verify">
+      <li><b>Three wardrobes, each in a small pocket</b> with walls on three sides. Each one fills the pocket from wall to wall and from floor to the false ceiling.</li>
+      <li><b>Three stacked boxes, not one tall box.</b> A sheet is only 244 long, so no side panel can run floor to ceiling. Bottom: a drawer box 85 deep. Middle: the main box 70 deep, with the hanging and the shelves. Top: a loft box 70 deep, for suitcases and blankets.</li>
+      <li><b>The 15 cm ledge.</b> The drawer box is 15 deeper than the main box, so its top makes a ledge at 45. Use it to sit and wear shoes, or to put down keys, a bag or a watch.</li>
+      <li><b>Three shutters in each zone.</b> The middle main shutter carries a full-length mirror. Drawer fronts and loft shutters line up with the main shutters.</li>
+      <li><b>Small safe</b> in the bottom of the left bay, behind shutter 1.</li>
+      <li><b>Material:</b> 17 mm prelam WPC for boxes, shutters and drawers. 8 mm WPC for backs and drawer bottoms. Same boards as the kitchen.</li>
+      <li><b>Wall fillers, 2.5 wide,</b> on both sides. Pocket walls are never straight, and without a filler the end shutters hit the wall before they open fully.</li>
+    </ul>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Assumptions to confirm</h2><span class="tag">Change before cutting</span></div>
+    <ul class="verify" id="assume"></ul>
+  </section>
+
+  <div id="types"></div>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Shutter and front schedule</h2><span class="tag">Cut sizes with 3 mm gaps · per wardrobe</span></div>
+    <div class="tbl"><table id="sched"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Cut list</h2><span class="tag">Piece by piece · length × width in cm · thickness in mm</span></div>
+    <div class="tbl"><table id="cut"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Board and hardware totals</h2><span class="tag">Order list · all three wardrobes</span></div>
+    <div class="tbl"><table id="hw"></table></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h2>Sheet cutting layout</h2><span class="tag">8 × 4 ft sheets · cm · 4 mm saw kerf · 5 mm edge trim</span></div>
+    <ul class="verify">
+      <li><b>How to read.</b> Each drawing is one full sheet seen from the good face, long side left to right. Every piece has a number. The table under it says which wardrobe and which part it is.</li>
+      <li><b>Cutting order.</b> Rip each strip along the full sheet length first. Then crosscut the strip to lengths. Where a crosscut piece holds two or more parts, rip it again.</li>
+      <li><b>Mark every piece</b> on the back face with the sheet, the number and the code (for example W1a).</li>
+      <li><b>Shutters and drawer fronts</b> (dark fill) keep their height along the sheet length. Other pieces may turn.</li>
+      <li><b>Check the real sheet size first.</b> Layouts use 244 × 122 with 5 mm trimmed off every edge.</li>
+    </ul>
+    <div id="nest"></div>
+  </section>
+
+  <section class="sheet">
+    <h2>Install order</h2>
+    <ol class="verify">
+      <li>Measure each pocket at three heights (10, 120, 260) and at the front and back. Use the smallest width. Check the false ceiling height at the front.</li>
+      <li>Finish any electrical point inside the pocket (a light, a socket for the safe) before the boxes go in.</li>
+      <li>Set the legs and level the drawer box. Screw it to the back wall with 2 L-brackets.</li>
+      <li>Place the main box on the drawer box. Screw the two boxes together from inside, then fix the main box to the back wall.</li>
+      <li>Place the loft box on the main box and screw it down.</li>
+      <li>Fix the wall fillers, scribed to the wall. Fix the ceiling filler, scribed to the false ceiling.</li>
+      <li>Bolt the safe through the main box bottom.</li>
+      <li>Fit the drawers, then the shutters. Glue the mirror on the middle shutter only after the shutter hangs straight.</li>
+      <li>Fit the skirting, set back 5. Retighten the hinges and reset the 3 mm gaps after 2–3 weeks.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+// ===== DATA (cm). Change here; every drawing, list and sheet layout follows. =====
+// W = pocket width wall to wall (wardrobe width). D = pocket depth from back wall to the opening.
+const TYPES = [
+  { id: 'W1', name: 'Wardrobe type 1', qty: 2, W: 128, D: 204, rooms: 'Pockets 1 and 2 (assumed same size)' },
+  { id: 'W2', name: 'Wardrobe type 2', qty: 1, W: 155, D: 184, rooms: 'Pocket 3' },
+];
+const CEIL = 268;                 // false ceiling from tile (assumed, same as the kitchen)
+const T = 1.7, BK = 0.8, GAP = 0.3, FILL = 2.5;
+const PLINTH = 10, LEDGE = 45;    // drawer box 10 – 45, ledge top at 45
+const MAIN_TOP = 220;             // main box 45 – 220, loft box 220 – LOFT_TOP
+const LOFT_TOP = CEIL - 2;        // 2 left for the scribed ceiling filler
+const DEP = 70, BASE_DEP = DEP + 15;
+const SHELVES = [80, 115, 150, 185]; // left bay shelf bottom faces from tile
+const ROD = 212;                  // hanging rod centre from tile
+const DRAWER = { slide: 60, h: 18 }; // 600 mm soft-close channels, box height
+const SAFE = { w: 35, h: 25, d: 30 };
+const MIRROR = { border: 3, y1: LEDGE + 5, y2: MAIN_TOP - 5 };
+const HANDLE = { main: 30, at: 105 };
+// ===== end of DATA =====
+
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = n => String(Math.round(n * 10) / 10);
+let FS = 1.5; // label scale for the room drawings (sheet layouts use 1)
+function el(tag, a, p, t) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
+function svg(id, vb) { const s = el('svg', { viewBox: vb.join(' '), role: 'img' }); document.getElementById(id).appendChild(s); return s; }
+function dimH(s, x1, x2, y, label, fs = 4) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.4, fill: 'none' }, s);
+  el('line', { x1, y1: y, x2, y2: y }, g); [x1, x2].forEach(x => el('line', { x1: x - 1.5, y1: y + 1.5, x2: x + 1.5, y2: y - 1.5 }, g));
+  el('text', { x: (x1 + x2) / 2, y: y - 1.5, 'text-anchor': 'middle', class: 'dimtxt', 'font-size': fs * FS }, s, label);
+}
+function dimV(s, y1, y2, x, label, fs = 4) {
+  const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.4, fill: 'none' }, s);
+  el('line', { x1: x, y1, x2: x, y2 }, g); [y1, y2].forEach(y => el('line', { x1: x - 1.5, y1: y + 1.5, x2: x + 1.5, y2: y - 1.5 }, g));
+  el('text', { x: x - 1.8, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', 'font-size': fs * FS, transform: `rotate(-90 ${x - 1.8} ${(y1 + y2) / 2})` }, s, label);
+}
+const txt = (s, x, y, t, fs = 3.6, a = 'middle', cls = '') => el('text', { x, y, 'text-anchor': a, 'font-size': fs * FS, class: cls }, s, t);
+const rect = (s, x, y, w, h, cls) => el('rect', { x, y, width: w, height: h, class: cls }, s);
+
+// Derived sizes for one wardrobe type
+function geo(t) {
+  const Wc = t.W - 2 * FILL, cell = Wc / 3;
+  const part = cell;                                   // partition centre from carcass left, behind joint of shutters 1 and 2
+  return {
+    Wc, cell, iw: Wc - 2 * T,
+    leftIn: part - T / 2 - T, rightIn: Wc - part - T / 2 - T,
+    bayIn: (Wc - 4 * T) / 3,                             // drawer box: 2 sides + 2 partitions
+    fw: cell - GAP,                                      // every shutter / front width
+    mainH: MAIN_TOP - LEDGE, loftH: LOFT_TOP - MAIN_TOP, baseH: LEDGE - PLINTH,
+  };
+}
+const hingeN = h => (h > 150 ? 4 : h > 90 ? 3 : 2);
+
+// Fronts per wardrobe: code, zone, cut width, cut height, from-tile range, hinge side
+function fronts(t) {
+  const g = geo(t), F = [];
+  const hs = ['L', 'L', 'R'];
+  [0, 1, 2].forEach(i => F.push({ code: `${t.id}-D${i + 1}`, zone: 'Drawer', w: g.fw, h: g.baseH - GAP, y1: PLINTH + GAP / 2, i, kind: 'drawer' }));
+  [0, 1, 2].forEach(i => F.push({ code: `${t.id}-S${i + 1}`, zone: i === 1 ? 'Main, mirror' : 'Main', w: g.fw, h: g.mainH - GAP, y1: LEDGE + GAP / 2, i, hinge: hs[i], kind: 'door', mirror: i === 1 }));
+  [0, 1, 2].forEach(i => F.push({ code: `${t.id}-L${i + 1}`, zone: 'Loft', w: g.fw, h: g.loftH - GAP, y1: MAIN_TOP + GAP / 2, i, hinge: hs[i], kind: 'door' }));
+  return F;
+}
+
+// Pieces per wardrobe (one unit). eb = edge band.
+function pieces(t) {
+  const g = geo(t), P = [];
+  const add = (box, name, qty, L, W, th, eb, note = '') => P.push({ box, name, qty, L, W, th, eb, note });
+  const sdB = BASE_DEP - BK, sd = DEP - BK;
+  // Drawer box
+  add('Drawer box', 'Side', 2, g.baseH, sdB, 17, 'Front, top');
+  add('Drawer box', 'Top (the ledge)', 1, g.iw, sdB, 17, 'Front', 'Main box sits on it. The front 15 is the ledge');
+  add('Drawer box', 'Bottom', 1, g.iw, sdB, 17, 'Front');
+  add('Drawer box', 'Partition', 2, g.baseH - 2 * T, sdB, 17, 'Front', `Bays ${fmt(g.bayIn)} clear, centred behind the drawer front joints`);
+  add('Drawer box', 'Back panel', 1, g.Wc, g.baseH, 8, '—');
+  const bw = Math.floor((g.bayIn - 2.54) * 10) / 10;
+  add('Drawers ×3', 'Drawer side', 6, DRAWER.slide, DRAWER.h, 17, 'Top', `Box ${fmt(bw)} wide × ${DRAWER.slide} deep × ${DRAWER.h} high, 600 mm channels`);
+  add('Drawers ×3', 'Drawer front + back', 6, bw - 2 * T, DRAWER.h, 17, 'Top');
+  add('Drawers ×3', 'Drawer bottom', 3, bw, DRAWER.slide, 8, '—', 'Screwed under the box');
+  // Main box
+  add('Main box', 'Side', 2, g.mainH, sd, 17, 'Front');
+  add('Main box', 'Top', 1, g.iw, sd, 17, 'Front');
+  add('Main box', 'Bottom', 1, g.iw, sd, 17, 'Front', `Safe bolts through it in the left bay`);
+  add('Main box', 'Partition', 1, g.mainH - 2 * T, sd, 17, 'Front', `Left bay ${fmt(g.leftIn)} clear, right bay ${fmt(g.rightIn)} clear`);
+  add('Main box', 'Shelf, left bay, adjustable', SHELVES.length, g.leftIn - 0.2, sd - 3, 17, 'Front', `At ${SHELVES.join(', ')} from tile`);
+  add('Main box', 'Back panel', 1, g.Wc, g.mainH, 8, '—');
+  // Loft box
+  add('Loft box', 'Side', 2, g.loftH, sd, 17, 'Front');
+  add('Loft box', 'Top', 1, g.iw, sd, 17, 'Front');
+  add('Loft box', 'Bottom', 1, g.iw, sd, 17, 'Front');
+  add('Loft box', 'Partition', 1, g.loftH - 2 * T, sd, 17, 'Front', 'Same line as the main partition');
+  add('Loft box', 'Back panel', 1, g.Wc, g.loftH, 8, '—');
+  // Fillers and skirting
+  add('Fillers', 'Wall filler, main + loft', 2, LOFT_TOP - LEDGE, FILL, 17, 'Front', 'Scribe to the wall. Fixed on a 3 × 3 batten to the box side');
+  add('Fillers', 'Wall filler, drawer box', 2, g.baseH, FILL, 17, 'Front', 'Scribe to the wall');
+  add('Fillers', 'Ceiling filler', 1, t.W - 0.4, 4, 17, 'Front', 'Scribe the top edge to the false ceiling');
+  add('Fillers', 'Skirting', 1, t.W - 0.4, PLINTH, 17, 'Top', 'Set back 5 from the drawer fronts');
+  // Fronts
+  fronts(t).forEach(f => add('Fronts', `${f.code} ${f.zone.toLowerCase()} ${f.kind === 'drawer' ? 'front' : 'shutter'}`, 1, f.h, f.w, 17, 'All', f.mirror ? 'Mirror glued on the face' : '', true));
+  return P.map(p => ({ ...p, front: p.box === 'Fronts' }));
+}
+
+// ---- Header, assumptions ----
+(function () {
+  document.getElementById('meta').innerHTML = ['Units: cm', `False ceiling: ${CEIL}`, `Depth: ${BASE_DEP} at the drawers, ${DEP} above`,
+    ...TYPES.map(t => `${t.id}: ${t.W} wide × ${t.qty}`), 'Shutter gap: 3 mm'].map(x => `<span>${x}</span>`).join('');
+  const A = [
+    `<b>Two wardrobes are type 1 (128 wide) and one is type 2 (155 wide).</b> <span class="todo">Confirm which size is doubled.</span>`,
+    `<b>128 and 155 are the wall-to-wall widths;</b> 204 and 184 are the pocket depths from the back wall to the opening.`,
+    `<b>False ceiling at ${CEIL}</b> in every pocket, same as the kitchen. <span class="todo">Measure each pocket.</span>`,
+    `<b>Ledge option A:</b> drawer box ${PLINTH} – ${LEDGE}, ${BASE_DEP} deep. Other options: ledge at 75 (shorter mirror) or no ledge (all ${DEP} deep, cheapest).`,
+    `<b>Handles:</b> drawn as short aluminium bar handles. Change to handle-free profiles like the kitchen if you prefer.`,
+    `<b>Safe:</b> a bought steel safe, about ${SAFE.w} × ${SAFE.h} × ${SAFE.d}, bolted through the main box bottom. Size it to fit ${fmt(geo(TYPES[0]).leftIn)} clear width.`,
+    `<b>Nothing in the pocket</b> (switchboard, window, door swing) blocks the shutters. <span class="todo">Check on site.</span>`,
+  ];
+  document.getElementById('assume').innerHTML = A.map(x => `<li>${x}</li>`).join('');
+})();
+
+// ---- Drawings per type ----
+function frontView(id, t, inside) {
+  const g = geo(t), W = t.W, Y = v => CEIL - v, x0 = FILL;
+  const s = svg(id, [-26, -16, W + 50, CEIL + 40]);
+  rect(s, -8, -4, 8, CEIL + 4, 'wallh'); rect(s, W, -4, 8, CEIL + 4, 'wallh');
+  rect(s, -8, -8, W + 16, 8, 'wallh');
+  el('line', { x1: -8, y1: Y(0), x2: W + 8, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 0.8 }, s);
+  txt(s, W / 2, -2.4, `False ceiling ${CEIL}`, 3, 'middle', 'mut');
+  // Fillers, skirting
+  rect(s, 0, Y(LOFT_TOP), FILL, LOFT_TOP - LEDGE, 'fixed'); rect(s, W - FILL, Y(LOFT_TOP), FILL, LOFT_TOP - LEDGE, 'fixed');
+  rect(s, 0, Y(LEDGE), FILL, g.baseH, 'fixed'); rect(s, W - FILL, Y(LEDGE), FILL, g.baseH, 'fixed');
+  rect(s, 0, Y(CEIL), W, CEIL - LOFT_TOP, 'fixed');
+  rect(s, 0, Y(PLINTH), W, PLINTH, 'fixed');
+  if (!inside) {
+    fronts(t).forEach(f => {
+      const x = x0 + f.i * g.cell + GAP / 2, y = Y(f.y1 + f.h);
+      rect(s, x, y, f.w, f.h, 'front');
+      if (f.mirror) rect(s, x + MIRROR.border, Y(MIRROR.y2), f.w - 2 * MIRROR.border, MIRROR.y2 - MIRROR.y1, 'mirror');
+      if (f.kind === 'drawer') el('line', { x1: x + f.w / 2 - 6, y1: y + 4, x2: x + f.w / 2 + 6, y2: y + 4, class: 'handle' }, s);
+      else {
+        const hx = f.hinge === 'L' ? x + f.w - 3 : x + 3, cy = f.zone === 'Loft' ? y + f.h - 6 : Y(HANDLE.at);
+        const len = f.zone === 'Loft' ? 8 : HANDLE.main;
+        el('line', { x1: hx, y1: cy - len / 2, x2: hx, y2: cy + len / 2, class: 'handle' }, s);
+        const n = hingeN(f.h), hxx = f.hinge === 'L' ? x + 2 : x + f.w - 2;
+        for (let k = 0; k < n; k++) el('circle', { cx: hxx, cy: y + 9 + k * (f.h - 18) / (n - 1), r: 1.1, class: 'hidden' }, s);
+      }
+      txt(s, x + f.w / 2, y + (f.kind === 'drawer' ? f.h - 5 : f.zone === 'Loft' ? f.h / 2 : 12), f.code.split('-')[1], 3.6, 'middle', 'lbl');
+    });
+    txt(s, x0 + g.cell * 1.5, Y((MIRROR.y1 + MIRROR.y2) / 2), 'MIRROR', 3.4, 'middle', 'mut');
+  } else {
+    // Carcass outlines
+    [[PLINTH, LEDGE], [LEDGE, MAIN_TOP], [MAIN_TOP, LOFT_TOP]].forEach(([a, b]) => {
+      rect(s, x0, Y(b), g.Wc, b - a, 'box');
+      rect(s, x0 + T, Y(b - T), g.iw, b - a - 2 * T, 'wallh');
+    });
+    // Drawer box partitions and drawers
+    [1, 2].forEach(k => rect(s, x0 + T + k * g.bayIn + (k - 1) * T, Y(LEDGE - T), T, g.baseH - 2 * T, 'box'));
+    [0, 1, 2].forEach(k => { const bx = x0 + T + k * (g.bayIn + T) + 1.27; rect(s, bx, Y(PLINTH + T + 2 + DRAWER.h), g.bayIn - 2.54, DRAWER.h, 'hidden'); });
+    // Main and loft partition
+    const px = x0 + g.cell - T / 2;
+    rect(s, px, Y(MAIN_TOP - T), T, g.mainH - 2 * T, 'box');
+    rect(s, px, Y(LOFT_TOP - T), T, g.loftH - 2 * T, 'box');
+    SHELVES.forEach(h => { rect(s, x0 + T, Y(h + T), g.leftIn, T, 'box'); txt(s, x0 + T + g.leftIn / 2, Y(h + T) - 1.5, String(h), 3, 'middle', 'mut'); });
+    // Safe
+    const sx = x0 + T + (g.leftIn - SAFE.w) / 2;
+    rect(s, sx, Y(LEDGE + T + SAFE.h), SAFE.w, SAFE.h, 'safe');
+    txt(s, sx + SAFE.w / 2, Y(LEDGE + T + SAFE.h / 2) + 1.2, 'SAFE', 3.4, 'middle', 'lbl');
+    // Rod
+    el('line', { x1: px + T + 1, y1: Y(ROD), x2: x0 + g.Wc - T - 1, y2: Y(ROD), class: 'rod' }, s);
+    txt(s, px + T + g.rightIn / 2, Y(ROD) + 5, `Rod at ${ROD}`, 3.2, 'middle', 'mut');
+    txt(s, px + T + g.rightIn / 2, Y(120), 'Hanging', 3.6, 'middle', 'lbl');
+    txt(s, px + T + g.rightIn / 2, Y(120) + 5, `${fmt(ROD - LEDGE - T - 5)} drop`, 3, 'middle', 'mut');
+    txt(s, x0 + g.Wc / 2, Y(LOFT_TOP - g.loftH / 2) + 1, 'Loft', 3.6, 'middle', 'lbl');
+    dimH(s, px + T, x0 + g.Wc - T, Y(MAIN_TOP - T) + 6, fmt(g.rightIn), 3.2);
+    dimH(s, x0 + T, px, Y(MAIN_TOP - T) + 6, fmt(g.leftIn), 3.2);
+  }
+  dimH(s, 0, W, Y(0) + 9, `${W} wall to wall`);
+  dimH(s, x0, x0 + g.Wc, Y(0) + 19, `${fmt(g.Wc)} carcass + ${FILL} filler each side`, 3.4);
+  const xd = -15;
+  [[0, PLINTH], [PLINTH, LEDGE], [LEDGE, MAIN_TOP], [MAIN_TOP, LOFT_TOP], [LOFT_TOP, CEIL]].forEach(([a, b]) => b - a >= 6 && dimV(s, Y(b), Y(a), xd, fmt(b - a), 3.4));
+  [LEDGE, MAIN_TOP, CEIL].forEach(v => txt(s, W + 10, Y(v) + 1.2, String(v), 3.2, 'start', 'mut'));
+}
+
+function sideView(id, t) {
+  const g = geo(t), Y = v => CEIL - v, D = t.D;
+  const s = svg(id, [-16, -16, D + 30, CEIL + 40]);
+  rect(s, -8, -8, 8, CEIL + 8, 'wallh'); rect(s, -8, -8, D + 8, 8, 'wallh');
+  el('line', { x1: -8, y1: Y(0), x2: D + 8, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 0.8 }, s);
+  rect(s, 0, Y(LEDGE), BASE_DEP - T, g.baseH, 'box');
+  rect(s, BASE_DEP - T, Y(LEDGE - GAP / 2), T, g.baseH - GAP, 'front');
+  rect(s, 0, Y(MAIN_TOP), DEP - T, g.mainH, 'box');
+  rect(s, DEP - T, Y(MAIN_TOP - GAP / 2), T, g.mainH - GAP, 'front');
+  rect(s, 0, Y(LOFT_TOP), DEP - T, g.loftH, 'box');
+  rect(s, DEP - T, Y(LOFT_TOP - GAP / 2), T, g.loftH - GAP, 'front');
+  rect(s, 0, Y(CEIL), DEP, CEIL - LOFT_TOP, 'fixed');
+  rect(s, 0, Y(PLINTH), BASE_DEP - 5, PLINTH, 'fixed');
+  rect(s, 2, Y(PLINTH + T + 2 + DRAWER.h), DRAWER.slide, DRAWER.h, 'hidden');
+  el('line', { x1: 2, y1: Y(ROD), x2: DEP - T - 2, y2: Y(ROD), class: 'rod' }, s);
+  txt(s, (DEP + BASE_DEP) / 2 - 2, Y(LEDGE) - 2, 'Ledge', 3.2, 'middle', 'lbl');
+  txt(s, (BASE_DEP + D) / 2, Y(120), 'Free floor', 3.6, 'middle', 'lbl');
+  el('line', { x1: D, y1: Y(0), x2: D, y2: Y(CEIL), stroke: 'var(--open)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }, s);
+  txt(s, D - 1.5, Y(CEIL) + 5, 'Pocket opening', 3, 'end', 'mut');
+  dimH(s, 0, DEP, Y(MAIN_TOP) - 4, String(DEP), 3.4);
+  dimH(s, 0, BASE_DEP, Y(0) + 9, String(BASE_DEP), 3.4);
+  dimH(s, BASE_DEP, D, Y(0) + 9, fmt(D - BASE_DEP), 3.4);
+  dimH(s, 0, D, Y(0) + 19, `${D} pocket depth`, 3.4);
+}
+
+function planView(id, t) {
+  const g = geo(t), W = t.W, D = t.D;
+  const s = svg(id, [-16, -16, W + 36, D + 34]);
+  rect(s, -8, -8, W + 16, 8, 'wallh'); rect(s, -8, 0, 8, D, 'wallh'); rect(s, W, 0, 8, D, 'wallh');
+  rect(s, FILL, 0, g.Wc, BASE_DEP, 'fixed');
+  rect(s, FILL, 0, g.Wc, DEP, 'box');
+  rect(s, 0, 0, FILL, BASE_DEP, 'fixed'); rect(s, W - FILL, 0, FILL, BASE_DEP, 'fixed');
+  txt(s, W / 2, DEP / 2, 'Main box above', 3.6, 'middle', 'lbl');
+  txt(s, W / 2, DEP + 9, 'Ledge 15', 3.2, 'middle', 'mut');
+  // Main shutter swings at the 70 line
+  fronts(t).filter(f => f.zone.startsWith('Main')).forEach(f => {
+    const x = FILL + f.i * g.cell + GAP / 2, y = DEP;
+    const hx = f.hinge === 'L' ? x : x + f.w, ex = f.hinge === 'L' ? x + f.w : x;
+    el('line', { x1: hx, y1: y, x2: hx, y2: y + f.w, stroke: 'var(--cab)', 'stroke-width': 0.8 }, s);
+    el('path', { d: `M ${ex} ${y} A ${f.w} ${f.w} 0 0 ${f.hinge === 'L' ? 1 : 0} ${hx} ${y + f.w}`, class: 'swing' }, s);
+  });
+  el('line', { x1: -8, y1: D, x2: W + 8, y2: D, stroke: 'var(--open)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }, s);
+  txt(s, W / 2, D - 3, 'Pocket opening', 3, 'middle', 'mut');
+  dimV(s, 0, BASE_DEP, W + 10, String(BASE_DEP), 3.4);
+  dimV(s, BASE_DEP, D, W + 10, `${fmt(D - BASE_DEP)} free`, 3.4);
+  dimH(s, 0, W, D + 9, `${W}`, 3.4);
+}
+
+(function () {
+  const host = document.getElementById('types');
+  TYPES.forEach(t => {
+    const g = geo(t);
+    const sec = document.createElement('section'); sec.className = 'sheet'; host.appendChild(sec);
+    sec.innerHTML = `<div class="sheet-head"><h2>${t.id} · ${t.name} · ${t.W} wide · make ${t.qty}</h2><span class="tag">${t.rooms} · pocket ${t.D} × ${t.W}</span></div>
+      <div class="pair">
+        <figure><div id="${t.id}f"></div><figcaption><b>Front, shutters on.</b> Drawers D1–D3, main shutters S1–S3 (mirror on S2), loft shutters L1–L3. Dotted circles mark the hinge side.</figcaption></figure>
+        <figure><div id="${t.id}i"></div><figcaption><b>Front, shutters off.</b> Left bay: safe at the bottom, ${SHELVES.length} shelves. Right bay: hanging rod. Three drawers under the ledge.</figcaption></figure>
+        <figure><div id="${t.id}s"></div><figcaption><b>Side section.</b> Back wall on the left. ${BASE_DEP} deep drawer box, ${DEP} deep main and loft boxes.</figcaption></figure>
+        <figure><div id="${t.id}p"></div><figcaption><b>Plan from above.</b> Shutter swings stay well inside the free floor.</figcaption></figure>
+      </div>
+      <div class="legend"><span><i class="sw"></i>17 mm box</span><span><i class="sw fixed"></i>Filler, skirting, ledge</span><span><i class="sw glass"></i>Mirror</span><span><i class="sw safe"></i>Steel safe</span><span><i class="sw wall"></i>Wall, ceiling, open inside</span></div>
+      <ul class="verify">
+        <li><b>Carcass ${fmt(g.Wc)} wide</b> + ${FILL} wall filler on each side = ${t.W}. Every shutter and drawer front is ${fmt(g.fw)} wide.</li>
+        <li><b>Left bay ${fmt(g.leftIn)} clear</b> behind S1. Right bay ${fmt(g.rightIn)} clear behind S2 + S3 (one partition, behind the S1 / S2 joint).</li>
+        <li><b>Drawers:</b> 3 boxes ${fmt(Math.floor((g.bayIn - 2.54) * 10) / 10)} wide × ${DRAWER.slide} deep on 600 mm soft-close channels. Drawer pulled out still leaves ${fmt(t.D - BASE_DEP - DRAWER.slide)} to stand.</li>
+        <li><b>Mirror:</b> about ${fmt(g.fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}, 4 mm, glued with mirror adhesive, ${MIRROR.border} border all round. Bottom at ${MIRROR.y1}, top at ${MIRROR.y2}.</li>
+      </ul>`;
+    frontView(`${t.id}f`, t, false); frontView(`${t.id}i`, t, true); sideView(`${t.id}s`, t); planView(`${t.id}p`, t);
+  });
+})();
+
+// ---- Schedule ----
+(function () {
+  const rows = TYPES.flatMap(t => fronts(t).map(f => ({ ...f, t })));
+  document.getElementById('sched').innerHTML = '<thead><tr><th>Code</th><th>Zone</th><th>Cut W × H</th><th>From tile</th><th>Hinge side · qty</th><th>Make</th></tr></thead><tbody>' +
+    rows.map(f => `<tr><td class="code">${f.code}</td><td>${f.zone}</td><td class="num">${fmt(f.w)} × ${fmt(f.h)}</td><td class="num">${fmt(f.y1)} – ${fmt(f.y1 + f.h)}</td><td>${f.hinge ? (f.hinge === 'L' ? 'Left' : 'Right') + ' · ' + hingeN(f.h) : 'Channels'}</td><td class="num">× ${f.t.qty}</td></tr>`).join('') + '</tbody>';
+})();
+
+// ---- Cut list ----
+(function () {
+  const tb = TYPES.map(t => {
+    let box = '';
+    return pieces(t).map(p => {
+      const head = p.box !== box ? `<tr class="grp"><td colspan="7">${t.id} · ${p.box} <span>· per wardrobe, make ${t.qty}</span></td></tr>` : '';
+      box = p.box;
+      return head + `<tr><td>${p.name}</td><td class="num">${p.qty}</td><td class="num">${fmt(p.L)}</td><td class="num">${fmt(p.W)}</td><td class="num">${p.th}</td><td>${p.eb}</td><td>${p.note}</td></tr>`;
+    }).join('');
+  }).join('');
+  document.getElementById('cut').innerHTML = '<thead><tr><th>Piece</th><th>Qty</th><th>Length</th><th>Width</th><th>Thk mm</th><th>Edge band</th><th>Note</th></tr></thead><tbody>' + tb + '</tbody>';
+})();
+
+// ---- Sheet nesting (same method as the kitchen) ----
+const SHEET = { L: 244, W: 122, trim: 0.5, kerf: 0.4 };
+function allParts() {
+  const P = [];
+  TYPES.forEach(t => {
+    for (let u = 0; u < t.qty; u++) {
+      const unit = t.qty > 1 ? `${t.id}${'abc'[u]}` : t.id;
+      pieces(t).forEach(p => {
+        for (let i = 0; i < p.qty; i++) P.push({ th: p.th, a: p.L, b: p.W, tag: p.front ? p.name.split(' ')[0].replace(t.id, unit) : `${unit} ${p.box === 'Main box' ? 'M' : p.box === 'Loft box' ? 'L' : p.box === 'Drawer box' ? 'B' : ''} ${p.name.split(',')[0]}`.replace(/\s+/g, ' '),
+          name: p.name, to: `${unit} · ${p.box}`, eb: p.eb, front: p.front, grain: p.front });
+      });
+    }
+  });
+  return P;
+}
+function nest(input, order = 0, turn = false) {
+  const U = SHEET.L - 2 * SHEET.trim, V = SHEET.W - 2 * SHEET.trim, k = SHEET.kerf;
+  const parts = input.map(p => ({ ...p }));
+  parts.forEach(p => { if (!p.grain && (turn ? p.b < p.a : p.b > p.a) && p.a <= V) [p.a, p.b] = [p.b, p.a]; });
+  const keys = [(x, y) => y.b - x.b || y.a - x.a, (x, y) => y.a - x.a || y.b - x.b,
+    (x, y) => y.a * y.b - x.a * x.b, (x, y) => Math.max(y.a, y.b) - Math.max(x.a, x.b) || y.a * y.b - x.a * x.b];
+  parts.sort(keys[order]);
+  const sheets = [];
+  for (const p of parts) {
+    const ors = [[p.a, p.b]];
+    if (!p.grain && p.a !== p.b) ors.push([p.b, p.a]);
+    let best = null;
+    const offer = (score, fn) => { if (!best || score < best.score) best = { score, fn }; };
+    for (const s of sheets) {
+      for (const [l, w] of ors) {
+        if (l > U || w > V) continue;
+        for (const st of s.strips) {
+          if (w > st.w + 1e-9) continue;
+          for (const sg of st.segs) if (l <= sg.l + 1e-9 && sg.used + w <= st.w + 1e-9)
+            offer((sg.l - l) * w, () => { sg.items.push({ p, l, w, y: sg.used }); sg.used += w + k; });
+          if (st.used + l <= U + 1e-9)
+            offer(1e4 + (st.w - w) * l, () => { st.segs.push({ x: st.used, l, used: w + k, items: [{ p, l, w, y: 0 }] }); st.used += l + k; });
+        }
+        if (s.used + w <= V + 1e-9)
+          offer(1e6 + w, () => { s.strips.push({ y: s.used, w, used: l + k, segs: [{ x: 0, l, used: w + k, items: [{ p, l, w, y: 0 }] }] }); s.used += w + k; });
+      }
+    }
+    if (!best) {
+      const [l, w] = ors.find(([l, w]) => l <= U && w <= V) || ors[0];
+      sheets.push({ used: w + k, strips: [{ y: 0, w, used: l + k, segs: [{ x: 0, l, used: w + k, items: [{ p, l, w, y: 0 }] }] }] });
+    } else best.fn();
+  }
+  return sheets;
+}
+const NEST = (() => {
+  const P = allParts();
+  const fill = r => r.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0);
+  const best = list => {
+    let win = null;
+    for (let o = 0; o < 4; o++) for (const turn of [false, true]) {
+      const r = nest(list, o, turn);
+      if (!win || r.length < win.length || (r.length === win.length && fill(r.at(-1)) < fill(win.at(-1)))) win = r;
+    }
+    return win;
+  };
+  return { 17: best(P.filter(p => p.th === 17)), 8: best(P.filter(p => p.th === 8)) };
+})();
+
+(function nestDraw() {
+  FS = 1;
+  const host = document.getElementById('nest'), t = SHEET.trim;
+  const area = th => NEST[th].reduce((a, s) => a + s.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0), 0) / 1e4;
+  const sum = document.createElement('p');
+  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²) for all three wardrobes.`;
+  host.appendChild(sum);
+  [17, 8].forEach(th => NEST[th].forEach((s, si) => {
+    const box = document.createElement('div'); box.className = 'nsheet'; host.appendChild(box);
+    const items = [];
+    s.strips.forEach(st => st.segs.forEach(sg => sg.items.forEach(it => { it.x = t + sg.x; it.yy = t + st.y + it.y; items.push(it); })));
+    items.forEach((it, i) => { it.n = i + 1; });
+    const used = items.reduce((a, it) => a + it.l * it.w, 0) / (SHEET.L * SHEET.W) * 100;
+    const h = document.createElement('h3'); h.className = 'sub';
+    h.textContent = `${th} mm sheet ${si + 1} of ${NEST[th].length} · ${items.length} pieces · ${Math.round(used)} % used`;
+    box.appendChild(h);
+    const d = document.createElement('div'); d.className = 'draw'; d.id = `nest${th}-${si}`; box.appendChild(d);
+    const sv = svg(d.id, [-10, -8, SHEET.L + 16, SHEET.W + 14]);
+    rect(sv, 0, 0, SHEET.L, SHEET.W, 'nwaste');
+    items.forEach(it => {
+      rect(sv, it.x, it.yy, it.l, it.w, it.p.front ? 'nfront' : 'npart');
+      const cx = it.x + it.l / 2, cy = it.yy + it.w / 2, big = it.w >= 9 && it.l >= 22;
+      const fs = Math.min(4.2, it.w * 0.45, it.l / 5);
+      el('text', { x: cx, y: big ? cy - 1.2 : cy + fs * 0.35, 'text-anchor': 'middle', class: 'nnum', 'font-size': fs }, sv, big ? `${it.n} · ${it.p.tag}` : String(it.n));
+      if (big) el('text', { x: cx, y: cy + 3.6, 'text-anchor': 'middle', class: 'nsize' }, sv, `${fmt(it.l)} × ${fmt(it.w)}`);
+    });
+    dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`, 3.6);
+    dimV(sv, 0, SHEET.W, -3, `${SHEET.W}`, 3.6);
+    const ol = document.createElement('ol'); ol.className = 'verify';
+    s.strips.forEach((st, a) => {
+      const segs = st.segs.map(sg => {
+        const sub = sg.items.length > 1 || sg.items[0].w < st.w - 0.05
+          ? ` (rip to ${sg.items.map(it => `${fmt(it.w)} [${it.n}]`).join(' + ')})` : ` [${sg.items[0].n}]`;
+        return `${fmt(sg.l)}${sub}`;
+      }).join(', ');
+      const li = document.createElement('li');
+      li.innerHTML = `<b>Strip ${a + 1}:</b> rip ${fmt(st.w)} wide along the full length. Crosscut ${segs}.`;
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    const tw = document.createElement('div'); tw.className = 'tbl'; box.appendChild(tw);
+    const tb = document.createElement('table'); tw.appendChild(tb);
+    tb.innerHTML = '<thead><tr><th>#</th><th>Piece</th><th>Goes to</th><th>Cut L × W</th><th>Edge band</th></tr></thead><tbody>' +
+      items.map(it => `<tr><td class="num">${it.n}</td><td>${it.p.name}</td><td class="code">${it.p.to}</td><td class="num">${fmt(it.p.grain ? it.l : Math.max(it.l, it.w))} × ${fmt(it.p.grain ? it.w : Math.min(it.l, it.w))}</td><td>${it.p.eb}</td></tr>`).join('') + '</tbody>';
+  }));
+})();
+
+// ---- Totals ----
+(function () {
+  const n = f => TYPES.reduce((a, t) => a + t.qty * f(t), 0);
+  const hinges = n(t => fronts(t).filter(f => f.hinge).reduce((a, f) => a + hingeN(f.h), 0));
+  let a17 = 0, a8 = 0;
+  TYPES.forEach(t => pieces(t).forEach(p => { const a = t.qty * p.qty * p.L * p.W / 1e4; if (p.th === 17) a17 += a; else a8 += a; }));
+  const units = n(() => 1);
+  const rows = [
+    ['17 mm WPC, 8 × 4 ft sheets', `${NEST[17].length} + 1 spare`, `${a17.toFixed(1)} m² of parts. Count from the sheet cutting layout`],
+    ['8 mm WPC, 8 × 4 ft sheets', `${NEST[8].length}`, `${a8.toFixed(1)} m² backs and drawer bottoms`],
+    ['Concealed hinge 35 mm, soft-close, full overlay', `${hinges}`, '4 on each main shutter, 2 on each loft shutter'],
+    ['Drawer channel 600 mm, soft-close, pair', `${units * 3}`, '3 per wardrobe'],
+    ['Wardrobe oval rod + 2 end brackets', `${units}`, TYPES.map(t => `${t.id}: ${fmt(geo(t).rightIn)} long`).join(', ')],
+    ['Shelf supports', `${units * SHELVES.length * 4}`, `${SHELVES.length} shelves per wardrobe`],
+    ['Mirror 4 mm + mirror adhesive', `${units}`, TYPES.map(t => `${t.id}: ${fmt(geo(t).fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}`).join(', ')],
+    ['Steel safe, about 35 × 25 × 30, with floor bolts', `${units}`, 'Fit inside the left bay'],
+    ['Bar handle, aluminium', `${units * 6} long + ${units * 3} short`, `${HANDLE.main} on main shutters; short on drawers and loft shutters`],
+    ['Adjustable cabinet leg 100 mm', `${units * 6}`, '6 under each drawer box'],
+    ['Skirting clips', `${units * 3}`, ''],
+    ['L-bracket for wall fixing', `${units * 6}`, '2 per box into the back wall'],
+    ['PVC edge band 1 mm, laminate colour', 'about 90 m', 'Visible edges and all fronts'],
+    ['WPC screws 50 mm and 35 mm', '2 boxes', 'Full-thread WPC screws'],
+  ];
+  document.getElementById('hw').innerHTML = '<thead><tr><th>Item</th><th>Qty</th><th>Note</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody>';
+})();
+</script>
+</body>
+</html>
