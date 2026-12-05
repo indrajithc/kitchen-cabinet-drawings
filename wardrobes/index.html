@@ -207,7 +207,7 @@ const TYPES = [
   { id: 'W1', name: 'Wardrobe type 1', qty: 2, W: 128, D: 204, rooms: 'Pockets 1 and 2 (assumed same size)', door: { side: 'R' } },
   { id: 'W2', name: 'Wardrobe type 2', qty: 1, W: 155, D: 184, rooms: 'Pocket 3', door: { side: 'L' } },
 ];
-// Toilet door in a pocket side wall, far edge at the pocket opening, swings into the toilet.
+// Toilet door in a pocket side wall, far edge at the pocket opening, hinged at that edge, swings into the toilet.
 const TDOOR = { w: 80, h: 240 };
 const CEIL = 268;                 // false ceiling from tile (assumed, same as the kitchen)
 const T = 1.7, BK = 0.8, GAP = 0.3, FILL = 2.5;
@@ -437,8 +437,9 @@ function planView(id, t) {
     const R = t.door.side === 'R', wx = R ? W : -8, z1 = D - TDOOR.w;
     el('rect', { x: wx, y: z1, width: 8, height: TDOOR.w, fill: 'var(--sheet)', stroke: 'none' }, s);
     const hx = R ? W + 8 : -8, ox = R ? hx + TDOOR.w : hx - TDOOR.w;
-    el('line', { x1: hx, y1: z1, x2: ox, y2: z1, stroke: 'var(--cab)', 'stroke-width': 0.8 }, s);
-    el('path', { d: `M ${ox} ${z1} A ${TDOOR.w} ${TDOOR.w} 0 0 ${R ? 1 : 0} ${hx} ${D}`, class: 'swing' }, s);
+    // Hinge at the pocket-opening edge; leaf drawn fully open inside the toilet
+    el('line', { x1: hx, y1: D, x2: ox, y2: D, stroke: 'var(--cab)', 'stroke-width': 0.8 }, s);
+    el('path', { d: `M ${ox} ${D} A ${TDOOR.w} ${TDOOR.w} 0 0 ${R ? 0 : 1} ${hx} ${z1}`, class: 'swing' }, s);
     txt(s, R ? W - 18 : 18, z1 + TDOOR.w / 2, `Toilet door ${TDOOR.w}`, 3, R ? 'end' : 'start', 'lbl');
     dimV(s, z1, D, R ? W - 12 : 12, `${TDOOR.w}`, 3);
     dimV(s, DEP, z1, R ? W - 12 : 12, fmt(z1 - DEP), 3);
@@ -474,7 +475,7 @@ const DRAWER_PULL = 45;
         <li><b>Carcass ${fmt(g.Wc)} wide</b> + ${FILL} wall filler on each side = ${t.W}. Every shutter and drawer front is ${fmt(g.fw)} wide.</li>
         <li><b>Left bay ${fmt(g.leftIn)} clear</b> behind S1. Right bay ${fmt(g.rightIn)} clear behind S2 + S3 (one partition, behind the S1 / S2 joint).</li>
         <li><b>Drawers:</b> 3 boxes ${fmt(Math.floor((g.bayIn - 2.54) * 10) / 10)} wide × ${DRAWER.slide} deep on 600 mm soft-close channels. Drawer pulled out still leaves ${fmt(t.D - BASE_DEP - DRAWER.slide)} to stand.</li>
-        <li><b>Toilet door</b> (${TDOOR.w} × ${TDOOR.h}, swings into the toilet) in the ${t.door.side === 'R' ? 'right' : 'left'} wall, ${fmt(t.D - TDOOR.w)} – ${t.D} from the back wall. ${doorNote(t)}</li>
+        <li><b>Toilet door</b> (${TDOOR.w} × ${TDOOR.h}, hinged at the pocket-opening edge, swings into the toilet) in the ${t.door.side === 'R' ? 'right' : 'left'} wall, ${fmt(t.D - TDOOR.w)} – ${t.D} from the back wall. ${doorNote(t)}</li>
         <li><b>Mirror:</b> about ${fmt(g.fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}, 4 mm, glued with mirror adhesive, ${MIRROR.border} border all round. Bottom at ${MIRROR.y1}, top at ${MIRROR.y2}.</li>
       </ul>`;
     frontView(`${t.id}f`, t, false); frontView(`${t.id}i`, t, true); sideView(`${t.id}s`, t); planView(`${t.id}p`, t);

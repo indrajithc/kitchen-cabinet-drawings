@@ -192,10 +192,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       box(Math.min(xw, xf1), Math.max(xw, xf1), TD.h, TD.h + 6, z1, D, MT.door, world);
       const room = new THREE.Mesh(new THREE.BoxGeometry(170, CEIL, 200), MT.tile);
       room.position.set(xb + out * 85, CEIL / 2, D - 100); room.receiveShadow = true; world.add(room);
-      // Door leaf, hinged at the back edge of the opening, on the toilet face of the wall
-      tdoor = new THREE.Group(); tdoor.position.set(xb, 0, z1 + 0.5); world.add(tdoor); tdoor.userData = { out };
-      box(-out * 3.5, 0, 0.2, TD.h - 0.5, 0, TD.w - 1, MT.door, tdoor);
-      box(-out * 7, -out * 3.5, 100, 102, TD.w - 9, TD.w - 4, MT.steel, tdoor);
+      // Door leaf, hinged at the pocket-opening edge, on the toilet face of the wall
+      tdoor = new THREE.Group(); tdoor.position.set(xb, 0, D - 0.5); world.add(tdoor); tdoor.userData = { out };
+      box(-out * 3.5, 0, 0.2, TD.h - 0.5, -(TD.w - 1), 0, MT.door, tdoor);
+      box(-out * 7, -out * 3.5, 100, 102, -(TD.w - 4), -(TD.w - 9), MT.steel, tdoor);
       label(`Toilet door ${TD.w} × ${TD.h}`, V(xw - out * 4, TD.h + 12, z1 + TD.w / 2), world);
     });
     plane(200, 300, MT.wall, [-100, 150, D], [0, 0, 0], world);
@@ -301,7 +301,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     doors.forEach(g => { g.rotation.y = g.userData.hinge === 'L' ? -a : a; });
     drawers.forEach(g => { g.position.z = state.k.drawers * DRAWER_OUT; });
     if (lockerDoor) lockerDoor.rotation.y = -state.k.locker * OPEN_ANGLE;
-    if (tdoor) tdoor.rotation.y = tdoor.userData.out * state.k.tdoor * 85 * Math.PI / 180;   // + swings toward +x (right-wall toilet), − toward −x
+    if (tdoor) tdoor.rotation.y = -tdoor.userData.out * state.k.tdoor * 85 * Math.PI / 180;   // leaf runs toward −z from the hinge, so − swings it toward +x (right-wall toilet)
   }
   function applyToggles() {
     if (dims) dims.visible = document.getElementById('t-dims').getAttribute('aria-pressed') === 'true';
