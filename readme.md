@@ -683,9 +683,9 @@ Three wardrobes, each filling a small pocket with walls on three sides, floor to
 - **Three stacked boxes** because a sheet is only 244 long: drawer box 10 – 45, 85 deep; main box 45 – 220, 70 deep; loft box 220 – 266, 70 deep. Ceiling filler scribed to the false ceiling. Plinth 10 with skirting set back 5.
 - **Ledge:** the drawer box is 15 deeper than the main box, so its top makes a 15 cm ledge at 45. Chosen over a ledge at 75 (cuts the mirror short) and no ledge (cheapest).
 - **Width:** carcass = pocket − 2 × 2.5 wall fillers. Three equal shutters per zone (40.7 for W1, 49.7 for W2), 3 mm gaps.
-- **Inside:** one partition behind the S1/S2 joint. Left bay: safe at the bottom, shelves at 80, 115, 150, 185. Right bay: hanging rod at 212. Three drawers (600 mm channels) in the drawer box, lined up with the shutters.
+- **Inside:** one partition behind the S1/S2 joint. Left bay: locker at the bottom (up to a fixed shelf at 80), adjustable shelves at 115, 150, 185. Right bay: hanging rod at 212. Three drawers (600 mm channels) in the drawer box, lined up with the shutters.
 - **Mirror:** on the middle main shutter S2, 4 mm glass, 3 border, 50 – 215 from tile.
-- **Safe:** a bought steel safe about 35 × 25 × 30, bolted through the main box bottom.
+- **Locker (not a steel safe):** the bottom of the left bay, closed by a small 17 mm WPC door set 2 behind the box front, with 2 normal inset hinges and a cam lock. Owner decision: just a lockable box, the same lock as a cupboard shutter.
 - **Handles:** drawn as aluminium bar handles (not decided; handle-free is an option).
 - **Boards (all three, from the sheet layout):** 20 sheets of 17 mm + 1 spare, 6 sheets of 8 mm.
 

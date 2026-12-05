@@ -143,7 +143,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li><b>Three stacked boxes, not one tall box.</b> A sheet is only 244 long, so no side panel can run floor to ceiling. Bottom: a drawer box 85 deep. Middle: the main box 70 deep, with the hanging and the shelves. Top: a loft box 70 deep, for suitcases and blankets.</li>
       <li><b>The 15 cm ledge.</b> The drawer box is 15 deeper than the main box, so its top makes a ledge at 45. Use it to sit and wear shoes, or to put down keys, a bag or a watch.</li>
       <li><b>Three shutters in each zone.</b> The middle main shutter carries a full-length mirror. Drawer fronts and loft shutters line up with the main shutters.</li>
-      <li><b>Small safe</b> in the bottom of the left bay, behind shutter 1.</li>
+      <li><b>Small locker</b> in the bottom of the left bay, behind shutter 1: a WPC compartment with its own small door and a key lock (the same cupboard lock as on any shutter). No steel safe.</li>
       <li><b>Material:</b> 17 mm prelam WPC for boxes, shutters and drawers. 8 mm WPC for backs and drawer bottoms. Same boards as the kitchen.</li>
       <li><b>Wall fillers, 2.5 wide,</b> on both sides. Pocket walls are never straight, and without a filler the end shutters hit the wall before they open fully.</li>
     </ul>
@@ -187,12 +187,12 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <h2>Install order</h2>
     <ol class="verify">
       <li>Measure each pocket at three heights (10, 120, 260) and at the front and back. Use the smallest width. Check the false ceiling height at the front.</li>
-      <li>Finish any electrical point inside the pocket (a light, a socket for the safe) before the boxes go in.</li>
+      <li>Finish any electrical point inside the pocket (a light or a socket) before the boxes go in.</li>
       <li>Set the legs and level the drawer box. Screw it to the back wall with 2 L-brackets.</li>
       <li>Place the main box on the drawer box. Screw the two boxes together from inside, then fix the main box to the back wall.</li>
       <li>Place the loft box on the main box and screw it down.</li>
       <li>Fix the wall fillers, scribed to the wall. Fix the ceiling filler, scribed to the false ceiling.</li>
-      <li>Bolt the safe through the main box bottom.</li>
+      <li>Fit the locker door and its lock. Check the key turns with the main shutter S1 closed in front of it.</li>
       <li>Fit the drawers, then the shutters. Glue the mirror on the middle shutter only after the shutter hangs straight.</li>
       <li>Fit the skirting, set back 5. Retighten the hinges and reset the 3 mm gaps after 2–3 weeks.</li>
     </ol>
@@ -215,7 +215,7 @@ const DEP = 70, BASE_DEP = DEP + 15;
 const SHELVES = [80, 115, 150, 185]; // left bay shelf bottom faces from tile
 const ROD = 212;                  // hanging rod centre from tile
 const DRAWER = { slide: 60, h: 18 }; // 600 mm soft-close channels, box height
-const SAFE = { w: 35, h: 25, d: 30 };
+const LOCKER = { top: SHELVES[0], setback: 2 }; // bottom of the left bay up to the first shelf, door set back inside the box
 const MIRROR = { border: 3, y1: LEDGE + 5, y2: MAIN_TOP - 5 };
 const HANDLE = { main: 30, at: 105 };
 // ===== end of DATA =====
@@ -280,9 +280,11 @@ function pieces(t) {
   // Main box
   add('Main box', 'Side', 2, g.mainH, sd, 17, 'Front');
   add('Main box', 'Top', 1, g.iw, sd, 17, 'Front');
-  add('Main box', 'Bottom', 1, g.iw, sd, 17, 'Front', `Safe bolts through it in the left bay`);
+  add('Main box', 'Bottom', 1, g.iw, sd, 17, 'Front', 'Floor of the locker in the left bay');
   add('Main box', 'Partition', 1, g.mainH - 2 * T, sd, 17, 'Front', `Left bay ${fmt(g.leftIn)} clear, right bay ${fmt(g.rightIn)} clear`);
-  add('Main box', 'Shelf, left bay, adjustable', SHELVES.length, g.leftIn - 0.2, sd - 3, 17, 'Front', `At ${SHELVES.join(', ')} from tile`);
+  add('Main box', 'Shelf, fixed (locker roof)', 1, g.leftIn, sd, 17, 'Front', `Screwed in, bottom face at ${LOCKER.top}`);
+  add('Main box', 'Locker door', 1, g.leftIn - 0.4, LOCKER.top - LEDGE - T - 0.4, 17, 'All', `Inset ${LOCKER.setback} behind the box front. 2 inset hinges on the side panel, cam lock on the partition side`);
+  add('Main box', 'Shelf, left bay, adjustable', SHELVES.length - 1, g.leftIn - 0.2, sd - 3, 17, 'Front', `At ${SHELVES.slice(1).join(', ')} from tile`);
   add('Main box', 'Back panel', 1, g.Wc, g.mainH, 8, '—');
   // Loft box
   add('Loft box', 'Side', 2, g.loftH, sd, 17, 'Front');
@@ -310,7 +312,7 @@ function pieces(t) {
     `<b>False ceiling at ${CEIL}</b> in every pocket, same as the kitchen. <span class="todo">Measure each pocket.</span>`,
     `<b>Ledge option A:</b> drawer box ${PLINTH} – ${LEDGE}, ${BASE_DEP} deep. Other options: ledge at 75 (shorter mirror) or no ledge (all ${DEP} deep, cheapest).`,
     `<b>Handles:</b> drawn as short aluminium bar handles. Change to handle-free profiles like the kitchen if you prefer.`,
-    `<b>Safe:</b> a bought steel safe, about ${SAFE.w} × ${SAFE.h} × ${SAFE.d}, bolted through the main box bottom. Size it to fit ${fmt(geo(TYPES[0]).leftIn)} clear width.`,
+    `<b>Locker:</b> bottom of the left bay (${LEDGE + T} – ${LOCKER.top}), closed by a small WPC door with a cam lock. Not a steel safe, so it keeps things out of sight, not safe from force.`,
     `<b>Nothing in the pocket</b> (switchboard, window, door swing) blocks the shutters. <span class="todo">Check on site.</span>`,
   ];
   document.getElementById('assume').innerHTML = A.map(x => `<li>${x}</li>`).join('');
@@ -359,10 +361,11 @@ function frontView(id, t, inside) {
     rect(s, px, Y(MAIN_TOP - T), T, g.mainH - 2 * T, 'box');
     rect(s, px, Y(LOFT_TOP - T), T, g.loftH - 2 * T, 'box');
     SHELVES.forEach(h => { rect(s, x0 + T, Y(h + T), g.leftIn, T, 'box'); txt(s, x0 + T + g.leftIn / 2, Y(h + T) - 1.5, String(h), 3, 'middle', 'mut'); });
-    // Safe
-    const sx = x0 + T + (g.leftIn - SAFE.w) / 2;
-    rect(s, sx, Y(LEDGE + T + SAFE.h), SAFE.w, SAFE.h, 'safe');
-    txt(s, sx + SAFE.w / 2, Y(LEDGE + T + SAFE.h / 2) + 1.2, 'SAFE', 3.4, 'middle', 'lbl');
+    // Locker: door fills the bay between the box bottom and the fixed shelf
+    const lh = LOCKER.top - LEDGE - T - 0.4;
+    rect(s, x0 + T + 0.2, Y(LOCKER.top - 0.2), g.leftIn - 0.4, lh, 'front');
+    el('circle', { cx: x0 + T + g.leftIn - 3.5, cy: Y(LOCKER.top - 0.2) + lh / 2, r: 1.2, class: 'safe' }, s);
+    txt(s, x0 + T + g.leftIn / 2 - 2, Y(LOCKER.top - 0.2) + lh / 2 + 1.5, 'LOCKER', 3.2, 'middle', 'lbl');
     // Rod
     el('line', { x1: px + T + 1, y1: Y(ROD), x2: x0 + g.Wc - T - 1, y2: Y(ROD), class: 'rod' }, s);
     txt(s, px + T + g.rightIn / 2, Y(ROD) + 5, `Rod at ${ROD}`, 3.2, 'middle', 'mut');
@@ -435,11 +438,11 @@ function planView(id, t) {
     sec.innerHTML = `<div class="sheet-head"><h2>${t.id} · ${t.name} · ${t.W} wide · make ${t.qty}</h2><span class="tag">${t.rooms} · pocket ${t.D} × ${t.W}</span></div>
       <div class="pair">
         <figure><div id="${t.id}f"></div><figcaption><b>Front, shutters on.</b> Drawers D1–D3, main shutters S1–S3 (mirror on S2), loft shutters L1–L3. Dotted circles mark the hinge side.</figcaption></figure>
-        <figure><div id="${t.id}i"></div><figcaption><b>Front, shutters off.</b> Left bay: safe at the bottom, ${SHELVES.length} shelves. Right bay: hanging rod. Three drawers under the ledge.</figcaption></figure>
+        <figure><div id="${t.id}i"></div><figcaption><b>Front, shutters off.</b> Left bay: locker at the bottom, then ${SHELVES.length - 1} adjustable shelves. Right bay: hanging rod. Three drawers under the ledge.</figcaption></figure>
         <figure><div id="${t.id}s"></div><figcaption><b>Side section.</b> Back wall on the left. ${BASE_DEP} deep drawer box, ${DEP} deep main and loft boxes.</figcaption></figure>
         <figure><div id="${t.id}p"></div><figcaption><b>Plan from above.</b> Shutter swings stay well inside the free floor.</figcaption></figure>
       </div>
-      <div class="legend"><span><i class="sw"></i>17 mm box</span><span><i class="sw fixed"></i>Filler, skirting, ledge</span><span><i class="sw glass"></i>Mirror</span><span><i class="sw safe"></i>Steel safe</span><span><i class="sw wall"></i>Wall, ceiling, open inside</span></div>
+      <div class="legend"><span><i class="sw"></i>17 mm box</span><span><i class="sw fixed"></i>Filler, skirting, ledge</span><span><i class="sw glass"></i>Mirror</span><span><i class="sw fixed" style="background:var(--top)"></i>Shutter, front, locker door</span><span><i class="sw wall"></i>Wall, ceiling, open inside</span></div>
       <ul class="verify">
         <li><b>Carcass ${fmt(g.Wc)} wide</b> + ${FILL} wall filler on each side = ${t.W}. Every shutter and drawer front is ${fmt(g.fw)} wide.</li>
         <li><b>Left bay ${fmt(g.leftIn)} clear</b> behind S1. Right bay ${fmt(g.rightIn)} clear behind S2 + S3 (one partition, behind the S1 / S2 joint).</li>
@@ -593,9 +596,10 @@ const NEST = (() => {
     ['Concealed hinge 35 mm, soft-close, full overlay', `${hinges}`, '4 on each main shutter, 2 on each loft shutter'],
     ['Drawer channel 600 mm, soft-close, pair', `${units * 3}`, '3 per wardrobe'],
     ['Wardrobe oval rod + 2 end brackets', `${units}`, TYPES.map(t => `${t.id}: ${fmt(geo(t).rightIn)} long`).join(', ')],
-    ['Shelf supports', `${units * SHELVES.length * 4}`, `${SHELVES.length} shelves per wardrobe`],
+    ['Shelf supports', `${units * (SHELVES.length - 1) * 4}`, `${SHELVES.length - 1} adjustable shelves per wardrobe`],
     ['Mirror 4 mm + mirror adhesive', `${units}`, TYPES.map(t => `${t.id}: ${fmt(geo(t).fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}`).join(', ')],
-    ['Steel safe, about 35 × 25 × 30, with floor bolts', `${units}`, 'Fit inside the left bay'],
+    ['Cam lock (cupboard lock) with 2 keys', `${units}`, 'One per locker door'],
+    ['Inset hinge, normal (not soft-close)', `${units * 2}`, '2 per locker door'],
     ['Bar handle, aluminium', `${units * 6} long + ${units * 3} short`, `${HANDLE.main} on main shutters; short on drawers and loft shutters`],
     ['Adjustable cabinet leg 100 mm', `${units * 6}`, '6 under each drawer box'],
     ['Skirting clips', `${units * 3}`, ''],
