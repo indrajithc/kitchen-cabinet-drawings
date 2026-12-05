@@ -55,6 +55,7 @@ tv/3d.html              TV unit 3D: TV 55″/65″, colours, see-through, cables
 tv/tv-unit-plan.pdf     8-page A4 print set for the carpenter
 beds/beds-plan.pdf      16-page A4 print set for the welder
 wardrobes/index.html    Pocket wardrobes: front and inside elevations, side section, plan, front schedule, cut list, sheet cutting layout
+wardrobes/3d.html       Wardrobe 3D: W1 / W2 picker, open shutters, drawers and locker, shutter colours, clothes, see-through. Link options ?w=W1|W2&view=front|corner|close|top&open=true&full-screen=true
 wardrobes/wardrobes-plan.pdf   A4 print set for the carpenter
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF

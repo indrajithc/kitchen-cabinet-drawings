@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wardrobes 3D View</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same 3D stage as the kitchen, bed and TV views. */
+:root { --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 12px; }
+.intro { display: grid; gap: 4px; }
+h1 { margin: 0; font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.label { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+button { font: inherit; font-size: .85rem; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sw { width: 26px; height: 26px; padding: 0; border-radius: 50%; }
+#stage { position: relative; width: 100%; height: min(72vh, 700px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #dfe4e3; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.full { position: fixed; inset: 0; z-index: 30; height: 100%; border: none; border-radius: 0; }
+#err[hidden] { display: none; }
+#err { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #1d2a2e; }
+.fs { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 2;
+  background: rgba(255,255,255,.85); color: #1d2a2e; border-color: rgba(29,42,46,.18); font-size: .8rem; }
+.note { font-size: .85rem; color: var(--muted); margin: 0; max-width: 75ch; line-height: 1.5; }
+@media (max-width: 640px) { h1 { font-size: 1.25rem; } .meta span:last-child { display: none; } button { min-height: 38px; } .sw { min-height: 0; width: 32px; height: 32px; }
+  #stage { height: max(400px, calc(100svh - 320px)); } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Wardrobe pages">
+      <span class="crumb">Wardrobes</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html" aria-current="page">3D view</a>
+      <a class="btn-dl" href="wardrobes-plan.pdf" download="Pocket-Wardrobes.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Wardrobes 3D View</h1>
+    <div class="meta"><span id="meta"></span><span>Drag to rotate · scroll or pinch to zoom · double-click to centre</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" role="group" aria-label="Wardrobe">
+      <span class="label">Wardrobe</span>
+      <button id="w-W1" type="button" aria-pressed="true">W1 · 128</button>
+      <button id="w-W2" type="button" aria-pressed="false">W2 · 155</button>
+    </div>
+    <div class="group" role="group" aria-label="Open">
+      <span class="label">Open</span>
+      <button id="o-doors" type="button" aria-pressed="false">Shutters</button>
+      <button id="o-drawers" type="button" aria-pressed="false">Drawers</button>
+      <button id="o-locker" type="button" aria-pressed="false">Locker</button>
+    </div>
+    <div class="group" role="group" aria-label="Shutter colour">
+      <span class="label">Colour</span>
+      <button id="c-white" class="sw" type="button" aria-pressed="true" title="Matte white" style="background:#ebe7de"></button>
+      <button id="c-gray" class="sw" type="button" aria-pressed="false" title="Gray" style="background:#8b8f91"></button>
+      <button id="c-sage" class="sw" type="button" aria-pressed="false" title="Sage" style="background:#9aa892"></button>
+      <button id="c-walnut" class="sw" type="button" aria-pressed="false" title="Walnut" style="background:#6b4a32"></button>
+    </div>
+    <div class="group" role="group" aria-label="Show">
+      <span class="label">Show</span>
+      <button id="t-dims" type="button" aria-pressed="true">Dimensions</button>
+      <button id="t-clothes" type="button" aria-pressed="true">Clothes</button>
+      <button id="t-xray" type="button" aria-pressed="false">See-through</button>
+    </div>
+    <div class="group" role="group" aria-label="Camera view">
+      <span class="label">View</span>
+      <button id="v-front" type="button" aria-pressed="true">Front</button>
+      <button id="v-corner" type="button" aria-pressed="false">Corner</button>
+      <button id="v-close" type="button" aria-pressed="false">Close</button>
+      <button id="v-top" type="button" aria-pressed="false">Top</button>
+    </div>
+  </div>
+  <div id="stage">
+    <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
+    <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
+  </div>
+  <p class="note">Each wardrobe fills its pocket wall to wall and up to the false ceiling: drawer box with the 15 cm ledge, main box with the locker, shelves and hanging rod, loft box on top. Open the shutters to see inside. Link options: <code>?w=W1|W2</code>, <code>&amp;view=front|corner|close|top</code>, <code>&amp;open=true</code>, <code>&amp;full-screen=true</code>.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../assets/nav3d.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
+  // ---- Same numbers as wardrobes/index.html (cm). x from the left pocket wall, y up from tile, z out from the back wall ----
+  const TYPES = { W1: { W: 128, D: 204, qty: 2 }, W2: { W: 155, D: 184, qty: 1 } };
+  const CEIL = 268, T = 1.7, BK = 0.8, GAP = 0.3, FILL = 2.5;
+  const PLINTH = 10, LEDGE = 45, MAIN_TOP = 220, LOFT_TOP = CEIL - 2, DEP = 70, BASE_DEP = DEP + 15;
+  const SHELVES = [80, 115, 150, 185], ROD = 212, DRAWER = { slide: 60, h: 18 };
+  const LOCKER = { top: SHELVES[0], setback: 2 }, MIRROR = { border: 3, y1: LEDGE + 5, y2: MAIN_TOP - 5 }, HANDLE = { main: 30, at: 105 };
+  const OPEN_ANGLE = 100 * Math.PI / 180, DRAWER_OUT = 45;
+
+  const small = window.matchMedia('(max-width: 640px)').matches;
+  const lin = c => new THREE.Color(c).convertSRGBToLinear();
+  const scene = new THREE.Scene(); scene.background = lin(0xdfe4e3);
+  const camera = new THREE.PerspectiveCamera(42, 1, 2, 4000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.screenSpacePanning = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9387, 0.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(220, 360, 520); sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 10, far: 1500 });
+  sun.target.position.set(70, 100, 60); scene.add(sun, sun.target);
+
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.75, metalness: 0 }, o, { color: lin(c) }));
+  const MT = {
+    wall: mat(0xeef0ee), wallIn: mat(0xe6e8e4), floor: mat(0xd8d2c6), ceil: mat(0xf6f6f3),
+    carc: mat(0xe9e6df), back: mat(0xdcd8cf), front: mat(0xebe7de), edge: mat(0xcfc9bd),
+    mirror: mat(0xcfe0e6, { roughness: 0.12, metalness: 0.15 }), steel: mat(0xb8bec2, { metalness: 0.6, roughness: 0.35 }),
+    dark: mat(0x2b2f31, { metalness: 0.3, roughness: 0.5 }),
+  };
+  MT.wallIn.side = THREE.FrontSide;
+  const xrayMats = [MT.carc, MT.back, MT.front, MT.edge];
+  function box(x1, x2, y1, y2, z1, z2, m, p) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1)), m);
+    mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); mesh.castShadow = true; mesh.receiveShadow = true; (p || scene).add(mesh); return mesh;
+  }
+  function plane(w, h, m, pos, rot, p) {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.position.set(...pos); mesh.rotation.set(...rot); mesh.receiveShadow = true; (p || scene).add(mesh); return mesh;
+  }
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function label(text, pos, parent) {
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 44;
+    ctx.font = `600 ${fs}px IBM Plex Mono, monospace`; cv.width = Math.ceil(ctx.measureText(text).width) + 24; cv.height = fs + 20;
+    ctx.font = `600 ${fs}px IBM Plex Mono, monospace`; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#1f6f78'; ctx.textBaseline = 'middle'; ctx.fillText(text, 12, cv.height / 2 + 2);
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false })); const h = 7;
+    sp.scale.set(h * cv.width / cv.height, h, 1); sp.position.copy(pos); sp.renderOrder = 10; parent.add(sp);
+  }
+  function dimLine(a, b, text, parent) {
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: 0x1f6f78, depthTest: false }));
+    line.renderOrder = 9; parent.add(line); label(text, a.clone().add(b).multiplyScalar(0.5), parent);
+  }
+
+  const world = new THREE.Group(); scene.add(world);
+  let doors = [], drawers = [], lockerDoor = null, clothes = null, dims = null, cur = null;
+  const state = { doors: false, drawers: false, locker: false, k: { doors: 0, drawers: 0, locker: 0 } };
+
+  function build(id) {
+    while (world.children.length) world.remove(world.children[0]);
+    doors = []; drawers = [];
+    const t = TYPES[id], W = t.W, D = t.D;
+    const Wc = W - 2 * FILL, cell = Wc / 3, x0 = FILL, xe = x0 + Wc, fw = cell - GAP;
+    const bayIn = (Wc - 4 * T) / 3, leftIn = cell - 1.5 * T, px = x0 + cell - T / 2;
+    cur = { id, W, D };
+    document.getElementById('meta').textContent = `${id} · ${W} wide × ${D} deep pocket · ${CEIL} to false ceiling · make ${t.qty}`;
+
+    // Room: floor, back wall, pocket side walls (seen from inside only), room wall around the opening, false ceiling over the pocket
+    plane(W + 400, D + 320, MT.floor, [W / 2, 0, (D + 320) / 2], [-Math.PI / 2, 0, 0], world);
+    plane(W, 300, MT.wallIn, [W / 2, 150, 0], [0, 0, 0], world);
+    plane(D, 300, MT.wallIn, [0, 150, D / 2], [0, Math.PI / 2, 0], world);
+    plane(D, 300, MT.wallIn, [W, 150, D / 2], [0, -Math.PI / 2, 0], world);
+    plane(200, 300, MT.wall, [-100, 150, D], [0, 0, 0], world);
+    plane(200, 300, MT.wall, [W + 100, 150, D], [0, 0, 0], world);
+    plane(W, 32, MT.wall, [W / 2, CEIL + 16, D], [0, 0, 0], world);
+    plane(W, D, MT.ceil, [W / 2, CEIL, D / 2], [Math.PI / 2, 0, 0], world);
+    plane(W + 400, D + 320, MT.ceil, [W / 2, 300, (D + 320) / 2], [Math.PI / 2, 0, 0], world).visible = false;
+
+    const unit = new THREE.Group(); world.add(unit);
+    // A carcass box: back, 2 sides, top, bottom, partitions at given x (left face)
+    function carcass(y1, y2, dep, parts) {
+      box(x0, xe, y1, y2, 0, BK, MT.back, unit);
+      box(x0, x0 + T, y1, y2, BK, dep, MT.carc, unit); box(xe - T, xe, y1, y2, BK, dep, MT.carc, unit);
+      box(x0 + T, xe - T, y1, y1 + T, BK, dep, MT.carc, unit); box(x0 + T, xe - T, y2 - T, y2, BK, dep, MT.carc, unit);
+      parts.forEach(x => box(x, x + T, y1 + T, y2 - T, BK, dep, MT.carc, unit));
+    }
+    // Drawer box (85 deep): 2 partitions lined up with the front joints
+    carcass(PLINTH, LEDGE, BASE_DEP, [1, 2].map(k => x0 + T + k * bayIn + (k - 1) * T));
+    // Main box and loft box (70 deep), one partition behind the S1/S2 joint
+    carcass(LEDGE, MAIN_TOP, DEP, [px]);
+    carcass(MAIN_TOP, LOFT_TOP, DEP, [px]);
+    // Left bay: fixed locker roof + adjustable shelves
+    SHELVES.forEach((h, i) => box(x0 + T, px, h, h + T, BK, i ? DEP - 3 : DEP, MT.carc, unit));
+    // Hanging rod
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, xe - T - px - T, 16), MT.steel);
+    rod.rotation.z = Math.PI / 2; rod.position.set((px + T + xe - T) / 2, ROD, DEP / 2); unit.add(rod);
+    [px + T, xe - T - 2].forEach(x => box(x, x + 2, ROD - 2.5, ROD + 2.5, DEP / 2 - 2.5, DEP / 2 + 2.5, MT.steel, unit));
+    // Fillers and skirting
+    box(0, FILL, LEDGE, LOFT_TOP, DEP - 8, DEP, MT.front, unit); box(W - FILL, W, LEDGE, LOFT_TOP, DEP - 8, DEP, MT.front, unit);
+    box(0, FILL, PLINTH, LEDGE, BASE_DEP - 8, BASE_DEP, MT.front, unit); box(W - FILL, W, PLINTH, LEDGE, BASE_DEP - 8, BASE_DEP, MT.front, unit);
+    box(0, W, LOFT_TOP, CEIL, DEP - 4, DEP, MT.front, unit);
+    box(0.2, W - 0.2, 0, PLINTH, BASE_DEP - 5 - T, BASE_DEP - 5, MT.edge, unit);
+    box(x0 + 2, xe - 2, 0, PLINTH, 4, BASE_DEP - 8, MT.dark, unit);
+
+    // Locker door, inset 2 behind the main box front, hinged on the left side panel
+    const lh = LOCKER.top - LEDGE - T - 0.4, lw = leftIn - 0.4;
+    lockerDoor = new THREE.Group(); lockerDoor.position.set(x0 + T + 0.2, LEDGE + T + 0.2, DEP - LOCKER.setback - T); unit.add(lockerDoor);
+    box(0, lw, 0, lh, 0, T, MT.front, lockerDoor);
+    const lock = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.8, 16), MT.steel); lock.rotation.x = Math.PI / 2; lock.position.set(lw - 3.5, lh / 2, T + 0.4); lockerDoor.add(lock);
+    lockerDoor.userData = { hinge: 'L' };
+
+    // Shutters: main (mirror on S2) and loft. Pivot at the hinge edge, on the back face.
+    const hs = ['L', 'L', 'R'];
+    function shutter(i, y1, h, zone) {
+      const x = x0 + i * cell + GAP / 2, hinge = hs[i];
+      const g = new THREE.Group(); g.position.set(hinge === 'L' ? x : x + fw, y1, DEP); unit.add(g);
+      const sx = hinge === 'L' ? 0 : -fw;
+      box(sx, sx + fw, 0, h, 0, T, MT.front, g);
+      if (zone === 'main' && i === 1) box(sx + MIRROR.border, sx + fw - MIRROR.border, MIRROR.y1 - y1, MIRROR.y2 - y1, T, T + 0.4, MT.mirror, g);
+      const hx = hinge === 'L' ? sx + fw - 3 : sx + 3, len = zone === 'main' ? HANDLE.main : 8, cy = zone === 'main' ? HANDLE.at - y1 : 6;
+      box(hx - 0.6, hx + 0.6, cy - len / 2, cy + len / 2, T + 2, T + 3.2, MT.steel, g);
+      [cy - len / 2 + 1, cy + len / 2 - 1].forEach(yy => box(hx - 0.4, hx + 0.4, yy - 0.4, yy + 0.4, T, T + 2, MT.steel, g));
+      g.userData = { hinge }; doors.push(g);
+    }
+    [0, 1, 2].forEach(i => { shutter(i, LEDGE + GAP / 2, MAIN_TOP - LEDGE - GAP, 'main'); shutter(i, MAIN_TOP + GAP / 2, LOFT_TOP - MAIN_TOP - GAP, 'loft'); });
+
+    // Drawers: box on 600 mm channels + front lined up with the shutter above
+    const bw = Math.floor((bayIn - 2.54) * 10) / 10;
+    [0, 1, 2].forEach(k => {
+      const g = new THREE.Group(); unit.add(g);
+      const bx = x0 + T + k * (bayIn + T) + 1.27, by = PLINTH + T + 2, bz = BASE_DEP - DRAWER.slide;
+      box(bx, bx + T, by, by + DRAWER.h, bz, BASE_DEP, MT.carc, g); box(bx + bw - T, bx + bw, by, by + DRAWER.h, bz, BASE_DEP, MT.carc, g);
+      box(bx + T, bx + bw - T, by, by + DRAWER.h, bz, bz + T, MT.carc, g); box(bx + T, bx + bw - T, by, by + DRAWER.h, BASE_DEP - T, BASE_DEP, MT.carc, g);
+      box(bx, bx + bw, by - 0.8, by, bz, BASE_DEP, MT.back, g);
+      const fx = x0 + k * cell + GAP / 2;
+      box(fx, fx + fw, PLINTH + GAP / 2, LEDGE - GAP / 2, BASE_DEP, BASE_DEP + T, MT.front, g);
+      box(fx + fw / 2 - 6, fx + fw / 2 + 6, LEDGE - 6.6, LEDGE - 5.4, BASE_DEP + T + 2, BASE_DEP + T + 3.2, MT.steel, g);
+      drawers.push(g);
+    });
+
+    // Clothes on the rod, folded stacks on the shelves, suitcase in the loft
+    clothes = new THREE.Group(); unit.add(clothes);
+    const cols = [0x3e5c76, 0x8a6f5a, 0xb9c4c9, 0x6f7f5e, 0x2f3437, 0xa65f4f, 0xd9cfbf];
+    const n = Math.floor((xe - T - px - T - 6) / 5.5);
+    for (let i = 0; i < n; i++) {
+      const x = px + T + 4 + i * 5.5, len = i % 4 === 1 ? 140 : 95;
+      box(x, x + 2.5, ROD - 4 - len, ROD - 4, DEP / 2 - 22, DEP / 2 + 22, mat(cols[i % cols.length]), clothes);
+    }
+    SHELVES.forEach((h, i) => { if (i < 3) { box(x0 + T + 3, px - 3, h + T, h + T + 14, 10, 50, mat(cols[(i + 2) % cols.length]), clothes); } });
+    box(x0 + T + 8, x0 + T + 8 + 60, MAIN_TOP + T, MAIN_TOP + T + 38, 8, 50, mat(0x2a3d4f, { roughness: 0.4 }), clothes);
+
+    // Dimensions
+    dims = new THREE.Group(); world.add(dims);
+    const zf = BASE_DEP + 14;
+    dimLine(V(0, 3, zf), V(W, 3, zf), `${W} wall to wall`, dims);
+    dimLine(V(W + 8, 0, DEP + 4), V(W + 8, LEDGE, DEP + 4), `${LEDGE} ledge`, dims);
+    dimLine(V(W + 8, LEDGE, DEP + 4), V(W + 8, MAIN_TOP, DEP + 4), `${MAIN_TOP - LEDGE}`, dims);
+    dimLine(V(W + 8, MAIN_TOP, DEP + 4), V(W + 8, CEIL, DEP + 4), `${CEIL - MAIN_TOP}`, dims);
+    dimLine(V(-6, LEDGE + 2, 0), V(-6, LEDGE + 2, BASE_DEP), `${BASE_DEP}`, dims);
+    dimLine(V(-6, MAIN_TOP + 4, 0), V(-6, MAIN_TOP + 4, DEP), `${DEP} deep`, dims);
+    dimLine(V(-14, 1, 0), V(-14, 1, D), `${D} pocket`, dims);
+
+    applyToggles(); setXray(document.getElementById('t-xray').getAttribute('aria-pressed') === 'true');
+    VIEWS.front = { pos: [W / 2, 145, D + 330], tgt: [W / 2, 135, 40] };
+    VIEWS.corner = { pos: [W + 40, 175, D + 300], tgt: [W / 2, 125, 50] };
+    VIEWS.close = { pos: [W / 2 + 20, 165, D + 110], tgt: [W / 2, 135, 35] };
+    VIEWS.top = { pos: [W / 2, 520, D + 60], tgt: [W / 2, 60, D / 2] };
+    sun.target.position.set(W / 2, 100, 60);
+  }
+
+  function pose() {
+    const a = state.k.doors * OPEN_ANGLE;
+    doors.forEach(g => { g.rotation.y = g.userData.hinge === 'L' ? -a : a; });
+    drawers.forEach(g => { g.position.z = state.k.drawers * DRAWER_OUT; });
+    if (lockerDoor) lockerDoor.rotation.y = -state.k.locker * OPEN_ANGLE;
+  }
+  function applyToggles() {
+    if (dims) dims.visible = document.getElementById('t-dims').getAttribute('aria-pressed') === 'true';
+    if (clothes) clothes.visible = document.getElementById('t-clothes').getAttribute('aria-pressed') === 'true';
+    pose();
+  }
+  function setXray(on) { xrayMats.forEach(m => { m.transparent = on; m.opacity = on ? 0.3 : 1; m.depthWrite = !on; m.needsUpdate = true; }); }
+
+  // Controls
+  const setPressed = (ids, on) => ids.forEach(id => document.getElementById(id).setAttribute('aria-pressed', String(id === on)));
+  Object.keys(TYPES).forEach(k => document.getElementById('w-' + k).addEventListener('click', () => {
+    build(k); setPressed(Object.keys(TYPES).map(n => 'w-' + n), 'w-' + k); setView(currentView, true);
+  }));
+  const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on); }); };
+  toggle('o-doors', on => { state.doors = on; });
+  toggle('o-drawers', on => { state.drawers = on; });
+  toggle('o-locker', on => { state.locker = on; if (on && !state.doors) document.getElementById('o-doors').click(); });
+  toggle('t-dims', () => applyToggles());
+  toggle('t-clothes', () => applyToggles());
+  toggle('t-xray', on => setXray(on));
+  const COL = { white: [0xebe7de, 0xcfc9bd], gray: [0x8b8f91, 0x6c7072], sage: [0x9aa892, 0x7d8a76], walnut: [0x6b4a32, 0x4f3524] };
+  Object.keys(COL).forEach(k => document.getElementById('c-' + k).addEventListener('click', () => {
+    MT.front.color.copy(lin(COL[k][0])); MT.edge.color.copy(lin(COL[k][1])); setPressed(Object.keys(COL).map(n => 'c-' + n), 'c-' + k);
+  }));
+
+  // Views
+  const VIEWS = {};
+  let currentView = 'front';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tween = null;
+  function setView(k, instant) {
+    currentView = k;
+    const v = VIEWS[k], t1 = V(...v.tgt), p1 = V(...v.pos);
+    if (camera.aspect < 1) p1.sub(t1).multiplyScalar(Math.min(1.8, 1 / camera.aspect)).add(t1);
+    if (instant || reduce) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); }
+    else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, start: performance.now(), dur: 750 };
+    setPressed(['front', 'corner', 'close', 'top'].map(n => 'v-' + n), 'v-' + k);
+  }
+  ['front', 'corner', 'close', 'top'].forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
+  controls.addEventListener('start', () => { tween = null; });
+
+  // Full screen
+  const fsBtn = document.getElementById('t-full');
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function setFull(on) { stage.classList.toggle('full', on); fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.textContent = on ? '✕ Exit' : '⤢ Full screen'; requestAnimationFrame(resize); }
+  fsBtn.addEventListener('click', () => { const on = !stage.classList.contains('full');
+    if (on && stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); setFull(on); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+  // Start with link options
+  const qs = new URLSearchParams(location.search);
+  const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
+  const start = TYPES[String(qs.get('w')).toUpperCase()] ? String(qs.get('w')).toUpperCase() : 'W1';
+  build(start); setPressed(Object.keys(TYPES).map(n => 'w-' + n), 'w-' + start);
+  if (yes(qs.get('open'))) { document.getElementById('o-doors').click(); state.k.doors = 1; }
+  resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'front', true);
+  if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
+  if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  let last = performance.now();
+  (function loop(now) {
+    now = now || performance.now();
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    ['doors', 'drawers', 'locker'].forEach(k => {
+      const goal = state[k] ? 1 : 0, sp = reduce ? 1 : dt * 1.8;
+      state.k[k] = goal > state.k[k] ? Math.min(goal, state.k[k] + sp) : Math.max(goal, state.k[k] - sp);
+    });
+    pose();
+    if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
+    controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
