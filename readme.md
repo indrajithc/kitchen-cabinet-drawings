@@ -545,7 +545,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 ## Buying list
 
-The drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹93,000 – ₹1,09,000, without labour, stone, sink, tap, hob and chimney.
+Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹93,000 – ₹1,09,000, without labour, stone, sink, tap, hob and chimney.
 
 ## Sheet cutting layout
 
@@ -650,7 +650,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - **Made to the measured mattress:** buy the mattresses first and measure each one. Frame width = mattress width + 1 cm (0.5 each side); frame length = mattress length + 2.5 cm (2 at the head so the mattress clears the hinge pipes, 0.5 at the foot). The drawings use Wakefit label sizes (King frame 183.9 × 200.6, Queen 168.6 × 200.6); the welder adjusts every length by the measured difference.
 - **Heights:** frame underside 26, frame top 32, ply top 33.2. Mattress top 53.5 (8″) or 48.4 (6″).
 - **Rejected options:** a 16 cm wall ledge (bed far from the headboard), an 18 cm pull-out slot (extra cost), an open-top hook cup (can lift on a hard jump, needs keeper pins), a headboard fixed to the bed (hits the wall when lifting).
-- **Cost (rough, kept off the site):** budget build about ₹9,000–12,000 per frame (King ₹9,100–11,900, Queen ₹9,000–11,700): steel ₹2,900–3,700, 2 barrel hinges ₹200–300, 12 mm MR ply ₹2,200–3,000, hardware + grip mat ₹700–1,000, welding ₹2,500–3,000, enamel paint ₹600–900. Headboard extra ₹3,700–6,100. The earlier spec (2.0 mm rails, 18 mm BWR ply, powder coat) was about ₹14,000–20,700 per frame.
+- **Cost (rough; item prices are on the site's Buying list, never in the PDF):** budget build about ₹9,000–12,000 per frame (King ₹9,100–11,900, Queen ₹9,000–11,700): steel ₹2,900–3,700, 2 barrel hinges ₹200–300, 12 mm MR ply ₹2,200–3,000, hardware + grip mat ₹700–1,000, welding ₹2,500–3,000, enamel paint ₹600–900. Headboard extra ₹3,700–6,100. The earlier spec (2.0 mm rails, 18 mm BWR ply, powder coat) was about ₹14,000–20,700 per frame.
 - **Finish:** red-oxide primer + 2 coats matt enamel (black or gray). Powder coat optional.
 - **Open:** wall type at each bed head (needs brick or RCC for the hinge brackets), door and window positions, headboard design (keep it within 2 cm of the wall).
 
@@ -664,7 +664,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - **Hanging:** French cleat (two 45° WPC strips) inside, under the top at the back, wall strip on 6 anchors. 2 anti-tilt L-brackets at the bottom back.
 - **Cables:** 32 mm PVC conduit in the wall from a box behind the TV (about 105 cm) down to a box in the middle bay (about 40 cm). Socket board in the middle bay and one behind the TV.
 - **TV:** drawn as 55″ (123 × 71) on its own wall bracket, bottom at 70 cm. For 65″ keep the bottom at 70.
-- **Cost (rough, kept off the site):**
+- **Cost (rough; item prices are on the site's Buying list, never in the PDF):**
 
   | Item | ₹ |
   |---|---|

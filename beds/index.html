@@ -105,6 +105,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       <span class="crumb">Beds</span>
       <a href="index.html" aria-current="page">Drawings</a>
       <a href="3d.html">3D view</a>
+      <a href="index.html#buying">Buying list</a>
       <a class="btn-dl" href="beds-plan.pdf" download="Floating-Bed-Frames.pdf">Download PDF</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
     </nav>
@@ -247,6 +248,17 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <ul class="verify" id="liftNote"></ul>
   </section>
 
+  <section class="sheet" id="buying">
+    <div class="sheet-head"><h2>Buying list</h2><span class="tag">What to buy · all 4 beds<span class="noprint"> · rough 2026 prices · get 2–3 quotes</span></span></div>
+    <p class="note buy-total" id="buyTotal"></p>
+    <div class="buys" id="buy"></div>
+    <ul class="verify">
+      <li class="noprint"><b>Prices are rough local rates</b> for planning, not quotes. They show on this page only, not in the PDF.</li>
+      <li><b>Not included:</b> welding labour, the headboards and the mattresses.</li>
+      <li>Pictures are simple drawings of each item type, not product photos.</li>
+    </ul>
+  </section>
+
   <section class="sheet">
     <h2>Fabrication and fitting order</h2>
     <ol class="verify">
@@ -274,6 +286,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
   </section>
 </main>
 
+<script src="../assets/buy.js"></script>
 <script>
 // ---- Data (cm) ----
 const IN = 2.54;
@@ -674,6 +687,22 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   note.appendChild(li);
 })();
 
+
+// ---- Buying list for all 4 beds (prices on screen only) ----
+(function () {
+  const beds = ROOMS.length, kg = Math.round(ROOMS.reduce((a, r) => a + steelKg(r.bed), 0));
+  renderBuy('buy', 'buyTotal', [
+    { icon: 'tube', name: 'MS tube, angle and plate (all sections)', spec: 'See "Steel used" for each section and length', qty: kg, unit: 'kg', lo: 70, hi: 90, note: `${beds} frames, wall brackets and stays` },
+    { icon: 'ply', name: '12 mm MR plywood, 8 × 4 ft', spec: 'Cut into 3 panels per bed', qty: 2 * beds, unit: 'sheet', lo: 1100, hi: 1500, note: '2 sheets per bed' },
+    { icon: 'barrel', name: 'Weld-on barrel hinge Ø20 × 100, heavy duty', spec: 'With grease nipple, rod half + pipe half', qty: 2 * beds, unit: 'hinge', lo: 100, hi: 150, note: '2 per bed, mirrored' },
+    { icon: 'anchor', name: 'M10 × 100 sleeve anchor', spec: 'For brick or RCC walls', qty: 4 * beds, unit: 'anchor', lo: 25, hi: 50, note: '2 per wall bracket' },
+    { icon: 'mat', name: 'Anti-slip rubber mesh mat', spec: 'Roll, cut to bed size', qty: beds, unit: 'mat', lo: 300, hi: 500, note: 'On the plywood' },
+    { icon: 'pad', name: 'Rubber pad 70 × 70 × 5', spec: 'Under the leg plates', qty: 2 * beds, unit: 'pad', lo: 20, hi: 40, note: 'Grip on the tile' },
+    { icon: 'rod', name: 'Stay rod parts', spec: 'Hinge lug, rubber cap, spring hook clip', qty: beds, unit: 'set', lo: 100, hi: 200, note: '1 per bed' },
+    { icon: 'screw', name: 'Self-drilling screws, ply to steel', spec: 'Pack of 100', qty: Math.ceil(60 * beds / 100), unit: 'pack', lo: 150, hi: 250, note: 'About 60 per bed' },
+    { icon: 'paint', name: 'Red-oxide primer + matt enamel', spec: 'Black or gray, 2 coats', qty: beds, unit: 'bed lot', lo: 600, hi: 900, note: 'Per bed' },
+  ]);
+})();
 </script>
 </body>
 </html>

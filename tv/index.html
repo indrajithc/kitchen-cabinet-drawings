@@ -71,6 +71,7 @@ svg .dimtxt { fill: var(--dim); }
       <span class="crumb">TV unit</span>
       <a href="index.html" aria-current="page">Drawings</a>
       <a href="3d.html">3D view</a>
+      <a href="index.html#buying">Buying list</a>
       <a class="btn-dl" href="tv-unit-plan.pdf" download="Floating-TV-Unit.pdf">Download PDF</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
     </nav>
@@ -133,6 +134,17 @@ svg .dimtxt { fill: var(--dim); }
     </ul>
   </section>
 
+  <section class="sheet" id="buying">
+    <div class="sheet-head"><h2>Buying list</h2><span class="tag">What to buy · one unit<span class="noprint"> · rough 2026 prices · get 2–3 quotes</span></span></div>
+    <p class="note buy-total" id="buyTotal"></p>
+    <div class="buys" id="buy"></div>
+    <ul class="verify">
+      <li class="noprint"><b>Prices are rough local rates</b> for planning, not quotes. They show on this page only, not in the PDF.</li>
+      <li><b>Not included:</b> carpenter and electrician labour, the TV wall bracket.</li>
+      <li>Pictures are simple drawings of each item type, not product photos.</li>
+    </ul>
+  </section>
+
   <section class="sheet">
     <h2>Making and fitting order</h2>
     <ol class="verify">
@@ -160,6 +172,7 @@ svg .dimtxt { fill: var(--dim); }
   </section>
 </main>
 
+<script src="../assets/buy.js"></script>
 <script>
 // ---- Data (cm) ----
 const WALL = { w: 350, h: 270 };
@@ -303,6 +316,19 @@ const PARTS = [
   ];
   document.getElementById('hw').innerHTML = '<thead><tr><th>Item</th><th>Use</th><th>Qty</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('') + '</tbody>';
 })();
+
+// ---- Buying list (prices on screen only) ----
+renderBuy('buy', 'buyTotal', [
+  { icon: 'board', name: '17 mm prelam WPC board, 8 × 4 ft', spec: '0.65 g/cc or heavier. Colour to match the other rooms', qty: 1, unit: 'sheet', lo: 5000, hi: 5000, note: 'Whole unit and the cleat strips' },
+  { icon: 'band', name: 'PVC edge band 1 mm', spec: 'Board colour', qty: 6, unit: 'm', lo: 8, hi: 15, note: 'Front edges' },
+  { icon: 'glue', name: 'PU wood glue', spec: 'Small bottle', qty: 1, unit: 'bottle', lo: 150, hi: 300, note: 'Mitres and cleat' },
+  { icon: 'bracket', name: 'L-bracket 25 × 25', spec: 'Steel, with screws', qty: 8, unit: 'bracket', lo: 15, hi: 30, note: '4 corner mitres, 2 dividers' },
+  { icon: 'bracket', name: 'L-bracket 50 × 50', spec: 'Steel', qty: 2, unit: 'bracket', lo: 30, hi: 60, note: 'Anti-tilt, bottom back to the wall' },
+  { icon: 'anchor', name: 'Wall anchor + screw', spec: '8 mm nylon anchor or sleeve anchor', qty: 8, unit: 'anchor', lo: 10, hi: 20, note: 'Cleat (6) and anti-tilt brackets (2)' },
+  { icon: 'screw', name: 'WPC screws 35 mm', spec: 'Full thread, small pack', qty: 1, unit: 'pack', lo: 100, hi: 200, note: 'Brackets and cleat' },
+  { icon: 'conduit', name: '32 mm PVC conduit + 2 boxes', spec: 'Electrician, recessed in the wall', qty: 1, unit: 'run', lo: 300, hi: 600, note: 'TV to the middle bay' },
+  { icon: 'socket', name: 'Switch + socket board', spec: '6 A, with wiring', qty: 2, unit: 'board', lo: 350, hi: 850, note: 'Middle bay and behind the TV' },
+]);
 </script>
 </body>
 </html>

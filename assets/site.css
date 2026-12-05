@@ -64,3 +64,22 @@
 @media (pointer: coarse) { .hint { display: none; } }
 
 @media print { .site-header { display: none !important; } }
+
+/* Buying list cards (assets/buy.js), shared by every project page. Prices are on screen only. */
+.buys { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.buy { display: grid; grid-template-columns: 64px 1fr; gap: 8px 12px; align-items: start; border: 1px solid var(--line); border-radius: 6px; padding: 12px; min-width: 0; }
+.buy svg { width: 64px; height: 48px; fill: none; stroke: var(--cab, var(--boardline, var(--steel, var(--ink)))); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; background: var(--paper); border-radius: 4px; }
+.buy h3 { margin: 0 0 2px; font-size: .9rem; font-weight: 600; }
+.buy p { margin: 0; font-size: .8rem; color: var(--muted); }
+.buy p.for { color: var(--ink); }
+.buy .price { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; border-top: 1px solid var(--line); padding-top: 8px; }
+.buy .price span { color: var(--muted); }
+.buy .price strong { font-weight: 600; font-size: .85rem; margin-left: auto; }
+.buy-total { margin: 0; }
+@media (max-width: 480px) { .buy { grid-template-columns: 48px 1fr; } .buy svg { width: 48px; height: 36px; } }
+@media print {
+  .buys { grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .buy { break-inside: avoid; padding: 2mm; }
+  /* No prices in the printed / PDF sets: quantities only */
+  .buy-total, .buy .price span, .buy .price strong, .noprint { display: none !important; }
+}

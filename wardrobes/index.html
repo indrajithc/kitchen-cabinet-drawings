@@ -125,6 +125,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <span class="crumb">Wardrobes</span>
       <a href="index.html" aria-current="page">Drawings</a>
       <a href="3d.html">3D view</a>
+      <a href="index.html#buying">Buying list</a>
       <a class="btn-dl" href="wardrobes-plan.pdf" download="Pocket-Wardrobes.pdf">Download PDF</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
     </nav>
@@ -172,6 +173,18 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <div class="tbl"><table id="hw"></table></div>
   </section>
 
+  <section class="sheet" id="buying">
+    <div class="sheet-head"><h2>Buying list</h2><span class="tag">What to buy · all three wardrobes<span class="noprint"> · rough 2026 prices · get 2–3 quotes</span></span></div>
+    <p class="note buy-total" id="buyTotal"></p>
+    <div class="buys" id="buy"></div>
+    <ul class="verify">
+      <li class="noprint"><b>Prices are rough local rates</b> for planning, not quotes. They show on this page only, not in the PDF.</li>
+      <li><b>Hinges:</b> buy all main and loft shutter hinges from one Hettich range (Sensys, 110°, full overlay, soft-close). Do not mix brands.</li>
+      <li class="noprint"><b>Not included:</b> carpenter labour (quoted at ₹350 per sq ft).</li>
+      <li>Pictures are simple drawings of each item type, not product photos.</li>
+    </ul>
+  </section>
+
   <section class="sheet">
     <div class="sheet-head"><h2>Sheet cutting layout</h2><span class="tag">8 × 4 ft sheets · cm · 4 mm saw kerf · 5 mm edge trim</span></div>
     <ul class="verify">
@@ -200,6 +213,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 </div>
 
+<script src="../assets/buy.js"></script>
 <script>
 // ===== DATA (cm). Change here; every drawing, list and sheet layout follows. =====
 // W = pocket width wall to wall (wardrobe width). D = pocket depth from back wall to the opening.
@@ -638,6 +652,25 @@ const NEST = (() => {
   ];
   document.getElementById('hw').innerHTML = '<thead><tr><th>Item</th><th>Qty</th><th>Note</th></tr></thead><tbody>' +
     rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody>';
+  // ---- Buying list (prices on screen only) ----
+  renderBuy('buy', 'buyTotal', [
+    { icon: 'board', name: '17 mm WPC board, 8 × 4 ft', spec: '3-layer prelam, same brand and shade as the kitchen', qty: NEST[17].length + 1, unit: 'sheet', lo: 5000, hi: 5000, note: `${NEST[17].length} from the cutting layout + 1 spare` },
+    { icon: 'board8', name: '8 mm WPC board, 8 × 4 ft', spec: 'Backs and drawer bottoms', qty: NEST[8].length, unit: 'sheet', lo: 2000, hi: 2000, note: 'From the cutting layout' },
+    { icon: 'hinge', name: 'Hettich Sensys concealed hinge, 110°, full overlay, soft-close', spec: 'Ø35 cup, clip-on mounting plate included', qty: hinges, unit: 'hinge', lo: 350, hi: 550, note: '4 per main shutter, 2 per loft shutter' },
+    { icon: 'smallhinge', name: 'Inset hinge, normal (not soft-close)', spec: 'For the small locker door', qty: units * 2, unit: 'hinge', lo: 60, hi: 120, note: '2 per locker door' },
+    { icon: 'lock', name: 'Cam lock (cupboard lock) with 2 keys', spec: '', qty: units, unit: 'lock', lo: 100, hi: 250, note: 'Locker door' },
+    { icon: 'slide', name: 'Drawer channel 600 mm, soft-close, ball-bearing (pair)', spec: 'Hettich or Ebco, side-mount, full extension', qty: units * 3, unit: 'pair', lo: 1000, hi: 1700, note: '3 drawers per wardrobe' },
+    { icon: 'rod', name: 'Wardrobe oval rod + 2 end brackets', spec: TYPES.map(t => `${t.id}: ${fmt(geo(t).rightIn)} long`).join(', '), qty: units, unit: 'set', lo: 300, hi: 600, note: 'Right bay' },
+    { icon: 'mirror', name: 'Mirror 4 mm + mirror adhesive', spec: TYPES.map(t => `${t.id}: ${fmt(geo(t).fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}`).join(', '), qty: units, unit: 'mirror', lo: 900, hi: 1600, note: 'Middle main shutter S2' },
+    { icon: 'handle', name: 'Aluminium bar handle, long', spec: `${HANDLE.main} cm`, qty: units * 6, unit: 'handle', lo: 150, hi: 350, note: 'Main shutters' },
+    { icon: 'handle', name: 'Aluminium bar handle, short', spec: 'About 10 cm', qty: units * 3, unit: 'handle', lo: 80, hi: 200, note: 'Drawers and loft shutters' },
+    { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: units * (SHELVES.length - 1) * 4, unit: 'pin', lo: 3, hi: 6, note: 'Adjustable shelves' },
+    { icon: 'leg', name: 'Adjustable cabinet leg 100 mm', spec: 'Plastic, with skirting clip slot', qty: units * 6, unit: 'leg', lo: 40, hi: 80, note: '6 under each drawer box' },
+    { icon: 'clip', name: 'Skirting clip', spec: 'Matches the legs', qty: units * 3, unit: 'clip', lo: 10, hi: 20, note: '' },
+    { icon: 'bracket', name: 'L-bracket for wall fixing', spec: 'Steel, with wall anchors', qty: units * 6, unit: 'bracket', lo: 15, hi: 30, note: '2 per box into the back wall' },
+    { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade', qty: 90, unit: 'm', lo: 8, hi: 15, note: 'Visible edges and all fronts' },
+    { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', lo: 150, hi: 300, note: '' },
+  ]);
 })();
 </script>
 </body>
