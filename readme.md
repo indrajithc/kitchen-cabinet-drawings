@@ -45,7 +45,7 @@ index.html              Home page: list of projects (kitchen now, TV unit and wa
 assets/site.css         Shared header and nav for every page
 assets/nav3d.js         Shared 3D controls: move pad, zoom + / −, double-click to set the centre
 kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install order (prints to PDF)
-kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones).
+kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones). Tap a shutter, drawer or the oil pull-out to open just that one; Open buttons for all shutters, all drawers, close all.
                         Link options: ?full-screen=true opens it filling the screen, ?view=corner|b|c|island|top picks the start view
 kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
