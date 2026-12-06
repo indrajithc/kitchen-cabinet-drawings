@@ -360,14 +360,18 @@ function dimH(s, x1, x2, y, label, ext, size = 7) {
   el('line', { x1, y1: y, x2, y2: y }, g);
   [x1, x2].forEach(x => { el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
     if (ext != null) el('line', { x1: x, y1: ext, x2: x, y2: y + (y > ext ? 3 : -3), 'stroke-dasharray': '1.5 1.5' }, g); });
-  el('text', { x: (x1 + x2) / 2, y: y - 2, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${size}px` }, s, label);
+  const fits = 0.62 * size * String(label).length <= Math.abs(x2 - x1) - 1.5;   // else one row out, away from the part
+  el('text', { x: (x1 + x2) / 2, y: fits ? y - 2 : ext != null && ext < y ? y + size + 1 : y - size - 2.5, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${size}px` }, s, label);
 }
 function dimV(s, y1, y2, x, label, ext, size = 7) {
   const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
   el('line', { x1: x, y1, x2: x, y2 }, g);
   [y1, y2].forEach(y => { el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
     if (ext != null) el('line', { x1: ext, y1: y, x2: x + (x > ext ? 3 : -3), y2: y, 'stroke-dasharray': '1.5 1.5' }, g); });
-  el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${size}px`, transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
+  if (0.62 * size * String(label).length <= Math.abs(y2 - y1) - 1.5)
+    el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', style: `font-size:${size}px`, transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
+  else { const right = !(ext != null && ext > x);   // too long: level, beside the line, away from the part
+    el('text', { x: x + (right ? 2.5 : -2.5), y: (y1 + y2) / 2 + size * 0.35, 'text-anchor': right ? 'start' : 'end', class: 'dimtxt', style: `font-size:${size}px` }, s, label); }
 }
 const st = { steel: { fill: 'var(--steelfill)', stroke: 'var(--steel)', 'stroke-width': 0.8 }, ply: { fill: 'var(--ply)', stroke: 'var(--plyline)', 'stroke-width': 0.8 },
   matt: { fill: 'var(--matt)', stroke: 'var(--mattline)', 'stroke-width': 0.8 }, dash: { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.7, 'stroke-dasharray': '3 2' } };
@@ -411,7 +415,7 @@ const st = { steel: { fill: 'var(--steelfill)', stroke: 'var(--steel)', 'stroke-
 // ---- Frame plan ----
 function framePlan(k, id) {
   const { W, L } = frame(k), host = document.getElementById(id);
-  const s = svgIn(host, [-50, -40, W + 110, L + LEDGE + 90]);
+  const s = svgIn(host, [-70, -40, W + 190, L + LEDGE + 100]);
   const y0 = LEDGE;
   el('rect', { x: -8, y: -6, width: W + 16, height: 6, fill: 'var(--wall)' }, s);
   el('text', { x: W / 2, y: -12, 'text-anchor': 'middle', class: 'small', style: 'font-size:8px' }, s, 'HEAD WALL');
@@ -431,23 +435,25 @@ function framePlan(k, id) {
   [LEG.inSide, W - LEG.inSide - LEG.size].forEach(x => {
     el('rect', { x, y: y0 + L - LEG.inFoot - LEG.size, width: LEG.size, height: LEG.size, fill: 'var(--steel)' }, s);
   });
-  el('text', { x: W / 2, y: y0 + L - LEG.inFoot + 9, 'text-anchor': 'middle', class: 'small' }, s, 'LEGS (2) CENTRED UNDER THE 4TH CROSS RAIL');
-  el('text', { x: W + 7, y: y0 + 2, class: 'small' }, s, 'BARREL HINGE (2), RODS POINT INWARD');
+  el('text', { x: W + 34, y: y0 + 2, class: 'small' }, s, 'BARREL HINGES (2)');
+  el('text', { x: W + 34, y: y0 + 9, class: 'small' }, s, 'RODS POINT INWARD');
   // foot corner stops F9 (mattress cannot slide off the foot)
   [0, W - 5].forEach(x => el('rect', { x, y: y0 + L, width: 5, height: 1.2, fill: 'var(--open)' }, s));   // on the outer face of the foot rail
-  el('text', { x: W + 7, y: y0 + L - 2, class: 'warn' }, s, 'F9 FOOT STOPS (2)');
+  el('text', { x: W + 34, y: y0 + L - 2, class: 'warn' }, s, 'F9 FOOT STOPS (2)');
   // stay
   el('line', { x1: W - 1.25, y1: y0 + 100, x2: W - 1.25, y2: y0 + 220 > y0 + L ? y0 + L - 5 : y0 + 220, stroke: 'var(--open)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
-  el('text', { x: W + 6, y: y0 + 105, class: 'warn' }, s, 'STAY ROD (FOLDED)');
+  el('text', { x: W + 34, y: y0 + 105, class: 'warn' }, s, 'STAY ROD (FOLDED)');
   // dims
   dimH(s, 0, W, y0 + L + 16, `${fmt(W)} frame`);
-  dimH(s, LEG.inSide, W - LEG.inSide, y0 + L - 20, fmt(W - 2 * LEG.inSide) + ' between legs');
+  dimH(s, LEG.inSide, W - LEG.inSide, y0 + L - 20, '');   // label in the left half, clear of the centre rail
+  el('text', { x: (LEG.inSide + W / 2) / 2, y: y0 + L - 22, 'text-anchor': 'middle', class: 'dimtxt' }, s, fmt(W - 2 * LEG.inSide));
   dimH(s, 0, LEG.inSide, y0 + L - 30, String(LEG.inSide));
   dimV(s, y0, y0 + L, -14, `${fmt(L)} frame`);
-  dimV(s, 0, y0, -28, String(WG) + ' to wall');
+  dimV(s, 0, y0, -14, String(WG) + ' to wall', 0);
   dimV(s, y0 + L - LEG.inFoot, y0 + L, W + 26, String(LEG.inFoot));
   for (let i = 0; i <= crossN; i++) dimV(s, y0 + RW + span * i, y0 + RW + span * (i + 1), W + 14, fmt(span));
-  el('text', { x: W / 2, y: y0 + L / 2, 'text-anchor': 'middle', class: 'item' }, s, `${k === 'K' ? 'KING' : 'QUEEN'} FRAME · MATTRESS ${fmt(MATT[k].w)} × ${fmt(MATT[k].l)}`);
+  el('text', { x: W / 2, y: y0 + L + 34, 'text-anchor': 'middle', class: 'item' }, s, `${k === 'K' ? 'KING' : 'QUEEN'} FRAME · MATTRESS ${fmt(MATT[k].w)} × ${fmt(MATT[k].l)}`);
+  el('text', { x: W / 2, y: y0 + L + 44, 'text-anchor': 'middle', class: 'small' }, s, `LEGS (2), ${fmt(W - 2 * LEG.inSide)} APART, CENTRED UNDER THE 4TH CROSS RAIL`);
 }
 framePlan('K', 'planK'); framePlan('Q', 'planQ');
 ['K', 'Q'].forEach(k => document.getElementById('sz-' + k).addEventListener('click', () => {
@@ -457,7 +463,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
 // ---- Side view: closed, then pulled 18 and lifted 45° ----
 (function () {
   const { L } = frame('K'), mt = 8 * IN, H = 260, Y = v => H - v;
-  const s = svgIn(document.getElementById('side'), [-40, -10, L + 120, H + 40]);
+  const s = svgIn(document.getElementById('side'), [-40, -10, L + 145, H + 40]);
   el('line', { x1: -20, y1: Y(0), x2: L + 60, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
   el('rect', { x: -6, y: Y(H), width: 6, height: H, fill: 'var(--wall)' }, s);
   el('text', { x: -10, y: Y(150), 'text-anchor': 'middle', class: 'small', transform: `rotate(-90 -10 ${Y(150)})` }, s, 'HEAD WALL');
@@ -475,26 +481,33 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   const pz = WG + PIN.fromHead, py = PIN.y, z0 = WG, top = FR.top;
   const g2 = el('g', { transform: `rotate(-45 ${pz} ${Y(py)})` }, s);
   bed(g2, 0.35, z0, top);
-  el('text', { x: z0 + L / 2, y: Y(top + 40), 'text-anchor': 'middle', class: 'warn' }, g2, 'MATTRESS OFF, LIFTED 45° FOR CLEANING');
   const sx = pz + 100 * Math.cos(Math.PI / 4), sy = py + 100 * Math.sin(Math.PI / 4);
   el('line', { x1: sx, y1: Y(sy), x2: sx + 30, y2: Y(0), stroke: 'var(--open)', 'stroke-width': 1.4 }, s);
   el('text', { x: sx + 34, y: Y(10), class: 'warn' }, s, 'STAY ROD');
   // closed
   const g1 = el('g', {}, s); bed(g1, 1, WG, FR.top);
   el('rect', { x: WG + L, y: Y(FR.top + FR.ply + 1.5), width: 0.6, height: FR.ply + 1.5 + 2.5, fill: 'var(--open)' }, s);
-  el('text', { x: WG + L - 4, y: Y(FR.top + FR.ply + mt) - 4, 'text-anchor': 'end', class: 'warn' }, s, 'F9 FOOT STOP (15 MM)');
+  el('text', { x: WG + L + 42, y: Y(14), class: 'warn' }, s, 'F9 FOOT STOP');
+  el('text', { x: WG + L + 42, y: Y(14) + 8, class: 'warn' }, s, '(15 MM)');
+  el('line', { x1: WG + L + 41, y1: Y(16), x2: WG + L + 0.6, y2: Y(FR.top + FR.ply + 0.5), stroke: 'var(--open)', 'stroke-width': 0.4 }, s);
   el('circle', { cx: WG + PIN.fromHead, cy: Y(PIN.y), r: 0.9, fill: 'var(--dim)' }, s);
-  el('text', { x: WG + 6, y: Y(FR.top) - 26, class: 'small' }, s, 'BARREL HINGE');
+  el('text', { x: WG + 6, y: Y(12), class: 'small' }, s, 'BARREL HINGE');
+  el('line', { x1: WG + 7, y1: Y(16), x2: WG + PIN.fromHead + 0.8, y2: Y(PIN.y) + 1, stroke: 'var(--muted)', 'stroke-width': 0.4 }, s);
   // dims
   dimV(s, Y(FR.bot), Y(0), WG + L + 12, String(FR.bot), WG + L);
-  dimV(s, Y(FR.top + FR.ply), Y(FR.bot), WG + L + 12, fmt(FR.top + FR.ply - FR.bot), WG + L);
+  dimV(s, Y(FR.top + FR.ply), Y(FR.bot), WG + L + 12, fmt(FR.top + FR.ply - FR.bot), WG + L, 5);
   dimV(s, Y(FR.top + FR.ply + mt), Y(FR.top + FR.ply), WG + L + 12, fmt(mt), WG + L);
-  dimV(s, Y(FR.top + FR.ply + mt), Y(0), WG + L + 28, fmt(FR.top + FR.ply + mt) + ' to mattress top', WG + L);
+  dimV(s, Y(FR.top + FR.ply + mt), Y(0), WG + L + 34, fmt(FR.top + FR.ply + mt) + ' to top', WG + L);
   dimH(s, 0, WG, Y(0) + 14, String(WG));
   dimH(s, WG, WG + L, Y(0) + 14, fmt(L));
   dimH(s, WG + L - LEG.inFoot, WG + L, Y(0) + 26, String(LEG.inFoot));
   const footY = py + L * Math.sin(Math.PI / 4);
-  dimV(s, Y(footY), Y(0), pz + L * Math.cos(Math.PI / 4) + 10, `${fmt(footY)} foot end when lifted`);
+  const fx = pz + L * Math.cos(Math.PI / 4) + 10;   // label right of the line, high up, clear of the bed
+  dimV(s, Y(footY), Y(0), fx, '');
+  el('text', { x: fx + 7.5, y: Y(footY * 0.62), 'text-anchor': 'middle', class: 'dimtxt', transform: `rotate(-90 ${fx + 7.5} ${Y(footY * 0.62)})` }, s, `${fmt(footY)} foot end when lifted`);
+  el('text', { x: fx + 14, y: Y(footY * 0.8), class: 'warn' }, s, 'MATTRESS OFF,');
+  el('text', { x: fx + 14, y: Y(footY * 0.8) + 9, class: 'warn' }, s, 'LIFTED 45°');
+  el('text', { x: fx + 14, y: Y(footY * 0.8) + 18, class: 'warn' }, s, 'FOR CLEANING');
 })();
 
 // ---- Barrel hinge drawings (cm, left head corner, local x = 0 at the outer face of the side rail) ----
@@ -521,7 +534,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
     R(sv, ox + RW, oz + WG + 2, 18, 24, { fill: 'var(--ply)', stroke: 'var(--plyline)', 'stroke-width': 0.6, opacity: cut ? 0.5 : 0.8 });  // ply from 2 cm in
   }
   // 1 · exploded
-  let sv = svgIn(document.getElementById('hgExploded'), [-90, -30, 330, 190]);
+  let sv = svgIn(document.getElementById('hgExploded'), [-90, -30, 330, 200]);
   el('rect', { x: -90, y: -6, width: 330, height: 6, fill: 'var(--wall)' }, sv);
   bracket(sv, 0, 0);
   lab(sv, -30, -10, 'WALL BRACKET (bolted to the wall)', 'middle');
@@ -529,8 +542,8 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   lab(sv, -30, 48, 'ROD HALF of the hinge on the arm', 'middle');
   bedCorner(sv, 14, 0, true);
   lab(sv, 125, -10, 'BED CORNER (left, from above)', 'middle');
-  lab(sv, 100, 72, 'PIPE HALF of the hinge on a lug', 'start');
-  lab(sv, 100, 80, 'welded to the head rail back face', 'start');
+  lab(sv, 70, 156, 'PIPE HALF of the hinge on a lug', 'start');
+  lab(sv, 70, 164, 'welded to the head rail back face', 'start');
   el('path', { d: `M5 ${ZA * K} L60 ${ZA * K} M54 ${ZA * K - 4} L60 ${ZA * K} L54 ${ZA * K + 4}`, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1.4 }, sv);
   lab(sv, 32, ZA * K - 8, 'SLIDE THE ROD IN', 'middle', 'warn');
   // 2 · fitted top view
@@ -539,13 +552,16 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   bedCorner(sv, 0, 0, false); bracket(sv, 0, 0);
   el('line', { x1: 0, y1: ZA * K - 9, x2: 0, y2: ZA * K + 9, stroke: 'var(--ink)', 'stroke-width': 0.6, 'stroke-dasharray': '2 1.5' }, sv);
   lab(sv, -66, ZA * K + 26, 'ROD HALF (WALL)', 'start'); lab(sv, 26, ZA * K + 26, 'PIPE HALF (BED)', 'start');
-  lab(sv, 70, 60, 'HEAD RAIL 60×40', 'start'); lab(sv, 6, 120, 'SIDE RAIL', 'start'); lab(sv, 60, 100, 'PLY STARTS 2 CM IN', 'start');
+  lab(sv, 30, 25, 'HEAD RAIL 60×40', 'start'); lab(sv, 25, 64, 'PLY STARTS 2 CM IN', 'start');
+  el('text', { x: 9.5, y: 105, 'text-anchor': 'middle', class: 'small', style: 'font-size:6px', transform: 'rotate(-90 9.5 105)' }, sv, 'SIDE RAIL');
   lab(sv, -66, 9, 'WALL PLATE', 'start'); lab(sv, -66, 22, 'ARM', 'start');
-  dimV(sv, 0, ZA * K, 118, `${fmt(ZA * 10)} axis`, null, 6);
-  dimV(sv, 0, WG * K, 134, `${WG * 10} gap`, null, 6);
+  dimV(sv, 0, ZA * K, 118, '', null, 6);
+  dimV(sv, 0, WG * K, 134, '', null, 6);
+  el('text', { x: 138, y: WG * K / 2 + 2, class: 'dimtxt', style: 'font-size:6px' }, sv, `${WG * 10} GAP`);
+  el('text', { x: 114, y: ZA * K + 9, class: 'dimtxt', style: 'font-size:6px' }, sv, `${fmt(ZA * 10)} AXIS`);
   dimH(sv, -HG.half * K, 0, -16, '50', null, 6); dimH(sv, 0, HG.half * K, -16, '50', null, 6);
   // 3 · fitted side view (z horizontal from wall, y up)
-  sv = svgIn(document.getElementById('hgSide'), [-40, -10, 300, 150]);
+  sv = svgIn(document.getElementById('hgSide'), [-40, -10, 335, 150]);
   const Y = v => (44 - v) * K;
   el('rect', { x: -12, y: -10, width: 12, height: 150, fill: 'var(--wall)' }, sv);
   el('rect', { x: 0, y: Y(41), width: 0.6 * K, height: 15 * K, ...steelS }, sv);                         // wall plate
@@ -557,13 +573,15 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   el('circle', { cx: ZA * K, cy: Y(PIN.y), r: HG.r * K, ...pipe }, sv);
   el('circle', { cx: ZA * K, cy: Y(PIN.y), r: 0.5 * K, ...rod }, sv);
   lab(sv, ZA * K + 10, Y(PIN.y + 2.2), 'BARREL HINGE Ø20 (axis level with the ply top)');
-  lab(sv, 4, Y(24.5), 'WALL PLATE');
+  lab(sv, 4, Y(19), 'WALL PLATE'); el('line', { x1: 6, y1: Y(20.2), x2: 1.5, y2: Y(26.5), stroke: 'var(--muted)', 'stroke-width': 0.4 }, sv);
   lab(sv, (WG + 5) * K, Y(28), 'HEAD RAIL 60×40 (SECTION)');
   lab(sv, (WG + 10) * K, Y(FR.top + FR.ply) - 3, 'PLY 12, STARTS 2 CM IN');
-  lab(sv, (WG - 0.6) * K - 2, Y(27), 'LUG', 'end');
-  lab(sv, 2, Y(35.3), 'ARM');
-  dimV(sv, Y(PIN.y), Y(26), 285, `${fmt(PIN.y * 10)} from floor`, null, 6);
-  dimH(sv, 0, ZA * K, Y(37.5), `${fmt(ZA * 10)} mm`, null, 6);
+  lab(sv, 4, Y(23), 'LUG'); el('line', { x1: 9, y1: Y(24.2), x2: (WG - 0.3) * K, y2: Y(30.2), stroke: 'var(--muted)', 'stroke-width': 0.4 }, sv);
+  lab(sv, 4, Y(37.6), 'ARM'); el('line', { x1: 7, y1: Y(37.2), x2: 7, y2: Y(33), stroke: 'var(--muted)', 'stroke-width': 0.4 }, sv);
+  dimV(sv, Y(PIN.y), Y(26), 285, '', null, 6);
+  el('text', { x: 281, y: (Y(PIN.y) + Y(26)) / 2 + 2, 'text-anchor': 'end', class: 'dimtxt', style: 'font-size:6px' }, sv, `${fmt(PIN.y * 10)} from floor`);
+  dimH(sv, 0, ZA * K, Y(43), '', null, 6);
+  el('text', { x: 1, y: Y(43) - 2, class: 'dimtxt', style: 'font-size:6px' }, sv, `${fmt(ZA * 10)} mm`);
   // 4 · whole bed: mirrored rods
   const { W, L } = frame('K');
   sv = svgIn(document.getElementById('hgBed'), [-30, -20, W + 60, 80]);
@@ -585,7 +603,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   const s = svgIn(document.getElementById('legs'), [-20, -10, 240, 70]);
   const Y = v => 50 - v;
   // Leg front view
-  el('line', { x1: -10, y1: Y(0), x2: 200, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.2 }, s);
+  el('line', { x1: -10, y1: Y(0), x2: 118, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.2 }, s);
   el('rect', { x: 0, y: Y(FR.top), width: 60, height: FR.top - FR.bot, ...st.steel }, s);
   el('rect', { x: 27.5, y: Y(FR.bot), width: 5, height: FR.bot, ...st.steel }, s);
   el('rect', { x: 27, y: Y(0.3), width: 6, height: 0.3, fill: 'var(--steel)' }, s);
@@ -596,11 +614,13 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   el('text', { x: 36, y: Y(3), class: 'small', style: 'font-size:5px' }, s, 'PLATE 70×70×4 + RUBBER PAD');
   dimV(s, Y(FR.bot), Y(0), 20, String(FR.bot), 28, 6);
   // Stay rod
-  el('rect', { x: 100, y: Y(FR.top), width: 90, height: FR.top - FR.bot, ...st.steel }, s);
-  el('line', { x1: 110, y1: Y(FR.bot), x2: 180, y2: Y(FR.bot - 1), stroke: 'var(--open)', 'stroke-width': 1.4 }, s);
-  el('circle', { cx: 110, cy: Y(FR.bot), r: 1.2, fill: 'var(--open)' }, s);
-  el('text', { x: 145, y: Y(FR.bot - 5), 'text-anchor': 'middle', class: 'warn', style: 'font-size:5px' }, s, 'STAY ROD 20 NB × 120, FOLDED UNDER THE RAIL');
-  el('text', { x: 100, y: Y(16), class: 'small', style: 'font-size:5px' }, s, 'Swings down to the floor to hold the bed at 45°');
+  el('rect', { x: 125, y: Y(FR.top), width: 90, height: FR.top - FR.bot, ...st.steel }, s);
+  el('line', { x1: 135, y1: Y(FR.bot), x2: 205, y2: Y(FR.bot - 1), stroke: 'var(--open)', 'stroke-width': 1.4 }, s);
+  el('circle', { cx: 135, cy: Y(FR.bot), r: 1.2, fill: 'var(--open)' }, s);
+  el('text', { x: 125, y: Y(FR.bot - 6), class: 'warn', style: 'font-size:4.6px' }, s, 'STAY ROD 20 NB × 120,');
+  el('text', { x: 125, y: Y(FR.bot - 11.8), class: 'warn', style: 'font-size:4.6px' }, s, 'FOLDED UNDER THE RAIL');
+  el('text', { x: 125, y: Y(FR.bot - 17.6), class: 'small', style: 'font-size:4.6px' }, s, 'Swings down to the floor');
+  el('text', { x: 125, y: Y(FR.bot - 23.4), class: 'small', style: 'font-size:4.6px' }, s, 'to hold the bed at 45°');
 })();
 
 // ---- Steel used (summary by section) ----
@@ -625,7 +645,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
 // ---- Headboard on Z-clips, edge cover, mattress grip (side view at the head, cm) ----
 (function () {
   const mt = 8 * IN, H = 132, Y = v => H - v, SHOW = 70;
-  const sv = svgIn(document.getElementById('addons'), [-34, -6, SHOW + 150, H + 22]);
+  const sv = svgIn(document.getElementById('addons'), [-34, -6, SHOW + 162, H + 22]);
   const lab = (x, y, t) => el('text', { x, y, class: 'small', style: 'font-size:3.6px' }, sv, t);
   const lead = (x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 0.25 }, sv);
   el('rect', { x: -5, y: Y(H), width: 5, height: H, fill: 'var(--wall)' }, sv);
@@ -657,9 +677,10 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   dimV(sv, Y(55), Y(0), -12, '55', null, 4);
   dimV(sv, Y(120), Y(0), -24, '≈120 clips', null, 4);
   dimH(sv, 0, tz(HB.y2, 3.7), Y(127), '4.3', null, 3.6);
-  dimH(sv, 0, tz(HB.y1, 3.7), Y(52), '16.6', null, 3.6);
+  dimH(sv, 0, tz(HB.y1, 3.7), Y(62), '', null, 3.6);
+  el('text', { x: 3, y: Y(62) - 1.5, class: 'dimtxt', style: 'font-size:3.6px' }, sv, '16.6');
   el('text', { x: tz(90, 5), y: Y(90), class: 'warn', style: 'font-size:3.6px' }, sv, '10°');
-  dimH(sv, 0, WG + M, Y(FR.top + FR.ply + mt) - 4, '5', null, 3.6);
+  dimH(sv, 0, WG + M, Y(45), '5', null, 3.6);
 })();
 
 // ---- Cut list ----
@@ -732,7 +753,7 @@ const plyPanels = k => {
 };
 (function hwPlan() {
   const k = 'K', { W, L } = frame(k), y0 = WG;
-  const s = svgIn(document.getElementById('hwPlan'), [-75, -30, W + 165, L + y0 + 62]);
+  const s = svgIn(document.getElementById('hwPlan'), [-75, -30, W + 200, L + y0 + 62]);
   const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
   el('rect', { x: -40, y: -6, width: W + 80, height: 6, fill: 'var(--wall)' }, s);
   lab(W / 2, -10, 'HEAD WALL', 'middle');
@@ -800,7 +821,7 @@ const plyPanels = k => {
   const hwS = { fill: 'var(--open)', stroke: 'var(--open)', 'stroke-width': 0.4 };
   // F1 anchors: front view of the wall plate (left) and a section (right). cm, k = 4
   {
-    const k = 4, H0 = 46, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixAnchor'), [-10, -4, 205, 92]);
+    const k = 4, H0 = 46, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixAnchor'), [-10, -4, 215, 112]);
     el('rect', { x: 0, y: Y(H0), width: 60, height: 22 * k, fill: 'var(--wallfill)' }, s);
     el('rect', { x: 10, y: Y(41), width: 10 * k, height: 15 * k, ...st.steel }, s);
     el('rect', { x: 10 + 4.7 * k, y: Y(33), width: 0.6 * k, height: 3.5 * k, fill: 'var(--steel)' }, s);
@@ -824,7 +845,7 @@ const plyPanels = k => {
   }
   // F2 leg and pad, front view, k = 4
   {
-    const k = 4, H0 = 34, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixPad'), [-30, -4, 170, 150]);
+    const k = 4, H0 = 34, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixPad'), [-30, -4, 190, 158]);
     el('line', { x1: -20, y1: Y(0), x2: 130, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.4 }, s);
     el('rect', { x: 0, y: Y(FR.top), width: 25 * k, height: (FR.top - FR.bot) * k, ...st.steel }, s);
     const lx = 12.5 * k - 2.5 * k;
@@ -851,9 +872,9 @@ const plyPanels = k => {
     el('path', { d: `M${X(STAY.at + STAY.len - 12)} ${Y(FR.bot)} v3 q0 2 2 2 h2`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1 }, s);
     el('line', { x1: X(frame('K').L), y1: Y(FR.top) - 4, x2: X(frame('K').L), y2: Y(0) + 2, stroke: 'var(--dim)', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5' }, s);
     lab(s, X(frame('K').L) - 1, Y(FR.top) - 5, 'FOOT END', 'end', 3.4);
-    lab(s, X(STAY.at) - 4, Y(18), 'LUG + M10 BOLT', 'start', 3.4); lead(s, X(STAY.at), Y(18) + 1, X(STAY.at), Y(FR.bot - 3.2));
+    lab(s, X(STAY.at) - 4, Y(18), 'LUG + M10 BOLT', 'start', 3.4); lead(s, X(STAY.at), Y(18) - 3.6, X(STAY.at), Y(FR.bot - 3.2));
     lab(s, X(STAY.at + 30), Y(18), 'PIPE 20 NB FOLDED', 'start', 3.4);
-    lab(s, X(STAY.at + STAY.len - 30), Y(10), 'HOOK CLIP', 'start', 3.4); lead(s, X(STAY.at + STAY.len - 20), Y(10) + 1, X(STAY.at + STAY.len - 10), Y(FR.bot - 4));
+    lab(s, X(STAY.at + STAY.len - 46), Y(10), 'HOOK CLIP', 'start', 3.4); lead(s, X(STAY.at + STAY.len - 32), Y(10) - 3.6, X(STAY.at + STAY.len - 10), Y(FR.bot - 4));
     lab(s, X(STAY.at + STAY.len) + 2, Y(10), 'CAP', 'start', 3.4);
     lab(s, X(88), Y(FR.top) - 3, 'RIGHT SIDE RAIL · HEAD ←', 'start', 3.4);
     dimH(s, X(STAY.at), X(STAY.at + STAY.len), Y(0) + 8, `${STAY.len} pipe`, null, 4);
@@ -863,7 +884,7 @@ const plyPanels = k => {
     const { W, L } = frame('K'), k = 0.45, s = svgIn(document.getElementById('fixPly'), [-10, -6, 170, 120]);
     plyPanels('K').forEach((p, i) => {
       el('rect', { x: 0, y: p.y1 * k, width: W * k, height: (p.y2 - p.y1) * k, ...st.ply }, s);
-      lab(s, W * k / 2, ((p.y1 + p.y2) / 2) * k + 1.5, `PANEL ${i + 1} · ${fmt(W)} × ${fmt(p.y2 - p.y1)}`, 'middle', 3.4);
+      lab(s, W * k / 2, ((p.y1 + p.y2) / 2) * k + 1.5, `PANEL ${i + 1} · ${fmt(W)} × ${fmt(p.y2 - p.y1)}`, 'middle', 3.4).setAttribute('style', 'font-size:3.4px;paint-order:stroke;stroke:var(--ply);stroke-width:0.4em;stroke-linejoin:round');
     });
     for (let x = 15; x < W; x += 15) for (let y = 15; y < L; y += 15) el('circle', { cx: x * k, cy: y * k, r: 0.5, fill: 'var(--plyline)', opacity: 0.6 }, s);
     lab(s, 0, -1.5, 'HEAD ↑ · PLAN', 'start', 3.4);

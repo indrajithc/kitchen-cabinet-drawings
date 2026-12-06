@@ -742,6 +742,15 @@ Three wardrobes, each filling a small pocket with walls on three sides, floor to
 - **Handles:** drawn as aluminium bar handles (not decided; handle-free is an option).
 - **Boards (all three, from the sheet layout):** 20 sheets of 17 mm + 1 spare, 6 sheets of 8 mm.
 
+## Drawing labels (all pages)
+
+No label in any drawing may overlap another label, run off the drawing, or have a line drawn through it. The rules the pages follow:
+
+- **Short dimensions:** when a dimension label is longer than its line, it moves one row out (horizontal) or is written level beside the line, on the side away from the part (vertical).
+- **Halo:** dimension labels have a white halo, so any line behind them is broken around the text. Labels on shutters, panels and slabs get a halo in the panel colour, so swing lines and panel lines stop short of the text.
+- **Narrow parts:** labels on narrow panels are turned along the height or set smaller to fit. Cutting-layout pieces show the number and size, or just the number when space is short.
+- **Notes:** long notes go outside the part, under the drawing or beside it with a leader, never across rails, shelves or the stone hatch.
+
 ## Sources
 
 - [Faber India: Hood Silencio BLDC HC SC FL BK IN 90-T](https://faberindia.com/products/hood-silencio-bldc-hc-sc-fl-bk-in-90-t)

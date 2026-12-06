@@ -550,7 +550,9 @@ function dimH(s, x1, x2, y, label, ext) {
     el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
     if (ext != null) el('line', { x1: x, y1: ext, x2: x, y2: y + (y > ext ? 3 : -3), 'stroke-dasharray': '1.5 1.5' }, g);
   });
-  el('text', { x: (x1 + x2) / 2, y: y - 2, 'text-anchor': 'middle', class: 'dimtxt' }, s, label);
+  // a label longer than its dimension moves one row out, away from the part
+  const fits = 4.4 * String(label).length <= Math.abs(x2 - x1) - 1.5;
+  el('text', { x: (x1 + x2) / 2, y: fits ? y - 2 : ext != null && ext < y ? y + 8 : y - 9, 'text-anchor': 'middle', class: 'dimtxt' }, s, label);
 }
 function dimV(s, y1, y2, x, label, ext) {
   const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.5, fill: 'none' }, s);
@@ -559,8 +561,12 @@ function dimV(s, y1, y2, x, label, ext) {
     el('line', { x1: x - 2, y1: y + 2, x2: x + 2, y2: y - 2 }, g);
     if (ext != null) el('line', { x1: ext, y1: y, x2: x + (x > ext ? 3 : -3), y2: y, 'stroke-dasharray': '1.5 1.5' }, g);
   });
-  el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt',
-    transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
+  // a label longer than its dimension is written level, beside the line, away from the part
+  if (4.4 * String(label).length <= Math.abs(y2 - y1) - 1.5)
+    el('text', { x: x - 2.5, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt',
+      transform: `rotate(-90 ${x - 2.5} ${(y1 + y2) / 2})` }, s, label);
+  else { const right = !(ext != null && ext > x);
+    el('text', { x: x + (right ? 4.5 : -4.5), y: (y1 + y2) / 2 + 2.4, 'text-anchor': right ? 'start' : 'end', class: 'dimtxt' }, s, label); }
 }
 
 // ---- Plan ----
@@ -581,8 +587,8 @@ function dimV(s, y1, y2, x, label, ext) {
   el('line', { x1: fx + 4, y1: FRIDGE.w / 2, x2: fx + FRIDGE.d, y2: FRIDGE.w / 2, stroke: 'var(--fridgeline)', 'stroke-width': 0.5 }, s);
   el('path', { d: `M${fx} 0 A50 50 0 0 0 ${fx - 50} 50 L${fx} 50`, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 2' }, s);
   el('path', { d: `M${fx} ${FRIDGE.w} A50 50 0 0 1 ${fx - 50} 50`, fill: 'none', stroke: 'var(--fridgeline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 2' }, s);
-  el('text', { x: fx + FRIDGE.d / 2, y: 30, 'text-anchor': 'middle', class: 'item' }, s, 'FRIDGE');
-  el('text', { x: fx + FRIDGE.d / 2, y: 78, 'text-anchor': 'middle', class: 'small' }, s, '100 × 75');
+  el('text', { x: fx + (FRIDGE.d - UP.depth) / 2, y: 30, 'text-anchor': 'middle', class: 'item' }, s, 'FRIDGE');
+  el('text', { x: fx + (FRIDGE.d - UP.depth) / 2, y: 78, 'text-anchor': 'middle', class: 'small' }, s, '100 × 75');
 
   // Counter
   const bx = w - 60, cy = d - 60, ix2 = ISL.x + ISL.w, iy = d - ISL.len;
@@ -592,11 +598,11 @@ function dimV(s, y1, y2, x, label, ext) {
   el('line', { x1: ix2, y1: cy, x2: ix2, y2: d, stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 2' }, s);
   // Base shutter face line, 4 behind slab edge
   el('path', { d: `M${w - BASE_D} ${FRIDGE.w} V${d - BASE_D} H${ix2 - OVERHANG} V${iy}`, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '1.5 1.5' }, s);
-  el('text', { x: bx + 30, y: 165, 'text-anchor': 'middle', class: 'item', transform: `rotate(90 ${bx + 30} 165)` }, s, 'B COUNTER');
+  el('text', { x: bx + 30, y: 245, 'text-anchor': 'middle', class: 'item', transform: `rotate(90 ${bx + 30} 245)` }, s, 'B COUNTER');
   el('text', { x: ISL.x + ISL.w / 2, y: 170, 'text-anchor': 'middle', class: 'item', transform: `rotate(-90 ${ISL.x + ISL.w / 2} 170)` }, s, 'ISLAND');
   // Island cladding on D side and A end; working face toward the walkway
   el('path', { d: `M${ISL.x} ${d} V${iy} H${ix2}`, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 2.4 }, s);
-  el('text', { x: ISL.x - 3, y: 250, 'text-anchor': 'end', class: 'small' }, s, 'CLAD');
+  el('text', { x: ISL.x + 4, y: 252, class: 'small' }, s, 'CLAD');
   el('text', { x: ix2 + 3, y: 180, class: 'small' }, s, '◂ CABINETS OPEN THIS SIDE');
 
   // Sink
@@ -617,7 +623,8 @@ function dimV(s, y1, y2, x, label, ext) {
   // Chimney footprint
   const cx0 = w - HOOD.e - HOOD.w;
   el('rect', { x: cx0, y: d - HOOD.dep, width: HOOD.w, height: HOOD.dep, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
-  el('text', { x: cx0 + HOOD.w / 2, y: 216, 'text-anchor': 'middle', class: 'small' }, s, 'HOB 76×45 · CHIMNEY 90×41 ABOVE');
+  el('text', { x: cx0 + HOOD.w / 2, y: 208, 'text-anchor': 'middle', class: 'small' }, s, 'HOB 76×45');
+  el('text', { x: cx0 + HOOD.w / 2, y: 216, 'text-anchor': 'middle', class: 'small' }, s, 'CHIMNEY 90×41 ABOVE');
 
   // Upper cabinet footprints (40 deep)
   const up = { fill: 'var(--cabfill)', 'fill-opacity': 0.3, stroke: 'var(--cab)', 'stroke-width': 0.6, 'stroke-dasharray': '5 3' };
@@ -648,7 +655,8 @@ function dimV(s, y1, y2, x, label, ext) {
   dimH(s, 0, w - 243, d + t + 16, '113');
   dimH(s, ISL.x, w, d + t + 30, '243 C counter');
   dimV(s, 0, d, -18, '282');
-  dimH(s, fx, w, FRIDGE.w + 12, '75', FRIDGE.w);
+  dimH(s, fx, w, FRIDGE.w + 12, '', FRIDGE.w);
+  el('text', { x: fx + 14, y: FRIDGE.w + 10, 'text-anchor': 'middle', class: 'dimtxt' }, s, '75');
   dimH(s, bx, w, 210, '60');
   dimV(s, cy, d, 300, '60');
   dimH(s, ISL.x, ix2, iy - 10, '80', iy);
@@ -659,9 +667,9 @@ function dimV(s, y1, y2, x, label, ext) {
   dimH(s, ISL.x + 1.5, ISL.x + 1.5 + ISL_CAB, iy - 24, fmt(ISL_CAB) + ' cabinet', iy);
   dimH(s, ix2 - OVERHANG, ix2, iy - 24, '', iy);
   el('text', { x: ix2 + 1, y: iy - 26, class: 'dimtxt' }, s, '4');
-  dimH(s, w - BASE_D, w, 196, fmt(BASE_D) + ' cabinet', FRIDGE.w + 2);
+  dimH(s, w - BASE_D, w, 196, fmt(BASE_D), FRIDGE.w + 2);
   dimH(s, bx, w - BASE_D, 196, '4');
-  dimV(s, d - BASE_D, d, ix2 + 12, fmt(BASE_D) + ' cabinet');
+  dimV(s, d - BASE_D, d, ix2 + 12, fmt(BASE_D));
   dimV(s, cy, d - BASE_D, ix2 + 12, '4');
   dimV(s, iy, d, ISL.x - 12, '180', ISL.x);
   dimH(s, ix2, bx, 140, '103 walkway');
@@ -684,15 +692,15 @@ function elevation(id, wallLen, feats, boxes) {
     if (f.kind === 'window') {
       el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--glass)', stroke: 'var(--dim)', 'stroke-width': 1 }, s);
       el('text', { x: f.x + f.w / 2 + 30, y: Y(f.y + f.h / 2) + 3, 'text-anchor': 'middle', class: 'small' }, s, 'FIXED GLASS');
-      dimH(s, f.x, f.x + f.w, Y(f.y) + 9, String(f.w));
+      dimH(s, f.x, f.x + f.w, Y(f.y + f.h) + 10, String(f.w));
       dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w - 10, String(f.h), f.x + f.w);
       dimV(s, Y(f.y), Y(CTR_H), f.x + f.w - 10, '19', f.x + f.w);
     }
     if (f.kind === 'splash') {
       el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--top)', 'fill-opacity': 0.55, stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
-      [[0.15, 0.35], [0.55, 0.7], [0.8, 0.25]].forEach(([a, b]) => el('line', { x1: f.x + f.w * a, y1: Y(f.y + f.h * 0.9), x2: f.x + f.w * b, y2: Y(f.y + f.h * 0.15), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
-      el('text', { x: f.x + 4, y: Y(f.y + f.h) + 8, class: 'small' }, s, f.label);
-      dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w + 34, String(f.h), f.x + f.w);
+      [[0.84, 0.9], [0.9, 0.96]].forEach(([a, b]) => el('line', { x1: f.x + f.w * a, y1: Y(f.y + f.h * 0.95), x2: f.x + f.w * b, y2: Y(f.y + f.h * 0.75), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
+      el('text', { x: f.x + 4, y: Y(f.y + f.h * 0.6), class: 'small' }, s, f.label);
+      if (f.dim !== false) dimV(s, Y(f.y + f.h), Y(f.y), f.x + f.w + 34, String(f.h), f.x + f.w);
     }
     if (f.kind === 'opening') {
       el('rect', { x: f.x, y: Y(f.y + f.h), width: f.w, height: f.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, s);
@@ -713,11 +721,11 @@ function elevation(id, wallLen, feats, boxes) {
       el('rect', { x: b.x, y: Y(CTR_H - TOP_T), width: b.w, height: GRIP, fill: 'var(--ink)', 'fill-opacity': 0.3 }, s);
       el('rect', { x: b.x - 1, y: Y(CTR_H), width: b.w + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
       el('text', { x: b.x + b.w / 2, y: Y(CTR_H / 2) + 3, 'text-anchor': 'middle', class: 'item' }, s, b.label);
-      if (b.hdim) dimV(s, Y(CTR_H), H, b.x + b.w + 10, String(CTR_H), b.x + b.w);
+      if (b.hdim) dimV(s, Y(CTR_H), H, b.x + b.w + 36, String(CTR_H), b.x + b.w);
     }
     if (b.kind === 'ghost') {
       el('rect', { x: b.x, y: Y(CTR_H), width: b.w, height: CTR_H, fill: 'none', stroke: 'var(--cab)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, s);
-      el('text', { x: b.x + b.w / 2, y: Y(CTR_H) - 6, 'text-anchor': 'middle', class: 'small' }, s, b.label);
+      el('text', { x: b.x + b.w / 2, y: Y(CTR_H) - 19, 'text-anchor': 'middle', class: 'small' }, s, b.label);
     }
     if (b.kind !== 'side') dimH(s, b.x, b.x + b.w, H + 38, fmt(b.w));
   });
@@ -761,16 +769,21 @@ function uppers(s, list, H = ROOM.h) {
       if (h < 10 || w < 3) return;
     }
     const cxm = x + w / 2, cym = top + h / 2;
+    // labels get a halo in the panel colour, so the swing and panel lines break around them
+    const fill = { door: 'cabfill', drawer: 'cabfill', pullout: 'cabfill', fixed: 'fixed', filler: 'fixed', open: 'sheet' }[u.kind];
+    const halo = fill ? `paint-order:stroke;stroke:var(--${fill});stroke-width:0.35em;stroke-linejoin:round;` : '';
     const cls = u.kind === 'todo' ? 'openTxt' : 'item';
-    if (w < 15) {
-      el('text', { x: cxm, y: cym, 'text-anchor': 'middle', class: 'small', transform: `rotate(-90 ${cxm} ${cym})` }, s, `${u.code} ${fmt(w)}`);
+    const sz = `${fmt(w)}×${fmt(h)}`, fitFs = (t, room, max) => `font-size:${Math.min(max, room / (0.62 * t.length)).toFixed(2)}px`;
+    if (w < 15 || (3.8 * sz.length > w - 2 && h >= 40)) {   // narrow: turned, code + size along the height
+      const t = w < 15 ? `${u.code} ${fmt(w)}` : `${u.code} · ${sz}`;
+      el('text', { x: cxm + 2, y: cym, 'text-anchor': 'middle', class: 'small', style: halo + `font-size:${Math.min(6, w * 0.8).toFixed(2)}px`, transform: `rotate(-90 ${cxm + 2} ${cym})` }, s, t);
     } else if (h >= 24) {
-      el('text', { x: cxm, y: cym - 1, 'text-anchor': 'middle', class: cls }, s, u.code);
-      el('text', { x: cxm, y: cym + 7, 'text-anchor': 'middle', class: 'small' }, s, `${fmt(w)}×${fmt(h)}`);
-      if (u.kind === 'side') el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small' }, s, u.note || 'B RUN END');
-      if (u.kind === 'pullout') el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small' }, s, 'OIL');
+      el('text', { x: cxm, y: cym - 1, 'text-anchor': 'middle', class: cls, style: halo }, s, u.code);
+      el('text', { x: cxm, y: cym + 7, 'text-anchor': 'middle', class: 'small', style: halo + fitFs(sz, w - 2, 6) }, s, sz);
+      if (u.kind === 'side') { const n = u.note || 'B RUN END'; el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small', style: halo + fitFs(n, w - 2, 6) }, s, n); }
+      if (u.kind === 'pullout') el('text', { x: cxm, y: cym + 15, 'text-anchor': 'middle', class: 'small', style: halo }, s, 'OIL');
     } else {
-      el('text', { x: cxm, y: cym + 2.5, 'text-anchor': 'middle', class: 'small' }, s, `${u.code} · ${fmt(w)}×${fmt(h)}${u.kind === 'open' ? ' OPEN' : ''}`);
+      el('text', { x: cxm, y: cym + 2.5, 'text-anchor': 'middle', class: 'small', style: halo }, s, `${u.code} · ${fmt(w)}×${fmt(h)}${u.kind === 'open' ? ' OPEN' : ''}`);
     }
   });
 }
@@ -802,16 +815,19 @@ function uppers(s, list, H = ROOM.h) {
   const H = ROOM.h, Y = v => H - v, x1 = SINK.y, x2 = SINK.y + SINK.len, mid = (x1 + x2) / 2;
   uppers(s, withBF(BASE_B));
   el('rect', { x: x1, y: Y(CTR_H - TOP_T), width: SINK.len, height: SINK.bowl, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '3 2' }, s);
-  el('text', { x: mid, y: Y(CTR_H - TOP_T) + 26, 'text-anchor': 'middle', class: 'small' }, s, 'BOWL BEHIND');
+  el('text', { x: mid, y: Y(CTR_H - TOP_T) + 26, 'text-anchor': 'middle', class: 'small', style: 'paint-order:stroke;stroke:var(--cabfill);stroke-width:0.35em;stroke-linejoin:round' }, s, 'BOWL BEHIND');
   // Wall-mounted tap just below window sill
   el('rect', { x: mid - 4, y: Y(101), width: 8, height: 5, fill: 'var(--ink)' }, s);
   el('path', { d: `M${mid} ${Y(96)} V${Y(91)}`, stroke: 'var(--ink)', 'stroke-width': 2 }, s);
   el('text', { x: mid + 8, y: Y(97), class: 'small' }, s, 'WALL TAP @ ~98');
-  dimH(s, FRIDGE.w, x1, Y(88), fmt(SINK.y - FRIDGE.w));
-  dimH(s, x1, x2, Y(88), '76 sink');
+  // labels kept clear of the tap: 9.3 on the fridge side, sink size left of the tap
+  dimH(s, FRIDGE.w, x1, Y(88), '');
+  el('text', { x: FRIDGE.w - 2, y: Y(88) + 2.4, 'text-anchor': 'end', class: 'dimtxt' }, s, fmt(SINK.y - FRIDGE.w));
+  dimH(s, x1, x2, Y(88), '');
+  el('text', { x: x1 + 16, y: Y(88) - 2, 'text-anchor': 'middle', class: 'dimtxt' }, s, '76 SINK');
   // Base width chain + skirting
   BASE_B.forEach(u => dimH(s, u.x, u.x + u.w, H + 54, fmt(u.w)));
-  baseDims(s, FRIDGE.w - 8, FRIDGE.w);
+  baseDims(s, 282 + 10, 282);
   el('text', { x: 160, y: Y(5) + 2, 'text-anchor': 'middle', class: 'small' }, s, 'SKIRTING 10');
 
   uppers(s, UPPER_B);
@@ -823,7 +839,6 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, Y(UP.top), Y(FTOP.bottom), -10, '71', 0);
   dimV(s, Y(FTOP.bottom), Y(FRIDGE.h), -10, '3', 0);
   dimV(s, Y(UP.bottom + LIP), Y(UP.bottom), 282 + 10, `${LIP} LIP`, 282);
-  dimV(s, Y(FTOP.bottom + LIP), Y(FTOP.bottom), FRIDGE.w + 8, `${LIP} LIP`, FRIDGE.w);
   // Duct exit
   el('circle', { cx: DUCT.y, cy: -28, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
   el('path', { d: `M${DUCT.y - 5} -28 H${DUCT.y + 5} M${DUCT.y} -33 V-23`, stroke: 'var(--dim)', 'stroke-width': 0.6 }, s);
@@ -832,14 +847,14 @@ function uppers(s, list, H = ROOM.h) {
 
 // ---- Wall C ----
 (function () {
-  const s = elevation('elevC', 356, [{ kind: 'splash', x: 0, w: 243, y: CTR_H, h: UP.bottom - CTR_H, label: 'BACKSPLASH · SAME CALACATTA SLAB, 85 TO 164' }, { kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
+  const s = elevation('elevC', 356, [{ kind: 'splash', x: 0, w: 243, y: CTR_H, h: UP.bottom - CTR_H, label: 'BACKSPLASH · SAME CALACATTA SLAB, 85 TO 164', dim: false }, { kind: 'opening', x: 243, w: 113, y: 0, h: ROOM.h, label: 'OPEN · NEXT ROOM' }], [
     { kind: 'base', x: 0, w: 163, label: '', hdim: false },
     { kind: 'ghost', x: 163, w: 80, label: 'ISLAND ENDS HERE · RUNS 180 TOWARD VIEWER' }
   ]);
   const H = ROOM.h, Y = v => H - v;
   uppers(s, withBF(BASE_C));
   BASE_C.forEach(u => dimH(s, u.x, u.x + u.w, H + 54, fmt(u.w)));
-  baseDims(s, 163 + 8, 163);
+  baseDims(s, 243 + 10, 243);
   // Hob
   el('rect', { x: HOB.e, y: Y(CTR_H) - 2.5, width: HOB.w, height: 2.5, fill: 'var(--ink)' }, s);
   [0.2, 0.5, 0.8].forEach(a => el('rect', { x: HOB.e + HOB.w * a - 5, y: Y(CTR_H) - 5, width: 10, height: 2.5, fill: 'var(--ink)' }, s));
@@ -865,11 +880,15 @@ function uppers(s, list, H = ROOM.h) {
   dimV(s, Y(181 + LIP), Y(181), R + 14, `${LIP} LIP`, 243);
   dimV(s, Y(181), Y(164 + BOARD), R + 28, '15.3 CLEAR', 243);
   el('line', { x1: 154, y1: Y(164 + BOARD), x2: 243, y2: Y(164 + BOARD), stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
-  dimV(s, 0, Y(264), R, '4', 243);
-  dimV(s, Y(264), Y(176.5), HOOD.e - 6, '87.5', HOOD.e);
-  dimV(s, Y(176.5), Y(174), HOOD.e - 14, '2.5 GRIP', HOOD.e);
-  dimV(s, Y(174), Y(164), HOOD.e - 6, '10', HOOD.e);
-  dimV(s, Y(HOOD.bottom), Y(CTR_H), HOOD.e - 6, String(HOOD.bottom - CTR_H), HOOD.e);
+  dimV(s, 0, Y(264), R, '', 243);
+  el('text', { x: R + 3, y: -1.5, class: 'dimtxt' }, s, '4');
+  // Hood height chain in the left margin, clear of the shutters
+  dimV(s, Y(264), Y(176.5), -12, '87.5 C2, C3', 0);
+  dimV(s, Y(176.5), Y(174), -12, '', 0);
+  dimV(s, Y(174), Y(164), -12, '', 0);
+  el('text', { x: -16.5, y: Y(176.5) + 0.5, 'text-anchor': 'end', class: 'dimtxt' }, s, '2.5 GRIP');
+  el('text', { x: -16.5, y: Y(169) + 4, 'text-anchor': 'end', class: 'dimtxt' }, s, '10 CANOPY');
+  dimV(s, Y(HOOD.bottom), Y(CTR_H), -12, `${HOOD.bottom - CTR_H} SLAB TO HOOD`, 0);
   // Duct route
   el('path', { d: `M${dx + HOOD.duct / 2} 0 V-26 H0`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4, 'stroke-dasharray': '6 2 1 2' }, s);
   el('text', { x: dx + HOOD.duct / 2 + 6, y: -28, class: 'small' }, s, 'DUCT IN FALSE CLG VOID TO WALL B');
@@ -890,12 +909,13 @@ function uppers(s, list, H = ROOM.h) {
   el('text', { x: L, y: -12, 'text-anchor': 'end', class: 'small' }, s, 'A END · CLAD · 102 FROM WALL A');
   uppers(s, withBF(BASE_I), H);
   el('text', { x: L / 2, y: Y(5) + 2, 'text-anchor': 'middle', class: 'small' }, s, 'SKIRTING 10');
-  BASE_I.filter(u => u.kind !== 'drawer' || u.code === 'IB2').forEach(u => dimH(s, u.x, u.x + u.w, H + 14, fmt(u.w)));
+  BASE_I.filter(u => u.kind !== 'drawer' || u.code === 'IB2').forEach(u => dimH(s, u.x, u.x + u.w, H + 14, u.w < 3 ? '' : fmt(u.w)));
+  el('text', { x: L + 5, y: H + 16.4, class: 'dimtxt' }, s, '1.5');
   dimH(s, 0, L, H + 30, String(L));
   dimV(s, Y(CTR_H), H, L + 24, String(CTR_H), L);
-  baseDims(s, -14, undefined, H);
-  [[62.5, 65.5], [37.5, 40.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 153.5 + 6, '3 GAP', 153.5));
-  [[65.5, 80.5], [40.5, 62.5], [10.5, 37.5]].forEach(([a, b]) => dimV(s, Y(b), Y(a), 103.5 - 5, fmt(b - a), 103.5));
+  baseDims(s, -14, 0, H);
+  el('text', { x: 0, y: H + 46, class: 'small' }, s, 'DRAWER FRONTS 15, 22, 27 HIGH,');
+  el('text', { x: 0, y: H + 55, class: 'small' }, s, 'A 3 GRIP GAP ABOVE EACH (DETAIL C)');
 })();
 
 // ---- Island back (side D) and free end (wall A side): clad in 15 mm slab ----
@@ -907,8 +927,11 @@ function uppers(s, list, H = ROOM.h) {
     el('rect', { x, y: Y(CTR_H), width: w, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 1 }, s);
     // 45° mitre lines at the top edge and at the outer vertical corner
     el('line', { x1: x, y1: Y(CTR_H - TOP_T), x2: x + w, y2: Y(CTR_H - TOP_T), stroke: 'var(--cab)', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5' }, s);
-    [[0.12, 0.3], [0.45, 0.62], [0.75, 0.9]].forEach(([a, b]) => el('line', { x1: x + w * a, y1: Y(CTR_H * 0.92), x2: x + w * b, y2: Y(CTR_H * 0.18), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
-    el('text', { x: x + w / 2, y: Y(48), 'text-anchor': 'middle', class: 'item' }, s, t);
+    // stone hatch in the top-right corner, clear of the labels
+    [[0.8, 0.88], [0.88, 0.96]].forEach(([a, b]) => el('line', { x1: x + w * a, y1: Y(CTR_H * 0.92), x2: x + w * b, y2: Y(CTR_H * 0.72), stroke: 'var(--muted)', 'stroke-width': 0.3 }, s));
+    const [t1, t2] = t.split(' · ');   // name on two lines, so it fits the 80 wide end
+    el('text', { x: x + w / 2, y: Y(48) - 9, 'text-anchor': 'middle', class: 'item' }, s, t1);
+    el('text', { x: x + w / 2, y: Y(48), 'text-anchor': 'middle', class: 'item' }, s, t2);
     el('text', { x: x + w / 2, y: Y(48) + 9, 'text-anchor': 'middle', class: 'small' }, s, 'CALACATTA SLAB 15 MM');
     dimH(s, x, x + w, H + 14, String(w));
     dimV(s, Y(CTR_H), H, x + w + 10, String(CTR_H), x + w);
@@ -916,11 +939,12 @@ function uppers(s, list, H = ROOM.h) {
   // Back panel is 85 high, slab only 80 wide: 5 strip at the floor
   el('line', { x1: 0, y1: Y(5), x2: L, y2: Y(5), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
   el('text', { x: 4, y: Y(5) - 3, class: 'openTxt' }, s, 'SLAB 80 WIDE · 5 STRIP AT FLOOR');
-  dimV(s, Y(5), H, -10, '5');
+  dimV(s, Y(5), H, -10, '');
+  el('text', { x: -13, y: Y(5) - 2, 'text-anchor': 'end', class: 'dimtxt' }, s, '5');
   // Mitre callouts
   el('text', { x: 4, y: Y(CTR_H) - 4, class: 'openTxt' }, s, '45° MITRE TO TOP SLAB');
   el('text', { x: gx + E, y: Y(CTR_H) - 4, 'text-anchor': 'end', class: 'openTxt' }, s, '45° MITRE TO TOP');
-  el('text', { x: L + 25, y: Y(40), 'text-anchor': 'middle', class: 'openTxt', transform: `rotate(-90 ${L + 25} ${Y(40)})` }, s, 'BACK ↔ END: 45° MITRE');
+  el('text', { x: L + 27, y: Y(45), 'text-anchor': 'middle', class: 'openTxt', style: 'font-size:6px', transform: `rotate(-90 ${L + 27} ${Y(45)})` }, s, 'BACK ↔ END: 45° MITRE');
   el('text', { x: 0, y: -10, class: 'small' }, s, 'A END');
   el('text', { x: L, y: -10, 'text-anchor': 'end', class: 'small' }, s, 'WALL C');
 })();
@@ -939,13 +963,15 @@ function uppers(s, list, H = ROOM.h) {
   el('rect', { x: 5, y: 20, width: 170, height: 15, ...slab }, s);
   el('rect', { x: 155, y: 31, width: 5, height: 4, fill: 'var(--sheet)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
   el('rect', { x: 20, y: 35, width: 65, height: 18, ...board }, s);
-  el('line', { x1: 115, y1: 35, x2: 115, y2: 165, ...hid }, s);
+  el('line', { x1: 115, y1: 35, x2: 115, y2: 53, ...hid }, s);   // broken around the 8.5 + 8.5 label
+  el('line', { x1: 115, y1: 64, x2: 115, y2: 165, ...hid }, s);
   el('polygon', { points: '117,74 126,65 135,65 135,165 117,165', ...board }, s);
   lab(s, 8, 31, 'SLAB 15');
   lab(s, 22, 64, 'TOP RAIL SET BACK');
-  dimV(s, 35, 65, 148, '30 GRIP');
-  dimH(s, 135, 175, 12, '40 OVERHANG');
-  lab(s, 172, 52, 'DRIP GROOVE', 'end'); lab(s, 172, 59, '5 × 4', 'end'); lead(s, 157.5, 47, 157.5, 36);
+  dimV(s, 35, 65, 152, '30 GRIP');
+  dimH(s, 135, 175, 12, '');
+  el('text', { x: 155, y: 9, 'text-anchor': 'middle', class: 'dimtxt' }, s, '40 OVERHANG');
+  lab(s, 186, 82, 'DRIP GROOVE', 'end'); lab(s, 186, 89, '5 × 4', 'end'); lead(s, 162, 76, 157.5, 36);
   lab(s, 126, 61, '8.5 + 8.5', 'middle');
   lab(s, 104, 96, '45° FROM MID', 'end'); lead(s, 105, 94, 121, 71);
   lab(s, 113, 140, 'SHUTTER 17', 'end');
@@ -957,7 +983,8 @@ function uppers(s, list, H = ROOM.h) {
   el('polygon', { points: '132,5 150,5 150,113 141,113 132,104', ...board }, s);
   lab(s, 24, 82, 'CARCASS BOTTOM 17');
   lab(s, 24, 40, 'UPPER CARCASS 400 DEEP');
-  dimV(s, 88, 113, 166, '25 LIP', 150);
+  dimV(s, 88, 113, 166, '25', 150);
+  lab(s, 170.5, 109, 'LIP');
   lab(s, 128, 114, 'OPTIONAL BACK BEVEL', 'end'); lead(s, 129, 112, 136, 113);
   lab(s, 150, 140, 'PULL FROM BELOW', 'end');
   el('path', { d: 'M150 150 V124 M146 128 L150 123 L154 128', fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
@@ -1135,6 +1162,24 @@ const NEST = (() => {
   return { 17: best(P.filter(p => p.th === 17)), 8: best(P.filter(p => p.th === 8)) };
 })();
 
+// Piece label that always fits inside its piece: number + code + size, or the number alone.
+// Turns the text when the piece is tall and narrow. Mono font ≈ 0.62 em per character.
+function nestLabel(sv, it) {
+  const cx = it.x + it.l / 2, cy = it.yy + it.w / 2, vert = it.w > it.l * 1.3;
+  const L = (vert ? it.w : it.l) * 0.9, D = (vert ? it.l : it.w) * 0.9;
+  const fit = (str, max) => Math.min(max, L / (0.62 * str.length));
+  const full = `${it.n} · ${it.p.tag}`, size = `${fmt(it.l)} × ${fmt(it.w)}`;
+  const tr = vert ? { transform: `rotate(-90 ${cx} ${cy})` } : {};
+  let f1 = fit(full, 4.2), f2 = fit(size, 2.8);
+  if (f1 >= 2 && f2 >= 1.6 && f1 + f2 + 0.8 <= D) {
+    const top = cy - (f1 + f2 + 0.8) / 2;
+    el('text', { x: cx, y: top + f1 * 0.8, 'text-anchor': 'middle', class: 'nnum', style: `font-size:${f1.toFixed(2)}px`, ...tr }, sv, full);
+    el('text', { x: cx, y: top + f1 + 0.8 + f2 * 0.8, 'text-anchor': 'middle', class: 'nsize', style: `font-size:${f2.toFixed(2)}px`, ...tr }, sv, size);
+    return;
+  }
+  f1 = Math.min(fit(String(it.n), 4.2), D * 0.85);
+  el('text', { x: cx, y: cy + f1 * 0.35, 'text-anchor': 'middle', class: 'nnum', style: `font-size:${f1.toFixed(2)}px`, ...tr }, sv, String(it.n));
+}
 (function nestDraw() {
   const host = document.getElementById('nest');
   const t = SHEET.trim;
@@ -1156,11 +1201,7 @@ const NEST = (() => {
     el('rect', { x: 0, y: 0, width: SHEET.L, height: SHEET.W, class: 'nwaste' }, sv);
     items.forEach(it => {
       el('rect', { x: it.x, y: it.yy, width: it.l, height: it.w, class: it.p.front ? 'nfront' : 'npart' }, sv);
-      const cx = it.x + it.l / 2, cy = it.yy + it.w / 2;
-      const big = it.w >= 9 && it.l >= 22;
-      const fs = Math.min(4.2, it.w * 0.45, it.l / 5);
-      el('text', { x: cx, y: big ? cy - 1.2 : cy + fs * 0.35, 'text-anchor': 'middle', class: 'nnum', 'font-size': fs }, sv, big ? `${it.n} · ${it.p.tag}` : String(it.n));
-      if (big) el('text', { x: cx, y: cy + 3.6, 'text-anchor': 'middle', class: 'nsize' }, sv, `${fmt(it.l)} × ${fmt(it.w)}`);
+      nestLabel(sv, it);
     });
     dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`);
     dimV(sv, 0, SHEET.W, -3, `${SHEET.W}`);
@@ -1381,7 +1422,7 @@ const HW = [
   box(6, 0, 9, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
   box(44, 0, 47, 10, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 });
   box(front - 5 - T, 0, front - 5, 10, board);
-  lab(front - 6, 4, 'SKIRTING', 'end');
+  lab(30, 2, 'SKIRTING', 'middle');
   // Carcass
   box(0, 10, BK, B_H + 10, { fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.6 });
   box(BK, 10, cd, B_H + 10, hid);
@@ -1401,8 +1442,8 @@ const HW = [
   el('line', { x1: X(52.5), y1: Y(93.5), x2: X(57), y2: Y(83.2), stroke: 'var(--muted)', 'stroke-width': 0.4 }, s);
   lab(30, 68, 'H4 CLIPS + EPOXY AT THE RIM', 'middle');
   box(BK, 10 + T, cd, 10 + T + 0.5, { fill: 'var(--dim)' });
-  lab(36, 14, 'H6 LINER');
-  lab(4, 2.5, 'H1 LEGS');
+  lab(12, 13.6, 'H6 LINER');
+  lab(10, 6.5, 'H1 LEGS');
   // Bowl
   el('path', { d: `M${X(7)} ${Y(83.5)} H${X(53)} M${X(8)} ${Y(83.5)} V${Y(66.5)} Q${X(8)} ${Y(63.5)} ${X(11)} ${Y(63.5)} H${X(49)} Q${X(52)} ${Y(63.5)} ${X(52)} ${Y(66.5)} V${Y(83.5)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, s);
   lab(30, 72, 'UNDERMOUNT BOWL 76 × 46', 'middle');
@@ -1421,7 +1462,7 @@ const HW = [
   dimV(s, Y(83.5), Y(80.5), X(60) + 16, '3', X(56));
   dimV(s, Y(80.5), Y(10.5), X(60) + 16, '70', X(56));
   dimV(s, Y(10), Y(0), X(60) + 16, '10', X(56));
-  dimV(s, Y(83.5), Y(63.5), X(40), '20');
+  dimV(s, Y(83.5), Y(63.5), X(47), '20');
   dimV(s, Y(63.5), Y(10 + T), X(40), '51.8 clear');
 })();
 
@@ -1448,7 +1489,7 @@ function drawCarcass(s, c, H) {
     const f = 181 + LIP;
     r(ix1, f, ix2, f + T, bd);
     r((ix1 + ix2) / 2 - T / 2, b + T, (ix1 + ix2) / 2 + T / 2, f, bd);
-    el('text', { x: (ix1 + ix2) / 2, y: Y(b + 10), 'text-anchor': 'middle', class: 'small' }, s, 'C6 BOTTLE SHELF');
+    el('text', { x: (ix1 + ix2) / 2, y: Y(b) + 7, 'text-anchor': 'middle', class: 'small' }, s, 'C6 BOTTLE SHELF BELOW');
   }
   if (c.kind === 'chimney') {
     r(ix1, 176.5 + LIP, ix2, 176.5 + LIP + 10, bd);
@@ -1456,7 +1497,7 @@ function drawCarcass(s, c, H) {
     const dx = HOOD.e + (HOOD.w - HOOD.duct) / 2;
     r(dx, HOOD.bottom + HOOD.canopy, dx + HOOD.duct, HOOD.bottom + HOOD.h, hid);
     el('circle', { cx: HOOD.e + HOOD.w / 2, cy: Y(top - T / 2), r: 8, ...hid }, s);
-    el('text', { x: HOOD.e + HOOD.w / 2, y: Y(top) - 3, 'text-anchor': 'middle', class: 'small' }, s, 'DUCT HOLE Ø16');
+    el('text', { x: HOOD.e + HOOD.w / 2 - 10, y: Y(top) + 8, 'text-anchor': 'end', class: 'small' }, s, 'DUCT HOLE Ø16');
   }
   if (c.kind === 'sink') {
     r(SINK.y, CTR_H - TOP_T - SINK.bowl, SINK.y + SINK.len, CTR_H - TOP_T, hid);
@@ -1466,7 +1507,7 @@ function drawCarcass(s, c, H) {
   }
   if (c.kind === 'hob') {
     r(HOB.e + 1.5, CTR_H - TOP_T - 4, HOB.e + HOB.w - 1.5, CTR_H - TOP_T, hid);
-    el('text', { x: HOB.e + HOB.w / 2, y: Y(74), 'text-anchor': 'middle', class: 'small' }, s, 'HOB BODY + GAS HOSE');
+    el('text', { x: HOB.e + HOB.w / 2, y: Y(71), 'text-anchor': 'middle', class: 'small' }, s, 'HOB BODY + GAS HOSE');
   }
   if (c.kind === 'drawer') {
     [[12.5, 32.5], [43, 59], [67.5, 77.5]].forEach(([a, z]) => {
@@ -1480,11 +1521,21 @@ function drawCarcass(s, c, H) {
   }
   if (c.hidFrom) {
     el('line', { x1: c.hidFrom, y1: Y(top), x2: c.hidFrom, y2: Y(b), stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
-    el('text', { x: (c.hidFrom + x + w) / 2, y: Y(b + c.H * 0.25), 'text-anchor': 'middle', class: 'openTxt' }, s, 'IN CORNER');
+    el('text', { x: (c.hidFrom + x + w) / 2, y: Y(b + c.H * 0.25), 'text-anchor': 'middle', class: 'openTxt', style: 'font-size:5.5px' }, s, 'IN CORNER');
   }
-  const ly = ['drawer', 'pullout'].includes(c.kind) ? b + c.H - 6 : b + c.H / 2;
-  el('text', { x: x + w / 2, y: Y(ly) - 2, 'text-anchor': 'middle', class: 'item' }, s, c.id);
-  if (w > 30) el('text', { x: x + w / 2, y: Y(ly) + 7, 'text-anchor': 'middle', class: 'small' }, s, `inner ${fmt(w - 2 * T)}`);
+  // Labels go in the tallest clear gap between boards, and left of the corner line or the sink waste
+  const lim = c.hidFrom || (c.kind === 'chimney' ? HOOD.e + (HOOD.w - HOOD.duct) / 2 : null);   // corner line or duct
+  const cx = lim ? (x + lim) / 2 : c.kind === 'sink' ? x + w * 0.72 : x + w / 2;
+  if (['drawer', 'pullout'].includes(c.kind)) {   // drawer boxes fill the carcass: label in the leg zone below
+    el('text', { x: cx, y: Y(b) + 7.5, 'text-anchor': 'middle', class: 'item' }, s, c.id);
+    return;
+  }
+  const edges = [b + T, ...(c.shelves || []).flatMap(h => [h, h + T]), c.kind === 'hob' ? 68 : top - T].filter(h => h <= (c.kind === 'hob' ? 68 : top)).sort((p, q) => p - q);
+  let ly = b + c.H / 2, gap = 0;
+  for (let i = 0; i < edges.length - 1; i += 2) if (edges[i + 1] - edges[i] > gap) { gap = edges[i + 1] - edges[i]; ly = (edges[i] + edges[i + 1]) / 2; }
+  el('text', { x: cx, y: Y(ly) - 2, 'text-anchor': 'middle', class: 'item' }, s, c.id);
+  const vis = lim ? lim - x : w, inner = `inner ${fmt(w - 2 * T)}`;
+  if (w > 30) el('text', { x: cx, y: Y(ly) + 7, 'text-anchor': 'middle', class: 'small', style: `font-size:${Math.min(6, (vis - 4) / (0.62 * inner.length)).toFixed(2)}px` }, s, inner);
 }
 
 function carcassView(id, wall, len, H, extra) {
@@ -1509,7 +1560,15 @@ function carcassView(id, wall, len, H, extra) {
     dimV(s, Y(CTR_H - TOP_T), Y(PLINTH), bx - 8, String(B_H), bx);
     dimV(s, Y(PLINTH), H, bx - 8, 'LEGS 10', bx);
   }
-  upp.forEach(c => dimV(s, Y(c.by + c.H), Y(c.by), c.ex + c.W + 6, fmt(c.H), c.ex + c.W));
+  // upper heights: one dimension per run of equal-height boxes, on a free side, never inside a neighbour
+  const next = c => upp.find(o => Math.abs(o.ex - (c.ex + c.W)) < 1), prev = c => upp.find(o => Math.abs(o.ex + o.W - c.ex) < 1);
+  upp.forEach(c => {
+    const n = next(c);
+    if (n && n.H === c.H) return;                       // dimensioned at the end of the run
+    let f = c; while (prev(f) && prev(f).H === c.H) f = prev(f);
+    if (!n) dimV(s, Y(c.by + c.H), Y(c.by), c.ex + c.W + 10, fmt(c.H), c.ex + c.W);
+    else if (!prev(f)) dimV(s, Y(c.by + c.H), Y(c.by), f.ex - 8, fmt(c.H), f.ex);
+  });
   return s;
 }
 
@@ -1521,19 +1580,21 @@ carcassView('carB', 'B', 282, ROOM.h, (s, Y) => {
   el('rect', { x: BRUN0, y: Y(CTR_H), width: 282 - BRUN0, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
   // Reach zones for a 160 cm user
   [[180, 'EASY REACH ≤ 180'], [205, 'FINGERTIP ≤ 205']].forEach(([h, t]) => {
-    el('line', { x1: 282, y1: Y(h), x2: 282 + 40, y2: Y(h), stroke: 'var(--open)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' }, s);
-    el('text', { x: 284, y: Y(h) - 2, class: 'openTxt', 'font-size': 5 }, s, t);
+    el('line', { x1: 282, y1: Y(h), x2: 282 + 66, y2: Y(h), stroke: 'var(--open)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' }, s);
+    el('text', { x: 297, y: Y(h) - 2, class: 'openTxt', style: 'font-size:5px' }, s, t);
   });
-  el('text', { x: 284, y: Y(240), class: 'openTxt', 'font-size': 5 }, s, 'STOOL ZONE');
+  el('text', { x: 297, y: Y(240), class: 'openTxt', style: 'font-size:5px' }, s, 'STOOL ZONE');
+  s.setAttribute('viewBox', `-60 -25 ${282 + 132} ${ROOM.h + 75}`);   // room for the reach labels
 });
 carcassView('carC', 'C', 356, ROOM.h, (s, Y) => {
   el('rect', { x: 243, y: 0, width: 113, height: ROOM.h, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '4 3' }, s);
   el('text', { x: 300, y: ROOM.h / 2, 'text-anchor': 'middle', class: 'openTxt' }, s, 'OPEN · NEXT ROOM');
   const hid = { fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.7, 'stroke-dasharray': '4 2' };
   el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: 56, height: CTR_H - TOP_T - PLINTH, ...hid }, s);
-  el('text', { x: 28, y: Y(50), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K1 = BC2');
+  el('text', { x: 26, y: Y(70), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K1 = BC2');
   el('rect', { x: 0, y: Y(UP.top), width: UFACE, height: UP.top - UP.bottom - LIP, ...hid }, s);
-  el('text', { x: UFACE / 2, y: Y(215), 'text-anchor': 'middle', class: 'openTxt' }, s, '40A = UB3');
+  el('text', { x: UFACE / 2, y: Y(215), 'text-anchor': 'middle', class: 'openTxt' }, s, '40A');
+  el('text', { x: UFACE / 2, y: Y(215) + 9, 'text-anchor': 'middle', class: 'openTxt' }, s, '= UB3');
   el('rect', { x: 56, y: Y(80.5), width: 4, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
   el('text', { x: 58, y: Y(5), 'text-anchor': 'middle', class: 'small' }, s, 'CB0');
   el('rect', { x: 154, y: Y(80.5), width: 13, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
@@ -1549,7 +1610,7 @@ carcassView('carC', 'C', 356, ROOM.h, (s, Y) => {
 carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   const hid = { fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.7, 'stroke-dasharray': '4 2' };
   el('rect', { x: 0, y: Y(CTR_H - TOP_T), width: 56, height: CTR_H - TOP_T, ...hid }, s);
-  el('text', { x: 28, y: Y(45), 'text-anchor': 'middle', class: 'openTxt' }, s, 'K2 EMPTY');
+  el('text', { x: 21, y: Y(45), 'text-anchor': 'middle', class: 'openTxt', style: 'font-size:6px' }, s, 'K2 EMPTY');
   el('rect', { x: -1, y: Y(CTR_H), width: ISL.len + 2, height: TOP_T, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
   el('rect', { x: 178.5, y: Y(CTR_H), width: 1.5, height: CTR_H, fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.6 }, s);
   el('text', { x: 0, y: -12, class: 'small' }, s, 'WALL C END');
@@ -1604,7 +1665,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
 (function pullout() {
   const B_D = ISL_D, BK = ISL_BK;   // island box
   const k = 3, TOPH = 92, Y = h => (TOPH - h) * k;
-  const s = svg('detPull', [-40, -10, 400, 330]);
+  const s = svg('detPull', [-40, -10, 412, 330]);
   const R = (x1, h1, x2, h2, st) => el('rect', { x: x1 * k, y: Y(h2), width: (x2 - x1) * k, height: (h2 - h1) * k, ...st }, s);
   const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
   const wire = { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1 };
@@ -1647,7 +1708,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
 
 // ---- Shutter overlay, top view (mm) ----
 (function overlay() {
-  const s = svg('detOverlay', [-20, -30, 300, 150]);
+  const s = svg('detOverlay', [-20, -40, 340, 178]);
   const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
   const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
   // Two carcass sides meeting at x = 130 (17 + 17), depth downwards (front at y = 20)
@@ -1664,7 +1725,8 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   // Mounting plates on sides, 37 back
   el('rect', { x: 108, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
   el('rect', { x: 147, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
-  dimH(s, 128.5, 131.5, -6, '3 GAP');
+  dimH(s, 128.5, 131.5, -6, '');
+  lab(134, -4, '3 GAP');
   dimH(s, 113, 128.5, -18, '15.5');
   dimH(s, 131.5, 147, -18, '15.5');
   dimV(s, 3, 20, 270, '17 SHUTTER');
@@ -1672,7 +1734,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   lab(60, 130, 'CABINET 1 INSIDE', 'middle');
   lab(205, 130, 'CABINET 2 INSIDE', 'middle');
   lab(121.5, 125, 'SIDES 17 + 17', 'middle');
-  lab(90, 16, 'CUP Ø35', 'middle'); lab(170, 16, 'CUP Ø35', 'middle');
+  lab(107, 16, 'CUP Ø35', 'middle'); lab(153, 16, 'CUP Ø35', 'middle');
   lab(10, -2, 'FRONT (ROOM SIDE) ↑');
 })();
 
@@ -1808,7 +1870,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
 
   // F1 · leg and skirting clip. Side section at the front of a base carcass. x = cm from the carcass front (+ toward the room), h = cm from tile.
   {
-    const k = 5, s = mk('fixLeg', [-175, -12, 260, 212]);
+    const k = 5, s = mk('fixLeg', [-175, -12, 260, 222]);
     const X = x => x * k, Y = h => (32 - h) * k, r = (x1, h1, x2, h2, st) => el('rect', { x: X(Math.min(x1, x2)), y: Y(Math.max(h1, h2)), width: Math.abs(x2 - x1) * k, height: Math.abs(h2 - h1) * k, ...st }, s);
     el('line', { x1: X(-32), y1: Y(0), x2: X(9), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
     r(-32, 10, 0, 10 + T, board);
@@ -1831,7 +1893,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     L(s, X(-31), Y(22), 'H1 LEG PLATE · 4 SCREWS 16 MM'); lead(s, X(-14), Y(21), X(lx - 3), Y(10));
     L(s, X(-31), Y(17.5), 'H2 CLIP ON THE LEG'); lead(s, X(-18), Y(16.6), X(-6.5), Y(6.6));
     L(s, X(-31), Y(-3.5), 'TURN THE FOOT TO LEVEL'); lead(s, X(-17), Y(-2.6), X(lx - 2.4), Y(0.8));
-    L(s, X(-4), Y(-3.5), 'SKIRTING 17 × 10'); lead(s, X(-2), Y(-2.4), X(-4.2), Y(1));
+    L(s, X(-6), Y(-9), 'SKIRTING 17 × 10', 'end'); lead(s, X(-5.8), Y(-8.4), X(-4.2), Y(1));
     dimV(s, Y(10), Y(0), X(9) + 10, '10 LEG');
     dimH(s, X(lx), X(0), Y(31) + 2, '8.8', Y(10 + T));
     dimH(s, X(-5), X(T), Y(-6.5), '5 + 1.7', Y(0));
@@ -1876,7 +1938,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     r(24.2, 8, 25.8, 34, { fill: 'var(--ink)' });
     el('polygon', { points: `${X(6)},${Y(17.2)} ${X(31)},${Y(17.2)} ${X(31)},${Y(15.6)} ${X(33)},${Y(15.6)} ${X(33)},${Y(20)} ${X(6)},${Y(20)}`, ...metal, fill: 'var(--sheet)' }, s);
     r(21.5, 20, 28.5, 24, metal);
-    L(s, X(62), Y(8), 'SLAB 15 MM');
+    L(s, X(60) + 12, Y(8), 'SLAB 15 MM');
     L(s, X(35), Y(30), 'H4 CLIP + NUT'); lead(s, X(34.5), Y(29), X(28.5), Y(22));
     L(s, X(35), Y(40), 'STUD SET IN EPOXY,'); L(s, X(35), Y(46), 'Ø8 × 8 DEEP BLIND HOLE'); lead(s, X(34.5), Y(39), X(26), Y(11));
     L(s, X(35), Y(-4), 'EPOXY BED ON THE FLANGE'); lead(s, X(34.5), Y(-5), X(12), Y(15.5));
@@ -1901,8 +1963,8 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     r(40, 45, 57, 62, board);
     L(s, X(74), Y(36), 'SINK');
     L(s, X(58), Y(58), 'SHUTTER');
-    L(s, X(2), Y(32), 'H5 SS FLAT 25 × 5, EPOXY'); lead(s, X(20), Y(29), X(30), Y(20.6));
-    L(s, X(2), Y(42), 'DRIP GROOVE'); lead(s, X(10), Y(39), X(17.5), Y(15));
+    L(s, X(14), Y(32), 'H5 SS FLAT 25 × 5, EPOXY'); lead(s, X(28), Y(29), X(30), Y(20.6));
+    L(s, X(2), Y(42), 'DRIP GROOVE'); lead(s, X(8), Y(39), X(17.5), Y(15));
     L(s, X(76), Y(8), '← BOWL CUTOUT');
     dimH(s, X(0), X(22), Y(0) - 8, '22');
     dimH(s, X(22), X(47), Y(0) - 8, '25');
@@ -1948,7 +2010,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
 
   // F6 · duct. Elevation of wall C, x = cm from wall B, h = cm from tile.
   {
-    const k = 1.35, H0 = 300, s = mk('fixDuct', [-80, -16, 310, 215]);
+    const k = 1.35, H0 = 300, s = mk('fixDuct', [-80, -16, 310, 232]);
     const X = x => x * k, Y = h => (H0 - h) * k, r = (x1, h1, x2, h2, st) => el('rect', { x: X(Math.min(x1, x2)), y: Y(Math.max(h1, h2)), width: Math.abs(x2 - x1) * k, height: Math.abs(h2 - h1) * k, ...st }, s);
     r(-23, 160, 0, 300, { fill: 'var(--wall)' });
     el('line', { x1: X(0), y1: Y(ROOM.h), x2: X(170), y2: Y(ROOM.h), stroke: 'var(--wall)', 'stroke-width': 0.8, 'stroke-dasharray': '6 3' }, s);
@@ -1963,8 +2025,8 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     r(0, run - 10, 1.5, run + 10, { fill: 'var(--dim)' });
     el('path', { d: `M${X(-23)} ${Y(run + 8)} q-10 8 -2 18`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
     L(s, X(dx), Y(HOOD.bottom) + 9, 'HOOD', 'middle');
-    L(s, X(dx + 3), Y(UP.top) + 10, 'CU2 TOP HOLE Ø16');
-    L(s, X(165), Y(ROOM.h) + 9, 'FALSE CEILING 268', 'end');
+    L(s, X(dx) + 10, Y(UP.top) + 10, 'CU2 TOP HOLE Ø16');
+    L(s, X(165), Y(ROOM.h) - 3, 'FALSE CEILING 268', 'end');
     L(s, X(8), Y(run) - 8, 'H7 DUCT Ø150 IN THE CEILING VOID');
     L(s, X(4), Y(250), 'WALL COLLAR'); lead(s, X(3.8), Y(251), X(1.5), Y(run - 8));
     L(s, X(-56), Y(run) + 34, 'NON-RETURN', 'start'); L(s, X(-56), Y(run) + 41, 'FLAP OUTSIDE');

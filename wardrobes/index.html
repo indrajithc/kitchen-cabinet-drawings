@@ -270,12 +270,15 @@ function svg(id, vb) { const s = el('svg', { viewBox: vb.join(' '), role: 'img' 
 function dimH(s, x1, x2, y, label, fs = 4) {
   const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.4, fill: 'none' }, s);
   el('line', { x1, y1: y, x2, y2: y }, g); [x1, x2].forEach(x => el('line', { x1: x - 1.5, y1: y + 1.5, x2: x + 1.5, y2: y - 1.5 }, g));
-  el('text', { x: (x1 + x2) / 2, y: y - 1.5, 'text-anchor': 'middle', class: 'dimtxt', 'font-size': fs * FS }, s, label);
+  const fits = 0.62 * fs * FS * String(label).length <= Math.abs(x2 - x1) - 1;   // else one row up
+  el('text', { x: (x1 + x2) / 2, y: fits ? y - 1.5 : y - 2.5 - fs * FS, 'text-anchor': 'middle', class: 'dimtxt', 'font-size': fs * FS }, s, label);
 }
 function dimV(s, y1, y2, x, label, fs = 4) {
   const g = el('g', { stroke: 'var(--dim)', 'stroke-width': 0.4, fill: 'none' }, s);
   el('line', { x1: x, y1, x2: x, y2 }, g); [y1, y2].forEach(y => el('line', { x1: x - 1.5, y1: y + 1.5, x2: x + 1.5, y2: y - 1.5 }, g));
-  el('text', { x: x - 1.8, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', 'font-size': fs * FS, transform: `rotate(-90 ${x - 1.8} ${(y1 + y2) / 2})` }, s, label);
+  if (0.62 * fs * FS * String(label).length <= Math.abs(y2 - y1) - 1)
+    el('text', { x: x - 1.8, y: (y1 + y2) / 2, 'text-anchor': 'middle', class: 'dimtxt', 'font-size': fs * FS, transform: `rotate(-90 ${x - 1.8} ${(y1 + y2) / 2})` }, s, label);
+  else el('text', { x: x - 1.8, y: (y1 + y2) / 2 + fs * FS * 0.35, 'text-anchor': 'end', class: 'dimtxt', 'font-size': fs * FS }, s, label);   // too long: level, left of the line
 }
 const txt = (s, x, y, t, fs = 3.6, a = 'middle', cls = '') => el('text', { x, y, 'text-anchor': a, 'font-size': fs * FS, class: cls }, s, t);
 const rect = (s, x, y, w, h, cls) => el('rect', { x, y, width: w, height: h, class: cls }, s);
@@ -483,8 +486,8 @@ function planView(id, t) {
     dimV(s, z1, D, R ? W - 12 : 12, `${TDOOR.w}`, 3);
     dimV(s, DEP, z1, R ? W - 12 : 12, fmt(z1 - DEP), 3);
   }
-  dimV(s, 0, BASE_DEP, W + 10, String(BASE_DEP), 3.4);
-  dimV(s, BASE_DEP, D, W + 10, `${fmt(D - BASE_DEP)} free`, 3.4);
+  dimV(s, 0, BASE_DEP, W + 15, String(BASE_DEP), 3.4);
+  dimV(s, BASE_DEP, D, W + 15, `${fmt(D - BASE_DEP)} free`, 3.4);
   dimH(s, 0, W, D + 9, `${W}`, 3.4);
 }
 
@@ -604,6 +607,24 @@ const NEST = (() => {
   return { 17: best(P.filter(p => p.th === 17)), 8: best(P.filter(p => p.th === 8)) };
 })();
 
+// Piece label that always fits inside its piece: number + code + size, or the number alone.
+// Turns the text when the piece is tall and narrow. Mono font ≈ 0.62 em per character.
+function nestLabel(sv, it) {
+  const cx = it.x + it.l / 2, cy = it.yy + it.w / 2, vert = it.w > it.l * 1.3;
+  const L = (vert ? it.w : it.l) * 0.9, D = (vert ? it.l : it.w) * 0.9;
+  const fit = (str, max) => Math.min(max, L / (0.62 * str.length));
+  const full = `${it.n} · ${it.p.tag}`, size = `${fmt(it.l)} × ${fmt(it.w)}`;
+  const tr = vert ? { transform: `rotate(-90 ${cx} ${cy})` } : {};
+  let f1 = fit(full, 4.2), f2 = fit(size, 2.8);
+  if (f1 >= 2 && f2 >= 1.6 && f1 + f2 + 0.8 <= D) {
+    const top = cy - (f1 + f2 + 0.8) / 2;
+    el('text', { x: cx, y: top + f1 * 0.8, 'text-anchor': 'middle', class: 'nnum', style: `font-size:${f1.toFixed(2)}px`, ...tr }, sv, full);
+    el('text', { x: cx, y: top + f1 + 0.8 + f2 * 0.8, 'text-anchor': 'middle', class: 'nsize', style: `font-size:${f2.toFixed(2)}px`, ...tr }, sv, size);
+    return;
+  }
+  f1 = Math.min(fit(String(it.n), 4.2), D * 0.85);
+  el('text', { x: cx, y: cy + f1 * 0.35, 'text-anchor': 'middle', class: 'nnum', style: `font-size:${f1.toFixed(2)}px`, ...tr }, sv, String(it.n));
+}
 (function nestDraw() {
   FS = 1;
   const host = document.getElementById('nest'), t = SHEET.trim;
@@ -625,10 +646,7 @@ const NEST = (() => {
     rect(sv, 0, 0, SHEET.L, SHEET.W, 'nwaste');
     items.forEach(it => {
       rect(sv, it.x, it.yy, it.l, it.w, it.p.front ? 'nfront' : 'npart');
-      const cx = it.x + it.l / 2, cy = it.yy + it.w / 2, big = it.w >= 9 && it.l >= 22;
-      const fs = Math.min(4.2, it.w * 0.45, it.l / 5);
-      el('text', { x: cx, y: big ? cy - 1.2 : cy + fs * 0.35, 'text-anchor': 'middle', class: 'nnum', 'font-size': fs }, sv, big ? `${it.n} · ${it.p.tag}` : String(it.n));
-      if (big) el('text', { x: cx, y: cy + 3.6, 'text-anchor': 'middle', class: 'nsize' }, sv, `${fmt(it.l)} × ${fmt(it.w)}`);
+      nestLabel(sv, it);
     });
     dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`, 3.6);
     dimV(sv, 0, SHEET.W, -3, `${SHEET.W}`, 3.6);
@@ -803,7 +821,7 @@ const NEST = (() => {
   }
   // F3 locker: plan section through the locker door. x = cm across the left bay, y = cm from the box front (down = into the box). k = 3
   {
-    const t = TYPES[0], g = geo(t), k = 3.2, s = svg('fixLocker', [-12, -14, 175, 80]);
+    const t = TYPES[0], g = geo(t), k = 3.2, s = svg('fixLocker', [-12, -14, 175, 94]);
     R(s, 0, 0, T * k, 60, board);
     R(s, (T + g.leftIn) * k, 0, T * k, 60, board);
     R(s, T * k + 0.6, LOCKER.setback * k, (g.leftIn - 0.4) * k, T * k, front);
@@ -821,7 +839,7 @@ const NEST = (() => {
   }
   // F4 drawer channel: front section through one bay. k = 2
   {
-    const t = TYPES[0], g = geo(t), k = 3, s = svg('fixSlide', [-10, -8, 160, 92]);
+    const t = TYPES[0], g = geo(t), k = 3, s = svg('fixSlide', [-10, -8, 160, 104]);
     const bw = Math.floor((g.bayIn - 2.54) * 10) / 10;
     R(s, 0, 0, T * k, 26 * k, board);
     R(s, (T + g.bayIn) * k, 0, T * k, 26 * k, board);
@@ -836,7 +854,7 @@ const NEST = (() => {
   }
   // F5 rod: side view of a bracket and rod section. k = 2
   {
-    const k = 1.6, s = svg('fixRod', [-12, -8, 160, 70]);
+    const k = 1.6, s = svg('fixRod', [-12, -8, 160, 80]);
     R(s, -6, 0, 6, 60, wallS);
     R(s, 0, 0, BK * k, 60, board);
     R(s, (DEP - T) * k, 0, T * k, 60, front);
