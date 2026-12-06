@@ -104,6 +104,8 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   header + .sheet { break-before: auto; }
   .pair { grid-template-columns: repeat(4, 1fr); gap: 4mm; break-inside: avoid; }
   .pair svg { max-height: 150mm; }
+  .hwpair { grid-template-columns: 1fr 1fr; }
+  .hwpair svg { max-height: 118mm; }
   .draw { overflow: visible; break-inside: avoid; }
   .draw svg { min-width: 0; width: 100%; max-height: 150mm; }
   .tbl { overflow: visible; }
@@ -158,7 +160,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
 
   <div id="types"></div>
 
-  <section class="sheet">
+  <section class="sheet" id="secSched">
     <div class="sheet-head"><h2>Shutter and front schedule</h2><span class="tag">Cut sizes with 3 mm gaps · per wardrobe</span></div>
     <div class="tbl"><table id="sched"></table></div>
   </section>
@@ -197,6 +199,28 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <div id="nest"></div>
   </section>
 
+  <section class="sheet" id="hwWhere">
+    <div class="sheet-head"><h2>Hardware locations · W1</h2><span class="tag">Main items H1–H10 · W2 is the same, only wider · cm from tile</span></div>
+    <div class="pair hwpair">
+      <figure><div id="hwF"></div><figcaption><b>Shutters on.</b> Hinges, handles and the mirror.</figcaption></figure>
+      <figure><div id="hwI"></div><figcaption><b>Shutters off.</b> Hinge plates, locker, drawer channels, rod, wall brackets, legs.</figcaption></figure>
+    </div>
+    <div class="tbl hwkey"><table id="hwKey"></table></div>
+    <ul class="verify"><li><b>Not shown:</b> screws, shelf pins and edge band.</li></ul>
+  </section>
+
+  <section class="sheet" id="hwFix">
+    <div class="sheet-head"><h2>Fixing details</h2><span class="tag">F1–F6 · each detail has its own scale · cm unless marked mm</span></div>
+    <div class="fixgrid">
+      <figure id="F1"><div id="fixLeg"></div><figcaption><b>F1 · Legs and skirting clip (H8, H9).</b> 6 legs under the drawer box: 3 at 7.5 from the back wall, 3 at 8.8 behind the box front, 5 in from each side and one in the middle. Screw the leg plates under the box bottom (4 short screws each), level the box, then clip the skirting to the 3 front legs, 5 behind the drawer fronts.</figcaption></figure>
+      <figure id="F2"><div id="fixWall"></div><figcaption><b>F2 · Wall L-brackets (H10).</b> 2 per box, inside the top back corner, 5 in from each side. 2 screws into the box top, 1 anchor (8 mm) and screw into the back wall. Drawer box first, then the main box, then the loft. Screw each box to the one below from inside.</figcaption></figure>
+      <figure id="F3"><div id="fixLocker"></div><figcaption><b>F3 · Locker door (H2, H3).</b> Door set 2 back inside the box. 2 inset hinges (normal, not soft-close) on the left side panel. Cam lock through the door near the partition edge; its cam turns behind a small stop block screwed to the partition. Check the key turns with S1 closed.</figcaption></figure>
+      <figure id="F4"><div id="fixSlide"></div><figcaption><b>F4 · Drawer channels (H4).</b> 600 mm soft-close channels, one pair per drawer. Cabinet half on the box side or partition, its bottom 2 above the box bottom, flush with the front. Drawer half on the drawer side. 12.7 mm each side.</figcaption></figure>
+      <figure id="F5"><div id="fixRod"></div><figcaption><b>F5 · Hanging rod (H5).</b> Oval rod with 2 end brackets, centre at 212 from tile, half way between the back panel and the shutters. One bracket on the partition, one on the right side, 3 screws each. Cut the rod 2 shorter than the bay.</figcaption></figure>
+      <figure id="F6"><div id="fixMirror"></div><figcaption><b>F6 · Mirror on S2 (H6) and handles (H7).</b> 4 mm mirror, 3 border all round, from 50 to 215. Vertical beads of mirror adhesive (neutral cure) every 10, never solvent glue. Tape it for 24 hours. Handles: long bar at 105 (centre), 3 from the opening edge, bolted from inside.</figcaption></figure>
+    </div>
+  </section>
+
   <section class="sheet">
     <h2>Install order</h2>
     <ol class="verify">
@@ -214,6 +238,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
 </div>
 
 <script src="../assets/buy.js"></script>
+<script src="../assets/hw.js"></script>
 <script>
 // ===== DATA (cm). Change here; every drawing, list and sheet layout follows. =====
 // W = pocket width wall to wall (wardrobe width). D = pocket depth from back wall to the opening.
@@ -654,23 +679,193 @@ const NEST = (() => {
     rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody>';
   // ---- Buying list (prices on screen only) ----
   renderBuy('buy', 'buyTotal', [
-    { icon: 'board', name: '17 mm WPC board, 8 × 4 ft', spec: '3-layer prelam, same brand and shade as the kitchen', qty: NEST[17].length + 1, unit: 'sheet', lo: 5000, hi: 5000, note: `${NEST[17].length} from the cutting layout + 1 spare` },
+    { icon: 'board', name: '17 mm WPC board, 8 × 4 ft', spec: '3-layer prelam, same brand and shade as the kitchen', qty: NEST[17].length + 1, unit: 'sheet', lo: 5000, hi: 5000, note: `${NEST[17].length} from the cutting layout + 1 spare`, ref: '#nest', see: 'Sheet cutting layout' },
     { icon: 'board8', name: '8 mm WPC board, 8 × 4 ft', spec: 'Backs and drawer bottoms', qty: NEST[8].length, unit: 'sheet', lo: 2000, hi: 2000, note: 'From the cutting layout' },
-    { icon: 'hinge', name: 'Hettich Sensys concealed hinge, 110°, full overlay, soft-close', spec: 'Ø35 cup, clip-on mounting plate included', qty: hinges, unit: 'hinge', lo: 350, hi: 550, note: '4 per main shutter, 2 per loft shutter' },
-    { icon: 'smallhinge', name: 'Inset hinge, normal (not soft-close)', spec: 'For the small locker door', qty: units * 2, unit: 'hinge', lo: 60, hi: 120, note: '2 per locker door' },
-    { icon: 'lock', name: 'Cam lock (cupboard lock) with 2 keys', spec: '', qty: units, unit: 'lock', lo: 100, hi: 250, note: 'Locker door' },
-    { icon: 'slide', name: 'Drawer channel 600 mm, soft-close, ball-bearing (pair)', spec: 'Hettich or Ebco, side-mount, full extension', qty: units * 3, unit: 'pair', lo: 1000, hi: 1700, note: '3 drawers per wardrobe' },
-    { icon: 'rod', name: 'Wardrobe oval rod + 2 end brackets', spec: TYPES.map(t => `${t.id}: ${fmt(geo(t).rightIn)} long`).join(', '), qty: units, unit: 'set', lo: 300, hi: 600, note: 'Right bay' },
-    { icon: 'mirror', name: 'Mirror 4 mm + mirror adhesive', spec: TYPES.map(t => `${t.id}: ${fmt(geo(t).fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}`).join(', '), qty: units, unit: 'mirror', lo: 900, hi: 1600, note: 'Middle main shutter S2' },
-    { icon: 'handle', name: 'Aluminium bar handle, long', spec: `${HANDLE.main} cm`, qty: units * 6, unit: 'handle', lo: 150, hi: 350, note: 'Main shutters' },
-    { icon: 'handle', name: 'Aluminium bar handle, short', spec: 'About 10 cm', qty: units * 3, unit: 'handle', lo: 80, hi: 200, note: 'Drawers and loft shutters' },
+    { icon: 'hinge', name: 'Hettich Sensys concealed hinge, 110°, full overlay, soft-close', spec: 'Ø35 cup, clip-on mounting plate included', qty: hinges, unit: 'hinge', lo: 350, hi: 550, note: '4 per main shutter, 2 per loft shutter', ref: '#hwWhere', see: 'H1 on the hardware sheet' },
+    { icon: 'smallhinge', name: 'Inset hinge, normal (not soft-close)', spec: 'For the small locker door', qty: units * 2, unit: 'hinge', lo: 60, hi: 120, note: '2 per locker door', ref: '#hwWhere', see: 'H2 · detail F3' },
+    { icon: 'lock', name: 'Cam lock (cupboard lock) with 2 keys', spec: '', qty: units, unit: 'lock', lo: 100, hi: 250, note: 'Locker door', ref: '#hwWhere', see: 'H3 · detail F3' },
+    { icon: 'slide', name: 'Drawer channel 600 mm, soft-close, ball-bearing (pair)', spec: 'Hettich or Ebco, side-mount, full extension', qty: units * 3, unit: 'pair', lo: 1000, hi: 1700, note: '3 drawers per wardrobe', ref: '#hwWhere', see: 'H4 · detail F4' },
+    { icon: 'rod', name: 'Wardrobe oval rod + 2 end brackets', spec: TYPES.map(t => `${t.id}: ${fmt(geo(t).rightIn)} long`).join(', '), qty: units, unit: 'set', lo: 300, hi: 600, note: 'Right bay', ref: '#hwWhere', see: 'H5 · detail F5' },
+    { icon: 'mirror', name: 'Mirror 4 mm + mirror adhesive', spec: TYPES.map(t => `${t.id}: ${fmt(geo(t).fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}`).join(', '), qty: units, unit: 'mirror', lo: 900, hi: 1600, note: 'Middle main shutter S2', ref: '#hwWhere', see: 'H6 · detail F6' },
+    { icon: 'handle', name: 'Aluminium bar handle, long', spec: `${HANDLE.main} cm`, qty: units * 6, unit: 'handle', lo: 150, hi: 350, note: 'Main shutters', ref: '#hwWhere', see: 'H7 · detail F6' },
+    { icon: 'handle', name: 'Aluminium bar handle, short', spec: 'About 10 cm', qty: units * 3, unit: 'handle', lo: 80, hi: 200, note: 'Drawers and loft shutters', ref: '#hwWhere', see: 'H7 · detail F6' },
     { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: units * (SHELVES.length - 1) * 4, unit: 'pin', lo: 3, hi: 6, note: 'Adjustable shelves' },
-    { icon: 'leg', name: 'Adjustable cabinet leg 100 mm', spec: 'Plastic, with skirting clip slot', qty: units * 6, unit: 'leg', lo: 40, hi: 80, note: '6 under each drawer box' },
-    { icon: 'clip', name: 'Skirting clip', spec: 'Matches the legs', qty: units * 3, unit: 'clip', lo: 10, hi: 20, note: '' },
-    { icon: 'bracket', name: 'L-bracket for wall fixing', spec: 'Steel, with wall anchors', qty: units * 6, unit: 'bracket', lo: 15, hi: 30, note: '2 per box into the back wall' },
+    { icon: 'leg', name: 'Adjustable cabinet leg 100 mm', spec: 'Plastic, with skirting clip slot', qty: units * 6, unit: 'leg', lo: 40, hi: 80, note: '6 under each drawer box', ref: '#hwWhere', see: 'H8 · detail F1' },
+    { icon: 'clip', name: 'Skirting clip', spec: 'Matches the legs', qty: units * 3, unit: 'clip', lo: 10, hi: 20, note: 'On the 3 front legs', ref: '#hwWhere', see: 'H9 · detail F1' },
+    { icon: 'bracket', name: 'L-bracket for wall fixing', spec: 'Steel, with wall anchors', qty: units * 6, unit: 'bracket', lo: 15, hi: 30, note: '2 per box into the back wall', ref: '#hwWhere', see: 'H10 · detail F2' },
     { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade', qty: 90, unit: 'm', lo: 8, hi: 15, note: 'Visible edges and all fronts' },
     { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', lo: 150, hi: 300, note: '' },
   ]);
+})();
+
+// ---- Hardware locations (W1) and fixing details ----
+(function hwSheet() {
+  const t = TYPES[0], g = geo(t), Y = v => CEIL - v, x0 = FILL, W = t.W;
+  frontView('hwF', t, false); frontView('hwI', t, true);
+  const sF = document.querySelector('#hwF svg'), sI = document.querySelector('#hwI svg');
+  [sF, sI].forEach(s => s.setAttribute('viewBox', [-46, -16, W + 92, CEIL + 40].join(' ')));
+  const r = 4.2;
+  // front: hinges, handles, mirror
+  const F = fronts(t);
+  const s1 = F.find(f => f.code.endsWith('S1')), s2 = F.find(f => f.code.endsWith('S2')), s3 = F.find(f => f.code.endsWith('S3')), l3 = F.find(f => f.code.endsWith('L3')), d2 = F.find(f => f.code.endsWith('D2'));
+  const fx = f => x0 + f.i * g.cell + GAP / 2;
+  const hingeYs = f => { const n = hingeN(f.h), y = Y(f.y1 + f.h); return Array.from({ length: n }, (_, k) => y + 9 + k * (f.h - 18) / (n - 1)); };
+  hwTag(sF, 'H1', [fx(s1) + 2, hingeYs(s1)[0]], [-30, hingeYs(s1)[0]], r);
+  hwTag(sF, 'H1', [fx(s3) + s3.w - 2, hingeYs(s3)[3]], [W + 30, hingeYs(s3)[3]], r);
+  hwTag(sF, 'H1', [fx(l3) + l3.w - 2, hingeYs(l3)[0]], [W + 30, hingeYs(l3)[0]], r);
+  hwTag(sF, 'H6', [fx(s2) + s2.w / 2, Y(160)], [W + 30, Y(160)], r);
+  hwTag(sF, 'H7', [fx(s1) + s1.w - 3, Y(HANDLE.at + 10)], [-30, Y(HANDLE.at + 10)], r);
+  hwTag(sF, 'H7', [fx(d2) + d2.w / 2 + 6, Y(d2.y1 + d2.h) + 4], [W + 30, Y(40)], r);
+  // inside: hinge plates on the carcass, locker, channels, rod, wall brackets, legs, clips
+  const px = x0 + g.cell - T / 2, plate = (x, y) => el('rect', { x: x - 1.2, y: y - 1.6, width: 2.4, height: 3.2, fill: 'var(--dim)' }, sI);
+  [[s1, x0 + T], [s2, px], [s3, x0 + g.Wc - T]].forEach(([f, x]) => hingeYs(f).forEach(y => plate(x, y)));
+  F.filter(f => f.zone === 'Loft').forEach(f => hingeYs(f).forEach(y => plate(f.hinge === 'L' ? (f.i === 0 ? x0 + T : px) : x0 + g.Wc - T, y)));
+  const lb = LEDGE + T, lt = LOCKER.top;
+  [lb + 4, lt - 4].forEach(h => el('rect', { x: x0 + T, y: Y(h) - 1.5, width: 2.4, height: 3, fill: 'var(--open)' }, sI));
+  el('circle', { cx: x0 + T + g.leftIn - 3.5, cy: Y((lb + lt) / 2), r: 1.6, fill: 'var(--open)' }, sI);
+  const chY = Y(PLINTH + T + 2 + DRAWER.h / 2);
+  [0, 1, 2].forEach(k => { const bx = x0 + T + k * (g.bayIn + T); [bx, bx + g.bayIn].forEach(x => el('line', { x1: x, y1: chY - 2.5, x2: x, y2: chY + 2.5, stroke: 'var(--open)', 'stroke-width': 2.2 }, sI)); });
+  [px + T, x0 + g.Wc - T].forEach(x => el('rect', { x: x + (x > px + T ? -2.5 : 0), y: Y(ROD) - 2, width: 2.5, height: 4, fill: 'var(--steel)', stroke: 'var(--ink)', 'stroke-width': 0.3 }, sI));
+  const WB = [[PLINTH, LEDGE], [LEDGE, MAIN_TOP], [MAIN_TOP, LOFT_TOP]].flatMap(([a, b]) => [x0 + T + 5, x0 + g.Wc - T - 5].map(x => [x, b - T - 1.5]));
+  WB.forEach(([x, h]) => el('path', { d: `M${x - 2} ${Y(h) + 0.5} H${x + 2} M${x} ${Y(h) + 0.5} V${Y(h) + 3}`, stroke: 'var(--ink)', 'stroke-width': 0.9, fill: 'none' }, sI));
+  const LX = [x0 + 5, x0 + g.Wc / 2, x0 + g.Wc - 5];
+  LX.forEach(x => { el('rect', { x: x - 1.5, y: Y(PLINTH), width: 3, height: PLINTH, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.5 }, sI); el('rect', { x: x - 1, y: Y(5) - 1, width: 2, height: 2, fill: 'var(--open)', transform: `rotate(45 ${x} ${Y(5)})` }, sI); });
+  hwTag(sI, 'H1', [x0 + T, hingeYs(s1)[1]], [-30, hingeYs(s1)[1]], r);
+  hwTag(sI, 'H1', [px, hingeYs(s2)[2]], [-30, hingeYs(s2)[2] + 14], r);
+  hwTag(sI, 'H2', [x0 + T + 1, Y(lb + 4)], [-30, Y(lb + 8)], r);
+  hwTag(sI, 'H3', [x0 + T + g.leftIn - 3.5, Y((lb + lt) / 2)], [W + 30, Y(lt + 6)], r);
+  hwTag(sI, 'H4', [x0 + T + g.bayIn, chY], [W + 30, chY - 6], r);
+  hwTag(sI, 'H5', [x0 + g.Wc - T - 1, Y(ROD)], [W + 30, Y(ROD)], r);
+  hwTag(sI, 'H8', [LX[0], Y(PLINTH / 2)], [-30, Y(4)], r);
+  hwTag(sI, 'H9', [LX[2], Y(5)], [W + 30, Y(4)], r);
+  hwTag(sI, 'H10', WB[3].map((v, i) => i ? Y(v) + 1 : v), [W + 30, Y(WB[3][1] + 10)], r);
+  hwTag(sI, 'H10', WB[4].map((v, i) => i ? Y(v) + 1 : v), [-30, Y(WB[4][1] - 2)], r);
+  const ys = f => hingeYs(f).map(y => fmt(CEIL - y)).join(', ');
+  hwKey('hwKey', [
+    { n: 1, mark: '<circle cx="8" cy="6" r="3.5" fill="none" stroke="#5d6b6f" stroke-dasharray="2 1"/><rect x="11" y="3" width="3" height="6" fill="#1f6f78"/>', name: 'Hettich Sensys hinge (cup + plate)', qty: `${F.filter(f => f.hinge).reduce((a, f) => a + hingeN(f.h), 0)} per W`, where: `Main S1 on the left side, S2 on the partition, S3 on the right side: 4 each at ${ys(s1)} from tile. Loft L1, L2, L3 on the same panels: 2 each at ${ys(l3)}.`, fix: '#secSched', fixT: 'Shutter schedule' },
+    { n: 2, mark: '<rect x="6" y="3" width="4" height="6" fill="#b7791f"/>', name: 'Inset hinge, locker door', qty: 2, where: `Left side panel inside the left bay, ${lb + 4} and ${lt - 4} from tile.`, fix: '#F3', fixT: 'F3' },
+    { n: 3, mark: '<circle cx="8" cy="6" r="3.5" fill="#b7791f"/>', name: 'Cam lock', qty: 1, where: `Locker door, 3.5 from the partition edge, ${fmt((lb + lt) / 2)} from tile.`, fix: '#F3', fixT: 'F3' },
+    { n: 4, mark: '<path d="M4 2v8M12 2v8" stroke="#b7791f" stroke-width="2.4"/>', name: 'Drawer channel 600 mm (pair)', qty: 3, where: `Both sides of each drawer bay (box sides and the 2 partitions), bottom at ${PLINTH + T + 2} from tile, flush with the box front.`, fix: '#F4', fixT: 'F4' },
+    { n: 5, mark: '<path d="M2 6h12" stroke="#8a949a" stroke-width="2"/><rect x="1" y="3" width="2" height="6" fill="#8a949a"/><rect x="13" y="3" width="2" height="6" fill="#8a949a"/>', name: 'Oval rod + 2 end brackets', qty: 1, where: `Right bay, ${fmt(g.rightIn)} between the partition and the right side, centre at ${ROD} from tile, ${fmt((DEP - BK) / 2)} from the back panel.`, fix: '#F5', fixT: 'F5' },
+    { n: 6, mark: '<rect x="3" y="1" width="10" height="10" fill="#bcdbe6" stroke="#1f6f78"/>', name: 'Mirror 4 mm + adhesive', qty: 1, where: `Face of S2: ${fmt(g.fw - 2 * MIRROR.border)} × ${MIRROR.y2 - MIRROR.y1}, ${MIRROR.y1} to ${MIRROR.y2} from tile, ${MIRROR.border} border.`, fix: '#F6', fixT: 'F6' },
+    { n: 7, mark: '<path d="M8 1v10" stroke="#1d2a2e" stroke-width="1.6"/>', name: 'Bar handles, long and short', qty: '3 + 6', where: `Long (${HANDLE.main}) on S1–S3, vertical, centre at ${HANDLE.at}, 3 from the opening edge. Short on D1–D3 (centred, 4 below the top) and L1–L3 (6 above the bottom, opening edge).`, fix: '#F6', fixT: 'F6' },
+    { n: 8, mark: '<rect x="5" y="1" width="6" height="10" fill="#fff" stroke="#1d2a2e"/>', name: 'Adjustable leg 100 mm', qty: 6, where: `Under the drawer box: 3 at 7.5 from the back wall and 3 at 8.8 behind the box front, at ${LX.map(x => fmt(x)).join(', ')} from the left wall.`, fix: '#F1', fixT: 'F1' },
+    { n: 9, mark: '<rect x="5" y="3" width="6" height="6" fill="#b7791f" transform="rotate(45 8 6)"/>', name: 'Skirting clip', qty: 3, where: 'On the 3 front legs.', fix: '#F1', fixT: 'F1' },
+    { n: 10, mark: '<path d="M4 3h8M8 3v7" stroke="#1d2a2e" stroke-width="1.6" fill="none"/>', name: 'L-bracket + wall anchor', qty: 6, where: 'Top back corner inside each box (drawer, main, loft), 5 in from each side.', fix: '#F2', fixT: 'F2' },
+  ]);
+})();
+
+(function fixDetails() {
+  const L = (s, x, y, t, a = 'start', fs = 3.4) => el('text', { x, y, 'text-anchor': a, 'font-size': fs, class: 'mut' }, s, t);
+  const lead = (s, x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 0.3 }, s);
+  const R = (s, x, y, w, h, st) => el('rect', { x, y, width: w, height: h, ...st }, s);
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, front = { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.5 };
+  const metal = { fill: '#c9ced6', stroke: '#4a5670', 'stroke-width': 0.4 }, hw = { fill: 'var(--open)', 'fill-opacity': 0.5, stroke: 'var(--open)', 'stroke-width': 0.5 };
+  const wallS = { fill: 'var(--wall)' };
+  // F1 legs: side section at the front of the drawer box. x = cm from the box front (+ toward the room). k = 5
+  {
+    const k = 5, H0 = 22, X = x => x * k, Y = h => (H0 - h) * k, s = svg('fixLeg', [-170, -8, 230, 138]);
+    el('line', { x1: X(-33), y1: Y(0), x2: X(8), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.4 }, s);
+    R(s, X(-33), Y(PLINTH + T), 33 * k, T * k, board);
+    R(s, 0, Y(LEDGE - 25), T * k, (LEDGE - 25 - PLINTH - GAP / 2) * k, front);
+    R(s, X(T - 5 - T), Y(PLINTH), T * k, (PLINTH - 0.2) * k, board);
+    const lx = -8.8;
+    R(s, X(lx - 3.5), Y(PLINTH), 7 * k, 0.6 * k, metal);
+    el('polygon', { points: `${X(lx - 1.8)},${Y(PLINTH - 0.6)} ${X(lx + 1.8)},${Y(PLINTH - 0.6)} ${X(lx + 1)},${Y(4)} ${X(lx - 1)},${Y(4)}`, ...metal }, s);
+    R(s, X(lx - 0.5), Y(4), 1 * k, 2.4 * k, metal);
+    R(s, X(lx - 2.4), Y(1.6), 4.8 * k, 1.6 * k, { ...metal, rx: 3 });
+    R(s, X(lx + 1.2), Y(6.6), (T - 5 - T - lx - 1.2) * k, 1 * k, hw);
+    L(s, X(-32), Y(PLINTH + T) - 3, 'DRAWER BOX BOTTOM 17');
+    L(s, X(-32), Y(7), 'H8 LEG · PLATE, 4 SCREWS'); lead(s, X(-18), Y(7.5), X(lx - 2), Y(8.5));
+    L(s, X(-32), Y(4), 'H9 CLIP'); lead(s, X(-26), Y(4.4), X(lx + 2), Y(6.1));
+    L(s, X(-32), Y(-3), 'BACK ROW 7.5 FROM THE WALL ←');
+    L(s, X(T) + 2, Y(14), 'DRAWER FRONT');
+    L(s, X(-5), Y(-3), 'SKIRTING');
+    dimH(s, X(lx), 0, Y(PLINTH + T) - 8, '8.8', 3.4);
+    dimV(s, Y(PLINTH), Y(0), X(T) + 10, '10', 3.4);
+  }
+  // F2 wall bracket: side section at the top back corner of a box. k = 6
+  {
+    const k = 6, s = svg('fixWall', [-30, -10, 160, 90]);
+    R(s, -24, -10, 24, 90, wallS);
+    R(s, 0, 0, 100, T * k, board);
+    R(s, 0, 0, BK * k, 70, board);
+    R(s, BK * k, T * k, 0.4 * k, 5 * k, { fill: 'var(--ink)' });
+    R(s, BK * k, T * k, 5 * k, 0.4 * k, { fill: 'var(--ink)' });
+    el('line', { x1: -18, y1: T * k + 2.5 * k, x2: BK * k + 2, y2: T * k + 2.5 * k, stroke: 'var(--open)', 'stroke-width': 1.6 }, s);
+    el('line', { x1: BK * k + 3.5 * k, y1: T * k, x2: BK * k + 3.5 * k, y2: T * k - 1.2 * k, stroke: 'var(--ink)', 'stroke-width': 1 }, s);
+    L(s, 40, T * k + 16, 'H10 L-BRACKET INSIDE THE TOP CORNER'); lead(s, 39, T * k + 15, BK * k + 4 * k, T * k + 1);
+    L(s, 40, T * k + 26, 'ANCHOR 8 MM + SCREW INTO THE WALL'); lead(s, 39, T * k + 25, -10, T * k + 2.5 * k);
+    L(s, 40, T * k + 36, '2 SCREWS UP INTO THE BOX TOP');
+    L(s, 40, -2, 'BOX TOP 17');
+    L(s, 3, 66, 'BACK 8 MM');
+    L(s, -22, 78, 'WALL', 'start', 3.4);
+  }
+  // F3 locker: plan section through the locker door. x = cm across the left bay, y = cm from the box front (down = into the box). k = 3
+  {
+    const t = TYPES[0], g = geo(t), k = 3.2, s = svg('fixLocker', [-12, -14, 175, 80]);
+    R(s, 0, 0, T * k, 60, board);
+    R(s, (T + g.leftIn) * k, 0, T * k, 60, board);
+    R(s, T * k + 0.6, LOCKER.setback * k, (g.leftIn - 0.4) * k, T * k, front);
+    [[T * k, LOCKER.setback * k + T * k], [T * k + 2, LOCKER.setback * k + T * k + 1]].slice(0, 1).forEach(([x, y]) => R(s, x, y, 4 * k, 2 * k, hw));
+    const cx = (T + g.leftIn - 3.5) * k;
+    el('circle', { cx, cy: (LOCKER.setback + T / 2) * k, r: 1 * k, fill: 'var(--open)' }, s);
+    R(s, cx - 0.4 * k, (LOCKER.setback + T) * k, 0.8 * k, 2 * k, { fill: 'var(--open)' });
+    el('path', { d: `M${cx} ${(LOCKER.setback + T + 2) * k} h${2.6 * k}`, stroke: 'var(--ink)', 'stroke-width': 1.2 }, s);
+    R(s, (T + g.leftIn - 1.5) * k, (LOCKER.setback + T + 2.4) * k, 1.5 * k, 2 * k, board);
+    L(s, 2, -4, 'BOX FRONT ↑ · S1 CLOSES IN FRONT');
+    L(s, T * k + 16, (LOCKER.setback + T + 6) * k, 'H2 INSET HINGE ON THE SIDE PANEL'); lead(s, T * k + 15, (LOCKER.setback + T + 5.6) * k, T * k + 6, (LOCKER.setback + T + 1.5) * k);
+    L(s, cx - 4, (LOCKER.setback + T + 10) * k, 'H3 CAM LOCK + STOP BLOCK', 'end'); lead(s, cx - 3, (LOCKER.setback + T + 9.6) * k, cx + 1, (LOCKER.setback + T + 2.6) * k);
+    L(s, 2, 74, 'LEFT SIDE', 'start'); L(s, (T + g.leftIn) * k, 74, 'PARTITION', 'end');
+    dimH(s, T * k + 0.6, (T + g.leftIn) * k - 0.6, LOCKER.setback * k - 2, `${fmt(g.leftIn - 0.4)} door`, 3.4);
+  }
+  // F4 drawer channel: front section through one bay. k = 2
+  {
+    const t = TYPES[0], g = geo(t), k = 3, s = svg('fixSlide', [-10, -8, 160, 92]);
+    const bw = Math.floor((g.bayIn - 2.54) * 10) / 10;
+    R(s, 0, 0, T * k, 26 * k, board);
+    R(s, (T + g.bayIn) * k, 0, T * k, 26 * k, board);
+    R(s, 0, 26 * k, (2 * T + g.bayIn) * k, T * k, board);
+    const y1 = (26 - 2 - DRAWER.h) * k;
+    R(s, (T + 1.27) * k, y1, bw * k, DRAWER.h * k, { fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.6 });
+    [T, T + g.bayIn - 1.27].forEach(x => R(s, x * k, y1 + DRAWER.h * k / 2 - 2 * k, 1.27 * k, 4 * k, hw));
+    L(s, (T + g.bayIn / 2) * k, y1 + DRAWER.h * k / 2, `DRAWER ${fmt(bw)} WIDE`, 'middle');
+    L(s, (T + g.bayIn / 2) * k, y1 - 3, 'H4 CHANNEL 12.7 MM EACH SIDE', 'middle');
+    dimV(s, 26 * k, (26 - 2) * k, -4, '2', 3.4);
+    L(s, 2, 26 * k + T * k + 6, 'BOX BOTTOM · BOX SIDE OR PARTITION EACH SIDE');
+  }
+  // F5 rod: side view of a bracket and rod section. k = 2
+  {
+    const k = 1.6, s = svg('fixRod', [-12, -8, 160, 70]);
+    R(s, -6, 0, 6, 60, wallS);
+    R(s, 0, 0, BK * k, 60, board);
+    R(s, (DEP - T) * k, 0, T * k, 60, front);
+    R(s, BK * k, 0, (DEP - T - BK) * k, T * k, board);
+    const cx = (BK + (DEP - T - BK) / 2) * k;
+    el('ellipse', { cx, cy: 20, rx: 1.5 * k, ry: 1 * k * 1.5, fill: 'var(--steel)' }, s);
+    R(s, cx - 3 * k, 14, 6 * k, 3, metal);
+    L(s, cx, 34, `H5 ROD CENTRE ${ROD} FROM TILE`, 'middle');
+    L(s, cx, 40, `${fmt((DEP - T - BK) / 2)} FROM THE BACK PANEL`, 'middle');
+    L(s, 2, 66, 'BACK'); L(s, (DEP - T) * k, 66, 'SHUTTER', 'end');
+  }
+  // F6 mirror and handle: shutter S2 face view (small) + section
+  {
+    const t = TYPES[0], g = geo(t), k = 0.33, s = svg('fixMirror', [-6, -6, 160, 70]);
+    const fw = g.fw, fh = MAIN_TOP - LEDGE - GAP;
+    R(s, 0, 0, fw * k, fh * k, front);
+    R(s, MIRROR.border * k, (MAIN_TOP - MIRROR.y2) * k, (fw - 2 * MIRROR.border) * k, (MIRROR.y2 - MIRROR.y1) * k, { fill: 'var(--glass)', stroke: 'var(--dim)', 'stroke-width': 0.4 });
+    for (let x = 5; x < fw - 4; x += 10) el('line', { x1: x * k, y1: (MAIN_TOP - MIRROR.y2 + 6) * k, x2: x * k, y2: (MAIN_TOP - MIRROR.y1 - 6) * k, stroke: 'var(--open)', 'stroke-width': 0.8, 'stroke-dasharray': '2 1' }, s);
+    L(s, fw * k + 4, 8, 'S2 · BACK OF THE MIRROR');
+    L(s, fw * k + 4, 13, 'ADHESIVE BEADS EVERY 10');
+    // handle on S1 / S3: section
+    const ox = fw * k + 20, oy = 26;
+    R(s, ox, oy, 60, T * 6, front);
+    R(s, ox + 4, oy - 4, 4, 4, { fill: 'var(--ink)' });
+    R(s, ox + 2, oy - 6, 30, 2, { fill: 'var(--ink)' });
+    el('line', { x1: ox + 6, y1: oy - 4, x2: ox + 6, y2: oy + T * 6 + 2, stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
+    L(s, ox, oy + T * 6 + 8, 'H7 BAR HANDLE, BOLTED FROM INSIDE');
+    L(s, ox, oy + T * 6 + 14, `LONG ${HANDLE.main} · CENTRE AT ${HANDLE.at}, 3 FROM THE EDGE`);
+  }
 })();
 </script>
 </body>

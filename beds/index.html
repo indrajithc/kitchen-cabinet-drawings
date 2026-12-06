@@ -81,6 +81,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "IBM Plex Sans", sans-serif; color: #5d6b6f; } }
 @media print {
   .hgfig svg { max-height: 78mm; }
+  #hwPlan svg { max-height: 110mm; }
   :root, :root[data-theme="dark"] { --paper: #fff; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --wall: #3a4a4f; --wallfill: #eef1f1; --dim: #1f6f78; --open: #b7791f;
     --steel: #4b5558; --steelfill: #d5dadc; --ply: #efe0c4; --plyline: #a7834e; --matt: #f2f5f8; --mattline: #8a9bb0; color-scheme: light; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -183,7 +184,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <div class="draw" id="side"></div>
   </section>
 
-  <section class="sheet">
+  <section class="sheet" id="secHinge">
     <div class="sheet-head"><h2>Barrel hinge detail</h2><span class="tag">Left head corner shown · right corner is the mirror image · cm</span></div>
     <div class="hgfig"><h3 class="sub">1 · Parts before fitting (top view)</h3>
     <div class="draw" id="hgExploded"></div></div>
@@ -203,7 +204,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     </ul>
   </section>
 
-  <section class="sheet">
+  <section class="sheet" id="secLegs">
     <div class="sheet-head"><h2>Leg and stay detail</h2><span class="tag">cm</span></div>
     <div class="draw" id="legs"></div>
     <ul class="verify">
@@ -235,6 +236,23 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
       </li>
       <li><b>Mattress grip:</b> one anti-slip mattress grip mat (rubber mesh) on the plywood. Two foot corner stops (F9): 25×25×3 angle, 5 cm long, welded on the outer face of the foot rail at both corners, standing 15 mm above the ply. They hold the mattress foot edge from outside and barely show.</li>
     </ul>
+  </section>
+
+  <section class="sheet" id="hwWhere">
+    <div class="sheet-head"><h2>Hardware locations · King frame</h2><span class="tag">Top view, mattress off · main items H1–H6 · Queen is the same, 15.3 narrower · cm</span></div>
+    <div class="draw" id="hwPlan"></div>
+    <div class="tbl hwkey"><table id="hwKey"></table></div>
+    <ul class="verify"><li><b>Not shown:</b> screws and paint. The steel sections are in the cut list.</li></ul>
+  </section>
+
+  <section class="sheet" id="hwFix">
+    <div class="sheet-head"><h2>Fixing details</h2><span class="tag">F1–F4 · each detail has its own scale · cm unless marked mm · barrel hinge: see its own sheet</span></div>
+    <div class="fixgrid">
+      <figure id="F1"><div id="fixAnchor"></div><figcaption><b>F1 · Wall bracket anchors (H2).</b> Fit the bracket rods into the bed hinges first, then hold the bed 3 from the wall and mark the plate holes. Drill into brick or RCC (drill size as on the anchor pack, 90 deep), blow the dust out, push the M10 × 100 sleeve anchors through the plate holes and tighten. 2 per plate, one above the other on the plate's centre line, clear of the arm.</figcaption></figure>
+      <figure id="F2"><div id="fixPad"></div><figcaption><b>F2 · Rubber pad under each leg (H3).</b> 70 × 70 × 5 rubber, the same size as the base plate. Paint the plate first, then glue the pad with rubber contact adhesive. It grips the tile, so the bed does not creep, and it protects the floor.</figcaption></figure>
+      <figure id="F3"><div id="fixStay"></div><figcaption><b>F3 · Stay rod parts (H4).</b> Hinge lug (6 mm plate) welded under the right side rail at 100 from the head. The pipe pivots on an M10 bolt with a lock nut. Rubber cap on the free end. A spring hook clip under the rail holds the pipe folded when the bed is down.</figcaption></figure>
+      <figure id="F4"><div id="fixPly"></div><figcaption><b>F4 · Plywood panels and grip mat (H5, H6).</b> 3 panels across the full width. Joints sit on the middle of the 2nd and 3rd cross rails, 2 cm of bearing each side. PU glue on every rail, then self-drilling screws every 15. Ply starts 2 in from the head end. Lay the rubber mesh mat loose on top, cut 2 smaller than the ply all round.</figcaption></figure>
+    </div>
   </section>
 
   <section class="sheet">
@@ -287,6 +305,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
 </main>
 
 <script src="../assets/buy.js"></script>
+<script src="../assets/hw.js"></script>
 <script>
 // ---- Data (cm) ----
 const IN = 2.54;
@@ -693,15 +712,172 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
   const beds = ROOMS.length, kg = Math.round(ROOMS.reduce((a, r) => a + steelKg(r.bed), 0));
   renderBuy('buy', 'buyTotal', [
     { icon: 'tube', name: 'MS tube, angle and plate (all sections)', spec: 'See "Steel used" for each section and length', qty: kg, unit: 'kg', lo: 70, hi: 90, note: `${beds} frames, wall brackets and stays` },
-    { icon: 'ply', name: '12 mm MR plywood, 8 × 4 ft', spec: 'Cut into 3 panels per bed', qty: 2 * beds, unit: 'sheet', lo: 1100, hi: 1500, note: '2 sheets per bed' },
-    { icon: 'barrel', name: 'Weld-on barrel hinge Ø20 × 100, heavy duty', spec: 'With grease nipple, rod half + pipe half', qty: 2 * beds, unit: 'hinge', lo: 100, hi: 150, note: '2 per bed, mirrored' },
-    { icon: 'anchor', name: 'M10 × 100 sleeve anchor', spec: 'For brick or RCC walls', qty: 4 * beds, unit: 'anchor', lo: 25, hi: 50, note: '2 per wall bracket' },
-    { icon: 'mat', name: 'Anti-slip rubber mesh mat', spec: 'Roll, cut to bed size', qty: beds, unit: 'mat', lo: 300, hi: 500, note: 'On the plywood' },
-    { icon: 'pad', name: 'Rubber pad 70 × 70 × 5', spec: 'Under the leg plates', qty: 2 * beds, unit: 'pad', lo: 20, hi: 40, note: 'Grip on the tile' },
-    { icon: 'rod', name: 'Stay rod parts', spec: 'Hinge lug, rubber cap, spring hook clip', qty: beds, unit: 'set', lo: 100, hi: 200, note: '1 per bed' },
+    { icon: 'ply', name: '12 mm MR plywood, 8 × 4 ft', spec: 'Cut into 3 panels per bed', qty: 2 * beds, unit: 'sheet', lo: 1100, hi: 1500, note: '2 sheets per bed', ref: '#hwWhere', see: 'H5 · detail F4' },
+    { icon: 'barrel', name: 'Weld-on barrel hinge Ø20 × 100, heavy duty', spec: 'With grease nipple, rod half + pipe half', qty: 2 * beds, unit: 'hinge', lo: 100, hi: 150, note: '2 per bed, mirrored', ref: '#hwWhere', see: 'H1 · barrel hinge sheet' },
+    { icon: 'anchor', name: 'M10 × 100 sleeve anchor', spec: 'For brick or RCC walls', qty: 4 * beds, unit: 'anchor', lo: 25, hi: 50, note: '2 per wall bracket', ref: '#hwWhere', see: 'H2 · detail F1' },
+    { icon: 'mat', name: 'Anti-slip rubber mesh mat', spec: 'Roll, cut to bed size', qty: beds, unit: 'mat', lo: 300, hi: 500, note: 'On the plywood', ref: '#hwWhere', see: 'H6 · detail F4' },
+    { icon: 'pad', name: 'Rubber pad 70 × 70 × 5', spec: 'Under the leg plates', qty: 2 * beds, unit: 'pad', lo: 20, hi: 40, note: 'Grip on the tile', ref: '#hwWhere', see: 'H3 · detail F2' },
+    { icon: 'rod', name: 'Stay rod parts', spec: 'Hinge lug, rubber cap, spring hook clip', qty: beds, unit: 'set', lo: 100, hi: 200, note: '1 per bed', ref: '#hwWhere', see: 'H4 · detail F3' },
     { icon: 'screw', name: 'Self-drilling screws, ply to steel', spec: 'Pack of 100', qty: Math.ceil(60 * beds / 100), unit: 'pack', lo: 150, hi: 250, note: 'About 60 per bed' },
     { icon: 'paint', name: 'Red-oxide primer + matt enamel', spec: 'Black or gray, 2 coats', qty: beds, unit: 'bed lot', lo: 600, hi: 900, note: 'Per bed' },
   ]);
+})();
+
+// ---- Hardware locations (King frame) and fixing details ----
+const STAY = { at: 100, len: 120 };               // stay rod hinge from the frame head, pipe length
+const PLY_J = [2, 3];                             // ply joints on the middle of these cross rails
+const plyPanels = k => {
+  const { L } = frame(k), cuts = [2, ...PLY_J.map(i => RW + SPAN * i), L];
+  return cuts.slice(1).map((y, i) => ({ y1: cuts[i], y2: y }));
+};
+(function hwPlan() {
+  const k = 'K', { W, L } = frame(k), y0 = WG;
+  const s = svgIn(document.getElementById('hwPlan'), [-75, -30, W + 165, L + y0 + 62]);
+  const lab = (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
+  el('rect', { x: -40, y: -6, width: W + 80, height: 6, fill: 'var(--wall)' }, s);
+  lab(W / 2, -10, 'HEAD WALL', 'middle');
+  // ply panels (faint) and mat outline
+  plyPanels(k).forEach(p => el('rect', { x: 0, y: y0 + p.y1, width: W, height: p.y2 - p.y1, fill: 'var(--ply)', 'fill-opacity': 0.45, stroke: 'var(--plyline)', 'stroke-width': 0.6 }, s));
+  el('rect', { x: 2, y: y0 + 4, width: W - 4, height: L - 6, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.5, 'stroke-dasharray': '1 1.5' }, s);
+  // frame
+  const S = { ...st.steel, 'fill-opacity': 0.7 };
+  el('rect', { x: 0, y: y0, width: RW, height: L, ...S }, s); el('rect', { x: W - RW, y: y0, width: RW, height: L, ...S }, s);
+  el('rect', { x: 0, y: y0, width: W, height: RW, ...S }, s); el('rect', { x: 0, y: y0 + L - RW, width: W, height: RW, ...S }, s);
+  for (let i = 1; i <= CROSS_N; i++) el('rect', { x: RW, y: y0 + RW + SPAN * i - 2, width: W - 2 * RW, height: 4, ...S }, s);
+  el('rect', { x: W / 2 - 2, y: y0 + RW, width: 4, height: L - 2 * RW, ...S }, s);
+  // H1 hinges, H2 wall plates + anchors
+  [[-HG.half, 0], [W, W - HG.half]].forEach(([xw, xb]) => {
+    el('rect', { x: xw, y: y0 + PIN.fromHead - HG.r, width: HG.half, height: 2 * HG.r, fill: 'var(--steel)' }, s);
+    el('rect', { x: xb, y: y0 + PIN.fromHead - HG.r, width: HG.half, height: 2 * HG.r, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  });
+  const plateX = [-8, W - 2];
+  plateX.forEach(x => {
+    el('rect', { x, y: -0.6, width: 10, height: 0.6, fill: 'var(--steel)' }, s);
+    el('line', { x1: x + 5, y1: 0, x2: x + 5, y2: -6, stroke: 'var(--open)', 'stroke-width': 1.6 }, s);
+  });
+  // H3 legs and pads
+  const legY = y0 + L - LEG.inFoot - LEG.size;
+  const legX = [LEG.inSide, W - LEG.inSide - LEG.size];
+  legX.forEach(x => {
+    el('rect', { x: x - 1, y: legY - 1, width: 7, height: 7, fill: 'var(--open)', 'fill-opacity': 0.5, stroke: 'var(--open)', 'stroke-width': 0.6 }, s);
+    el('rect', { x, y: legY, width: LEG.size, height: LEG.size, fill: 'var(--steel)' }, s);
+  });
+  // H4 stay rod, folded under the right side rail
+  const sx = W - RW / 2, sy1 = y0 + STAY.at, sy2 = sy1 + STAY.len;
+  el('line', { x1: sx, y1: sy1, x2: sx, y2: sy2, stroke: 'var(--open)', 'stroke-width': 2, 'stroke-dasharray': '4 2' }, s);
+  el('circle', { cx: sx, cy: sy1, r: 2, fill: 'var(--open)' }, s);
+  el('rect', { x: sx - 2, y: sy2 - 12, width: 4, height: 3, fill: 'var(--dim)' }, s);
+  lab(W + 8, sy2 - 2, `STAY END ${STAY.at + STAY.len} FROM THE HEAD:`); lab(W + 8, sy2 + 5, `${fmt(STAY.at + STAY.len - L)} PAST THE FOOT END · CHECK`);
+  // tags
+  hwTag(s, 'H1', [-2.5, y0], [-30, 22], 6);
+  hwTag(s, 'H1', [W + 2.5, y0], [W + 30, 22], 6);
+  hwTag(s, 'H2', [plateX[0] + 5, -3], [-55, 8], 6);
+  hwTag(s, 'H2', [plateX[1] + 5, -3], [W + 55, 8], 6);
+  hwTag(s, 'H3', [legX[0], legY + 2], [-30, legY + 2], 6);
+  hwTag(s, 'H3', [legX[1] + LEG.size, legY + 2], [W - 50, legY - 22], 6);
+  hwTag(s, 'H4', [sx, sy1 + 30], [W + 30, sy1 + 30], 6);
+  hwTag(s, 'H5', [W * 0.3, y0 + RW + SPAN * PLY_J[0]], [W * 0.3, y0 + RW + SPAN * PLY_J[0] + 18], 6);
+  hwTag(s, 'H6', [W * 0.7 - 15, y0 + 4], [W * 0.7, y0 + 24], 6);
+  // dims
+  dimH(s, 0, W, y0 + L + 16, `${fmt(W)} frame`);
+  dimV(s, y0, y0 + L, -16, `${fmt(L)} frame`);
+  dimV(s, y0, sy1, W + 14, `${STAY.at} stay hinge`);
+  plyPanels(k).forEach(p => dimV(s, y0 + p.y1, y0 + p.y2, -6, fmt(p.y2 - p.y1), null, 5.5));
+  dimH(s, 0, legX[0], legY - 6, String(LEG.inSide));
+  hwKey('hwKey', [
+    { n: 1, mark: '<rect x="1" y="4" width="7" height="4" fill="#4b5558"/><rect x="8" y="4" width="7" height="4" fill="#fff" stroke="#1f6f78"/>', name: 'Weld-on barrel hinge Ø20 × 100', qty: '2 per bed', where: `Both head corners: rod half on the wall bracket outside the side rail, pipe half on the bed lug. Axis ${fmt((WG + PIN.fromHead) * 10)} mm from the wall, ${PIN.y} from the floor.`, fix: '#secHinge', fixT: 'Barrel hinge detail' },
+    { n: 2, mark: '<path d="M8 1v10" stroke="#b7791f" stroke-width="3"/>', name: 'M10 × 100 sleeve anchor', qty: '4 per bed', where: 'Through each wall plate W2 (5 outside the frame side line), 2 per plate, on the plate centre line at 28.5 and 38.5 from the floor.', fix: '#F1', fixT: 'F1' },
+    { n: 3, mark: '<rect x="3" y="2" width="10" height="8" fill="#b7791f" fill-opacity=".5" stroke="#b7791f"/>', name: 'Rubber pad 70 × 70 × 5', qty: '2 per bed', where: `Under both leg base plates: ${LEG.inSide} in from each side, centred under the 4th cross rail (${fmt(LEG.inFoot + LEG.size / 2)} from the foot end).`, fix: '#F2', fixT: 'F2' },
+    { n: 4, mark: '<path d="M1 6h14" stroke="#b7791f" stroke-width="2" stroke-dasharray="4 2"/>', name: 'Stay rod parts (lug, rubber cap, hook clip)', qty: '1 set per bed', where: `Under the right side rail: lug at ${STAY.at} from the head, hook clip near the free end, cap on the end.`, fix: '#F3', fixT: 'F3' },
+    { n: 5, mark: '<rect x="1" y="2" width="14" height="8" fill="#e7d3b0" stroke="#a7834e"/>', name: '12 mm MR plywood (3 panels)', qty: '2 sheets per bed', where: `Panels ${plyPanels('K').map(p => fmt(p.y2 - p.y1)).join(', ')} long × the frame width, from the head. Joints on cross rails ${PLY_J.join(' and ')}.`, fix: '#F4', fixT: 'F4' },
+    { n: 6, mark: '<rect x="1" y="2" width="14" height="8" fill="none" stroke="#1d2a2e" stroke-dasharray="1 1.5"/>', name: 'Anti-slip rubber mesh mat', qty: '1 per bed', where: 'Loose on the whole ply top, 2 in from every edge.', fix: '#F4', fixT: 'F4' },
+  ]);
+})();
+
+(function fixDetails() {
+  const lab = (s, x, y, t, a = 'start', fs = 4) => el('text', { x, y, 'text-anchor': a, class: 'small', style: `font-size:${fs}px` }, s, t);
+  const lead = (s, x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 0.3 }, s);
+  const hwS = { fill: 'var(--open)', stroke: 'var(--open)', 'stroke-width': 0.4 };
+  // F1 anchors: front view of the wall plate (left) and a section (right). cm, k = 4
+  {
+    const k = 4, H0 = 46, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixAnchor'), [-10, -4, 205, 92]);
+    el('rect', { x: 0, y: Y(H0), width: 60, height: 22 * k, fill: 'var(--wallfill)' }, s);
+    el('rect', { x: 10, y: Y(41), width: 10 * k, height: 15 * k, ...st.steel }, s);
+    el('rect', { x: 10 + 4.7 * k, y: Y(33), width: 0.6 * k, height: 3.5 * k, fill: 'var(--steel)' }, s);
+    [28.5, 38.5].forEach(h => { el('circle', { cx: 10 + 5 * k, cy: Y(h), r: 0.6 * k, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.5 }, s); el('circle', { cx: 10 + 5 * k, cy: Y(h), r: 0.9 * k, fill: 'none', stroke: 'var(--open)', 'stroke-width': 1 }, s); });
+    lab(s, 10, Y(41) - 3, 'WALL PLATE · FRONT', 'start', 3.4);
+    lab(s, 10 + 5 * k + 5, Y(31), 'ARM', 'start', 3.4);
+    dimV(s, Y(41), Y(26), 6, '15', null, 3.6);
+    dimV(s, Y(38.5), Y(28.5), 10 + 10 * k + 4, '10', null, 3.6);
+    lab(s, 10, Y(22), 'H2 2 ANCHORS ON THE CENTRE LINE', 'start', 3.6);
+    lab(s, 10, Y(20.5) + 2, '28.5 AND 38.5 FROM THE FLOOR', 'start', 3.6);
+    // section
+    const ox = 135, m = 0.5;   // mm scale in the section
+    el('rect', { x: ox - 120 * m, y: 6, width: 120 * m, height: 70, fill: 'var(--wall)' }, s);
+    el('rect', { x: ox, y: 10, width: 6 * m, height: 62, ...st.steel }, s);
+    el('rect', { x: ox - 90 * m, y: 38, width: 90 * m + 6 * m + 10 * m, height: 6, fill: 'var(--sheet)', stroke: 'var(--open)', 'stroke-width': 0.8 }, s);
+    el('rect', { x: ox + 6 * m, y: 35, width: 8 * m, height: 12, fill: 'var(--open)' }, s);
+    lab(s, ox + 14, 30, 'NUT + WASHER', 'start', 3.4); lead(s, ox + 13, 31, ox + 8, 36);
+    lab(s, ox + 14, 58, 'SLEEVE ANCHOR M10 × 100', 'start', 3.4); lead(s, ox + 13, 57, ox - 10, 44);
+    lab(s, ox + 14, 64, '≈ 90 INTO BRICK / RCC', 'start', 3.4);
+    lab(s, ox - 58, 84, 'SECTION THROUGH ONE ANCHOR', 'start', 3.4);
+  }
+  // F2 leg and pad, front view, k = 4
+  {
+    const k = 4, H0 = 34, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixPad'), [-30, -4, 170, 150]);
+    el('line', { x1: -20, y1: Y(0), x2: 130, y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.4 }, s);
+    el('rect', { x: 0, y: Y(FR.top), width: 25 * k, height: (FR.top - FR.bot) * k, ...st.steel }, s);
+    const lx = 12.5 * k - 2.5 * k;
+    el('rect', { x: lx, y: Y(FR.bot), width: 5 * k, height: (FR.bot - 0.9) * k, ...st.steel }, s);
+    el('path', { d: `M${lx - 7.5 * k * 0.5} ${Y(FR.bot)} H${lx} V${Y(FR.bot - 7.5)} Z M${lx + 5 * k + 7.5 * k * 0.5} ${Y(FR.bot)} H${lx + 5 * k} V${Y(FR.bot - 7.5)} Z`, ...st.steel }, s);
+    el('rect', { x: lx - 1 * k, y: Y(0.9), width: 7 * k, height: 0.4 * k, fill: 'var(--steel)' }, s);
+    el('rect', { x: lx - 1 * k, y: Y(0.5), width: 7 * k, height: 0.5 * k, ...hwS }, s);
+    lab(s, lx + 6 * k + 6, Y(12), 'LEG 50 × 50 × 2');
+    lab(s, lx + 6 * k + 6, Y(5), 'BASE PLATE 70 × 70 × 4');
+    lab(s, lx + 6 * k + 6, Y(-2.5), 'H3 RUBBER PAD 5 MM, CONTACT GLUE'); lead(s, lx + 6 * k + 5, Y(-2), lx + 6 * k, Y(0.25));
+    lab(s, 2, Y(FR.top) - 3, '4TH CROSS RAIL');
+    dimH(s, lx - 1 * k, lx + 6 * k, Y(0) + 10, '7', null, 4);
+    dimV(s, Y(FR.bot), Y(0), -10, String(FR.bot), null, 4);
+  }
+  // F3 stay rod under the side rail, side view. cm, k = 1
+  {
+    const k = 1.1, H0 = 40, X = z => (z - 85) * k, Y = h => (H0 - h) * k, s = svgIn(document.getElementById('fixStay'), [-8, -4, 185, 60]);
+    el('line', { x1: X(85), y1: Y(0), x2: X(230), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.2 }, s);
+    el('rect', { x: X(85), y: Y(FR.top), width: 120 * k, height: (FR.top - FR.bot) * k, ...st.steel }, s);
+    el('rect', { x: X(STAY.at - 2), y: Y(FR.bot), width: 4 * k, height: 3 * k, fill: 'var(--steel)' }, s);
+    el('line', { x1: X(STAY.at), y1: Y(FR.bot - 1.8), x2: X(STAY.at + STAY.len), y2: Y(FR.bot - 1.8), stroke: 'var(--open)', 'stroke-width': 2.4 }, s);
+    el('circle', { cx: X(STAY.at), cy: Y(FR.bot - 1.8), r: 1.6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.5 }, s);
+    el('rect', { x: X(STAY.at + STAY.len) - 1, y: Y(FR.bot - 0.5), width: 4, height: 2.6, rx: 1, fill: 'var(--ink)' }, s);
+    el('path', { d: `M${X(STAY.at + STAY.len - 12)} ${Y(FR.bot)} v3 q0 2 2 2 h2`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1 }, s);
+    el('line', { x1: X(frame('K').L), y1: Y(FR.top) - 4, x2: X(frame('K').L), y2: Y(0) + 2, stroke: 'var(--dim)', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5' }, s);
+    lab(s, X(frame('K').L) - 1, Y(FR.top) - 5, 'FOOT END', 'end', 3.4);
+    lab(s, X(STAY.at) - 4, Y(18), 'LUG + M10 BOLT', 'start', 3.4); lead(s, X(STAY.at), Y(18) + 1, X(STAY.at), Y(FR.bot - 3.2));
+    lab(s, X(STAY.at + 30), Y(18), 'PIPE 20 NB FOLDED', 'start', 3.4);
+    lab(s, X(STAY.at + STAY.len - 30), Y(10), 'HOOK CLIP', 'start', 3.4); lead(s, X(STAY.at + STAY.len - 20), Y(10) + 1, X(STAY.at + STAY.len - 10), Y(FR.bot - 4));
+    lab(s, X(STAY.at + STAY.len) + 2, Y(10), 'CAP', 'start', 3.4);
+    lab(s, X(88), Y(FR.top) - 3, 'RIGHT SIDE RAIL · HEAD ←', 'start', 3.4);
+    dimH(s, X(STAY.at), X(STAY.at + STAY.len), Y(0) + 8, `${STAY.len} pipe`, null, 4);
+  }
+  // F4 ply panels on the frame, plan (small) + joint section
+  {
+    const { W, L } = frame('K'), k = 0.45, s = svgIn(document.getElementById('fixPly'), [-10, -6, 170, 120]);
+    plyPanels('K').forEach((p, i) => {
+      el('rect', { x: 0, y: p.y1 * k, width: W * k, height: (p.y2 - p.y1) * k, ...st.ply }, s);
+      lab(s, W * k / 2, ((p.y1 + p.y2) / 2) * k + 1.5, `PANEL ${i + 1} · ${fmt(W)} × ${fmt(p.y2 - p.y1)}`, 'middle', 3.4);
+    });
+    for (let x = 15; x < W; x += 15) for (let y = 15; y < L; y += 15) el('circle', { cx: x * k, cy: y * k, r: 0.5, fill: 'var(--plyline)', opacity: 0.6 }, s);
+    lab(s, 0, -1.5, 'HEAD ↑ · PLAN', 'start', 3.4);
+    // joint section, enlarged: 40 rail with 2 ply edges
+    const ox = 100, oy = 30, m = 0.9;
+    el('rect', { x: ox + 10, y: oy + 1.2 * 10 * m, width: 40 * m, height: 40 * m, ...st.steel }, s);
+    el('rect', { x: ox - 5, y: oy, width: 34 * m, height: 1.2 * 10 * m, ...st.ply }, s);
+    el('rect', { x: ox + 10 + 21 * m, y: oy, width: 34 * m, height: 1.2 * 10 * m, ...st.ply }, s);
+    el('line', { x1: ox - 5, y1: oy - 1, x2: ox + 46, y2: oy - 1, stroke: 'var(--ink)', 'stroke-width': 0.6, 'stroke-dasharray': '1 1' }, s);
+    [ox + 10 + 8 * m, ox + 10 + 32 * m].forEach(x => el('line', { x1: x, y1: oy - 1, x2: x, y2: oy + 22 * m, stroke: 'var(--ink)', 'stroke-width': 0.8 }, s));
+    lab(s, ox - 5, oy - 4, 'H6 MAT (DOTTED)', 'start', 3.4);
+    lab(s, ox - 5, oy + 54, 'JOINT ON A 40 CROSS RAIL', 'start', 3.4);
+    lab(s, ox - 5, oy + 60, 'SCREW EACH SIDE, 2 BEARING', 'start', 3.4);
+  }
 })();
 </script>
 </body>

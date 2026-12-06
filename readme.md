@@ -547,6 +547,37 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹93,000 – ₹1,09,000, without labour, stone, sink, tap, hob and chimney.
 
+### Hardware locations and fixing details: TV, beds and wardrobes
+
+The other three pages follow the kitchen pattern. Each has a "Hardware locations" sheet with numbered marks and a key table, and a "Fixing details" sheet. The shared helpers are in `assets/hw.js` (number tags and the key table) and in `assets/site.css` (`.fixgrid`). Each main buying-list card links to its mark ("Where: …"). Screws, glue, edge band, shelf pins and paint are not marked.
+
+- **TV unit** (front view of the box, H1–H6):
+  - French cleat with 6 anchors at 15, 55, 95, 145, 185 and 225 from the left end. The middle two are 25 each side of the conduit.
+  - Anti-tilt brackets in the middle of the two end bays.
+  - Corner brackets and divider brackets.
+  - Conduit and the 2 socket boards.
+  - Details F1–F4: cleat, anti-tilt bracket, corner and divider brackets, conduit.
+- **Beds** (King frame top view, H1–H6):
+  - Barrel hinges, which link to the barrel hinge sheet.
+  - M10 sleeve anchors, 2 per wall plate, at 28.5 and 38.5 from the floor.
+  - Rubber pads under the legs.
+  - Stay rod parts.
+  - Plywood: 3 panels of 79, 38.5 and 81.6, with joints on cross rails 2 and 3. Panels 1 and 2 come from one sheet.
+  - Grip mat.
+  - Details F1–F4: anchors, leg pad, stay rod, ply and mat.
+  - The drawing flags that the folded 120 stay hinged at 100 from the head ends at 220, 19.4 past the 200.6 frame. This is still open.
+- **Wardrobes** (W1 front views with shutters on and off, H1–H10):
+  - Hinge cups and plates, with heights from tile.
+  - Locker inset hinges and cam lock.
+  - Drawer channels.
+  - Rod and brackets.
+  - Mirror.
+  - Handles.
+  - Legs: 3 back and 3 front under the drawer box.
+  - Skirting clips on the front legs.
+  - Wall L-brackets: 2 per box.
+  - Details F1–F6: legs, wall bracket, locker, drawer channel, rod, mirror and handle.
+
 ### Kitchen hardware locations and fixing details
 
 The kitchen drawings page has two more sheets before the install order. Each main buying-list card links to them ("Where: …").

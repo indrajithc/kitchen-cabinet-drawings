@@ -83,3 +83,16 @@
   /* No prices in the printed / PDF sets: quantities only */
   .buy-total, .buy .price span, .buy .price strong, .noprint { display: none !important; }
 }
+/* Hardware locations and fixing details (assets/hw.js), shared by the TV, beds and wardrobes pages */
+.fixgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; }
+.fixgrid figure { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.fixgrid svg { display: block; width: 100%; height: auto; }
+.fixgrid figcaption { font-size: .85rem; color: var(--muted); }
+.fixgrid figcaption b { color: var(--ink); font-weight: 600; }
+@media print {
+  .fixgrid { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .fixgrid figure { break-inside: avoid; }
+  .fixgrid svg { max-height: 58mm; }
+  .fixgrid figcaption { font-size: 7.5pt; line-height: 1.3; }
+  .hwkey table { font-size: 7pt; }
+}
