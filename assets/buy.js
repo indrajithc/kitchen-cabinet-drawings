@@ -1,6 +1,6 @@
 /* Shared "Buying list" cards for every project page.
    renderBuy(listId, totalId, items, totalLabel)
-   item = { icon, name, spec, qty, unit, lo, hi, note }  (lo / hi = price each in ₹)
+   item = { icon, name, spec, qty, unit, lo, hi, note, ref?, see? }  (ref = link to the drawing, see = its label)  (lo / hi = price each in ₹)
    Prices show on screen only; site.css hides them in print and in the PDF. */
 window.BUY_ICON = {
   board: '<rect x="8" y="22" width="44" height="6" rx="1"/><rect x="11" y="15" width="44" height="6" rx="1"/><rect x="14" y="8" width="44" height="6" rx="1"/><path d="M8 34h44M8 38h30" stroke-dasharray="2 2"/>',
@@ -44,7 +44,7 @@ window.renderBuy = function (listId, totalId, items, label) {
     const each = it.lo === it.hi ? rs(it.lo) : `${rs(it.lo)} – ${rs(it.hi)}`;
     const tot = it.lo === it.hi ? rs(it.qty * it.lo) : `${rs(it.qty * it.lo)} – ${rs(it.qty * it.hi)}`;
     return `<article class="buy"><svg viewBox="0 0 64 48" aria-hidden="true">${window.BUY_ICON[it.icon] || ''}</svg>
-      <div><h3>${it.name}</h3>${it.spec ? `<p>${it.spec}</p>` : ''}${it.note ? `<p class="for">For: ${it.note}</p>` : ''}</div>
+      <div><h3>${it.name}</h3>${it.spec ? `<p>${it.spec}</p>` : ''}${it.note ? `<p class="for">For: ${it.note}</p>` : ''}${it.ref ? `<p class="for">Where: <a href="${it.ref}">${it.see}</a></p>` : ''}</div>
       <div class="price"><b>${it.qty} ${plural(it.qty, it.unit)}</b><span>${each} each</span><strong>${tot}</strong></div></article>`;
   }).join('');
   const r100 = n => rs(Math.round(n / 100) * 100);

@@ -531,8 +531,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
-| Adjustable cabinet leg 100 mm | 18 | 6 under cabinets over 60 wide, else 4 |
-| Skirting clips | 9 | For SK-B, SK-C, SK-I |
+| Adjustable cabinet leg 100 mm | 24 | 6 under BC1, BC2, CC1; 2 at the front of IC1, IC2, IC3. See H1 |
+| Skirting clips | 13 | One on each front leg behind SK-B, SK-C, SK-I. See H2 |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
 | Shelf supports | 36 | 9 adjustable shelves |
 | Undermount sink clips + epoxy / silicone | 1 set | BC1 |
@@ -546,6 +546,22 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 ## Buying list
 
 Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹93,000 – ₹1,09,000, without labour, stone, sink, tap, hob and chimney.
+
+### Kitchen hardware locations and fixing details
+
+The kitchen drawings page has two more sheets before the install order. Each main buying-list card links to them ("Where: …").
+
+- **Hardware locations · plan.** Numbered marks H1–H10 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
+  - H1, legs: 24 in total. BC1, BC2 and CC1 get 6 each: 3 at 7.5 from the wall, 3 at 8.8 behind the carcass front, 5 in from each side and one in the middle. The island boxes IC1, IC2 and IC3 get 2 each, at the front only. Their 17 mm backs and the IC3 outer side stand on the floor. The earlier count of 18 had no front legs under the island.
+  - H2, skirting clips: 13, one on every front leg behind SK-B, SK-C and SK-I.
+  - H3: upper hangers. H4: sink clips (8: 4 on the wall side, 2 at each end, none on the 7 front strip). H5: SS flat. H6: liner. H7: duct. H8: drawer channels. H9: oil basket. H10: hinges, which refer to the shutter schedule.
+- **Fixing details F1–F6.**
+  - F1: leg plate and skirting clip.
+  - F2: concealed upper hanger with the hook plate and the notch in the back.
+  - F3: undermount sink rim, with studs in Ø8 × 8 blind holes in epoxy, clip and nut, an epoxy bed and a silicone bead.
+  - F4: SS flat 25 × 5 × 95, epoxied 22–47 mm behind the slab front edge, clear of the drip groove and the sink flange. It runs from 100.5 to 195.5 from wall A, which is 9 past each end of the bowl. The sink section drawing uses the same position.
+  - F5: folded aluminium liner on the BC1 floor.
+  - F6: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
 ## Sheet cutting layout
 
