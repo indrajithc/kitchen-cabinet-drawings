@@ -107,6 +107,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <button id="t-uppers" type="button" aria-pressed="true">Upper cabinets</button>
       <button id="t-fridge" type="button" aria-pressed="true">Fridge</button>
       <button id="t-stone" type="button" aria-pressed="true" title="Hide the stone top, backsplash and island cladding to see the boxes">Stone top</button>
+      <button id="t-fronts" type="button" aria-pressed="true" title="Hide all shutters, drawers and the oil pull-out to see inside the boxes">Shutters &amp; drawers</button>
     </div>
     <div class="group" role="group" aria-label="Open shutters and drawers">
       <span class="label">Open</span>
@@ -510,6 +511,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   tS.addEventListener('click', () => {
     const on = tS.getAttribute('aria-pressed') !== 'true';
     stone.forEach(o => { o.visible = on; }); tS.setAttribute('aria-pressed', String(on));
+  });
+  // Shutters, drawers and the oil pull-out: hide every moving part to see the carcass, rails and grip pockets.
+  const tR = document.getElementById('t-fronts');
+  tR.addEventListener('click', () => {
+    const on = tR.getAttribute('aria-pressed') !== 'true';
+    movers.forEach(m => { m.obj.visible = on; }); tR.setAttribute('aria-pressed', String(on));
   });
 
   // ---- Open: buttons, and tap a shutter / drawer to open just that one ----
