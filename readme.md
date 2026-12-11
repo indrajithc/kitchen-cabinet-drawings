@@ -363,7 +363,7 @@ No handles anywhere.
 
 - Board. 17 mm three-layer prelaminated WPC for carcasses, shutters and panels. 8 mm WPC for backs and drawer bottoms. Density 0.65 g/cc or more.
 - Carcass joint. Sides run full height. Top, bottom, rails and fixed shelves fit between the sides. Back panel screws onto the rear of the carcass.
-- Base carcass. 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on adjustable legs. Top edges exactly at 83.5 and level: the slab sits on them.
+- Base carcass. 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on a 10 high WPC base frame (H1, F1), packed level. Top edges exactly at 83.5 and level: the slab sits on them.
 - Upper carcass. 40 deep including the 8 mm back. Hung on concealed adjustable hangers.
 - Shutters. Full overlay, 35 mm cup soft-close hinges. Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.
 - Hinge marks. In the elevations, the dashed V points to the hinge side. Small circles show each hinge cup.
@@ -389,6 +389,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 8 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 0.9 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
 | Grip pocket floor | 1 | 91.3 | 1.6 | 8 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
 | Back panel | 1 | 94.7 | 71.8 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
+| Base frame, back rail, on edge | 1 | 94.7 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
+| Base frame, cross rail under each side, on edge | 2 | 47.6 | 10 | 17 | — | Under each side, flush with its outer face, from the back rail to the skirting. Packed level, silicone along the floor |
 
 #### BC2 · Blind corner cabinet (K1) · 87.3 W × 73.5 H × 54.3 D · Wall B base, 194.7 – 282, runs into the corner · BB3 hinge L
 
@@ -402,6 +404,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Top rail, back | 1 | 83.9 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 83.7 | 50.5 | 17 | Front |  |
 | Back panel | 1 | 87.3 | 73.5 | 8 | — |  |
+| Base frame, back rail, on edge | 1 | 87.3 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
+| Base frame, cross rail under each side, on edge | 2 | 47.6 | 10 | 17 | — | Under each side, flush with its outer face, from the back rail to the skirting. Packed level, silicone along the floor |
 
 #### CC1 · Hob cabinet · 94 W × 73.5 H × 54.3 D · Wall C base, 60 – 154 from wall B · CB1 hinge L, CB2 hinge R
 
@@ -414,6 +418,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Grip pocket floor | 1 | 90.6 | 2 | 8 | Front | At 75.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
+| Base frame, back rail, on edge | 1 | 94 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
+| Base frame, cross rail under each side, on edge | 2 | 47.6 | 10 | 17 | — | Under each side, flush with its outer face, from the back rail to the skirting. Packed level, silicone along the floor |
 
 #### IC1 · Island shutter cabinet · 47.5 W × 73.5 H × 72.8 D · Island, 56 – 103.5 from wall C · IB1 hinge R (drawer side)
 
@@ -426,7 +432,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Grip pocket floor | 1 | 44.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Top rail, back | 1 | 44.1 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 43.9 | 68.1 | 17 | Front |  |
-| Back panel (down to the floor) | 1 | 47.5 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
+| Back panel (down to the floor) | 1 | 47.5 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
+| Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
 
 #### IC2 · Island drawer cabinet · 50 W × 73.5 H × 72.8 D · Island, 103.5 – 153.5 from wall C · IB2, IB3, IB4 on 500 mm soft-close channels
 
@@ -441,7 +448,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Grip back between drawers, IB3 / IB2 (set back 3) | 1 | 46.6 | 7.5 | 17 | Front | Fixed to the sides, 59.5 – 67 from tile, between the drawer boxes |
 | Grip pocket floor, between drawers | 2 | 46.6 | 3 | 8 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
-| Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
+| Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
+| Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
 | IB2 drawer box side | 2 | 50 | 7.5 | 17 | Top | Box 44 wide × 50 deep × 7.5 high |
 | IB2 drawer box front + back | 2 | 40.6 | 7.5 | 17 | Top |  |
 | IB2 drawer box bottom | 1 | 44 | 50 | 8 | — | Screwed under the box |
@@ -457,13 +465,14 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side, inner | 1 | 73.5 | 71.1 | 17 | Front |  |
-| Side, outer (down to the floor) | 1 | 83.5 | 71.1 | 17 | Front | Runs past the legs to the floor. Backing for the island end stone |
+| Side, outer (down to the floor) | 1 | 83.5 | 71.1 | 17 | Front | Runs down to the floor. Backing for the island end stone |
 | Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 21.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 21.6 | 10 | 17 | — | Flat, right behind the grip back |
 | Grip pocket floor | 1 | 21.6 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge. Two notches 2 × 2 at the front corners for the basket frame |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
-| Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
+| Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
+| Base frame, cross rail under each side, on edge | 1 | 66.1 | 10 | 17 | — | Under the inner side (the outer side runs to the floor), flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
 | Oil pull-out basket | 1 | — | — | — | — | 3-tier basket for 250 mm cabinet, inner 21.6 |
 
 #### UB1 · Above-fridge cabinet · 100 W × 68.5 H × 40 D · Wall B, 0 – 100, 195.5 – 264 from tile · B1 hinge L, B2 hinge R
@@ -536,9 +545,9 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | SC1 | Slab cleat on wall C over K2 | 1 | 87.5 | 4 | 17 | — | Screwed to wall C, 154 – 241.5 from wall B, top at 83.5. Carries the slab edge over K2 |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
-| SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
-| SK-C | Skirting, wall C | 1 | 121 | 10 | 17 | Top | Set back 5. Butts against SK-B and SK-I faces, no gap at either corner |
-| SK-I | Skirting, island front | 1 | 127.5 | 10 | 17 | Top | Set back 5. Runs from the end cladding to the SK-C line |
+| SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Base frame front rail. Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
+| SK-C | Skirting, wall C | 1 | 121 | 10 | 17 | Top | Base frame front rail. Set back 5. Butts against SK-B and SK-I faces, no gap at either corner |
+| SK-I | Skirting, island front | 1 | 127.5 | 10 | 17 | Top | Base frame front rail. Set back 5. Runs from the end cladding to the SK-C line |
 
 ## Board and hardware totals
 
@@ -549,20 +558,19 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
-| Adjustable cabinet leg 100 mm | 24 | 6 under BC1, BC2, CC1; 2 at the front of IC1, IC2, IC3. See H1 |
-| Skirting clips | 13 | One on each front leg behind SK-B, SK-C, SK-I. See H2 |
+| Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
 | Shelf supports | 36 | 9 adjustable shelves |
 | Undermount sink, single bowl, SS 304: bowl opening 76 × 46, about 20 deep, flat rim about 1.5 wide and 1–1.5 mm thick (outside about 79 × 49). Ask for the bowl size, shops often quote the outside | 1 | BC1, sandwich mount. Buy before the sub-top recess and slab cutout |
 | Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket |
-| Sanitary silicone, clear, neutral cure | 2 tubes | Sink rim above and below, sub-top cut edges |
+| Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim above and below, sub-top cut edges, base frame along the tile |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |
 
 
 ## Buying list
 
-Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹93,000 – ₹1,09,000, without labour, stone, sink, tap, hob and chimney.
+Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹97,300 – ₹1,20,200 including the sink, without labour, stone, tap, hob and chimney.
 
 ### Hardware locations and fixing details: TV, beds and wardrobes
 
@@ -600,11 +608,11 @@ The other three pages follow the kitchen pattern. Each has a "Hardware locations
 The kitchen drawings page has two more sheets before the install order. Each main buying-list card links to them ("Where: …").
 
 - **Hardware locations · plan.** Numbered marks H1–H8 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
-  - H1, legs: 24 in total. BC1, BC2 and CC1 get 6 each: 3 at 7.5 from the wall, 3 at 8.8 behind the carcass front, 5 in from each side and one in the middle. The island boxes IC1, IC2 and IC3 get 2 each, at the front only. Their 17 mm backs and the IC3 outer side stand on the floor. The earlier count of 18 had no front legs under the island.
-  - H2, skirting clips: 13, one on every front leg behind SK-B, SK-C and SK-I.
+  - H1, WPC base frame (no legs): 14 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), because their 17 mm backs and the IC3 outer side stand on the floor.
+  - H2, levelling packers: under both ends of every cross rail and about every 40 along the skirting and back rails.
   - H3: upper hangers. H4: 17 mm WPC sink sub-top on BC1. H5: duct. H6: drawer channels. H7: oil basket. H8: hinges, which refer to the shutter schedule.
 - **Fixing details F1–F5.**
-  - F1: leg plate and skirting clip.
+  - F1: base frame section. Skirting as the front rail, cross rail under the side, packers, screws down through the carcass bottom, silicone to the tile.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
   - F3: sandwich sink rim. The rim sits in a 1.5 mm routed recess on the WPC sub-top with silicone above and below, and the slab clamps it. No clips.
   - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76 × 46 at the slab cutout position (9.3 from each end, 5 from the back, 3.3 from the front), rim recess about 79 × 49 traced from the sink, back rail and grip back below.
@@ -622,7 +630,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 ## Sink cabinet (ready for the undermount sink)
 
 - Ready for the undermount sink. No front rail and no shelf. Only a 6 back rail and two 4 high side cleats under the slab. The bowl (76 × 46, hanging 20) fits inside the 90.1 clear width with 7 to spare each side.
-- Sink sub-top (sandwich mount). BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top on a back rail and a front grip back, flush with the box front, so the slab stays at 85. The sink rim sits in a 1.5 mm recess on the sub-top and the slab clamps it: no clips, no studs or epoxy in the stone, no stainless bar. Both cutouts are 76 × 46, 9 from the slab front and 5 from the wall. The sink can only be replaced by lifting the slab.
+- Sink sub-top (sandwich mount). BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top on a back rail and a front grip back, set back 1.6 from the box front, so the slab stays at 85 and the front looks like the other boxes. The sink rim sits in a 1.5 mm recess on the sub-top and the slab clamps it: no clips, no studs or epoxy in the stone, no stainless bar. Both cutouts are 76 × 46, 9 from the slab front and 5 from the wall. The sink can only be replaced by lifting the slab.
 - Below the bowl. 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.
 - Pipes. Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.
 
@@ -630,14 +638,14 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
-3. Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
+3. Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
 4. Fix slab cleat SC1, K2 back panel P2 and fillers CB0 and CB3. K2 has no partition: it stays one empty space. P2, the island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout 76 × 46 over the sub-top cutout, hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
 8. Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.
 9. Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. All shutters close fully on soft-close hinges.
-10. Fit skirting (set back 5), top fillers (scribed to the false ceiling), and silicone along slab and walls.
+10. Fit top fillers (scribed to the false ceiling), and silicone along slab and walls.
 
 ---
 
@@ -668,7 +676,7 @@ The cabinet budget is ₹1.5 lakh. The estimate is about ₹1.12 lakh, so these 
 3. **Ball-bearing telescopic drawer channels** (local brands) instead of premium tandem runners.
 4. **Fewer adjustable shelves:** use fixed shelves screwed in place, so no shelf-support pins are needed.
 5. **Skip the C6 open shelf.** Run C4/C5 down to 164, with one less fixed panel and no centre support.
-6. **Plastic adjustable legs** with clip-on skirting (already assumed). Avoid aluminium skirting.
+6. **WPC base frame instead of legs** (already chosen): offcut strips, no legs or clips to buy. Avoid aluminium skirting.
 
 Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shutters, and the WPC sub-top under the sink.
 

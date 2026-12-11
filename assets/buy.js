@@ -12,6 +12,7 @@ window.BUY_ICON = {
   slide: '<rect x="6" y="18" width="52" height="7" rx="2"/><rect x="14" y="26" width="44" height="5" rx="2"/><circle cx="12" cy="21.5" r="1.5"/><circle cx="52" cy="21.5" r="1.5"/>',
   basket: '<path d="M14 6v38M50 6v38"/><rect x="14" y="10" width="36" height="8"/><rect x="14" y="22" width="36" height="8"/><rect x="14" y="34" width="36" height="8"/><path d="M22 10v8M30 10v8M38 22v8M26 34v8"/>',
   leg: '<rect x="20" y="6" width="24" height="5" rx="1"/><path d="M26 11v18h12V11M29 29v8h6v-8"/><ellipse cx="32" cy="40" rx="10" ry="3"/>',
+  packer: '<path d="M12 36h40l-6-8H18z"/><path d="M16 26h32l-5-7H21z"/><path d="M28 36v-8M36 36v-8"/>',
   clip: '<path d="M18 8h28v8H38v20a6 6 0 0 1-12 0V16h-8z"/><circle cx="32" cy="12" r="2"/>',
   hanger: '<rect x="8" y="10" width="26" height="28" rx="2"/><path d="M34 18h12l8-6v24l-8-6H34"/><circle cx="21" cy="24" r="3"/>',
   pin: '<path d="M10 24h22M32 16h6v16h-6zM38 20h16v8H38"/>',
