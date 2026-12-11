@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kitchen Cabinet Drawings</title>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261211">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: drafting sheet. Plan view, one elevation per wall, door schedule, items to verify. */
@@ -52,6 +52,11 @@ h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
 .sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
 .tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .draw { overflow-x: auto; }
+.twoviews { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.twoviews figure { margin: 0; }
+.twoviews figcaption { font-size: .85rem; color: var(--muted); }
+@media screen and (max-width: 900px) { .twoviews { grid-template-columns: 1fr; } }
+@media print { .twoviews { grid-template-columns: 1fr 1fr !important; } .twoviews .draw svg { max-height: 130mm; } .twoviews figcaption { font-size: 7.5pt; line-height: 1.3; } }
 .draw svg { display: block; width: 100%; min-width: 560px; height: auto; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .85rem; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -266,7 +271,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li><b>Hinge fixing in WPC.</b> Screw-fixed cups (not press-in), 35 mm hole, 12 mm deep. Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.</li>
       <li><b>Tall shutters.</b> Cut along the sheet length, band all four edges, store flat until fitting. Retighten screws and reset the 3 mm gaps after 2–3 weeks.</li>
       <li><b>Edge band.</b> 1 mm PVC, laminate colour, on every visible edge. All four shutter edges, except the bevelled top edge, which is sanded and sealed.</li>
-      <li><b>Water.</b> Seal all cut edges in the sink cabinet with silicone or edge band. Put an aluminium liner on the sink cabinet bottom.</li>
+      <li><b>Water.</b> Seal all cut edges in the sink cabinet with silicone or edge band.</li>
     </ul>
   </section>
 
@@ -310,15 +315,23 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 
   <section class="sheet" id="secSink">
-    <div class="sheet-head"><h2>Sink cabinet section</h2><span class="tag">Side cut through BC1 · undermount sink under the slab · cm</span></div>
+    <div class="sheet-head"><h2>Sink cabinet section</h2><span class="tag">Side cut through BC1 · sink rim between the sub-top and the slab · cm</span></div>
     <div class="draw" id="detSink"></div>
     <ul class="verify">
-      <li><b>Sink sub-top (H5).</b> BC1 is 1.7 shorter than the other base boxes (71.8 high, top at 81.8). A 17 mm WPC sub-top sits on it, so the slab is still at 85. The sink hangs under the sub-top on screw-in clips: no studs or epoxy in the stone, and no stainless bar.</li>
-      <li><b>Cutouts.</b> Slab cutout 76 × 46, 9 from the front edge and 5 from the wall. The sub-top cutout is 3 mm bigger all round, so the stone edge just covers it. The sub-top stops flush with the box front, so the 3 grip gap above BB1 and BB2 stays as on every other shutter. Under the 9 front strip of stone there are 3 of WPC.</li>
-      <li><b>No top rails, no shelf.</b> Two 4 high side cleats carry the sub-top. The bowl (76 × 46, hanging 20) fits inside the 91.3 clear width with 7.6 to spare each side.</li>
-      <li><b>Below the bowl.</b> 50.1 clear from the cabinet floor (11.7) to the bowl bottom (61.8) for the trap, waste pipe and a bin.</li>
+      <li><b>Sink sub-top (H4).</b> BC1 is 1.7 shorter than the other base boxes (71.8 high, top at 81.8). A 17 mm WPC sub-top sits on it, so the slab is still at 85. The sink rim rests on the sub-top in a 1.5 mm recess and the slab clamps it from above: a sandwich mount. No clips, no studs or epoxy in the stone.</li>
+      <li><b>Cutouts.</b> Slab and sub-top cutouts are the same: 76 × 46, 9 from the front edge and 5 from the wall. The sub-top stops flush with the box front, so the 3 grip gap above BB1 and BB2 stays as on every other shutter. The sink can only come out by lifting the slab.</li>
+      <li><b>Rails, no shelf.</b> A 6 high rail on edge under the front and the back strip of the sub-top stops them sagging; two 4 high side cleats take the screws. The bowl (76 × 46, hanging 20) fits inside the 91.3 clear width with 7.6 to spare each side.</li>
+      <li><b>Below the bowl.</b> 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.</li>
       <li><b>Pipes.</b> Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.</li>
     </ul>
+  </section>
+
+  <section class="sheet" id="secSinkViews">
+    <div class="sheet-head"><h2>Sink cabinet · top and front views</h2><span class="tag">BC1 with the H4 sub-top · sink rim sandwiched under the slab · cm</span></div>
+    <div class="twoviews">
+      <figure><div class="draw" id="sinkTop"></div><figcaption><b>Top view.</b> Slab lifted off. The WPC sub-top covers the whole box. Its cutout is the bowl opening, the same as the slab cutout. Dashed round the cutout: the 1.5 mm recess the sink rim sits in. Dashed below: sides, cleats, front and back rails.</figcaption></figure>
+      <figure><div class="draw" id="sinkFront"></div><figcaption><b>Front cut through the sink centre.</b> Shutters removed. The sink rim rests on the sub-top in its recess and the slab sits on top, so the rim is clamped between them. No clips. The top stays at 85 like the rest of the run.</figcaption></figure>
+    </div>
   </section>
 
   <section class="sheet">
@@ -365,7 +378,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 
   <section class="sheet" id="hwWhere">
-    <div class="sheet-head"><h2>Hardware locations · plan</h2><span class="tag">Main buying-list items, numbered H1–H10 · cm</span></div>
+    <div class="sheet-head"><h2>Hardware locations · plan</h2><span class="tag">Main buying-list items, numbered H1–H8 · cm</span></div>
     <div class="draw" id="hwPlan"></div>
     <div class="tbl"><table id="hwKey"></table></div>
     <ul class="verify">
@@ -375,14 +388,13 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 
   <section class="sheet" id="hwFix">
-    <div class="sheet-head"><h2>Fixing details · main hardware</h2><span class="tag">F1–F6 · each detail has its own scale · cm unless marked mm</span></div>
+    <div class="sheet-head"><h2>Fixing details · main hardware</h2><span class="tag">F1–F5 · each detail has its own scale · cm unless marked mm</span></div>
     <div class="details fix">
       <figure id="F1"><div id="fixLeg"></div><figcaption><b>F1 · Leg and skirting clip (H1, H2).</b> Screw the leg plate under the carcass bottom with 4 short screws (16 mm), 8.8 behind the carcass front. Turn the foot to bring the carcass top to 83.5 (81.8 for BC1, under its sub-top). Snap the clip on the leg, then press the skirting onto the clip, 5 behind the shutter face.</figcaption></figure>
       <figure id="F2"><div id="fixHang"></div><figcaption><b>F2 · Upper cabinet hanger (H3).</b> One hanger in each top back corner, screwed to the side from inside. Cut a notch in the 8 mm back for the hook. Screw the hook plate (or rail) to the wall with 2 anchors, at the height on the maker's template. Hang the box, then use the 2 screws to set height and pull it tight to the wall.</figcaption></figure>
-      <figure id="F3"><div id="fixSink"></div><figcaption><b>F3 · Sink rim under the sub-top (H4, H5).</b> Section through the wall-side rim. Run sanitary silicone on the sink flange, push it up under the sub-top cutout, then screw the clips into the WPC with 15 mm screws so they stop short of the stone. 8 clips: 4 on the wall side, 2 at each end, none on the 9 front strip. The stone overhangs the WPC by 3 mm; fill that step with silicone. 24 hours before load.</figcaption></figure>
-      <figure id="F4"><div id="fixSub"></div><figcaption><b>F4 · Sink sub-top (H5).</b> One piece of 17 mm WPC, 94.7 × 54.3, cut from a board offcut. Place it on BC1 flush with the box front and sides, screw it down into the side cleats and the side panels (4 screws a side), then seal all cut edges with silicone. The slab is bonded on top with flexible stone adhesive or silicone, not cement. Give the fabricator this drawing: the slab cutout is 3 mm smaller all round.</figcaption></figure>
-      <figure id="F5"><div id="fixLiner"></div><figcaption><b>F5 · Aluminium liner, sink cabinet floor (H6).</b> Folded tray, about 1 mm sheet. Upstands 2 at the back and sides, 1 lip down over the front edge of the bottom panel. Lay it on a few dabs of silicone and seal the edges. No screws through the floor. Pipes leave through the back panel above the upstand.</figcaption></figure>
-      <figure id="F6"><div id="fixDuct"></div><figcaption><b>F6 · Chimney duct (H7).</b> Ø150 aluminium flexible duct from the hood outlet up through the Ø16 hole in the CU2 top, into the false ceiling. It runs along wall C, about 13 from it, to wall B. Core-cut a Ø16 hole through wall B with a slight fall outward. Wall collar inside, non-return flap outside. Keep the run short and with as few bends as possible.</figcaption></figure>
+      <figure id="F3"><div id="fixSink"></div><figcaption><b>F3 · Sandwich sink rim (H4).</b> Rout a 1.5 mm deep recess round the sub-top cutout, the shape of the sink rim plus 1 mm (match the rim thickness of your sink). Silicone in the recess, set the sink in it, silicone on top of the rim, then the slab goes on and clamps the rim. No clips. Seal the WPC cut edges. 24 hours before load.</figcaption></figure>
+      <figure id="F4"><div id="fixSub"></div><figcaption><b>F4 · Sink sub-top (H4).</b> One piece of 17 mm WPC, 94.7 × 54.3, cut from a board offcut. Cutout 76 × 46, the bowl opening, at the same place as the slab cutout. Place it on BC1 flush with the box front and sides and screw it down into the side cleats and the front and back rails. The slab is bonded on top with flexible stone adhesive or silicone, not cement.</figcaption></figure>
+      <figure id="F5"><div id="fixDuct"></div><figcaption><b>F5 · Chimney duct (H5).</b> Ø150 aluminium flexible duct from the hood outlet up through the Ø16 hole in the CU2 top, into the false ceiling. It runs along wall C, about 13 from it, to wall B. Core-cut a Ø16 hole through wall B with a slight fall outward. Wall collar inside, non-return flap outside. Keep the run short and with as few bends as possible.</figcaption></figure>
     </div>
   </section>
 
@@ -393,8 +405,8 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li>Finish gas, water, waste and electrical points before any carcass goes in.</li>
       <li>Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5 (BC1 at 81.8, under its sub-top). Screw neighbours together.</li>
       <li>Fix slab cleat SC1, K2 back panel P2 and fillers CB0 and CB3. K2 has no partition: it stays one empty space. P2, the island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.</li>
-      <li>Fix the H5 sink sub-top on BC1 (detail F4). Fabricator templates the slab on the fixed carcasses: sink cutout (3 mm smaller than the sub-top cutout), hob cutout 73 × 43, drip groove.</li>
-      <li>Place the slab, bonded to the sub-top. Fix the undermount sink from below: silicone on the flange, clips screwed into the sub-top (detail F3). Wait 24 hours before load.</li>
+      <li>Fix the H4 sink sub-top on BC1 (detail F4) and rout the rim recess. Fabricator templates the slab on the fixed carcasses: sink cutout 76 × 46 over the sub-top cutout, hob cutout 73 × 43, drip groove.</li>
+      <li>Set the sink in its recess on silicone, silicone on top of the rim, then place the slab, bonded to the sub-top (detail F3). Wait 24 hours before load.</li>
       <li>Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.</li>
       <li>Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.</li>
       <li>Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. All shutters close fully on soft-close hinges.</li>
@@ -428,7 +440,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li><b>Hood canopy thickness.</b> Drawn 10. The Faber listing gives only 49.5 total height. Measure the real canopy at the showroom or from the install sheet. C2 and C3 follow it: shutter bottom = canopy top + 0.5.</li>
       <li><b>Bottle shelf C6.</b> Outside 164 to 181. Bottom board 1.7 thick, so 15.3 clear at the front (under the C4/C5 lip) and 17.8 clear inside (under their floor at 183.5). Fits most spice and oil bottles. C4 and C5 became 83 high (181 to 264). It sits next to the hob, so use a wipeable laminate inside, and add a centre support for the 89 span.</li>
       <li><b>Step under the uppers.</b> Shutter bottoms on wall C: chimney C2/C3 at 176.5, C4/C5 at 181. The bottle shelf bottom stays on the 164 line with wall B and the hood.</li>
-      <li><b>Sink unit.</b> BC1 is 1.7 shorter than the other base boxes, with a 17 mm WPC sub-top and no top rails. The bowl hangs about 20 under the sub-top. Tell the carpenter.</li>
+      <li><b>Sink unit.</b> BC1 is 1.7 shorter than the other base boxes, with a 17 mm WPC sub-top on front and back rails. The sink rim sits on the sub-top under the slab (sandwich mount); the bowl hangs about 20. Tell the carpenter and the fabricator.</li>
       <li><b>Sink moved.</b> The 76 bowl did not fit inside the 90 sink unit (100–190) when it started at 120. Bowl now centered over the unit: 107 to 183, 7 from the counter start. The fridge stands 15 proud next to it, so check elbow room.</li>
       <li><b>Wall tap.</b> On the wall just below the sill, about 98 from tile. The space between the counter top and the sill is only 19, so pick a compact wall mixer.</li>
       <li><b>C base, 13 left over.</b> Two 45 shutters under the hob (60–150) leave 13 before the island. Options: a 13 filler, or two 51.5 shutters.</li>
@@ -455,7 +467,7 @@ const UFACE = 40 + T;                  // upper shutter face from wall: 40 carca
 const ISL = { x: 113, w: 80, len: 180 };
 const SINK = { y: BRUN0 + BMOD - 38, len: 76, dep: 46, front: 9, bowl: 20 }; // centered over sink unit 100–190; cutout 9 from the slab front, 5 from the wall
 // Sink sub-top: 17 mm WPC on BC1 only. BC1 is 1.7 shorter so the slab stays at 85. Its cutout is 3 mm bigger all round than the slab cutout.
-const SUB = { t: 1.7, gap: 0.3 };
+const SUB = { t: 1.7, gap: 0, rim: 1.5, rec: 0.15, rail: 6 };   // sandwich mount: cutout = bowl opening, rim in a 1.5 mm recess on the WPC, stone on top
 const HOOD = { e: 62, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
 const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
 HOB.e = HOOD.e + (HOOD.w - HOB.w) / 2;
@@ -817,7 +829,7 @@ function uppers(s, list, H = ROOM.h) {
   ]);
   const H = ROOM.h, Y = v => H - v, x1 = SINK.y, x2 = SINK.y + SINK.len, mid = (x1 + x2) / 2;
   uppers(s, withBF(BASE_B));
-  el('rect', { x: x1, y: Y(CTR_H - TOP_T - SUB.t), width: SINK.len, height: SINK.bowl, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '3 2' }, s);
+  el('rect', { x: x1, y: Y(CTR_H - TOP_T), width: SINK.len, height: SINK.bowl, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '3 2' }, s);
   el('text', { x: mid, y: Y(CTR_H - TOP_T) + 26, 'text-anchor': 'middle', class: 'small', style: 'paint-order:stroke;stroke:var(--cabfill);stroke-width:0.35em;stroke-linejoin:round' }, s, 'BOWL BEHIND');
   // Wall-mounted tap just below window sill
   el('rect', { x: mid - 4, y: Y(101), width: 8, height: 5, fill: 'var(--ink)' }, s);
@@ -1039,10 +1051,11 @@ function cabPieces(c) {
       add('Side, inner', 1, c.H, sd, 17, 'Front');
       add('Side, outer (down to the floor)', 1, c.H + PLINTH, sd, 17, 'Front', 'Runs past the legs to the floor. Backing for the island end stone');
     } else add('Side', 2, c.H, sd, 17, 'Front');
-    add('Bottom', 1, iw, sd, 17, 'Front', c.kind === 'sink' ? 'Aluminium liner on top' : '');
+    add('Bottom', 1, iw, sd, 17, 'Front');
     if (c.kind === 'sink') {
-      add('Sink sub-top', 1, c.W, c.D, 17, 'Front', `Sits on the box, flush with its front. Cutout ${fmt(SINK.len + 2 * SUB.gap)} × ${fmt(SINK.dep + 2 * SUB.gap)}, ${fmt(SINK.y - BRUN0 - SUB.gap)} from the left end, ${fmt(60 - SINK.front - SINK.dep - SUB.gap)} from the back (detail F4). Seal the cut edges`);
-      add('Sub-top cleat, inside top of each side', 2, sd, 4, 17, '—', 'Sub-top screws down into these. No top rails, no shelf');
+      add('Sink sub-top', 1, c.W, c.D, 17, 'Front', `Sits on the box, flush with its front. Cutout ${fmt(SINK.len)} × ${fmt(SINK.dep)} (the bowl opening, same as the slab cutout), ${fmt(SINK.y - BRUN0)} from the left end, ${fmt(60 - SINK.front - SINK.dep)} from the back. Rout a 1.5 mm deep recess for the sink rim around it (detail F4). Seal the cut edges`);
+      add('Sub-top cleat, inside top of each side', 2, sd, 4, 17, '—', 'Sub-top screws down into these');
+      add('Sub-top rail, front and back, on edge', 2, iw, SUB.rail, 17, '—', 'Flush with the top of the sides, one at the front, one against the back. Stops the thin strips in front of and behind the bowl sagging. No shelf');
     } else if (c.kind === 'hob') {
       add('Back rail, flat at top', 1, iw, 8, 17, '—', 'Stays clear of hob cutout (8.5 – 51.5 from slab front)');
       add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front', 'Keep 15 or more below the hob base');
@@ -1287,14 +1300,6 @@ function CLIP_PTS() {
 function HANGER_PTS() {
   return CABS.filter(c => c.D === U_D).flatMap(c => [planPt(c, T + 2, 1.5), planPt(c, c.W - T - 2, 1.5)]);
 }
-// Sink clips under the sub-top: 4 on the wall side, 2 at each end, none on the front strip
-function SINK_CLIPS() {
-  const sx = ROOM.w - 60 + SINK.front, y1 = SINK.y, y2 = SINK.y + SINK.len;
-  return [
-    ...[0.125, 0.375, 0.625, 0.875].map(f => [sx + SINK.dep + 2.5, y1 + SINK.len * f]),
-    ...[1 / 3, 2 / 3].flatMap(f => [[sx + SINK.dep * f, y1 - 2.5], [sx + SINK.dep * f, y2 + 2.5]]),
-  ];
-}
 const QTY = {};   // filled by the cut list totals
 
 (function cutList() {
@@ -1350,9 +1355,7 @@ const QTY = {};   // filled by the cut list totals
     ['Skirting clips', `${clips}`, 'One on each front leg behind SK-B, SK-C, SK-I. See H2'],
     ['Upper cabinet hanger, concealed adjustable (pair)', `${uppersN}`, 'One pair per upper cabinet'],
     ['Shelf supports', `${shelves * 4}`, `${shelves} adjustable shelves`],
-    ['Undermount sink clips, screw-in type + sanitary silicone', '1 set (8)', 'Screwed into the BC1 sub-top'],
-    ['Aluminium liner for sink cabinet floor', '1', `${fmt(2 * BMOD - 2 * T)} × ${fmt(B_D - BK)}`],
-    ['Aluminium duct Ø150, wall collar, non-return flap', '1 set', 'About 1.5 m run through the false ceiling to wall B'],
+    ['Sanitary silicone, clear, neutral cure', '2 tubes', 'Sink rim, above and below, and the sub-top cut edges'],
     ['PVC edge band 1 mm, laminate colour', 'about 60 m', 'Visible edges'],
     ['WPC screws 50 mm and 35 mm', '2 boxes', 'Use full-thread WPC screws'],
   ];
@@ -1370,17 +1373,14 @@ const QTY = {};   // filled by the cut list totals
     { icon: 'clip', name: 'Skirting clip', spec: 'Matches the legs', qty: clips, unit: 'clip', lo: 10, hi: 20, note: 'SK-B, SK-C, SK-I' },
     { icon: 'hanger', name: 'Concealed adjustable upper cabinet hanger (pair)', spec: 'With wall rail or hook plate', qty: uppersN, unit: 'pair', lo: 250, hi: 500, note: 'One pair per upper cabinet' },
     { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: shelves * 4, unit: 'pin', lo: 3, hi: 6, note: `${shelves} adjustable shelves` },
-    { icon: 'sinkclip', name: 'Undermount sink clips, screw-in type, + sanitary silicone', spec: 'For a wood or WPC sub-top, with 15 mm screws. Often comes with the sink', qty: 1, unit: 'set', lo: 300, hi: 600, note: '8 clips, screwed into the BC1 sub-top' },
-    { icon: 'liner', name: 'Aluminium liner for the sink cabinet floor', spec: `${fmt(2 * BMOD - 2 * T)} × ${fmt(B_D - BK)}`, qty: 1, unit: 'piece', lo: 500, hi: 1000, note: 'BC1 floor' },
-    { icon: 'duct', name: 'Aluminium duct Ø150 + wall collar + non-return flap', spec: 'About 1.5 m', qty: 1, unit: 'set', lo: 1200, hi: 2500, note: 'Hood to wall B' },
+    { icon: 'sinkclip', name: 'Sanitary silicone, clear, neutral cure', spec: 'Mould-resistant, safe on stone and steel', qty: 2, unit: 'tube', lo: 250, hi: 450, note: 'Sink rim above and below, sub-top cut edges' },
     { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade; buy from the board dealer', qty: 60, unit: 'm', lo: 8, hi: 15, note: 'Visible edges' },
     { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', lo: 150, hi: 300, note: '' },
   ];
-  const SEE = { board: ['#nest', 'Sheet cutting layout'], board8: ['#nest', 'Sheet cutting layout'], hinge: ['#hwWhere', 'H10 · shutter schedule'],
-    slide: ['#hwWhere', 'H8 on the hardware plan'], basket: ['#hwWhere', 'H9 on the hardware plan'], leg: ['#hwWhere', 'H1 on the hardware plan · detail F1'],
+  const SEE = { board: ['#nest', 'Sheet cutting layout'], board8: ['#nest', 'Sheet cutting layout'], hinge: ['#hwWhere', 'H8 · shutter schedule'],
+    slide: ['#hwWhere', 'H6 on the hardware plan'], basket: ['#hwWhere', 'H7 on the hardware plan'], leg: ['#hwWhere', 'H1 on the hardware plan · detail F1'],
     clip: ['#hwWhere', 'H2 on the hardware plan · detail F1'], hanger: ['#hwWhere', 'H3 on the hardware plan · detail F2'],
-    sinkclip: ['#hwWhere', 'H4 on the hardware plan · detail F3'],
-    liner: ['#hwWhere', 'H6 on the hardware plan · detail F5'], duct: ['#hwWhere', 'H7 on the hardware plan · detail F6'] };
+    sinkclip: ['#F3', 'Detail F3, sink rim'], duct: ['#hwWhere', 'H5 on the hardware plan · detail F5'] };
   BUY.forEach(b => { if (SEE[b.icon]) [b.ref, b.see] = SEE[b.icon]; });
   renderBuy('buy', 'buyTotal', BUY);
   Object.assign(QTY, { legs, clips, hinges, doors: doors.length, uppersN });
@@ -1391,13 +1391,11 @@ const HW = [
   { n: 1, name: 'Adjustable cabinet leg 100 mm', qty: QTY.legs, where: `BC1, BC2, CC1: 6 each, 3 at the back (${LEG_BACK} from the wall) and 3 at the front (${LEG_FRONT} behind the carcass front), 5 in from each side and one in the middle. Island IC1, IC2, IC3: 2 each at the front only, 5 in from each side.`, fix: '#F1', fixT: 'F1' },
   { n: 2, name: 'Skirting clip', qty: QTY.clips, where: 'One on every front leg that sits behind a skirting: 4 on SK-B, 3 on SK-C, 6 on SK-I. The two corner legs of BC2 inside K1 get none.', fix: '#F1', fixT: 'F1' },
   { n: 3, name: 'Upper cabinet hanger (pair)', qty: QTY.uppersN, where: 'UB1, UB2, UB3 on wall B and CU1, CU2, CU3 on wall C. One hanger in each top back corner, against the side.', fix: '#F2', fixT: 'F2' },
-  { n: 4, name: 'Undermount sink clips, screw-in, + silicone', qty: '1 set (8 clips)', where: 'Under the sub-top around the bowl in BC1: 4 on the wall side, 2 at each end. None on the front strip.', fix: '#F3', fixT: 'F3' },
-  { n: 5, name: 'Sink sub-top, 17 mm WPC', qty: 1, where: `On top of BC1, ${fmt(2 * BMOD)} × ${fmt(B_D)}, flush with the box front. BC1 is 1.7 shorter so the slab stays at 85. Cut from an offcut (it is in the cut list).`, fix: '#F4', fixT: 'F4' },
-  { n: 6, name: 'Aluminium liner', qty: 1, where: `On the BC1 floor, between the sides and the back: ${fmt(2 * BMOD - 2 * T)} × ${fmt(B_D - BK)}.`, fix: '#F5', fixT: 'F5' },
-  { n: 7, name: 'Duct Ø150 + wall collar + non-return flap', qty: '1 set', where: 'Hood top → hole in the CU2 top → false ceiling, along wall C about 13 from it → through wall B. Collar on the inside face, flap on the outside.', fix: '#F6', fixT: 'F6' },
-  { n: 8, name: 'Drawer channel 500 mm (pair)', qty: 3, where: 'On both sides inside IC2, one pair for each drawer IB2, IB3, IB4.', fix: '#secDrawer', fixT: 'Drawer cabinet IC2' },
-  { n: 9, name: 'Oil pull-out basket 250 mm', qty: 1, where: 'Inside IC3 at the island free end, front IB5.', fix: '#secPull', fixT: 'Oil pull-out IC3' },
-  { n: 10, name: 'Hettich Sensys hinge', qty: QTY.hinges, where: `All ${QTY.doors} shutters. Hinge side, number and height for each shutter are in the shutter schedule. Not marked on the plan.`, fix: '#secSched', fixT: 'Shutter schedule, Shutter closing' },
+  { n: 4, name: 'Sink sub-top, 17 mm WPC', qty: 1, where: `On top of BC1, ${fmt(2 * BMOD)} × ${fmt(B_D)}, flush with the box front. BC1 is 1.7 shorter so the slab stays at 85. The sink rim sits in a recess on it and the slab clamps it: no clips. Cut from an offcut (it is in the cut list).`, fix: '#F4', fixT: 'F4' },
+  { n: 5, name: 'Duct Ø150 + wall collar + non-return flap (chimney installer)', qty: '1 set', where: 'Supplied and fitted by the chimney installation team, not on the buying list. Hood top → hole in the CU2 top → false ceiling, along wall C about 13 from it → through wall B. Collar on the inside face, flap on the outside.', fix: '#F5', fixT: 'F5' },
+  { n: 6, name: 'Drawer channel 500 mm (pair)', qty: 3, where: 'On both sides inside IC2, one pair for each drawer IB2, IB3, IB4.', fix: '#secDrawer', fixT: 'Drawer cabinet IC2' },
+  { n: 7, name: 'Oil pull-out basket 250 mm', qty: 1, where: 'Inside IC3 at the island free end, front IB5.', fix: '#secPull', fixT: 'Oil pull-out IC3' },
+  { n: 8, name: 'Hettich Sensys hinge', qty: QTY.hinges, where: `All ${QTY.doors} shutters. Hinge side, number and height for each shutter are in the shutter schedule. Not marked on the plan.`, fix: '#secSched', fixT: 'Shutter schedule, Shutter closing' },
 ];
 
 // ---- Sink cabinet side section (wall on left, front on right), 1 cm = 3 units ----
@@ -1428,8 +1426,10 @@ const HW = [
   box(BK, 10, cd, st, hid);
   box(BK, 10, cd, 10 + T, board);
   box(BK, st - 4, cd, st, { ...hid, 'stroke-dasharray': '1.5 1.5' });
+  box(BK, st - SUB.rail, BK + T, st, board);    // back rail
+  box(cd - T, st - SUB.rail, cd, st, board);    // front rail
   lab(bb + 3, st - 6.5, 'SIDE CLEAT 4 (BEHIND)');
-  // H5 sub-top, with its cutout 3 mm bigger than the slab cutout
+  // H4 sub-top, cutout = bowl opening; the rim sits on it in a shallow recess
   box(0, st, bb - SUB.gap, 83.5, { ...board, fill: 'var(--fixed)' });
   box(bf + SUB.gap, st, cd, 83.5, { ...board, fill: 'var(--fixed)' });
   lab(1.5, 30, 'BACK 8 MM');
@@ -1439,15 +1439,13 @@ const HW = [
   box(0, 83.5, bb, 85, slab);
   box(bf, 83.5, 60, 85, slab);
   el('rect', { x: X(58), y: Y(83.5), width: 0.5 * k, height: 0.4 * k, fill: 'var(--sheet)' }, s);
-  lab(bf - 1, 94, 'H5 SUB-TOP 17 MM WPC', 'end');
+  lab(bf - 1, 94, 'H4 SUB-TOP 17 MM WPC', 'end');
   el('line', { x1: X(bf - 0.5), y1: Y(93.5), x2: X(bf + 1.5), y2: Y(st + 0.9), stroke: 'var(--muted)', 'stroke-width': 0.4 }, s);
-  lab(bb + 2, st - 16.5, 'H4 CLIPS SCREWED INTO THE SUB-TOP');
-  box(BK, 10 + T, cd, 10 + T + 0.5, { fill: 'var(--dim)' });
-  lab(12, 13.6, 'H6 LINER');
+  lab(bb + 2, st - 16.5, 'RIM CLAMPED UNDER THE SLAB');
   lab(10, 6.5, 'H1 LEGS');
   // Bowl
-  const bt = st - SINK.bowl;   // bowl bottom
-  el('path', { d: `M${X(bb - 2)} ${Y(st)} H${X(bf + 2)} M${X(bb)} ${Y(st)} V${Y(bt + 3)} Q${X(bb)} ${Y(bt)} ${X(bb + 3)} ${Y(bt)} H${X(bf - 3)} Q${X(bf)} ${Y(bt)} ${X(bf)} ${Y(bt + 3)} V${Y(st)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, s);
+  const bt = 83.5 - SINK.bowl;   // bowl bottom; the rim is at the slab underside
+  el('path', { d: `M${X(bb - SUB.rim)} ${Y(83.5)} H${X(bb)} V${Y(bt + 3)} Q${X(bb)} ${Y(bt)} ${X(bb + 3)} ${Y(bt)} H${X(bf - 3)} Q${X(bf)} ${Y(bt)} ${X(bf)} ${Y(bt + 3)} V${Y(83.5)} H${X(bf + SUB.rim)}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, s);
   lab(bb + 2, st - 11.5, 'UNDERMOUNT BOWL 76 × 46');
   // Waste and water
   el('path', { d: `M${X(30)} ${Y(bt)} V${Y(50)} Q${X(30)} ${Y(44)} ${X(24)} ${Y(44)} Q${X(18)} ${Y(44)} ${X(18)} ${Y(50)} V${Y(40)} H${X(0)}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
@@ -1465,10 +1463,119 @@ const HW = [
   dimV(s, Y(83.5), Y(80.5), X(60) + 16, '3', X(56));
   dimV(s, Y(80.5), Y(10.5), X(60) + 16, '70', X(56));
   dimV(s, Y(10), Y(0), X(60) + 16, '10', X(56));
-  dimV(s, Y(st), Y(bt), X(bf - 2.5), '20');
+  dimV(s, Y(83.5), Y(bt), X(bf - 2.5), '20');
   dimV(s, Y(bt), Y(10 + T), X(40), `${fmt(bt - 10 - T)} clear`);
   dimV(s, Y(83.5), Y(st), X(-4) - 8, '1.7', X(0));
   dimV(s, Y(st), Y(10), X(-4) - 8, `${fmt(st - 10)} box`, X(0));
+})();
+
+// Sink cabinet BC1: top view (plan) and front cut through the sink centre. cm.
+(() => {
+  const bc1 = CABS.find(c => c.id === 'BC1'), W = bc1.W, D = B_D, H = bc1.H;   // 94.7, 54.3, 71.8
+  const cx1 = SINK.y - BRUN0 - SUB.gap, cx2 = cx1 + SINK.len + 2 * SUB.gap;          // sub-top cutout along the box
+  const cy1 = 60 - SINK.front - SINK.dep - SUB.gap, cy2 = 60 - SINK.front + SUB.gap;  // sub-top cutout from the wall
+  const board = { fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const hid = { fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.6, 'stroke-dasharray': '3 2' };
+  const slabSt = { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 };
+  const metal = { fill: 'var(--fridge)', stroke: 'var(--ink)', 'stroke-width': 0.9 };
+  const mkLab = s => (x, y, t, a = 'start') => el('text', { x, y, 'text-anchor': a, class: 'small' }, s, t);
+  const mkLead = s => (x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: 'var(--muted)', 'stroke-width': 0.4 }, s);
+
+  // ---- Top view: wall B at the top, box front at the bottom
+  {
+    const k = 3, X = x => x * k, Y = y => y * k;
+    const s = svg('sinkTop', [-46, -34, 400, 268]), lab = mkLab(s), lead = mkLead(s);
+    const r = (x1, y1, x2, y2, st) => el('rect', { x: X(x1), y: Y(y1), width: X(x2 - x1), height: Y(y2 - y1), ...st }, s);
+    r(-8, -4, W + 8, 0, { fill: 'var(--wall)' });
+    lab(X(W / 2), -15, 'WALL B ↑ · TOP VIEW, SLAB LIFTED OFF', 'middle');
+    r(0, 0, W, D, { ...board, fill: 'var(--fixed)' });                         // H4 sub-top
+    r(T, BK, T + 0.01, D, hid);
+    [[0, T], [W - T, W]].forEach(([a, b]) => r(a, BK, b, D, hid));             // sides below
+    [[T, T + T], [W - 2 * T, W - T]].forEach(([a, b]) => r(a, BK, b, D, { ...hid, 'stroke-dasharray': '1.5 1.5' }));   // side cleats
+    r(0, 0, W, BK, hid);                                                       // back panel
+    r(T, BK, W - T, BK + T, hid); r(T, D - T, W - T, D, hid);                   // back and front rails below
+    el('rect', { x: X(cx1), y: Y(cy1), width: X(cx2 - cx1), height: Y(cy2 - cy1), rx: 6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
+    // bowl seen through the cutout: flange edge = slab cutout, basin floor inset
+    el('rect', { x: X(cx1 + SUB.gap + 2.5), y: Y(cy1 + SUB.gap + 2.5), width: X(SINK.len - 5), height: Y(SINK.dep - 5), rx: 9, ...metal, fill: 'var(--fridge)' }, s);
+    el('circle', { cx: X((cx1 + cx2) / 2), cy: Y((cy1 + cy2) / 2 - 6), r: 9, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
+    // slab front edge (dashed); the slab cutout is the same as the sub-top cutout
+    el('line', { x1: X(-8), y1: Y(60), x2: X(W + 8), y2: Y(60), stroke: 'var(--cab)', 'stroke-width': 0.8, 'stroke-dasharray': '4 2' }, s);
+    // routed recess for the sink rim
+    const rr = SUB.rim + 0.1;
+    el('rect', { x: X(cx1 - rr), y: Y(cy1 - rr), width: X(cx2 - cx1 + 2 * rr), height: Y(cy2 - cy1 + 2 * rr), rx: 8, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.6, 'stroke-dasharray': '4 2' }, s);
+    // shutters in front of the box
+    const g = 0.15;
+    r(g, D, W / 2 - g, BASE_D, board); r(W / 2 + g, D, W - g, BASE_D, board);
+    lab(X(W / 4), Y(BASE_D) + 8, 'BB1 · HINGE L', 'middle'); lab(X(3 * W / 4), Y(BASE_D) + 8, 'BB2 · HINGE R', 'middle');
+    // labels
+    lab(X(W / 2), Y((cy1 + cy2) / 2) + 14, 'BOWL 76 × 46, SEEN THROUGH THE CUTOUT', 'middle');
+    lab(X(W / 2), Y((cy1 + cy2) / 2 - 6) + 15, 'WASTE', 'middle');
+    lab(X(W) + 10, Y(8), 'H4 SUB-TOP'); lab(X(W) + 10, Y(8) + 7, '17 MM WPC');
+    lab(X(W) + 10, Y(20), 'RIM RECESS'); lab(X(W) + 10, Y(20) + 7, '1.5 MM DEEP'); lead(X(W) + 9, Y(20) - 2, X(cx2 + rr), Y(20));
+    lab(X(W) + 10, Y(38), 'SIDE + CLEAT'); lab(X(W) + 10, Y(38) + 7, 'BELOW (DASHED)'); lead(X(W) + 9, Y(38) - 2, X(W - T), Y(38));
+    lab(X(W) + 10, Y(48), 'FRONT RAIL'); lab(X(W) + 10, Y(48) + 7, 'BELOW'); lead(X(W) + 9, Y(48) - 2, X(W - T - 2), Y(D - T / 2));
+    lab(X(W) + 10, Y(60) - 2, 'SLAB FRONT'); lab(X(W) + 10, Y(60) + 5, 'EDGE (DASHED)');
+    // dims
+    dimH(s, 0, X(W), -26, `${fmt(W)} box`);
+    dimH(s, 0, X(cx1), Y(60) + 18, fmt(cx1), Y(60));
+    dimH(s, X(cx1), X(cx2), Y(60) + 18, `${fmt(cx2 - cx1)} cutout, slab and sub-top`);
+    dimH(s, X(cx2), X(W), Y(60) + 18, fmt(W - cx2), Y(60));
+    dimV(s, 0, Y(cy1 + SUB.gap), -10, '5');
+    dimV(s, Y(cy1 + SUB.gap), Y(cy2 - SUB.gap), -10, '46');
+    dimV(s, Y(cy2 - SUB.gap), Y(60), -10, fmt(SINK.front));
+    dimV(s, 0, Y(D), -26, fmt(D));
+    dimV(s, Y(D), Y(60), -26, '5.7');
+  }
+
+  // ---- Front cut through the sink centre, shutters removed. h = cm from tile.
+  {
+    const k = 2.7, TOPH = 92, X = x => x * k, Y = h => (TOPH - h) * k;
+    const s = svg('sinkFront', [-104, -20, 436, 300]), lab = mkLab(s), lead = mkLead(s);
+    const r = (x1, h1, x2, h2, st) => el('rect', { x: X(x1), y: Y(h2), width: X(x2 - x1), height: (h2 - h1) * k, ...st }, s);
+    const top = PLINTH + H;                                    // 81.8 box top
+    el('line', { x1: X(-10), y1: Y(0), x2: X(W + 10), y2: Y(0), stroke: 'var(--wall)', 'stroke-width': 1.6 }, s);
+    // legs
+    [5, W / 2, W - 5].forEach(x => r(x - 1.5, 0, x + 1.5, PLINTH, { fill: 'var(--fridge)', stroke: 'var(--fridgeline)', 'stroke-width': 0.6 }));
+    // box: back panel behind, sides, bottom, cleats
+    r(T, PLINTH + T, W - T, top, { fill: 'var(--fixed)', stroke: 'none' });
+    r(0, PLINTH, T, top, board); r(W - T, PLINTH, W, top, board);
+    r(T, PLINTH, W - T, PLINTH + T, board);
+    r(T, top - SUB.rail, W - T, top, { ...board, fill: 'var(--cabfill)' });            // back rail, behind
+    r(T, top - 4, 2 * T, top, board); r(W - 2 * T, top - 4, W - T, top, board);       // cleats
+    // sub-top (cut at the cutout) and slab
+    r(0, top, cx1, top + SUB.t, { ...board, fill: 'var(--fixed)' }); r(cx2, top, W, top + SUB.t, { ...board, fill: 'var(--fixed)' });
+    r(-8, top + SUB.t, cx1 + SUB.gap, CTR_H, slabSt); r(cx2 - SUB.gap, top + SUB.t, W + 8, CTR_H, slabSt);
+    // bowl; its rim sits on the sub-top in the recess, under the slab
+    const b1 = cx1, b2 = cx2, bt = top + SUB.t - SINK.bowl, rt = top + SUB.t;
+    el('path', { d: `M${X(b1)} ${Y(rt)} V${Y(bt + 3)} Q${X(b1)} ${Y(bt)} ${X(b1 + 3)} ${Y(bt)} H${X(b2 - 3)} Q${X(b2)} ${Y(bt)} ${X(b2)} ${Y(bt + 3)} V${Y(rt)}`, fill: 'var(--fridge)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, s);
+    r(b1 - SUB.rim, rt - 0.35, b1, rt, metal); r(b2, rt - 0.35, b2 + SUB.rim, rt, metal);
+    // waste and trap
+    const wx = (cx1 + cx2) / 2;
+    el('path', { d: `M${X(wx)} ${Y(bt)} V${Y(48)} Q${X(wx)} ${Y(42)} ${X(wx + 6)} ${Y(42)} Q${X(wx + 12)} ${Y(42)} ${X(wx + 12)} ${Y(48)} V${Y(52)}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.2 }, s);
+    // labels
+    lab(X(W / 2), Y(top - 9), 'BOWL 76 × 46, HANGS 20', 'middle');
+    lab(X(wx) + 12, Y(56), 'TRAP, WASTE OUT');
+    lab(X(wx) + 12, Y(56) + 7, 'THROUGH THE BACK ~40');
+    lab(X(W / 4), Y(5) + 2, 'H1 LEGS', 'middle');
+    lab(X(-10), Y(96), 'SINK RIM IN', 'end'); lab(X(-10), Y(96) + 7, 'THE RECESS', 'end'); lead(X(-9.5), Y(96) + 5, X(b1 - 1), Y(rt - 0.2));
+    lab(X(-10), Y(86.5), 'SLAB 15 MM', 'end'); lead(X(-9.5), Y(86.5) - 2, X(-6), Y(84.3));
+    lab(X(-10), Y(79), 'H4 SUB-TOP', 'end'); lab(X(-10), Y(79) + 7, '17 MM WPC', 'end'); lead(X(-9.5), Y(79.5), X(1), Y(top + 0.9));
+    lab(X(W - 2 * T) - 3, Y(top - 26), 'CLEAT 4', 'end'); lead(X(W - 2 * T) - 2, Y(top - 25.5), X(W - 2 * T), Y(top - 3));
+    lab(X(-10), Y(69), 'BACK RAIL 6', 'end'); lead(X(-9.5), Y(69.5), X(T + 1), Y(top - 3));
+    lab(X(W / 2), Y(PLINTH + 13), 'BACK PANEL 8 MM BEHIND', 'middle');
+    // dims
+    dimH(s, 0, X(cx1), Y(CTR_H) - 10, fmt(cx1));
+    dimH(s, X(cx1), X(cx2), Y(CTR_H) - 10, `${fmt(cx2 - cx1)} cutout`);
+    dimH(s, X(cx2), X(W), Y(CTR_H) - 10, fmt(W - cx2));
+    dimH(s, 0, X(W), Y(0) + 14, `${fmt(W)} box`, Y(0));
+    dimH(s, X(T), X(W - T), Y(PLINTH + 22), `${fmt(W - 2 * T)} inside`);
+    dimV(s, Y(CTR_H), Y(0), X(W) + 40, '85', X(W + 8));
+    dimV(s, Y(top + SUB.t), Y(top), X(W) + 24, '1.7', X(W));
+    dimV(s, Y(top), Y(PLINTH), X(W) + 24, `${fmt(H)} box`, X(W));
+    dimV(s, Y(PLINTH), Y(0), X(W) + 24, '10', X(W));
+    dimV(s, Y(rt), Y(bt), X(b2) - 8, '20');
+    dimV(s, Y(bt), Y(PLINTH + T), X(b1) + 10, `${fmt(bt - PLINTH - T)} clear`);
+  }
 })();
 
 
@@ -1505,11 +1612,11 @@ function drawCarcass(s, c, H) {
     el('text', { x: HOOD.e + HOOD.w / 2 - 10, y: Y(top) + 8, 'text-anchor': 'end', class: 'small' }, s, 'DUCT HOLE Ø16');
   }
   if (c.kind === 'sink') {
-    r(x, top, x + w, top + SUB.t, { ...bd, fill: 'var(--fixed)' });   // H5 sub-top
-    r(SINK.y, top - SINK.bowl, SINK.y + SINK.len, top, hid);
+    r(x, top, x + w, top + SUB.t, { ...bd, fill: 'var(--fixed)' });   // H4 sub-top
+    r(SINK.y, top + SUB.t - SINK.bowl, SINK.y + SINK.len, top + SUB.t, hid);
     el('text', { x: SINK.y + SINK.len / 2, y: Y(72), 'text-anchor': 'middle', class: 'small' }, s, 'BOWL 76');
     el('path', { d: `M${SINK.y + SINK.len / 2} ${Y(63.5)} V${Y(45)} H${ix1 + 4} V${Y(40)}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
-    el('text', { x: ix1 + 3, y: Y(30), class: 'small' }, s, 'WASTE / LINER ON FLOOR');
+    el('text', { x: ix1 + 3, y: Y(30), class: 'small' }, s, 'WASTE');
   }
   if (c.kind === 'hob') {
     r(HOB.e + 1.5, CTR_H - TOP_T - 4, HOB.e + HOB.w - 1.5, CTR_H - TOP_T, hid);
@@ -1744,7 +1851,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   lab(10, -2, 'FRONT (ROOM SIDE) ↑');
 })();
 
-// ---- Hardware locations (plan) and fixing details F1–F6 ----
+// ---- Hardware locations (plan) and fixing details F1–F5 ----
 (function hwPlan() {
   const { w, d, t } = ROOM;
   const s = svg('hwPlan', [-45, -42, w + 120, d + 100]);
@@ -1781,16 +1888,12 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   });
   lab(ISL.x - 3, 150, 'ISLAND: BACK AND END PANELS STAND ON THE FLOOR, LEGS AT THE FRONT ONLY', 'middle', 'small', `rotate(-90 ${ISL.x - 3} 150)`);
 
-  // H6 liner (under the legs in the drawing order)
   const bc1 = CABS.find(c => c.id === 'BC1');
-  const la = planPt(bc1, T, BK), lb = planPt(bc1, bc1.W - T, bc1.D);
-  el('rect', { x: lb[0], y: la[1], width: la[0] - lb[0], height: lb[1] - la[1], fill: 'var(--glass)', 'fill-opacity': 0.55, stroke: 'var(--dim)', 'stroke-width': 0.5 }, s);
-  // Sink bowl and H4 clips
+  // Sink bowl
   const sx = w - 60 + SINK.front;
   el('rect', { x: sx, y: SINK.y, width: SINK.dep, height: SINK.len, rx: 4, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
   lab(sx + SINK.dep / 2, SINK.y + 12, 'BOWL', 'middle');
-  SINK_CLIPS().forEach(([x, y]) => el('rect', { x: x - 1.3, y: y - 1.3, width: 2.6, height: 2.6, fill: 'var(--open)', stroke: 'var(--ink)', 'stroke-width': 0.3 }, s));
-  // H5 sink sub-top: outline of the board on top of BC1
+  // H4 sink sub-top: outline of the board on top of BC1
   { const a = planPt(bc1, 0, 0), b = planPt(bc1, bc1.W, bc1.D);
     el('rect', { x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), width: Math.abs(a[0] - b[0]), height: Math.abs(a[1] - b[1]), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 0.9, 'stroke-dasharray': '4 1.5' }, s); }
   // Skirting runs and H2 clips
@@ -1808,7 +1911,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   CLIP_PTS().forEach(([x, y]) => el('rect', { x: x - 1.5, y: y - 1.5, width: 3, height: 3, fill: 'var(--open)', stroke: 'var(--ink)', 'stroke-width': 0.3, transform: `rotate(45 ${x} ${y})` }, s));
   // H3 hangers
   HANGER_PTS().forEach(([x, y]) => el('rect', { x: x - 1.6, y: y - 1.6, width: 3.2, height: 3.2, fill: 'var(--dim)' }, s));
-  // H8 drawer channels, H9 basket
+  // H6 drawer channels, H7 basket
   const ic2 = CABS.find(c => c.id === 'IC2'), ic3 = CABS.find(c => c.id === 'IC3');
   [T + 0.6, ic2.W - T - 0.6].forEach(u => {
     const a = planPt(ic2, u, ic2.D - 50), b = planPt(ic2, u, ic2.D - 0.5);
@@ -1816,7 +1919,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   });
   const pa = planPt(ic3, T + 0.8, ic3.D - 47), pb = planPt(ic3, ic3.W - T - 0.8, ic3.D - 1);
   el('rect', { x: pa[0], y: pb[1], width: pb[0] - pa[0], height: pa[1] - pb[1], fill: 'none', stroke: 'var(--open)', 'stroke-width': 0.9, 'stroke-dasharray': '2 1' }, s);
-  // H7 duct: hood centre to wall B, collar and flap
+  // H5 duct: hood centre to wall B, collar and flap
   const hx = w - HOOD.e - HOOD.w / 2;
   el('circle', { cx: hx, cy: DUCT.y, r: DUCT.dia / 2, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.6, 'stroke-dasharray': '2 1' }, s);
   el('path', { d: `M${hx} ${DUCT.y} H${w + t}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 2.2, 'stroke-dasharray': '6 2' }, s);
@@ -1836,13 +1939,11 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   tag(2, CLIP_PTS()[3], [262, 196]);
   tag(2, CLIP_PTS().slice(-1)[0], [214, 186]);
   tag(3, HANGER_PTS()[2], [404, 96]);
-  tag(4, SINK_CLIPS()[1], [404, 128]);
-  tag(5, [bx + 7, 120], [262, 116]);
-  tag(6, [330, 176], [404, 170]);
-  tag(7, [w + t / 2, DUCT.y], [404, 262]);
-  tag(7, [300, DUCT.y], [300, d + t + 24]);
-  tag(8, planPt(ic2, T + 0.6, ic2.D - 25), [214, 154]);
-  tag(9, planPt(ic3, ic3.W / 2, ic3.D - 25), [214, 122]);
+  tag(4, [bx + 7, 120], [262, 116]);
+  tag(5, [w + t / 2, DUCT.y], [404, 262]);
+  tag(5, [300, DUCT.y], [300, d + t + 24]);
+  tag(6, planPt(ic2, T + 0.6, ic2.D - 25), [214, 154]);
+  tag(7, planPt(ic3, ic3.W / 2, ic3.D - 25), [214, 122]);
 })();
 
 (function hwKey() {
@@ -1850,13 +1951,11 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     1: '<circle cx="8" cy="6" r="4" fill="none" stroke="currentColor"/><circle cx="8" cy="6" r="1" fill="currentColor"/>',
     2: '<rect x="5" y="3" width="6" height="6" fill="#b7791f" transform="rotate(45 8 6)"/>',
     3: '<rect x="4.5" y="2.5" width="7" height="7" fill="#1f6f78"/>',
-    4: '<rect x="5" y="3" width="6" height="6" fill="#b7791f"/>',
-    5: '<rect x="1" y="4" width="14" height="4" fill="currentColor"/>',
-    6: '<rect x="1" y="1" width="14" height="10" fill="#bcdbe6" stroke="#1f6f78"/>',
-    7: '<path d="M1 6h14" stroke="#1f6f78" stroke-width="2.4" stroke-dasharray="4 1.5"/>',
-    8: '<path d="M1 3h14M1 9h14" stroke="#b7791f" stroke-width="2"/>',
-    9: '<rect x="2" y="2" width="12" height="8" fill="none" stroke="#b7791f" stroke-dasharray="2 1"/>',
-    10: '',
+    4: '<rect x="1" y="2" width="14" height="8" fill="none" stroke="currentColor" stroke-dasharray="3 1.5"/>',
+    5: '<path d="M1 6h14" stroke="#1f6f78" stroke-width="2.4" stroke-dasharray="4 1.5"/>',
+    6: '<path d="M1 3h14M1 9h14" stroke="#b7791f" stroke-width="2"/>',
+    7: '<rect x="2" y="2" width="12" height="8" fill="none" stroke="#b7791f" stroke-dasharray="2 1"/>',
+    8: '',
   };
   const t = document.getElementById('hwKey');
   t.innerHTML = '<thead><tr><th>No.</th><th>Mark</th><th>Item</th><th>Qty</th><th>Where exactly</th><th>How to fix</th></tr></thead><tbody>' +
@@ -1931,54 +2030,48 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     L(s, X(1.2), Y(-13), 'BACK 8 MM');
   }
 
-  // F3 · sink rim under the sub-top. Section through the wall-side rim. x = mm from the slab cut edge (+ into the slab), y = mm down from the slab top.
+  // F3 · sandwich sink rim. Section through the wall-side rim. x = mm from the cut edge (+ into the slab), y = mm down from the slab top.
   {
     const k = 2.6, s = mk('fixSink', [-80, -26, 320, 200]);
     const r = R(s, k, 0, 0), X = x => x * k, Y = y => y * k;
     r(0, 0, 60, 15, slab);                                          // stone
-    r(3, 15, 60, 32, { ...board, fill: 'var(--fixed)' });           // H5 WPC sub-top, 3 mm back from the stone edge
-    r(0, 15, 3, 18, { fill: 'var(--dim)', 'fill-opacity': 0.55 });  // silicone in the 3 mm step
-    r(-3.2, 32, 18, 33, { fill: 'var(--dim)', 'fill-opacity': 0.55 });   // silicone bead on the flange
-    r(-3.2, 33, 18, 34.2, metal);                                   // sink flange
-    r(-3.2, 34.2, -2, 66, metal);                                   // bowl wall
-    // H4 screw-in clip: foot on the flange, screw up into the sub-top
-    el('polygon', { points: `${X(12)},${Y(34.2)} ${X(31)},${Y(34.2)} ${X(31)},${Y(32)} ${X(33)},${Y(32)} ${X(33)},${Y(37)} ${X(12)},${Y(37)}`, ...metal, fill: 'var(--sheet)' }, s);
-    r(25.3, 17, 26.7, 37, { fill: 'var(--ink)' });                  // 15 mm screw (stops 2 short of the stone)
-    r(24, 37, 28, 38.4, { fill: 'var(--ink)' });
+    r(0, 15, 60, 32, { ...board, fill: 'var(--fixed)' });           // H4 WPC sub-top, cut flush with the stone
+    r(0, 15, 17, 16.5, { fill: 'var(--sheet)', stroke: 'none' });   // 1.5 mm routed recess
+    r(-1.2, 15.15, 15, 16.35, metal);                               // sink rim in the recess
+    r(15, 15, 17, 16.5, { fill: 'var(--dim)', 'fill-opacity': 0.55 });   // silicone at the end of the recess
+    r(-1.2, 16.35, 0, 66, metal);                                   // bowl wall
+    r(0, 16.5, 1.2, 32, { fill: 'var(--dim)', 'fill-opacity': 0.55 });  // silicone on the WPC cut edge
     L(s, X(60) + 12, Y(8), 'SLAB 15 MM');
-    L(s, X(60) + 12, Y(25), 'H5 SUB-TOP 17 MM WPC');
-    L(s, X(36), Y(45), 'H4 SCREW-IN CLIP,'); L(s, X(36), Y(51), '15 MM SCREW INTO THE SUB-TOP'); lead(s, X(35.5), Y(44), X(29), Y(37.5));
+    L(s, X(60) + 12, Y(25), 'H4 SUB-TOP 17 MM WPC');
     L(s, X(36), Y(-4), 'STONE ADHESIVE, SLAB TO SUB-TOP'); lead(s, X(35.5), Y(-3), X(40), Y(15));
-    L(s, X(-4), Y(9), 'SILICONE IN', 'end'); L(s, X(-4), Y(15), 'THE 3 MM STEP', 'end'); lead(s, X(-3.5), Y(13), X(1.5), Y(16.5));
+    L(s, X(24), Y(44), 'SINK RIM IN A 1.5 MM ROUTED RECESS,'); L(s, X(24), Y(50), 'SILICONE ABOVE AND BELOW'); lead(s, X(23.5), Y(43), X(10), Y(16.2));
     L(s, X(-8), Y(44), 'SINK', 'end'); L(s, X(-8), Y(50), 'BOWL', 'end');
-    L(s, X(-8), Y(30), 'SILICONE ON', 'end'); L(s, X(-8), Y(36), 'THE FLANGE', 'end'); lead(s, X(-7.5), Y(32.5), X(-3.5), Y(32.5));
-    dimH(s, X(0), X(3), Y(0) - 8, '');
-    L(s, X(1.5), Y(0) - 12, '3', 'middle').setAttribute('class', 'dimtxt');
+    L(s, X(-8), Y(26), 'SEAL THE', 'end'); L(s, X(-8), Y(32), 'CUT EDGE', 'end'); lead(s, X(-7.5), Y(28.5), X(0.6), Y(24));
+    dimH(s, X(-1.2), X(15), Y(0) - 8, '15 rim');
     dimV(s, Y(0), Y(15), X(60) + 6, '15');
     dimV(s, Y(15), Y(32), X(60) + 6, '17');
   }
 
-  // F4 · H5 sink sub-top, plan from above (cm). Wall at the top, box front at the bottom.
+  // F4 · H4 sink sub-top, plan from above (cm). Wall at the top, box front at the bottom.
   {
     const bc1 = CABS.find(c => c.id === 'BC1'), Wd = bc1.W, Dp = bc1.D;
-    const k = 2.3, s = mk('fixSub', [-34, -30, 330, 190]);
+    const k = 2.3, s = mk('fixSub', [-34, -30, 350, 190]);
     const X = x => x * k, Y = y => y * k;
-    const cx1 = SINK.y - BRUN0 - SUB.gap, cx2 = cx1 + SINK.len + 2 * SUB.gap;              // cutout along the box
-    const cy1 = 60 - SINK.front - SINK.dep - SUB.gap, cy2 = 60 - SINK.front + SUB.gap;      // cutout from the wall
+    const cx1 = SINK.y - BRUN0, cx2 = cx1 + SINK.len;              // cutout along the box
+    const cy1 = 60 - SINK.front - SINK.dep, cy2 = 60 - SINK.front;  // cutout from the wall
+    const rr = SUB.rim + 0.1;
     el('rect', { x: 0, y: 0, width: X(Wd), height: Y(Dp), ...board, fill: 'var(--fixed)' }, s);
+    el('rect', { x: X(cx1 - rr), y: Y(cy1 - rr), width: X(cx2 - cx1 + 2 * rr), height: Y(cy2 - cy1 + 2 * rr), rx: 8, fill: 'var(--cabfill)', stroke: 'var(--ink)', 'stroke-width': 0.5, 'stroke-dasharray': '3 1.5' }, s);
     el('rect', { x: X(cx1), y: Y(cy1), width: X(cx2 - cx1), height: Y(cy2 - cy1), rx: 6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
-    // slab cutout, 3 mm smaller
-    el('rect', { x: X(cx1 + SUB.gap), y: Y(cy1 + SUB.gap), width: X(SINK.len), height: Y(SINK.dep), rx: 6, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 0.5, 'stroke-dasharray': '2 1.5' }, s);
-    // H4 clips (same positions as on the hardware plan)
-    const clips = [...[0.125, 0.375, 0.625, 0.875].map(f => [cx1 + SUB.gap + SINK.len * f, cy1 - 1.6]),
-      ...[1 / 3, 2 / 3].flatMap(f => [[cx1 - 1.6, cy2 - SUB.gap - SINK.dep * f], [cx2 + 1.6, cy2 - SUB.gap - SINK.dep * f]])];
-    clips.forEach(([x, y]) => el('rect', { x: X(x) - 3, y: Y(y) - 3, width: 6, height: 6, fill: 'var(--open)', stroke: 'var(--ink)', 'stroke-width': 0.3 }, s));
-    L(s, X(Wd / 2), Y(cy1 + SINK.dep / 2), 'CUTOUT ' + fmt(cx2 - cx1) + ' × ' + fmt(cy2 - cy1), 'middle');
-    L(s, X(Wd / 2), Y(cy1 + SINK.dep / 2) + 9, 'SLAB CUTOUT 76 × 46 (DASHED), 3 MM SMALLER', 'middle');
+    [[T, T], [T, Dp - T]].forEach(([x, y]) => el('rect', { x: X(x), y: Y(y === T ? BK : Dp - T), width: X(Wd - 2 * T), height: Y(T), ...hid }, s));
+    L(s, X(Wd / 2), Y(cy1 + SINK.dep / 2), 'CUTOUT ' + fmt(cx2 - cx1) + ' × ' + fmt(cy2 - cy1) + ' = BOWL OPENING', 'middle');
+    L(s, X(Wd / 2), Y(cy1 + SINK.dep / 2) + 9, 'SAME AS THE SLAB CUTOUT', 'middle');
     L(s, X(Wd / 2), Y(cy1 + SINK.dep / 2) + 18, 'CORNERS: MATCH THE SINK TEMPLATE', 'middle');
     L(s, 0, -22, 'WALL B ↑ · PLAN FROM ABOVE');
     L(s, X(Wd / 2), Y(Dp) + 34, 'BOX FRONT · BB1, BB2 SHUTTERS IN FRONT', 'middle');
-    L(s, X(Wd) + 8, Y(cy1) - 3, 'H4 CLIPS (8)'); lead(s, X(Wd) + 7, Y(cy1) - 4, X(cx1 + SUB.gap + SINK.len * 0.875) + 3, Y(cy1 - 1.6));
+    L(s, X(Wd) + 8, Y(cy1) - 3, 'RIM RECESS 1.5 DEEP,'); L(s, X(Wd) + 8, Y(cy1) + 4, 'ABOUT 79 × 49:'); L(s, X(Wd) + 8, Y(cy1) + 11, 'TRACE THE SINK RIM');
+    lead(s, X(Wd) + 7, Y(cy1) - 4, X(cx2 + rr), Y(cy1 + 2));
+    L(s, X(Wd) + 8, Y(Dp - 4), 'RAILS BELOW'); lead(s, X(Wd) + 7, Y(Dp - 4) - 2, X(Wd - T - 3), Y(Dp - T / 2));
     dimH(s, 0, X(Wd), -10, fmt(Wd));
     dimH(s, 0, X(cx1), Y(Dp) + 12, fmt(cx1));
     dimH(s, X(cx1), X(cx2), Y(Dp) + 12, fmt(cx2 - cx1));
@@ -1989,33 +2082,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     dimV(s, 0, Y(Dp), -24, fmt(Dp));
   }
 
-  // F5 · liner on the BC1 floor. Plan (cm) and a folded-edge section (mm).
-  {
-    const bc1 = CABS.find(c => c.id === 'BC1');
-    const k = 1.9, s = mk('fixLiner', [-20, -26, 300, 210]);
-    const r = R(s, k, 0, 0);
-    r(0, 0, bc1.W, BK, board);
-    r(0, 0, T, bc1.D, board);
-    r(bc1.W - T, 0, bc1.W, bc1.D, board);
-    r(T, BK, bc1.W - T, bc1.D, { fill: 'var(--glass)', 'fill-opacity': 0.6, stroke: 'var(--dim)', 'stroke-width': 0.6 });
-    r(T + 2, BK + 2, bc1.W - T - 2, bc1.D, { fill: 'none', stroke: 'var(--dim)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' });
-    el('text', { x: bc1.W / 2 * k, y: bc1.D / 2 * k, 'text-anchor': 'middle', class: 'item' }, s, 'H6 LINER');
-    el('text', { x: bc1.W / 2 * k, y: bc1.D / 2 * k + 9, 'text-anchor': 'middle', class: 'small' }, s, 'BC1 FLOOR · PLAN');
-    el('text', { x: bc1.W / 2 * k, y: -4, 'text-anchor': 'middle', class: 'small' }, s, 'WALL B · BACK PANEL');
-    el('text', { x: bc1.W / 2 * k, y: bc1.D * k + 9, 'text-anchor': 'middle', class: 'small' }, s, 'FRONT');
-    dimH(s, T * k, (bc1.W - T) * k, bc1.D * k + 20, fmt(bc1.W - 2 * T));
-    dimV(s, BK * k, bc1.D * k, bc1.W * k + 10, fmt(bc1.D - BK));
-    // section, mm: bottom panel, tray with back upstand and front lip
-    const m = 0.9, ox = 20, oy = 150, S = (x1, y1, x2, y2, st) => el('rect', { x: ox + Math.min(x1, x2) * m, y: oy + Math.min(y1, y2) * m, width: Math.abs(x2 - x1) * m, height: Math.abs(y2 - y1) * m, ...st }, s);
-    S(0, 0, 60, 17, board); S(130, 0, 190, 17, board);
-    el('path', { d: `M${ox + 60 * m} ${oy - 4} l6 8 M${ox + 130 * m - 6} ${oy - 4} l6 8`, stroke: 'var(--muted)', 'stroke-width': 0.6 }, s);
-    el('path', { d: `M${ox + 8 * m} ${oy - 20 * m} V${oy - 1 * m} H${ox + 60 * m} M${ox + 130 * m} ${oy - 1 * m} H${ox + 190 * m} V${oy + 10 * m}`, fill: 'none', stroke: 'var(--dim)', 'stroke-width': 1.6 }, s);
-    S(0, -40, 8, 0, board);
-    L(s, ox, oy + 30, 'SECTION · BACK UPSTAND 20 MM');
-    L(s, ox + 190 * m, oy + 30, 'FRONT LIP 10 MM', 'end');
-  }
-
-  // F6 · duct. Elevation of wall C, x = cm from wall B, h = cm from tile.
+  // F5 · duct. Elevation of wall C, x = cm from wall B, h = cm from tile.
   {
     const k = 1.35, H0 = 300, s = mk('fixDuct', [-80, -16, 310, 232]);
     const X = x => x * k, Y = h => (H0 - h) * k, r = (x1, h1, x2, h2, st) => el('rect', { x: X(Math.min(x1, x2)), y: Y(Math.max(h1, h2)), width: Math.abs(x2 - x1) * k, height: Math.abs(h2 - h1) * k, ...st }, s);
@@ -2034,7 +2101,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
     L(s, X(dx), Y(HOOD.bottom) + 9, 'HOOD', 'middle');
     L(s, X(dx) + 10, Y(UP.top) + 10, 'CU2 TOP HOLE Ø16');
     L(s, X(165), Y(ROOM.h) - 3, 'FALSE CEILING 268', 'end');
-    L(s, X(8), Y(run) - 8, 'H7 DUCT Ø150 IN THE CEILING VOID');
+    L(s, X(8), Y(run) - 8, 'H5 DUCT Ø150 IN THE CEILING VOID');
     L(s, X(4), Y(250), 'WALL COLLAR'); lead(s, X(3.8), Y(251), X(1.5), Y(run - 8));
     L(s, X(-56), Y(run) + 34, 'NON-RETURN', 'start'); L(s, X(-56), Y(run) + 41, 'FLAP OUTSIDE');
     L(s, X(-21), Y(200), 'WALL B', 'start');

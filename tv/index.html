@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Floating TV Unit</title>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=20261211">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: same drafting sheet as the kitchen and bed sets. */
@@ -342,8 +342,6 @@ const PARTS = [
     ['Anti-tilt L-brackets 50 × 50', 'Bottom back, to the wall', '2'],
     ['Wall anchors + screws', 'Cleat (6) and anti-tilt brackets (2)', '8'],
     ['WPC screws 35 mm', 'Brackets and cleat', 'about 40'],
-    ['32 mm PVC conduit + 2 boxes', 'Electrician: TV to middle bay', '1 run'],
-    ['Switch + socket board', 'Inside the middle bay, and behind the TV', '2'],
   ];
   document.getElementById('hw').innerHTML = '<thead><tr><th>Item</th><th>Use</th><th>Qty</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('') + '</tbody>';
 })();
@@ -357,8 +355,6 @@ renderBuy('buy', 'buyTotal', [
   { icon: 'bracket', name: 'L-bracket 50 × 50', spec: 'Steel', qty: 2, unit: 'bracket', lo: 30, hi: 60, note: 'Anti-tilt, bottom back to the wall', ref: '#hwWhere', see: 'H2 · detail F2' },
   { icon: 'anchor', name: 'Wall anchor + screw', spec: '8 mm nylon anchor or sleeve anchor', qty: 8, unit: 'anchor', lo: 10, hi: 20, note: 'Cleat (6) and anti-tilt brackets (2)', ref: '#hwWhere', see: 'H1, H2 · details F1, F2' },
   { icon: 'screw', name: 'WPC screws 35 mm', spec: 'Full thread, small pack', qty: 1, unit: 'pack', lo: 100, hi: 200, note: 'Brackets and cleat' },
-  { icon: 'conduit', name: '32 mm PVC conduit + 2 boxes', spec: 'Electrician, recessed in the wall', qty: 1, unit: 'run', lo: 300, hi: 600, note: 'TV to the middle bay', ref: '#hwWhere', see: 'H5 · detail F4' },
-  { icon: 'socket', name: 'Switch + socket board', spec: '6 A, with wiring', qty: 2, unit: 'board', lo: 350, hi: 850, note: 'Middle bay and behind the TV', ref: '#hwWhere', see: 'H6 · detail F4' },
 ]);
 
 // ---- Hardware locations and fixing details ----
@@ -446,7 +442,7 @@ const HWP = (() => {
     lab(s, X(5), Y(ct - 2.5), 'BOX STRIP, BEVEL DOWN', 3.2); lead(s, X(5), Y(ct - 2.2), X(2 * T), Y(ct - 2));
     lab(s, X(5), Y(ct - 5.8), 'GLUE + 35 MM SCREWS UP', 3.2);
     lab(s, X(5), Y(ct - 9.5), 'WALL STRIP, BEVEL UP', 3.2); lead(s, X(5), Y(ct - 9.2), X(T * 0.6), Y(ct - 7));
-    lab(s, X(5), Y(ct - 11.4), 'H1 ANCHOR Ø8 + 50 MM SCREW', 3.2).setAttribute('style', 'font-size:3.2px;paint-order:stroke;stroke:#fff;stroke-width:0.35em;stroke-linejoin:round'); lead(s, X(5), Y(ct - 11.1), X(-2), Y(ct - 4.8));
+    lab(s, X(5), Y(ct - 11.4), 'H1 ANCHOR Ø8 + 50 MM SCREW', 3.2).setAttribute('style', 'font-size:3.2px;paint-order:stroke;stroke:var(--sheet);stroke-width:0.35em;stroke-linejoin:round'); lead(s, X(5), Y(ct - 11.1), X(-2), Y(ct - 4.8));
     lab(s, X(17), Y(top) + 3, 'BOX TOP', 3.2);
     lab(s, X(-4.5), Y(H0) + 5, 'WALL', 3.2, 'start', '#fff');
     dimV(s, Y(top), Y(ct), X(-7), '1.7', 3);

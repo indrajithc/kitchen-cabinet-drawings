@@ -98,4 +98,3 @@
 }
 
 /* Dimension labels get a white halo, so a line that passes behind a label is broken around it */
-svg .dimtxt { paint-order: stroke; stroke: #fff; stroke-width: 0.3em; stroke-linejoin: round; }
