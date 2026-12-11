@@ -293,7 +293,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
   }
   hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
-  box(305, 356, 0, 10, 100, 231, M.plinth);            // B skirting runs to the C skirting line
   // Under the slab (cut list): grip back on edge 3 behind the box front, so the finger gap does not show the inside;
   // flat top rail right behind it; flat back rail at the back
   const topRails = (front, back, z1, z2, gh = 8, floor = true) => {
@@ -312,7 +311,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
   box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
   box(202 + T, 296 - T, 75.5, 76.3, 227.7, 229.7, M.baseCarcass);                // CC1 pocket floor
-  box(184, 305, 0, 10, 231, 282, M.plinth);            // C skirting meets B and island skirting
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
   box(189, 202, 10.5, 80.5, 226, 227.7, M.base);                                // CB3
@@ -321,7 +319,24 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   hollow(114.5, 187.3, 10, 83.5, 178.5, 282, '+x', M.baseCarcass, null, { shelves: [45] });   // IC1, runs into the K2 corner (226 – 282), reached through IB1
   hollow(114.5, 187.3, 10, 83.5, 128.5, 178.5, '+x', M.baseCarcass);           // IC2 drawers
   hollow(114.5, 187.3, 10, 83.5, 103.5, 128.5, '+x', M.baseCarcass);           // IC3 oil pull-out
-  box(133, 184, 0, 10, 103.5, 231, M.plinth);          // island skirting runs to the C skirting line
+  // ---- H1 base frame (no legs), 17 mm on edge, 10 high: same rails as the cut list ----
+  {
+    const FB = 10, P = M.plinth, b1 = B0 + 2 * BMOD;
+    // skirtings = front rails, 5 behind the shutter faces
+    box(305, 306.7, 0, FB, 100, 231, P);                 // SK-B
+    box(184, 305, 0, FB, 231, 232.7, P);                 // SK-C
+    box(182.3, 184, 0, FB, 103.5, 231, P);               // SK-I
+    // wall runs: back rails at the wall, cross rails under every box side
+    box(354.3, 356, 0, FB, 100, 282, P);                 // BC1 + BC2 back rails
+    box(202, 296, 0, FB, 280.3, 282, P);                 // CC1 back rail
+    [[100, 101.7], [b1 - T, b1], [b1, b1 + T], [280.3, 282]].forEach(([z1, z2]) => box(306.7, 354.3, 0, FB, z1, z2, P));   // BC1, BC2
+    [[202, 203.7], [294.3, 296]].forEach(([x1, x2]) => box(x1, x2, 0, FB, 232.7, 280.3, P));                                 // CC1
+    // island: the 17 mm back and the IC3 outer side run to the floor; cross rails under the other sides
+    box(114.5, 116.2, 0, FB, 103.5, 282, M.baseCarcass);   // back panels below the boxes
+    box(114.5, 187.3, 0, FB, 103.5, 105.2, M.baseCarcass); // IC3 outer side below the box
+    [[126.8, 128.5], [128.5, 130.2], [176.8, 178.5], [178.5, 180.2], [280.3, 282]].forEach(([z1, z2]) => box(116.2, 182.3, 0, FB, z1, z2, P));   // IC3, IC2, IC1
+    box(182.3, 184, 0, FB, 232.7, 280.3, P);             // IC1 front rail under the K2 part
+  }
   [[178.5, 282], [128.5, 178.5], [103.5, 128.5]].forEach(([z1, z2]) => topRails(187.3, 114.5, z1, z2));   // IC1, IC2, IC3: grip back + pocket floor
   [[33, 42.5], [59.5, 67]].forEach(([a, b]) => { box(182.6, 184.3, a, b, 128.5 + T, 178.5 - T, M.baseCarcass); box(184.3, 187.3, a, a + 0.8, 128.5 + T, 178.5 - T, M.baseCarcass); });   // IC2 grip backs + pocket floors between the drawers
   hingeDoor(bevelDoor('top', 'I', 189, 178.5 + G, 226 - G, 10.5, 80.5, M.base), 'I', 'R', 'IB1');   // IB1, hinge on the drawer side

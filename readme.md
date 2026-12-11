@@ -602,12 +602,13 @@ The other three pages follow the kitchen pattern. Each has a "Hardware locations
 
 ### Kitchen hardware locations and fixing details
 
-The kitchen drawings page has two more sheets before the install order. Each main buying-list card links to them ("Where: …").
+The kitchen drawings page has three more sheets before the install order. Each main buying-list card links to them ("Where: …").
 
 - **Hardware locations · plan.** Numbered marks H1–H8 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
   - H1, WPC base frame (no legs): 15 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), and IC1 a front rail under its hidden corner part, because their 17 mm backs and the IC3 outer side stand on the floor.
   - H2, levelling packers: under both ends of every cross rail and about every 40 along the skirting and back rails.
   - H3: upper hangers. H4: 17 mm WPC sink sub-top on BC1. H5: duct. H6: drawer channels. H7: oil basket. H8: hinges, which refer to the shutter schedule.
+- **Base frame · plan.** All the H1 frame rails to scale under the box lines (skirtings as front rails, back rails, cross rails under every box side, the IC1 corner front rail), dimension chains to mark the box side lines on the tile, a per-box rail table (18 pieces) and the build steps: mark, level from the high point with packers, join, silicone, set and fix the boxes.
 - **Fixing details F1–F5.**
   - F1: base frame section. Skirting as the front rail, cross rail under the side, packers, screws down through the carcass bottom, silicone to the tile.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
