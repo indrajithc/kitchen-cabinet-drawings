@@ -247,9 +247,9 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   <section class="sheet">
     <div class="sheet-head"><h2>Handle-free details</h2><span class="tag">Side sections · mm · 17 mm WPC · front on right</span></div>
     <div class="details">
-      <figure><div id="detA"></div><figcaption><b>A · Base shutter top.</b> Shutter face 40 behind the slab edge. Drip groove 5 × 4 under the slab, 15 from the edge. 30 grip gap. Behind it a closed finger pocket: an 80 high grip back on edge, 30 behind the box front, and an 8 mm floor from its bottom to the box front. The fingers go behind the shutter top, but the gap does not open into the cabinet. Top edge: 8.5 flat at the front, then 45° on the back 8.5, so the front edge stays strong.</figcaption></figure>
+      <figure><div id="detA"></div><figcaption><b>A · Base shutter top.</b> Shutter face 40 behind the slab edge. Drip groove 5 × 4 under the slab, 15 from the edge. 30 grip gap. Behind it a closed finger pocket: an 80 high grip back on edge, 30 behind the box front, and an 8 mm floor from its bottom to the box front, with a 3 mm seal strip on its front edge that the shutter presses on when shut. The fingers go behind the shutter top, but the gap does not open into the cabinet. Top edge: 8.5 flat at the front, then 45° on the back 8.5, so the front edge stays strong.</figcaption></figure>
       <figure><div id="detB"></div><figcaption><b>B · Upper shutter bottom.</b> Shutter drops 25 below the carcass bottom, with a back bevel. Pull the lip from below.</figcaption></figure>
-      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 30 grip gap between fronts, same as under the slab. Behind each gap a fixed grip back on edge, 30 behind the box front, with an 8 mm floor to the box front, sits between the drawer boxes, so the gap does not open into the cabinet. Each lower front has the same half bevel: 8.5 flat, then 45° on the back 8.5.</figcaption></figure>
+      <figure><div id="detC"></div><figcaption><b>C · Drawer stack.</b> 30 grip gap between fronts, same as under the slab. Behind each gap a fixed grip back on edge, 30 behind the box front, with an 8 mm floor to the box front and a seal strip on its edge, sits between the drawer boxes, so the gap does not open into the cabinet. Each lower front has the same half bevel: 8.5 flat, then 45° on the back 8.5.</figcaption></figure>
     </div>
   </section>
 
@@ -351,7 +351,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <div class="draw" id="detDrawer"></div>
     <ul class="verify">
       <li><b>Channels.</b> 500 mm side-mount soft-close channels, one pair per drawer, screwed to the carcass sides at the box centre line.</li>
-      <li><b>Boxes.</b> 44 wide outside (12.7 mm channel each side in the 46.6 opening), 50 deep. Heights 20, 16, 10 from bottom to top.</li>
+      <li><b>Boxes.</b> 44 wide outside (12.7 mm channel each side in the 46.6 opening), 50 deep. Heights 20, 16, 7.5 from bottom to top. The top box is 7.5 so the finger pocket above it has a floor; it still takes a cutlery tray.</li>
       <li><b>Fronts.</b> 27, 22, 15 high with 3 grip gaps. Fixed to the box with 4 screws from inside after the gaps are set.</li>
     </ul>
   </section>
@@ -363,6 +363,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li><b>Basket.</b> Three-tier stainless basket for a 250 mm cabinet (opening 21.6). Bottom runner screws to the cabinet bottom, top guide under the front rail.</li>
       <li><b>Front IB5.</b> 24.7 × 70, screwed to the basket frame. Its top edge has the same half bevel as the other fronts.</li>
       <li><b>Free end.</b> The outer side of IC3 is the backing for the island end stone. Glue the stone straight on it.</li>
+      <li><b>Finger pocket.</b> Grip back 8 high, 3 behind the box front, with an 8 mm floor and a seal strip, same as every base cabinet. The floor has two 2 × 2 notches at the front corners so the basket frame slides out through them.</li>
     </ul>
   </section>
 
@@ -467,7 +468,7 @@ const UFACE = 40 + T;                  // upper shutter face from wall: 40 carca
 const ISL = { x: 113, w: 80, len: 180 };
 const SINK = { y: BRUN0 + BMOD - 38, len: 76, dep: 46, front: 9, bowl: 20 }; // centered over sink unit 100–190; cutout 9 from the slab front, 5 from the wall
 // Sink sub-top: 17 mm WPC on BC1 only. BC1 is 1.7 shorter so the slab stays at 85. Its cutout is 3 mm bigger all round than the slab cutout.
-const GBACK = { back: 3, h: 8, hDrawer: 5.5, floor: 0.8, mid: [[33, 42.5], [59.5, 67]] };   // floor: 8 mm strip closing the bottom of each finger pocket   // mid: fixed grip backs between the IC2 drawer boxes (from tile)   // grip back: on edge behind the 3 cm finger gap, so the inside is not seen through it
+const GBACK = { back: 3, h: 8, floor: 0.8, seal: 0.3, mid: [[33, 42.5], [59.5, 67]] };   // floor: 8 mm strip closing the bottom of each finger pocket   // mid: fixed grip backs between the IC2 drawer boxes (from tile)   // grip back: on edge behind the 3 cm finger gap, so the inside is not seen through it
 const SUB = { t: 1.7, gap: 0, rim: 1.5, rec: 0.15, rail: 6 };   // sandwich mount: cutout = bowl opening, rim in a 1.5 mm recess on the WPC, stone on top
 const HOOD = { e: 62, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
 const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
@@ -981,12 +982,13 @@ function uppers(s, list, H = ROOM.h) {
   el('rect', { x: 3, y: 35, width: 65, height: 18, ...board }, s);
   el('rect', { x: 68, y: 35, width: 17, height: 80, ...board }, s);   // grip back on edge
   el('rect', { x: 85, y: 107, width: 30, height: 8, ...board }, s);   // pocket floor, 8 mm
+  el('rect', { x: 113, y: 106, width: 3.5, height: 10, fill: 'var(--ink)' }, s);   // seal strip, the shutter presses on it
   el('line', { x1: 115, y1: 35, x2: 115, y2: 53, ...hid }, s);   // broken around the 8.5 + 8.5 label
   el('line', { x1: 115, y1: 64, x2: 115, y2: 165, ...hid }, s);
   el('polygon', { points: '117,74 126,65 135,65 135,165 117,165', ...board }, s);
   lab(s, 8, 31, 'SLAB 15');
   lab(s, 6, 47, 'TOP RAIL');
-  lab(s, 6, 128, 'GRIP BACK 80 + POCKET FLOOR 8:'); lab(s, 6, 136, 'POCKET CLOSED, NO VIEW IN'); lead(s, 60, 124, 76, 112);
+  lab(s, 6, 128, 'GRIP BACK 80 + POCKET FLOOR 8'); lab(s, 6, 136, '+ SEAL STRIP: POCKET CLOSED'); lead(s, 60, 124, 76, 112);
   dimV(s, 35, 65, 152, '30 GRIP');
   dimH(s, 135, 175, 12, '');
   el('text', { x: 155, y: 9, 'text-anchor': 'middle', class: 'dimtxt' }, s, '40 OVERHANG');
@@ -1044,7 +1046,7 @@ const CABS = [
 // Shelf heights (bottom face, cm from tile). Uppers: daily zone below 205, stool zone above.
 const SHELF_H = { BC2: [45], CC1: [40], IC1: [45], UB1: [230], UB2: [205, 235], UB3: [205, 235], CU3: [222] };
 const DRAWERS = [ // IC2 drawer boxes for 500 mm side-mount channels (12.7 mm each side)
-  { code: 'IB2', front: 15, h: 10 }, { code: 'IB3', front: 22, h: 16 }, { code: 'IB4', front: 27, h: 20 },
+  { code: 'IB2', front: 15, h: 7.5 }, { code: 'IB3', front: 22, h: 16 }, { code: 'IB4', front: 27, h: 20 },
 ];
 function cabPieces(c) {
   const bk = c.backT || BK, iw = c.W - 2 * T, sd = c.D - bk, P = [];
@@ -1063,19 +1065,19 @@ function cabPieces(c) {
     } else if (c.kind === 'hob') {
       add('Back rail, flat at top', 1, iw, 8, 17, '—', 'Stays clear of hob cutout (8.5 – 51.5 from slab front)');
       add('Grip back, on edge, below the hob (set back 3)', 1, iw, 5.5, 17, 'Front', '73.5 – 79 from tile, 3 behind the box front, under the hob body. With the hob body it closes the finger gap');
-      add('Grip pocket floor', 1, iw, 3, 8, 'Front', 'At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed');
+      add('Grip pocket floor', 1, iw, 3, 8, 'Front', 'At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge');
       add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front', 'Keep 15 or more below the hob base');
     } else {
-      add('Grip back, on edge (set back 3)', 1, iw, c.kind === 'drawer' ? GBACK.hDrawer : GBACK.h, 17, 'Front', 'Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail');
+      add('Grip back, on edge (set back 3)', 1, iw, GBACK.h, 17, 'Front', 'Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail');
       add('Top rail, front (set back 4.7)', 1, iw, 10, 17, '—', 'Flat, right behind the grip back');
-      if (c.kind === 'base') add('Grip pocket floor', 1, iw, 3, 8, 'Front', 'Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides');
+      add('Grip pocket floor', 1, iw, 3, 8, 'Front', `Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge${c.kind === 'pullout' ? '. Two notches 2 × 2 at the front corners for the basket frame' : ''}`);
       add('Top rail, back', 1, iw, 10, 17, '—');
       if (c.kind === 'base') add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front');
     }
     add(c.backT ? 'Back panel (down to the floor)' : 'Back panel', 1, c.W, c.backT ? c.H + PLINTH : c.H, c.backT ? 17 : 8, '—', c.backT ? 'Runs past the legs to the floor. Backing for the island back stone' : c.kind === 'sink' ? 'Cut-outs for waste (Ø5 at 40) and water (at 55)' : c.kind === 'hob' ? 'Hole Ø5 for the gas hose' : '');
     if (c.kind === 'drawer') {
       GBACK.mid.forEach(([a, z], i) => add(`Grip back between drawers, ${i ? 'IB3 / IB2' : 'IB4 / IB3'} (set back 3)`, 1, iw, z - a, 17, 'Front', `Fixed to the sides, ${fmt(a)} – ${fmt(z)} from tile, 3 behind the box front, between the drawer boxes. Closes the finger gap between the fronts`));
-      add('Grip pocket floor, between drawers', 2, iw, 3, 8, 'Front', `At ${GBACK.mid.map(m => fmt(m[0])).join(' and ')}, under each grip back, to the box front. Closes the pockets`);
+      add('Grip pocket floor, between drawers', 2, iw, 3, 8, 'Front', `At ${GBACK.mid.map(m => fmt(m[0])).join(' and ')}, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge`);
       const bw = Math.floor((iw - 2.54) * 10) / 10;
       DRAWERS.forEach(d => {
         add(`${d.code} drawer box side`, 2, 50, d.h, 17, 'Top', `Box ${fmt(bw)} wide × 50 deep × ${d.h} high`);
@@ -1366,6 +1368,7 @@ const QTY = {};   // filled by the cut list totals
     ['Upper cabinet hanger, concealed adjustable (pair)', `${uppersN}`, 'One pair per upper cabinet'],
     ['Shelf supports', `${shelves * 4}`, `${shelves} adjustable shelves`],
     ['Undermount sink, single bowl, SS 304: bowl 76 × 46 × 20 deep, rim about 1.5 wide', '1', 'BC1, rim sandwiched between the sub-top and the slab'],
+    ['Self-adhesive seal strip, about 3 mm (brush or rubber)', '5 m', 'Front edge of every grip pocket floor'],
     ['Sanitary silicone, clear, neutral cure', '2 tubes', 'Sink rim, above and below, and the sub-top cut edges'],
     ['PVC edge band 1 mm, laminate colour', 'about 60 m', 'Visible edges'],
     ['WPC screws 50 mm and 35 mm', '2 boxes', 'Use full-thread WPC screws'],
@@ -1386,6 +1389,7 @@ const QTY = {};   // filled by the cut list totals
     { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: shelves * 4, unit: 'pin', lo: 3, hi: 6, note: `${shelves} adjustable shelves` },
     { icon: 'sink', name: 'Undermount sink, single bowl, SS 304', spec: 'Bowl opening 76 × 46 (inside), about 20 deep. Flat rim about 1.5 wide and 1–1.5 mm thick all round, so outside about 79 × 49. Shops often quote the outside size: ask for the bowl size. Bring its template to the carpenter and the fabricator', qty: 1, unit: 'piece', lo: 6000, hi: 15000, note: 'BC1, sandwich mount. Buy it before the sub-top recess and the slab cutout are made' },
     { icon: 'tube', name: 'Sanitary silicone, clear, neutral cure', spec: 'Mould-resistant, safe on stone and steel', qty: 2, unit: 'tube', lo: 250, hi: 450, note: 'Sink rim above and below, sub-top cut edges' },
+    { icon: 'band', name: 'Self-adhesive seal strip, about 3 mm', spec: 'Nylon brush strip or soft rubber D-profile, in a colour close to the board', qty: 5, unit: 'm', lo: 40, hi: 120, note: 'Front edge of every grip pocket floor (base cabinets), so the closed shutter seals the pocket', ref: '#detA', see: 'Detail A, base shutter top' },
     { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade; buy from the board dealer', qty: 60, unit: 'm', lo: 8, hi: 15, note: 'Visible edges' },
     { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', lo: 150, hi: 300, note: '' },
   ];
@@ -1607,7 +1611,7 @@ function drawCarcass(s, c, H) {
     r(ix1, top - T, ix2, top, { ...bd, 'fill-opacity': 0.4, 'stroke-dasharray': '2 1.5' });
     if (c.kind === 'hob') r(ix1, top - 10, ix2, top - 4.5, bd);   // grip back below the hob
   } else {
-    r(ix1, top - (c.kind === 'drawer' ? GBACK.hDrawer : GBACK.h), ix2, top, bd);   // grip back, on edge
+    r(ix1, top - GBACK.h, ix2, top, bd);   // grip back, on edge
   }
   (c.shelves || []).forEach(h => r(ix1 + 0.1, h, ix2 - 0.1, h + T, bd));
   if (c.kind === 'upperC6') {
@@ -1637,7 +1641,7 @@ function drawCarcass(s, c, H) {
   }
   if (c.kind === 'drawer') {
     GBACK.mid.forEach(([a, z]) => r(ix1, a, ix2, z, bd));   // grip backs between the drawers
-    [[12.5, 32.5], [43, 59], [67.5, 77.5]].forEach(([a, z]) => {
+    [[12.5, 32.5], [43, 59], [67.5, 75]].forEach(([a, z]) => {
       r(ix1 + 1.27, a, ix2 - 1.27, z, hid);
       el('line', { x1: ix1, y1: Y((a + z) / 2), x2: ix1 + 1.27, y2: Y((a + z) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
       el('line', { x1: ix2 - 1.27, y1: Y((a + z) / 2), x2: ix2, y2: Y((a + z) / 2), stroke: 'var(--dim)', 'stroke-width': 1.4 }, s);
@@ -1762,11 +1766,11 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   box(BK, 10, B_D, 10 + T, board);
   box(BK, 83.5 - T, BK + 10, 83.5, board);
   box(B_D - 14.7, 83.5 - T, B_D - 4.7, 83.5, board);
-  box(B_D - 4.7, 83.5 - GBACK.hDrawer, B_D - 3, 83.5, board);   // grip back, clears the top drawer box
+  box(B_D - 4.7, 83.5 - GBACK.h, B_D - 3, 83.5, board); box(B_D - 3, 83.5 - GBACK.h, B_D, 83.5 - GBACK.h + GBACK.floor, board);   // top grip back + pocket floor
   box(-1.5, 83.5, FRONT + 4, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
   box(-1.5, 0, 0, 83.5, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });   // back stone cladding
   el('rect', { x: X(FRONT + 2.5), y: Y(83.5), width: 0.5 * k, height: 0.4 * k, fill: 'var(--sheet)' }, s);
-  const D = [{ f: [10.5, 37.5], b: [12.5, 32.5], c: 'IB4' }, { f: [40.5, 62.5], b: [43, 59], c: 'IB3' }, { f: [65.5, 80.5], b: [67.5, 77.5], c: 'IB2' }];
+  const D = [{ f: [10.5, 37.5], b: [12.5, 32.5], c: 'IB4' }, { f: [40.5, 62.5], b: [43, 59], c: 'IB3' }, { f: [65.5, 80.5], b: [67.5, 75], c: 'IB2' }];
   GBACK.mid.forEach(([a, z]) => { box(B_D - 4.7, a, B_D - 3, z, board); box(B_D - 3, a, B_D, a + GBACK.floor, board); });   // grip backs + pocket floors between the drawers
   D.forEach(d => {
     box(B_D - 50, d.b[0], B_D, d.b[1], { fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.9 });
@@ -1820,6 +1824,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   R(o + BK, 10, o + B_D, 10 + T, board);
   R(o + B_D - 14.7, 83.5 - T, o + B_D - 4.7, 83.5, board);
   R(o + B_D - 4.7, 83.5 - GBACK.h, o + B_D - 3, 83.5, board);   // grip back
+  R(o + B_D - 3, 83.5 - GBACK.h, o + B_D, 83.5 - GBACK.h + GBACK.floor, board);   // pocket floor, notched round the basket frame
   R(o + BK, 83.5 - T, o + BK + 10, 83.5, board);
   R(o - 1.5, 83.5, o + ISL_FRONT + 4, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
   const bx1 = o + B_D - 47;

@@ -396,7 +396,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 83.9 | 53.5 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 83.9 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 83.9 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 83.9 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed |
+| Grip pocket floor | 1 | 83.9 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Top rail, back | 1 | 83.9 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 83.7 | 50.5 | 17 | Front |  |
 | Back panel | 1 | 87.3 | 73.5 | 8 | — |  |
@@ -409,7 +409,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 90.6 | 53.5 | 17 | Front |  |
 | Back rail, flat at top | 1 | 90.6 | 8 | 17 | — | Stays clear of hob cutout (8.5 – 51.5 from slab front) |
 | Grip back, on edge, below the hob (set back 3) | 1 | 90.6 | 5.5 | 17 | Front | 73.5 – 79 from tile, under the hob body. With the hob body it closes the finger gap |
-| Grip pocket floor | 1 | 90.6 | 3 | 8 | Front | At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed |
+| Grip pocket floor | 1 | 90.6 | 3 | 8 | Front | At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
 
@@ -421,7 +421,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 44.1 | 71.1 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 44.1 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 44.1 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 44.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed |
+| Grip pocket floor | 1 | 44.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Top rail, back | 1 | 44.1 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 43.9 | 68.1 | 17 | Front |  |
 | Back panel (down to the floor) | 1 | 47.5 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
@@ -432,15 +432,16 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 71.1 | 17 | Front |  |
 | Bottom | 1 | 46.6 | 71.1 | 17 | Front |  |
-| Grip back, on edge (set back 3) | 1 | 46.6 | 5.5 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Grip back, on edge (set back 3) | 1 | 46.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 46.6 | 10 | 17 | — | Flat, right behind the grip back |
+| Grip pocket floor | 1 | 46.6 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Grip back between drawers, IB4 / IB3 (set back 3) | 1 | 46.6 | 9.5 | 17 | Front | Fixed to the sides, 33 – 42.5 from tile, between the drawer boxes |
 | Grip back between drawers, IB3 / IB2 (set back 3) | 1 | 46.6 | 7.5 | 17 | Front | Fixed to the sides, 59.5 – 67 from tile, between the drawer boxes |
-| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 8 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets |
+| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 8 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
-| IB2 drawer box side | 2 | 50 | 10 | 17 | Top | Box 44 wide × 50 deep × 10 high |
-| IB2 drawer box front + back | 2 | 40.6 | 10 | 17 | Top |  |
+| IB2 drawer box side | 2 | 50 | 7.5 | 17 | Top | Box 44 wide × 50 deep × 7.5 high |
+| IB2 drawer box front + back | 2 | 40.6 | 7.5 | 17 | Top |  |
 | IB2 drawer box bottom | 1 | 44 | 50 | 8 | — | Screwed under the box |
 | IB3 drawer box side | 2 | 50 | 16 | 17 | Top | Box 44 wide × 50 deep × 16 high |
 | IB3 drawer box front + back | 2 | 40.6 | 16 | 17 | Top |  |
@@ -458,6 +459,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 21.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 21.6 | 10 | 17 | — | Flat, right behind the grip back |
+| Grip pocket floor | 1 | 21.6 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge. Two notches 2 × 2 at the front corners for the basket frame |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
 | Oil pull-out basket | 1 | — | — | — | — | 3-tier basket for 250 mm cabinet, inner 21.6 |
@@ -550,6 +552,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
 | Shelf supports | 36 | 9 adjustable shelves |
 | Undermount sink, single bowl, SS 304: bowl opening 76 × 46, about 20 deep, flat rim about 1.5 wide and 1–1.5 mm thick (outside about 79 × 49). Ask for the bowl size, shops often quote the outside | 1 | BC1, sandwich mount. Buy before the sub-top recess and slab cutout |
+| Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket |
 | Sanitary silicone, clear, neutral cure | 2 tubes | Sink rim above and below, sub-top cut edges |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |
