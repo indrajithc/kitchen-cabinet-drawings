@@ -284,8 +284,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     // H4 sub-top with the bowl cut-out (same as the slab cut-out)
     box(301.7, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(301.7, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
     box(301.7, SX1, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass); box(SX2, 356, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass);
-    // front and back rails under it, 6 high, on edge
-    box(301.7, 301.7 + T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
+    // back rail under it, 6 high, on edge; finger pocket at the front
+    box(303.7, 304.5, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);      // sink grip back, 8 mm, 2 behind the box front
+    box(301.7, 303.7, 75.5, 76.3, z1 + T, z2 - T, M.baseCarcass);       // pocket floor
     box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
   }
   hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)

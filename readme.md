@@ -383,9 +383,11 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 71.8 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 91.3 | 53.5 | 17 | Front |  |
-| Sink sub-top | 1 | 94.7 | 54.3 | 17 | Front | Sits on the box, flush with its front. Cutout 76 × 46 (the bowl opening, same as the slab cutout), 9.3 from the left end, 5 from the back. Rout a 1.5 mm deep recess for the sink rim around it (detail F4). Seal the cut edges |
+| Sink sub-top | 1 | 94.7 | 54.3 | 17 | Front | Sits on the box, flush with its front. Chamfer the underside of the front edge 45° × 12 mm for the finger pocket. Cutout 76 × 46 (the bowl opening, same as the slab cutout), 9.3 from the left end, 5 from the back. Rout a 1.5 mm deep recess for the sink rim around it (detail F4). Seal the cut edges |
 | Sub-top cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Sub-top screws down into these |
-| Sub-top rail, front and back, on edge | 2 | 91.3 | 6 | 17 | — | Flush with the top of the sides. Stops the thin strips in front of and behind the bowl sagging. No shelf |
+| Sub-top rail, back, on edge | 1 | 91.3 | 6 | 17 | — | Flush with the top of the sides, against the back. Stops the strip behind the bowl sagging. No shelf |
+| Sink grip back, on edge (set back 2) | 1 | 91.3 | 6.3 | 8 | Front | Under the sub-top, 2 behind the box front, 0.5 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
+| Grip pocket floor | 1 | 91.3 | 2 | 8 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
 | Back panel | 1 | 94.7 | 71.8 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
 
 #### BC2 · Blind corner cabinet (K1) · 87.3 W × 73.5 H × 54.3 D · Wall B base, 194.7 – 282, runs into the corner · BB3 hinge L
@@ -605,7 +607,7 @@ The kitchen drawings page has two more sheets before the install order. Each mai
   - F1: leg plate and skirting clip.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
   - F3: sandwich sink rim. The rim sits in a 1.5 mm routed recess on the WPC sub-top with silicone above and below, and the slab clamps it. No clips.
-  - F4: sink sub-top plan. 94.7 × 54.3 WPC, cutout 76 × 46 at the slab cutout position (9.3 from each end, 5 from the back, 3.3 from the front), rim recess about 79 × 49 traced from the sink, front and back rails below.
+  - F4: sink sub-top plan. 94.7 × 54.3 WPC, cutout 76 × 46 at the slab cutout position (9.3 from each end, 5 from the back, 3.3 from the front), rim recess about 79 × 49 traced from the sink, back rail and grip back below.
   - F5: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
 ## Sheet cutting layout
@@ -620,7 +622,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 ## Sink cabinet (ready for the undermount sink)
 
 - Ready for the undermount sink. No front rail and no shelf. Only a 6 back rail and two 4 high side cleats under the slab. The bowl (76 × 46, hanging 20) fits inside the 90.1 clear width with 7 to spare each side.
-- Sink sub-top (sandwich mount). BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top on front and back rails, flush with the box front, so the slab stays at 85. The sink rim sits in a 1.5 mm recess on the sub-top and the slab clamps it: no clips, no studs or epoxy in the stone, no stainless bar. Both cutouts are 76 × 46, 9 from the slab front and 5 from the wall. The sink can only be replaced by lifting the slab.
+- Sink sub-top (sandwich mount). BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top on a back rail and a front grip back, flush with the box front, so the slab stays at 85. The sink rim sits in a 1.5 mm recess on the sub-top and the slab clamps it: no clips, no studs or epoxy in the stone, no stainless bar. Both cutouts are 76 × 46, 9 from the slab front and 5 from the wall. The sink can only be replaced by lifting the slab.
 - Below the bowl. 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.
 - Pipes. Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.
 
