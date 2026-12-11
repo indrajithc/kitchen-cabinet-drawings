@@ -536,6 +536,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Skirting clips | 13 | One on each front leg behind SK-B, SK-C, SK-I. See H2 |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
 | Shelf supports | 36 | 9 adjustable shelves |
+| Undermount sink, single bowl, SS 304: bowl opening 76 × 46, about 20 deep, flat rim about 1.5 wide and 1–1.5 mm thick (outside about 79 × 49). Ask for the bowl size, shops often quote the outside | 1 | BC1, sandwich mount. Buy before the sub-top recess and slab cutout |
 | Sanitary silicone, clear, neutral cure | 2 tubes | Sink rim above and below, sub-top cut edges |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |

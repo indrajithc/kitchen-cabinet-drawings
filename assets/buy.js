@@ -26,6 +26,7 @@ window.BUY_ICON = {
   anchor: '<path d="M8 20h8v8H8zM16 22h30l4-2v8l-4-2H16"/><path d="M24 20v-2M30 20v-2M36 20v-2M24 28v2M30 28v2M36 28v2"/>',
   conduit: '<path d="M6 18h40a8 8 0 0 1 8 8v16M6 26h40v16"/><rect x="2" y="16" width="6" height="12" rx="1"/>',
   socket: '<rect x="10" y="8" width="44" height="32" rx="3"/><circle cx="24" cy="24" r="7"/><circle cx="22" cy="22" r="1"/><circle cx="26" cy="22" r="1"/><circle cx="24" cy="27" r="1"/><rect x="38" y="16" width="8" height="16" rx="1"/>',
+  sink: '<path d="M6 14h52"/><path d="M12 14v12q0 8 8 8h24q8 0 8-8V14"/><circle cx="32" cy="28" r="2.5"/><path d="M6 40h12M46 40h12" stroke-dasharray="2 2"/>',
   tube: '<rect x="6" y="16" width="44" height="14" rx="1"/><path d="M50 16l8 3v14l-8-3"/><path d="M50 16v14"/>',
   mat: '<path d="M8 12h48v24H8z"/><path d="M14 12v24M22 12v24M30 12v24M38 12v24M46 12v24M8 20h48M8 28h48"/>',
   pad: '<rect x="14" y="18" width="36" height="12" rx="3"/><path d="M20 30v4M44 30v4"/>',

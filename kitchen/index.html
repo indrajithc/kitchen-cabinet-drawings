@@ -297,7 +297,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <ul class="verify">
       <li class="noprint"><b>Prices are rough local rates</b> for planning, not quotes. Boards use the prices you gave: ₹5,000 for 17 mm, ₹2,000 for 8 mm.</li>
       <li><b>Hinges:</b> buy all 33 from one Hettich range (Sensys, 110°, full overlay, soft-close), with the clip-on mounting plates. Do not mix hinge brands; the cups and plates differ.</li>
-      <li><b>Not included:</b> carpenter labour, the stone slab and its fabrication, sink, tap, hob and chimney.</li>
+      <li><b>Not included:</b> carpenter labour, the stone slab and its fabrication, tap, hob, and the chimney with its duct (fitted by the chimney team).</li>
       <li>Pictures are simple drawings of each item type, not product photos.</li>
     </ul>
   </section>
@@ -1355,6 +1355,7 @@ const QTY = {};   // filled by the cut list totals
     ['Skirting clips', `${clips}`, 'One on each front leg behind SK-B, SK-C, SK-I. See H2'],
     ['Upper cabinet hanger, concealed adjustable (pair)', `${uppersN}`, 'One pair per upper cabinet'],
     ['Shelf supports', `${shelves * 4}`, `${shelves} adjustable shelves`],
+    ['Undermount sink, single bowl, SS 304: bowl 76 × 46 × 20 deep, rim about 1.5 wide', '1', 'BC1, rim sandwiched between the sub-top and the slab'],
     ['Sanitary silicone, clear, neutral cure', '2 tubes', 'Sink rim, above and below, and the sub-top cut edges'],
     ['PVC edge band 1 mm, laminate colour', 'about 60 m', 'Visible edges'],
     ['WPC screws 50 mm and 35 mm', '2 boxes', 'Use full-thread WPC screws'],
@@ -1373,14 +1374,15 @@ const QTY = {};   // filled by the cut list totals
     { icon: 'clip', name: 'Skirting clip', spec: 'Matches the legs', qty: clips, unit: 'clip', lo: 10, hi: 20, note: 'SK-B, SK-C, SK-I' },
     { icon: 'hanger', name: 'Concealed adjustable upper cabinet hanger (pair)', spec: 'With wall rail or hook plate', qty: uppersN, unit: 'pair', lo: 250, hi: 500, note: 'One pair per upper cabinet' },
     { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: shelves * 4, unit: 'pin', lo: 3, hi: 6, note: `${shelves} adjustable shelves` },
-    { icon: 'sinkclip', name: 'Sanitary silicone, clear, neutral cure', spec: 'Mould-resistant, safe on stone and steel', qty: 2, unit: 'tube', lo: 250, hi: 450, note: 'Sink rim above and below, sub-top cut edges' },
+    { icon: 'sink', name: 'Undermount sink, single bowl, SS 304', spec: 'Bowl opening 76 × 46 (inside), about 20 deep. Flat rim about 1.5 wide and 1–1.5 mm thick all round, so outside about 79 × 49. Shops often quote the outside size: ask for the bowl size. Bring its template to the carpenter and the fabricator', qty: 1, unit: 'piece', lo: 6000, hi: 15000, note: 'BC1, sandwich mount. Buy it before the sub-top recess and the slab cutout are made' },
+    { icon: 'tube', name: 'Sanitary silicone, clear, neutral cure', spec: 'Mould-resistant, safe on stone and steel', qty: 2, unit: 'tube', lo: 250, hi: 450, note: 'Sink rim above and below, sub-top cut edges' },
     { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade; buy from the board dealer', qty: 60, unit: 'm', lo: 8, hi: 15, note: 'Visible edges' },
     { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', lo: 150, hi: 300, note: '' },
   ];
   const SEE = { board: ['#nest', 'Sheet cutting layout'], board8: ['#nest', 'Sheet cutting layout'], hinge: ['#hwWhere', 'H8 · shutter schedule'],
     slide: ['#hwWhere', 'H6 on the hardware plan'], basket: ['#hwWhere', 'H7 on the hardware plan'], leg: ['#hwWhere', 'H1 on the hardware plan · detail F1'],
     clip: ['#hwWhere', 'H2 on the hardware plan · detail F1'], hanger: ['#hwWhere', 'H3 on the hardware plan · detail F2'],
-    sinkclip: ['#F3', 'Detail F3, sink rim'], duct: ['#hwWhere', 'H5 on the hardware plan · detail F5'] };
+    sink: ['#secSinkViews', 'Sink cabinet views · details F3, F4'], tube: ['#F3', 'Detail F3, sink rim'], duct: ['#hwWhere', 'H5 on the hardware plan · detail F5'] };
   BUY.forEach(b => { if (SEE[b.icon]) [b.ref, b.see] = SEE[b.icon]; });
   renderBuy('buy', 'buyTotal', BUY);
   Object.assign(QTY, { legs, clips, hinges, doors: doors.length, uppersN });

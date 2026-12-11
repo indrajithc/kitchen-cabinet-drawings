@@ -145,7 +145,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const W = 356, D = 282, H = 268;
   const BMOD = 142 / 3, B0 = 100;           // wall B modules start at the fridge space
   const LIP = 2.5, T = 1.7, G = 0.15;        // upper lip, board, half shutter gap
-  const SX1 = 303, SX2 = 349, SZ1 = 100 + 142 / 3 - 38, SZ2 = SZ1 + 76;   // sink cut-out
+  const SX1 = 305, SX2 = 351, SZ1 = 100 + 142 / 3 - 38, SZ2 = SZ1 + 76;   // sink cut-out: 9 from the slab front, 5 from the wall
+  const SUB_T = 1.7, SUB_Y = 83.5 - SUB_T;   // BC1 is 1.7 shorter; 17 mm WPC sub-top on it, sink rim sandwiched under the slab
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdfe4e3).convertSRGBToLinear();
@@ -276,7 +277,16 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(280.6, 281, 4, 186, 49.8, 50.2, M.dark, groups.fridge);
 
   // ---- Base: wall B run (shutter face at x = 300) ----
-  hollow(301.7, 356, 10, 83.5, 100, B0 + 2 * BMOD, '-x', M.baseCarcass);                 // BC1 sink cabinet, no shelf
+  hollow(301.7, 356, 10, SUB_Y, 100, B0 + 2 * BMOD, '-x', M.baseCarcass);                // BC1 sink cabinet, 1.7 shorter, no shelf
+  {
+    const z1 = 100, z2 = B0 + 2 * BMOD;
+    // H4 sub-top with the bowl cut-out (same as the slab cut-out)
+    box(301.7, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(301.7, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
+    box(301.7, SX1, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass); box(SX2, 356, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass);
+    // front and back rails under it, 6 high, on edge
+    box(301.7, 301.7 + T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
+    box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
+  }
   hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
   box(305, 356, 0, 10, 100, 231, M.plinth);            // B skirting runs to the C skirting line
   [[B0, B0 + BMOD, 'L', 'BB1'], [B0 + BMOD, B0 + 2 * BMOD, 'R', 'BB2'], [B0 + 2 * BMOD, 226, 'L', 'BB3']].forEach(([a, b, h, c]) =>
@@ -332,7 +342,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
 
   // ---- Slab 15 mm ----
-  // B counter slab with the undermount sink cut-out (x 303–349, z 109.3–185.3): no rim on top
+  // B counter slab with the undermount sink cut-out (x 305–351, z 109.3–185.3): no rim on top
   box(296, 356, 83.5, 85, 100, SZ1, M.slab);
   box(296, 356, 83.5, 85, SZ2, 282, M.slab);
   box(296, SX1, 83.5, 85, SZ1, SZ2, M.slab);
@@ -354,7 +364,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
 
   // ---- Sink, tap, hob ----
-  // Undermount bowl hanging under the slab: 20 deep, open at the cut-out
+  // Undermount bowl hanging under the slab: 20 deep, open at the cut-out. Its rim sits on the sub-top, clamped by the slab
   const bowlIn = mat(0xa9b1b6, { metalness: 0.55, roughness: 0.3, side: THREE.DoubleSide });
   box(SX1, SX2, 63.5, 64, SZ1, SZ2, bowlIn);                                    // bowl bottom
   box(SX1, SX1 + 0.4, 63.5, 83.5, SZ1, SZ2, bowlIn); box(SX2 - 0.4, SX2, 63.5, 83.5, SZ1, SZ2, bowlIn);
