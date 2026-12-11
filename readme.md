@@ -181,6 +181,8 @@ Open `kitchen/index.html` and find the `<script>` block near the end. The main v
 | `HOOD`, `HOB` | Chimney and hob sizes and position |
 | `UP`, `FTOP`, `LIP` | Upper cabinet line, above-fridge line, upper shutter lip |
 | `GRIP`, `BF`, `OVERHANG` | Base grip gap, base front zone, slab overhang |
+| `GBACK` | Grip backs: boards on edge 3 behind the box front that close the finger gaps (under the slab and between the IC2 drawers) |
+| `SUB` | BC1 sink sub-top: thickness, rim recess, rails |
 | `T`, `BK` | Board thickness 1.7 (17 mm WPC), back panel 0.8 |
 | `TP`, `BRUN0`, `BMOD`, `UFACE` | Fridge panel thickness (0, panel removed), start of the wall B run (100), wall B module (47.3), upper shutter face from wall (41.7) |
 | `HINGE_END` | Hinge centre from shutter top and bottom (9) |
@@ -259,7 +261,7 @@ About **5 to 6 slabs** with the backsplash. The island back is 83.5 high but the
 | C4, C5 | 44.5 each, 181 – 264 | Room for the C6 bottle shelf (15.3 open at the front) |
 | Fridge side | No side panel. Fridge stands free in its 100 space | Owner decision: panel not needed. BC1 and UB2 sides facing the fridge are prelam, edge banded |
 | Base | Box 54.3 + shutter 1.7 = 56, slab 60 | 4 overhang with a drip groove |
-| Base fronts | 70 high (10.5 – 80.5), 3 grip gap under the slab | Handle-free with a half bevel |
+| Base fronts | 70 high (10.5 – 80.5), 3 grip gap under the slab | Handle-free with a half bevel. A grip back on edge, 3 behind the box front, closes each gap so the inside is not seen |
 | Upper lip | **2.5** below the box bottom, back bevel | Owner chose 2.5 over 3, for a cleaner line |
 | Island | Cabinets open toward the walkway. Back and end are clad | Usable front 122.5: IB1 47.5, drawers 50, oil pull-out 25 |
 
@@ -392,7 +394,9 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 83.9 | 53.5 | 17 | Front |  |
-| Top rail, front (set back 3) | 1 | 83.9 | 10 | 17 | — | Set back for the finger grip |
+| Grip back, on edge (set back 3) | 1 | 83.9 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Top rail, front (set back 4.7) | 1 | 83.9 | 10 | 17 | — | Flat, right behind the grip back |
+| Grip pocket floor | 1 | 83.9 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed |
 | Top rail, back | 1 | 83.9 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 83.7 | 50.5 | 17 | Front |  |
 | Back panel | 1 | 87.3 | 73.5 | 8 | — |  |
@@ -404,6 +408,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side | 2 | 73.5 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 90.6 | 53.5 | 17 | Front |  |
 | Back rail, flat at top | 1 | 90.6 | 8 | 17 | — | Stays clear of hob cutout (8.5 – 51.5 from slab front) |
+| Grip back, on edge, below the hob (set back 3) | 1 | 90.6 | 5.5 | 17 | Front | 73.5 – 79 from tile, under the hob body. With the hob body it closes the finger gap |
+| Grip pocket floor | 1 | 90.6 | 3 | 8 | Front | At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed |
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
 
@@ -413,7 +419,9 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 71.1 | 17 | Front |  |
 | Bottom | 1 | 44.1 | 71.1 | 17 | Front |  |
-| Top rail, front (set back 3) | 1 | 44.1 | 10 | 17 | — | Set back for the finger grip |
+| Grip back, on edge (set back 3) | 1 | 44.1 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Top rail, front (set back 4.7) | 1 | 44.1 | 10 | 17 | — | Flat, right behind the grip back |
+| Grip pocket floor | 1 | 44.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed |
 | Top rail, back | 1 | 44.1 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 43.9 | 68.1 | 17 | Front |  |
 | Back panel (down to the floor) | 1 | 47.5 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
@@ -424,7 +432,11 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 71.1 | 17 | Front |  |
 | Bottom | 1 | 46.6 | 71.1 | 17 | Front |  |
-| Top rail, front (set back 3) | 1 | 46.6 | 10 | 17 | — | Set back for the finger grip |
+| Grip back, on edge (set back 3) | 1 | 46.6 | 5.5 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Top rail, front (set back 4.7) | 1 | 46.6 | 10 | 17 | — | Flat, right behind the grip back |
+| Grip back between drawers, IB4 / IB3 (set back 3) | 1 | 46.6 | 9.5 | 17 | Front | Fixed to the sides, 33 – 42.5 from tile, between the drawer boxes |
+| Grip back between drawers, IB3 / IB2 (set back 3) | 1 | 46.6 | 7.5 | 17 | Front | Fixed to the sides, 59.5 – 67 from tile, between the drawer boxes |
+| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 8 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
 | IB2 drawer box side | 2 | 50 | 10 | 17 | Top | Box 44 wide × 50 deep × 10 high |
@@ -444,7 +456,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side, inner | 1 | 73.5 | 71.1 | 17 | Front |  |
 | Side, outer (down to the floor) | 1 | 83.5 | 71.1 | 17 | Front | Runs past the legs to the floor. Backing for the island end stone |
 | Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
-| Top rail, front (set back 3) | 1 | 21.6 | 10 | 17 | — | Set back for the finger grip |
+| Grip back, on edge (set back 3) | 1 | 21.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Top rail, front (set back 4.7) | 1 | 21.6 | 10 | 17 | — | Flat, right behind the grip back |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs past the legs to the floor. Backing for the island back stone |
 | Oil pull-out basket | 1 | — | — | — | — | 3-tier basket for 250 mm cabinet, inner 21.6 |

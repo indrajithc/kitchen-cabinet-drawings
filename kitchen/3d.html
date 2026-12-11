@@ -106,6 +106,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     <div class="group">
       <button id="t-uppers" type="button" aria-pressed="true">Upper cabinets</button>
       <button id="t-fridge" type="button" aria-pressed="true">Fridge</button>
+      <button id="t-stone" type="button" aria-pressed="true" title="Hide the stone top, backsplash and island cladding to see the boxes">Stone top</button>
     </div>
     <div class="group" role="group" aria-label="Open shutters and drawers">
       <span class="label">Open</span>
@@ -289,10 +290,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   }
   hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
   box(305, 356, 0, 10, 100, 231, M.plinth);            // B skirting runs to the C skirting line
-  // Top rails under the slab, flat, 10 deep: front one set back 3 behind the finger grip, back one at the back (cut list)
-  const topRails = (front, back, z1, z2) => {
-    const d = Math.sign(back - front), rail = (a, b) => box(Math.min(a, b), Math.max(a, b), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
-    rail(front + 3 * d, front + 13 * d); rail(back - T * d, back - (T + 10) * d);
+  // Under the slab (cut list): grip back on edge 3 behind the box front, so the finger gap does not show the inside;
+  // flat top rail right behind it; flat back rail at the back
+  const topRails = (front, back, z1, z2, gh = 8, floor = true) => {
+    const d = Math.sign(back - front), x = (a, b) => [Math.min(a, b), Math.max(a, b)];
+    box(...x(front + 3 * d, front + 4.7 * d), 83.5 - gh, 83.5, z1 + T, z2 - T, M.baseCarcass);
+    if (floor) box(...x(front, front + 3 * d), 83.5 - gh, 83.5 - gh + 0.8, z1 + T, z2 - T, M.baseCarcass);   // pocket floor, 8 mm
+    box(...x(front + 4.7 * d, front + 14.7 * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
+    box(...x(back - T * d, back - (T + 10) * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
   };
   topRails(301.7, 356, B0 + 2 * BMOD, 282);                                     // BC2
   [[B0, B0 + BMOD, 'L', 'BB1'], [B0 + BMOD, B0 + 2 * BMOD, 'R', 'BB2'], [B0 + 2 * BMOD, 226, 'L', 'BB3']].forEach(([a, b, h, c]) =>
@@ -302,6 +307,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(189, 202, 10, 83.5, 227.7, 282, M.baseCarcass);                          // behind CB3
   box(296, 301.7, 10, 83.5, 227.7, 282, M.baseCarcass);                        // behind CB0
   hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
+  box(202 + T, 296 - T, 73.5, 79, 230.7, 232.4, M.baseCarcass);                  // CC1 grip back, below the hob body
+  box(202 + T, 296 - T, 73.5, 74.3, 227.7, 230.7, M.baseCarcass);                // CC1 pocket floor
   box(184, 305, 0, 10, 231, 282, M.plinth);            // C skirting meets B and island skirting
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
@@ -313,7 +320,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   hollow(114.5, 187.3, 10, 83.5, 128.5, 178.5, '+x', M.baseCarcass);           // IC2 drawers
   hollow(114.5, 187.3, 10, 83.5, 103.5, 128.5, '+x', M.baseCarcass);           // IC3 oil pull-out
   box(133, 184, 0, 10, 103.5, 231, M.plinth);          // island skirting runs to the C skirting line
-  [[178.5, 226], [128.5, 178.5], [103.5, 128.5]].forEach(([z1, z2]) => topRails(187.3, 114.5, z1, z2));   // IC1, IC2, IC3
+  [[178.5, 226, 8, true], [128.5, 178.5, 5.5, false], [103.5, 128.5, 8, false]].forEach(([z1, z2, gh, fl]) => topRails(187.3, 114.5, z1, z2, gh, fl));   // IC1; IC2 (clears the top drawer, the box is the floor); IC3 (basket frame, no floor)
+  [[33, 42.5], [59.5, 67]].forEach(([a, b]) => { box(182.6, 184.3, a, b, 128.5 + T, 178.5 - T, M.baseCarcass); box(184.3, 187.3, a, a + 0.8, 128.5 + T, 178.5 - T, M.baseCarcass); });   // IC2 grip backs + pocket floors between the drawers
   hingeDoor(bevelDoor('top', 'I', 189, 178.5 + G, 226 - G, 10.5, 80.5, M.base), 'I', 'R', 'IB1');   // IB1, hinge on the drawer side
   // IB2–IB4: front + 44 × 50 drawer box on 500 mm channels
   [[65.5, 80.5, 67.5, 77.5, 'IB2'], [40.5, 62.5, 43, 59, 'IB3'], [10.5, 37.5, 12.5, 32.5, 'IB4']].forEach(([a, b, y1, y2, c]) => {
@@ -495,6 +503,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const tF = document.getElementById('t-fridge');
   function showFridge(on) { groups.fridge.visible = on; tF.setAttribute('aria-pressed', String(on)); }
   tF.addEventListener('click', () => showFridge(!groups.fridge.visible));
+  // Stone top: slab, backsplash, island cladding and their veins. Hide it to see the boxes, rails and grip pockets.
+  const tS = document.getElementById('t-stone'), stone = [];
+  scene.traverse(o => { if (o.isMesh && (o.material === M.slab || o.material === M.vein)) stone.push(o); });
+  tS.addEventListener('click', () => {
+    const on = tS.getAttribute('aria-pressed') !== 'true';
+    stone.forEach(o => { o.visible = on; }); tS.setAttribute('aria-pressed', String(on));
+  });
 
   // ---- Open: buttons, and tap a shutter / drawer to open just that one ----
   const oD = document.getElementById('o-doors'), oR = document.getElementById('o-drawers');
