@@ -410,8 +410,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side | 2 | 73.5 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 90.6 | 53.5 | 17 | Front |  |
 | Back rail, flat at top | 1 | 90.6 | 8 | 17 | — | Stays clear of hob cutout (8.5 – 51.5 from slab front) |
-| Grip back, on edge, below the hob (set back 3) | 1 | 90.6 | 5.5 | 17 | Front | 73.5 – 79 from tile, under the hob body. With the hob body it closes the finger gap |
-| Grip pocket floor | 1 | 90.6 | 3 | 8 | Front | At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
+| Grip back, on edge, in front of the hob cutout (set back 2) | 1 | 90.6 | 8 | 8 | Front | 75.5 – 83.5 from tile, up to the slab, 2 behind the box front, just in front of the hob cutout (8.5 from the slab front). Closes the finger gap fully and carries the stone strip in front of the cutout |
+| Grip pocket floor | 1 | 90.6 | 2 | 8 | Front | At 75.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
 

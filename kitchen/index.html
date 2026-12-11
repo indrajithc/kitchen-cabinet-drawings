@@ -469,7 +469,7 @@ const UFACE = 40 + T;                  // upper shutter face from wall: 40 carca
 const ISL = { x: 113, w: 80, len: 180 };
 const SINK = { y: BRUN0 + BMOD - 38, len: 76, dep: 46, front: 9, bowl: 20 }; // centered over sink unit 100–190; cutout 9 from the slab front, 5 from the wall
 // Sink sub-top: 17 mm WPC on BC1 only. BC1 is 1.7 shorter so the slab stays at 85. Its cutout is 3 mm bigger all round than the slab cutout.
-const GBACK = { back: 3, h: 8, floor: 0.8, seal: 0.3, mid: [[33, 42.5], [59.5, 67]] };   // floor: 8 mm strip closing the bottom of each finger pocket   // mid: fixed grip backs between the IC2 drawer boxes (from tile)   // grip back: on edge behind the 3 cm finger gap, so the inside is not seen through it
+const GBACK = { back: 3, h: 8, floor: 0.8, seal: 0.3, hob: 2, mid: [[33, 42.5], [59.5, 67]] };   // hob: CC1 grip back set back 2, in front of the hob cutout (8.5 from the slab front)   // floor: 8 mm strip closing the bottom of each finger pocket   // mid: fixed grip backs between the IC2 drawer boxes (from tile)   // grip back: on edge behind the 3 cm finger gap, so the inside is not seen through it
 const SUB = { t: 1.7, gap: 0, rim: 1.5, rec: 0.15, rail: 6, pocket: 1.6 };   // pocket: sub-top and sink grip back set back this far from the box front (the rim reaches 1.8 behind it), so BC1 shows the same pocket as the other boxes   // sandwich mount: cutout = bowl opening, rim in a 1.5 mm recess on the WPC, stone on top
 const HOOD = { e: 62, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
 const HOB = { w: 76, dep: 45, cutW: 73, cutD: 43 };                                  // Superia HT763 BR AI
@@ -1067,8 +1067,8 @@ function cabPieces(c) {
       add('Grip pocket floor', 1, iw, SUB.pocket, 8, 'Front', 'At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge');
     } else if (c.kind === 'hob') {
       add('Back rail, flat at top', 1, iw, 8, 17, '—', 'Stays clear of hob cutout (8.5 – 51.5 from slab front)');
-      add('Grip back, on edge, below the hob (set back 3)', 1, iw, 5.5, 17, 'Front', '73.5 – 79 from tile, 3 behind the box front, under the hob body. With the hob body it closes the finger gap');
-      add('Grip pocket floor', 1, iw, 3, 8, 'Front', 'At 73.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge');
+      add('Grip back, on edge, in front of the hob cutout (set back 2)', 1, iw, GBACK.h, 8, 'Front', '75.5 – 83.5 from tile, up to the slab, 2 behind the box front, so it stays just in front of the hob cutout (8.5 from the slab front). Closes the finger gap fully and carries the stone strip in front of the cutout. Screw through the sides');
+      add('Grip pocket floor', 1, iw, GBACK.hob, 8, 'Front', 'At 75.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge');
       add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front', 'Keep 15 or more below the hob base');
     } else {
       add('Grip back, on edge (set back 3)', 1, iw, GBACK.h, 17, 'Front', 'Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail');
@@ -1614,7 +1614,7 @@ function drawCarcass(s, c, H) {
     r(ix1, top - T, ix2, top, bd);
   } else if (c.kind === 'sink' || c.kind === 'hob') {
     r(ix1, top - T, ix2, top, { ...bd, 'fill-opacity': 0.4, 'stroke-dasharray': '2 1.5' });
-    if (c.kind === 'hob') r(ix1, top - 10, ix2, top - 4.5, bd);   // grip back below the hob
+    if (c.kind === 'hob') r(ix1, top - GBACK.h, ix2, top, bd);   // grip back up to the slab, in front of the hob cutout
   } else {
     r(ix1, top - GBACK.h, ix2, top, bd);   // grip back, on edge
   }

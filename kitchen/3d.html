@@ -311,8 +311,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(189, 202, 10, 83.5, 227.7, 282, M.baseCarcass);                          // behind CB3
   box(296, 301.7, 10, 83.5, 227.7, 282, M.baseCarcass);                        // behind CB0
   hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
-  box(202 + T, 296 - T, 73.5, 79, 230.7, 232.4, M.baseCarcass);                  // CC1 grip back, below the hob body
-  box(202 + T, 296 - T, 73.5, 74.3, 227.7, 230.7, M.baseCarcass);                // CC1 pocket floor
+  box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
+  box(202 + T, 296 - T, 75.5, 76.3, 227.7, 229.7, M.baseCarcass);                // CC1 pocket floor
   box(184, 305, 0, 10, 231, 282, M.plinth);            // C skirting meets B and island skirting
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
