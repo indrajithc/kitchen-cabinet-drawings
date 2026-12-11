@@ -383,11 +383,11 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 71.8 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 91.3 | 53.5 | 17 | Front |  |
-| Sink sub-top | 1 | 94.7 | 54.3 | 17 | Front | Sits on the box, flush with its front. Chamfer the underside of the front edge 45° × 12 mm for the finger pocket. Cutout 76 × 46 (the bowl opening, same as the slab cutout), 9.3 from the left end, 5 from the back. Rout a 1.5 mm deep recess for the sink rim around it (detail F4). Seal the cut edges |
+| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76 × 46 (the bowl opening, same as the slab cutout), 9.3 from the left end, 5 from the back. Rout a 1.5 mm deep recess for the sink rim around it (about 1 mm of WPC stays in front of it, detail F4). Seal the cut edges |
 | Sub-top cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Sub-top screws down into these |
 | Sub-top rail, back, on edge | 1 | 91.3 | 6 | 17 | — | Flush with the top of the sides, against the back. Stops the strip behind the bowl sagging. No shelf |
-| Sink grip back, on edge (set back 2) | 1 | 91.3 | 6.3 | 8 | Front | Under the sub-top, 2 behind the box front, 0.5 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
-| Grip pocket floor | 1 | 91.3 | 2 | 8 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
+| Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 8 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 0.9 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
+| Grip pocket floor | 1 | 91.3 | 1.6 | 8 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
 | Back panel | 1 | 94.7 | 71.8 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
 
 #### BC2 · Blind corner cabinet (K1) · 87.3 W × 73.5 H × 54.3 D · Wall B base, 194.7 – 282, runs into the corner · BB3 hinge L
@@ -607,7 +607,7 @@ The kitchen drawings page has two more sheets before the install order. Each mai
   - F1: leg plate and skirting clip.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
   - F3: sandwich sink rim. The rim sits in a 1.5 mm routed recess on the WPC sub-top with silicone above and below, and the slab clamps it. No clips.
-  - F4: sink sub-top plan. 94.7 × 54.3 WPC, cutout 76 × 46 at the slab cutout position (9.3 from each end, 5 from the back, 3.3 from the front), rim recess about 79 × 49 traced from the sink, back rail and grip back below.
+  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76 × 46 at the slab cutout position (9.3 from each end, 5 from the back, 3.3 from the front), rim recess about 79 × 49 traced from the sink, back rail and grip back below.
   - F5: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
 ## Sheet cutting layout

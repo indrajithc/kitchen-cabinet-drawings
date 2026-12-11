@@ -107,6 +107,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <button id="t-uppers" type="button" aria-pressed="true">Upper cabinets</button>
       <button id="t-fridge" type="button" aria-pressed="true">Fridge</button>
       <button id="t-stone" type="button" aria-pressed="true" title="Hide the stone top, backsplash and island cladding to see the boxes">Stone top</button>
+      <button id="t-hob" type="button" aria-pressed="true" title="Hide the cooktop">Cooktop</button>
       <button id="t-fronts" type="button" aria-pressed="true" title="Hide all shutters, drawers and the oil pull-out to see inside the boxes">Shutters &amp; drawers</button>
     </div>
     <div class="group" role="group" aria-label="Open shutters and drawers">
@@ -183,8 +184,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     fridge: mat(0xd9dde2, { metalness: 0.25, roughness: 0.4 }), glass: mat(0x9fc6d4, { transparent: true, opacity: 0.35, roughness: 0.1 }),
     shadow: mat(0x0c0f10),
   };
-  const groups = { uppers: new THREE.Group(), fridge: new THREE.Group() };
-  scene.add(groups.uppers); scene.add(groups.fridge);
+  const groups = { uppers: new THREE.Group(), fridge: new THREE.Group(), hob: new THREE.Group() };
+  scene.add(groups.uppers); scene.add(groups.fridge); scene.add(groups.hob);
 
   function box(x1, x2, y1, y2, z1, z2, m, parent) {
     const g = new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1));
@@ -283,11 +284,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   {
     const z1 = 100, z2 = B0 + 2 * BMOD;
     // H4 sub-top with the bowl cut-out (same as the slab cut-out)
-    box(301.7, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(301.7, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
-    box(301.7, SX1, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass); box(SX2, 356, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass);
+    // set back 1.6 from the box front, flush with the grip back, so the front reads like the other boxes
+    box(303.3, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(303.3, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
+    box(303.3, SX1, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass); box(SX2, 356, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass);
     // back rail under it, 6 high, on edge; finger pocket at the front
-    box(303.7, 304.5, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);      // sink grip back, 8 mm, 2 behind the box front
-    box(301.7, 303.7, 75.5, 76.3, z1 + T, z2 - T, M.baseCarcass);       // pocket floor
+    box(303.3, 304.1, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);      // sink grip back, 8 mm, 1.6 behind the box front
+    box(301.7, 303.3, 75.5, 76.3, z1 + T, z2 - T, M.baseCarcass);       // pocket floor
     box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
   }
   hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
@@ -390,10 +392,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   drain.position.set((SX1 + SX2) / 2, 64.2, (SZ1 + SZ2) / 2); scene.add(drain);
   box(352, 356, 96, 100, 145, 149, M.steel);
   box(346, 352, 96.5, 98.5, 146, 148, M.steel);
-  box(211, 287, 85, 86, 229.5, 274.5, M.dark);
+  box(211, 287, 85, 86, 229.5, 274.5, M.dark, groups.hob);
   [[226.2, 6], [249, 9], [271.8, 6]].forEach(([x, r]) => {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.2, 24), M.steel);
-    c.position.set(x, 86.4, 252); scene.add(c);
+    c.position.set(x, 86.4, 252); groups.hob.add(c);
   });
 
   // ---- Uppers (40 carcass, shutter face 41.7 from wall) ----
@@ -511,6 +513,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   tS.addEventListener('click', () => {
     const on = tS.getAttribute('aria-pressed') !== 'true';
     stone.forEach(o => { o.visible = on; }); tS.setAttribute('aria-pressed', String(on));
+  });
+  const tH = document.getElementById('t-hob');
+  tH.addEventListener('click', () => {
+    groups.hob.visible = !groups.hob.visible; tH.setAttribute('aria-pressed', String(groups.hob.visible));
   });
   // Shutters, drawers and the oil pull-out: hide every moving part to see the carcass, rails and grip pockets.
   const tR = document.getElementById('t-fronts');
