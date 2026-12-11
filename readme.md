@@ -102,9 +102,7 @@ Every kitchen page has a header with **Drawings**, **3D view**, **Download PDF**
 | UB1–UB3, CU1–CU3 | Upper cabinet boxes |
 | 40A | Hidden upper corner (41.7 × 40), part of box UB3, reached through B5 |
 | K1 | Hidden base corner (56 × 56), part of box BC2, reached through BB3 |
-| K2 | Empty space under the island where it meets the C run (76 × 56). No partition inside |
-| SC1 | Slab cleat on wall C over K2 |
-| P2 | K2 back panel, backing for the island back stone behind K2 |
+| K2 | Island corner (76 × 56) where the island meets the C run. Part of box IC1, reached through IB1 |
 | F-B, F-C | Top fillers to the false ceiling |
 | SK-B, SK-C, SK-I | Skirting pieces |
 
@@ -282,7 +280,7 @@ In order, with the reason for each change:
    - Uppers: a lip.
 10. Base set 4 back from the slab edge, with a drip groove so water does not run onto the shutters.
 11. Board changed to 17 mm WPC, which changed every depth and width by 0.1–0.3.
-12. Corners: the upper corner is reached through B5, the base corner through BB3. K2 stays closed.
+12. Corners: the upper corner is reached through B5, the base corner through BB3. K2 was closed at first, then opened into IC1 (reached through IB1).
 13. Upper lip reduced from 3 to 2.5.
 14. Push-to-open removed. Every shutter closes on a soft-close hinge, which suits an Indian kitchen (dust, grease, closing fully).
 15. Upper shelves set for a 160 cm user: UB2/UB3 at 205 and 235, CU3 at 222.
@@ -421,19 +419,20 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Base frame, back rail, on edge | 1 | 94 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
 | Base frame, cross rail under each side, on edge | 2 | 47.6 | 10 | 17 | — | Under each side, flush with its outer face, from the back rail to the skirting. Packed level, silicone along the floor |
 
-#### IC1 · Island shutter cabinet · 47.5 W × 73.5 H × 72.8 D · Island, 56 – 103.5 from wall C · IB1 hinge R (drawer side)
+#### IC1 · Island corner shutter cabinet · 103.5 W × 73.5 H × 72.8 D · Island, 0 – 103.5 from wall C (0 – 56 is the K2 corner, behind the C run) · IB1 hinge R (drawer side). The K2 corner part is reached through IB1
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 71.1 | 17 | Front |  |
-| Bottom | 1 | 44.1 | 71.1 | 17 | Front |  |
-| Grip back, on edge (set back 3) | 1 | 44.1 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
-| Top rail, front (set back 4.7) | 1 | 44.1 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 44.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
-| Top rail, back | 1 | 44.1 | 10 | 17 | — |  |
-| Shelf, adjustable | 1 | 43.9 | 68.1 | 17 | Front |  |
-| Back panel (down to the floor) | 1 | 47.5 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
+| Bottom | 1 | 100.1 | 71.1 | 17 | Front |  |
+| Grip back, on edge (set back 3) | 1 | 100.1 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail |
+| Top rail, front (set back 4.7) | 1 | 100.1 | 10 | 17 | — | Flat, right behind the grip back |
+| Grip pocket floor | 1 | 100.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
+| Top rail, back | 1 | 100.1 | 10 | 17 | — |  |
+| Shelf, adjustable | 1 | 99.9 | 68.1 | 17 | Front |  |
+| Back panel (down to the floor) | 1 | 103.5 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
+| Base frame, front rail under the corner part, on edge | 1 | 47.6 | 10 | 17 | — | In line with SK-I, from the back of SK-C to the cross rail at wall C. Carries the hidden front of the K2 part |
 
 #### IC2 · Island drawer cabinet · 50 W × 73.5 H × 72.8 D · Island, 103.5 – 153.5 from wall C · IB2, IB3, IB4 on 500 mm soft-close channels
 
@@ -540,9 +539,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|---|
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
 | CB0 | Corner filler, base | 1 | 70 | 4 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side |
-| CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed to CC1 and to the front edge of the IC1 side with 2 L-brackets each |
-| P2 | K2 back panel | 1 | 83.5 | 56 | 17 | — | Floor to slab, island back line, wall C to IC1. Backing for the island back stone behind K2 |
-| SC1 | Slab cleat on wall C over K2 | 1 | 87.5 | 4 | 17 | — | Screwed to wall C, 154 – 241.5 from wall B, top at 83.5. Carries the slab edge over K2 |
+| CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. The space behind it opens into the IC1 corner part |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
 | SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Base frame front rail. Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
@@ -553,7 +550,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 12 + 1 spare | 29.6 m² incl. shutters and panels. Count from the sheet cutting layout |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.4 m² incl. shutters and panels. Count from the sheet cutting layout |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.5 m² backs and drawer bottoms. Count from the sheet cutting layout |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
@@ -570,7 +567,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 ## Buying list
 
-Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹97,300 – ₹1,20,200 including the sink, without labour, stone, tap, hob and chimney.
+Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹1,02,300 – ₹1,25,200 including the sink, without labour, stone, tap, hob and chimney.
 
 ### Hardware locations and fixing details: TV, beds and wardrobes
 
@@ -608,7 +605,7 @@ The other three pages follow the kitchen pattern. Each has a "Hardware locations
 The kitchen drawings page has two more sheets before the install order. Each main buying-list card links to them ("Where: …").
 
 - **Hardware locations · plan.** Numbered marks H1–H8 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
-  - H1, WPC base frame (no legs): 14 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), because their 17 mm backs and the IC3 outer side stand on the floor.
+  - H1, WPC base frame (no legs): 15 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), and IC1 a front rail under its hidden corner part, because their 17 mm backs and the IC3 outer side stand on the floor.
   - H2, levelling packers: under both ends of every cross rail and about every 40 along the skirting and back rails.
   - H3: upper hangers. H4: 17 mm WPC sink sub-top on BC1. H5: duct. H6: drawer channels. H7: oil basket. H8: hinges, which refer to the shutter schedule.
 - **Fixing details F1–F5.**
@@ -625,7 +622,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 - Sheet 244 × 122, 5 mm trimmed off every edge, 4 mm saw kerf.
 - Panel-saw order: rip strips along the full length, crosscut to length, then rip any crosscut piece that holds two or more parts.
 - Shutters and drawer fronts keep their height along the sheet length. Other pieces may turn.
-- Result: 12 sheets of 17 mm and 3 sheets of 8 mm. Buy one spare 17 mm sheet for mistakes and the scribe fillers.
+- Result: 13 sheets of 17 mm (the last one only about 30 % used) and 3 sheets of 8 mm. Buy one spare 17 mm sheet for mistakes and the scribe fillers.
 
 ## Sink cabinet (ready for the undermount sink)
 
@@ -639,7 +636,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
-4. Fix slab cleat SC1, K2 back panel P2 and fillers CB0 and CB3. K2 has no partition: it stays one empty space. P2, the island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
+4. Fix fillers CB0 and CB3. K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout 76 × 46 over the sub-top cutout, hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
@@ -696,7 +693,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [ ] **Hood canopy thickness:** drawn 10. Measure the real one. C2/C3 bottoms follow it (canopy top + 2.5 finger gap).
 - [ ] **Fridge:** check side clearance in the 100 space, and that its doors open past 90° next to wall A.
 - [ ] **Fridge model:** confirm it fits the 100 space between wall A and the B run, including side ventilation gaps.
-- [ ] **K2 island corner:** keep empty and closed, or make IB1 a blind-corner shutter that opens into it (about 76 × 56 × 70 more storage).
+- [x] **K2 island corner:** opened into IC1. IC1 runs to wall C (103.5 long) and K2 is reached through IB1, like K1 through BB3.
 - [ ] **Budget extras:** branded hinges and channels, prelaminated WPC inside the boxes, buffer.
 - [ ] **Print set:** keep or drop the wall A page (it shows only the fridge panel).
 - [ ] **Sink:** real model and size (76 × 46 assumed).
