@@ -375,15 +375,15 @@ No handles anywhere.
 
 Length × width in cm, thickness in mm. Each heading gives the cabinet code, outside size (W × H × D), position and its fronts.
 
-#### BC1 · Sink cabinet · 94.7 W × 73.5 H × 54.3 D · Wall B base, 100 – 194.7 from wall A · BB1 hinge L, BB2 hinge R
+#### BC1 · Sink cabinet · 94.7 W × 71.8 H × 54.3 D (1.7 shorter, for the sub-top) · Wall B base, 100 – 194.7 from wall A · BB1 hinge L, BB2 hinge R
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 73.5 | 53.5 | 17 | Front |  |
+| Side | 2 | 71.8 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 91.3 | 53.5 | 17 | Front | Aluminium liner on top |
-| Back rail, flat at top | 1 | 91.3 | 6 | 17 | — | Carries slab behind the bowl |
-| Slab cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Carries slab at the sides. No front rail, no shelf |
-| Back panel | 1 | 94.7 | 73.5 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
+| Sink sub-top | 1 | 94.7 | 54.3 | 17 | Front | Sits on the box, flush with its front. Cutout 76.6 × 46.6, 9 from the left end, 4.7 from the back (detail F4). Seal the cut edges |
+| Sub-top cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Sub-top screws down into these. No top rails, no shelf |
+| Back panel | 1 | 94.7 | 71.8 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
 
 #### BC2 · Blind corner cabinet (K1) · 87.3 W × 73.5 H × 54.3 D · Wall B base, 194.7 – 282, runs into the corner · BB3 hinge L
 
@@ -535,8 +535,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Skirting clips | 13 | One on each front leg behind SK-B, SK-C, SK-I. See H2 |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
 | Shelf supports | 36 | 9 adjustable shelves |
-| Undermount sink clips + epoxy / silicone | 1 set | BC1 |
-| Stainless flat 25 × 5 mm, about 95 long | 1 | Under slab front strip at the sink (fabricator) |
+| Undermount sink clips, screw-in type + sanitary silicone | 1 set (8) | Screwed into the BC1 sub-top |
 | Aluminium liner for sink cabinet floor | 1 | 91.3 × 53.5 |
 | Aluminium duct Ø150, wall collar, non-return flap | 1 set | About 1.5 m run through the false ceiling to wall B |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
@@ -585,12 +584,12 @@ The kitchen drawings page has two more sheets before the install order. Each mai
 - **Hardware locations · plan.** Numbered marks H1–H10 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
   - H1, legs: 24 in total. BC1, BC2 and CC1 get 6 each: 3 at 7.5 from the wall, 3 at 8.8 behind the carcass front, 5 in from each side and one in the middle. The island boxes IC1, IC2 and IC3 get 2 each, at the front only. Their 17 mm backs and the IC3 outer side stand on the floor. The earlier count of 18 had no front legs under the island.
   - H2, skirting clips: 13, one on every front leg behind SK-B, SK-C and SK-I.
-  - H3: upper hangers. H4: sink clips (8: 4 on the wall side, 2 at each end, none on the 7 front strip). H5: SS flat. H6: liner. H7: duct. H8: drawer channels. H9: oil basket. H10: hinges, which refer to the shutter schedule.
+  - H3: upper hangers. H4: screw-in sink clips (8: 4 on the wall side, 2 at each end, none on the 9 front strip). H5: 17 mm WPC sink sub-top on BC1. H6: liner. H7: duct. H8: drawer channels. H9: oil basket. H10: hinges, which refer to the shutter schedule.
 - **Fixing details F1–F6.**
   - F1: leg plate and skirting clip.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
-  - F3: undermount sink rim, with studs in Ø8 × 8 blind holes in epoxy, clip and nut, an epoxy bed and a silicone bead.
-  - F4: SS flat 25 × 5 × 95, epoxied 22–47 mm behind the slab front edge, clear of the drip groove and the sink flange. It runs from 100.5 to 195.5 from wall A, which is 9 past each end of the bowl. The sink section drawing uses the same position.
+  - F3: sink rim section. Silicone on the flange, clips screwed into the WPC sub-top with 15 mm screws, stone 3 mm proud of the WPC with that step filled with silicone.
+  - F4: sink sub-top plan. 94.7 × 54.3 WPC, cutout 76.6 × 46.6 (3 mm bigger than the 76 × 46 slab cutout all round), 9 from each end, 4.7 from the back, 3 from the front. Shows the 8 clip positions.
   - F5: folded aluminium liner on the BC1 floor.
   - F6: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
@@ -606,7 +605,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 ## Sink cabinet (ready for the undermount sink)
 
 - Ready for the undermount sink. No front rail and no shelf. Only a 6 back rail and two 4 high side cleats under the slab. The bowl (76 × 46, hanging 20) fits inside the 90.1 clear width with 7 to spare each side.
-- Slab front strip. Only 7 of stone remains in front of the bowl. The fabricator bonds a stainless flat bar (25 × 5 mm) under it before fitting.
+- Sink sub-top. BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top, flush with the box front, so the slab stays at 85. The sink hangs under the sub-top on screw-in clips. No studs or epoxy in the stone, no stainless bar. The slab cutout is 9 from the front edge and 5 from the wall; 3 of WPC sits under the 9 front strip.
 - Below the bowl. 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.
 - Pipes. Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.
 
@@ -614,10 +613,10 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
-3. Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5. Screw neighbours together.
+3. Set legs. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3. Level every top at 83.5 (BC1 at 81.8). Fix the H5 sub-top on BC1. Screw neighbours together.
 4. Fix slab cleat SC1, K2 back panel P2 and fillers CB0 and CB3. K2 has no partition: it stays one empty space. P2, the island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
-5. Fabricator templates the slab on the fixed carcasses: sink cutout, hob cutout 73 × 43, drip groove, stainless bar under the sink front strip.
-6. Place the slab. Fix the undermount sink from below with clips and epoxy or silicone. Wait 24 hours before load.
+5. Fabricator templates the slab on the fixed carcasses: sink cutout 3 mm smaller than the sub-top cutout, hob cutout 73 × 43, drip groove.
+6. Place the slab. Bond it to the sub-top with stone adhesive or silicone. Fix the undermount sink from below with clips screwed into the sub-top, silicone on the flange. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
 8. Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.
 9. Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. All shutters close fully on soft-close hinges.
@@ -654,7 +653,7 @@ The cabinet budget is ₹1.5 lakh. The estimate is about ₹1.12 lakh, so these 
 5. **Skip the C6 open shelf.** Run C4/C5 down to 164, with one less fixed panel and no centre support.
 6. **Plastic adjustable legs** with clip-on skirting (already assumed). Avoid aluminium skirting.
 
-Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shutters, and the stainless bar under the sink strip.
+Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shutters, and the WPC sub-top under the sink.
 
 ## Colour idea (not decided)
 
