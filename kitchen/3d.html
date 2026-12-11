@@ -314,6 +314,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
   box(189, 202, 10.5, 80.5, 226, 227.7, M.base);                                // CB3
+  // behind CB3: grip back + pocket floor (closes the grip gap), bottom flush with IC1 on its own frame rail
+  box(187.3, 202, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                     // CB3-G
+  box(187.3, 202, 75.5, 76.3, 227.7, 229.7, M.baseCarcass);                     // CB3-P
+  box(187.3, 202, 10, 11.7, 227.7, 282, M.baseCarcass);                         // CB3-B
+  box(193.8, 195.5, 0, 10, 232.7, 282, M.plinth);                               // CB3-R
 
   // ---- Island: cabinets face the walkway (shutter face at x = 189) ----
   hollow(114.5, 187.3, 10, 83.5, 178.5, 282, '+x', M.baseCarcass, null, { shelves: [45] });   // IC1, runs into the K2 corner (226 – 282), reached through IB1

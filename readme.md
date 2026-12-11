@@ -540,6 +540,10 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
 | CB0 | Corner filler, base | 1 | 70 | 4 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side |
 | CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. The space behind it opens into the IC1 corner part |
+| CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 8 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
+| CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 8 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
+| CB3-B | Bottom behind CB3 | 1 | 54.3 | 14.7 | 17 | — | At 10, flush with the IC1 bottom, from CB3 to wall C. The space behind CB3 becomes part of the IC1 corner storage |
+| CB3-R | Base frame rail under the CB3 bottom, on edge | 1 | 49.3 | 10 | 17 | — | Centred under CB3-B, from the back of SK-C to wall C. Packed level, silicone along the floor |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
 | SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Base frame front rail. Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
@@ -550,7 +554,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note |
 |---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.4 m² incl. shutters and panels. Count from the sheet cutting layout |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.6 m² incl. shutters and panels. Count from the sheet cutting layout |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.5 m² backs and drawer bottoms. Count from the sheet cutting layout |
 | Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
@@ -605,10 +609,10 @@ The other three pages follow the kitchen pattern. Each has a "Hardware locations
 The kitchen drawings page has three more sheets before the install order. Each main buying-list card links to them ("Where: …").
 
 - **Hardware locations · plan.** Numbered marks H1–H8 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
-  - H1, WPC base frame (no legs): 15 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), and IC1 a front rail under its hidden corner part, because their 17 mm backs and the IC3 outer side stand on the floor.
+  - H1, WPC base frame (no legs): 16 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), IC1 a front rail under its hidden corner part, and one rail (CB3-R) carries the bottom behind CB3, because their 17 mm backs and the IC3 outer side stand on the floor.
   - H2, levelling packers: under both ends of every cross rail and about every 40 along the skirting and back rails.
   - H3: upper hangers. H4: 17 mm WPC sink sub-top on BC1. H5: duct. H6: drawer channels. H7: oil basket. H8: hinges, which refer to the shutter schedule.
-- **Base frame · plan.** All the H1 frame rails to scale under the box lines (skirtings as front rails, back rails, cross rails under every box side, the IC1 corner front rail), dimension chains to mark the box side lines on the tile, a per-box rail table (18 pieces) and the build steps: mark, level from the high point with packers, join, silicone, set and fix the boxes.
+- **Base frame · plan.** All the H1 frame rails to scale under the box lines (skirtings as front rails, back rails, cross rails under every box side, the IC1 corner front rail), dimension chains to mark the box side lines on the tile, a per-box rail table (19 pieces) and the build steps: mark, level from the high point with packers, join, silicone, set and fix the boxes.
 - **Fixing details F1–F5.**
   - F1: base frame section. Skirting as the front rail, cross rail under the side, packers, screws down through the carcass bottom, silicone to the tile.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
@@ -637,7 +641,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
-4. Fix fillers CB0 and CB3. K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
+4. Fix fillers CB0 and CB3, then behind CB3 its bottom (CB3-B on rail CB3-R), grip back and pocket floor (CB3-G, CB3-P). K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout 76 × 46 over the sub-top cutout, hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.

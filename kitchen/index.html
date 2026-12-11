@@ -420,7 +420,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li>Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.</li>
       <li>Finish gas, water, waste and electrical points before any carcass goes in.</li>
       <li>Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8, under its sub-top). Screw neighbours together.</li>
-      <li>Fix fillers CB0 and CB3. K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.</li>
+      <li>Fix fillers CB0 and CB3, then behind CB3 its bottom (CB3-B on rail CB3-R), grip back and pocket floor (CB3-G, CB3-P). K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.</li>
       <li>Fix the H4 sink sub-top on BC1 (detail F4) and rout the rim recess. Fabricator templates the slab on the fixed carcasses: sink cutout 76 × 46 over the sub-top cutout, hob cutout 73 × 43, drip groove.</li>
       <li>Set the sink in its recess on silicone, silicone on top of the rim, then place the slab, bonded to the sub-top (detail F3). Wait 24 hours before load.</li>
       <li>Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.</li>
@@ -1130,10 +1130,16 @@ function cabPieces(c) {
   }
   return P;
 }
+// Space behind the fixed CB3 panel: from the IC1 box front to the CC1 side, wall C to CB3
+const CB3V = ROOM.w - BASE_C.find(u => u.code === 'CB3').x - (ISL.x + 1.5 + ISL_D);   // 14.7: CC1 side (CB3 starts there) to the IC1 box front
 const LOOSE = [
   { code: 'C1', name: 'Fixed front of CU1', qty: 1, L: UP.top - UP.bottom, W: 60 - UFACE, th: 17, eb: 'All' },
   { code: 'CB0', name: 'Corner filler, base', qty: 1, L: 70, W: 4, th: 17, eb: 'Front', note: 'Fixed on a 3 × 70 batten to CC1 side' },
   { code: 'CB3', name: 'Island corner panel, base', qty: 1, L: 70, W: 13, th: 17, eb: 'All', note: 'Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. The space behind it opens into the IC1 corner part' },
+  { code: 'CB3-G', name: 'Grip back behind CB3, on edge (set back 2)', qty: 1, L: CB3V, W: GBACK.h, th: 8, eb: 'Front', note: '75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back' },
+  { code: 'CB3-P', name: 'Grip pocket floor behind CB3', qty: 1, L: CB3V, W: GBACK.hob, th: 8, eb: 'Front', note: 'At 75.5, from the grip back to CB3. Seal strip on its front edge' },
+  { code: 'CB3-B', name: 'Bottom behind CB3', qty: 1, L: B_D, W: CB3V, th: 17, eb: '—', note: 'At 10, flush with the IC1 bottom, from CB3 to wall C. The space behind CB3 becomes part of the IC1 corner storage' },
+  { code: 'CB3-R', name: 'Base frame rail under the CB3 bottom, on edge', qty: 1, L: BASE_D - 5 - T, W: PLINTH, th: 17, eb: '—', note: 'Centred under CB3-B, from the back of SK-C to wall C. Packed level, silicone along the floor' },
   { code: 'F-B', name: 'Top filler, wall B', qty: 1, L: 282 - UFACE, W: 4, th: 17, eb: 'Front', note: 'Scribe to false ceiling' },
   { code: 'F-C', name: 'Top filler, wall C', qty: 1, L: 243 - UFACE, W: 4, th: 17, eb: 'Front', note: 'Scribe to false ceiling' },
   { code: 'SK-B', name: 'Skirting, wall B', qty: 1, L: 231 - BRUN0, W: 10, th: 17, eb: 'Top', note: 'Base frame front rail. Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line' },
@@ -1309,6 +1315,8 @@ function FRAME_RAILS() {
     (c.id === 'IC3' ? [T / 2] : [T / 2, c.W - T / 2]).forEach(u => out.push({ c, a: planPt(c, u, v1), b: planPt(c, u, v2) }));
     if (c.hidTo) out.push({ c, a: planPt(c, T, c.D - FRAME.front - T / 2), b: planPt(c, c.hidTo - 5 - T, c.D - FRAME.front - T / 2) });
   });
+  const cx = ISL.x + 1.5 + ISL_D + CB3V / 2;   // CB3-R, under the bottom behind CB3
+  out.push({ c: { id: 'CB3' }, a: [cx, ROOM.d - BASE_D + 5 + T], b: [cx, ROOM.d] });
   return out;
 }
 // H2 packers: at both ends of every cross rail
@@ -1364,7 +1372,7 @@ const QTY = {};   // filled by the cut list totals
     const a = p.qty * p.L * p.W / 10000;
     if (p.th === 17) a17 += a; else a8 += a;
   }));
-  LOOSE.forEach(p => { a17 += p.qty * p.L * p.W / 10000; });
+  LOOSE.forEach(p => { const a = p.qty * p.L * p.W / 10000; if (p.th === 8) a8 += a; else a17 += a; });
   fronts.forEach(u => { a17 += (u.w - GAP) * (u.y2 - u.y1) / 10000; });
   const doors = fronts.filter(u => u.hinge);
   const hinges = doors.filter(u => !u.push).reduce((n, u) => n + hingeQty(u), 0);
@@ -1414,7 +1422,7 @@ const QTY = {};   // filled by the cut list totals
 
 // Hardware key: H numbers on the plan, F numbers for the fixing details
 const HW = [
-  { n: 1, name: 'WPC base frame, 17 mm on edge, 10 high (in the cut list)', qty: `${FRAME_RAILS().length} rails + 3 skirtings`, where: 'Under every base box, no legs. Front rail: the skirting SK-B, SK-C, SK-I, 5 behind the shutter face. BC1, BC2, CC1: a back rail against the wall and a cross rail under each side. Island IC1, IC2, IC3: a cross rail under each side (not under the IC3 outer side); the 17 mm back stands on the floor.', fix: '#secFrame', fixT: 'Base frame plan, F1' },
+  { n: 1, name: 'WPC base frame, 17 mm on edge, 10 high (in the cut list)', qty: `${FRAME_RAILS().length} rails + 3 skirtings`, where: 'Under every base box, no legs. Front rail: the skirting SK-B, SK-C, SK-I, 5 behind the shutter face. BC1, BC2, CC1: a back rail against the wall and a cross rail under each side. Island IC1, IC2, IC3: a cross rail under each side (not under the IC3 outer side) and a front rail under the IC1 corner part; the 17 mm back stands on the floor. One more rail (CB3-R) under the bottom behind CB3.', fix: '#secFrame', fixT: 'Base frame plan, F1' },
   { n: 2, name: 'Levelling packers', qty: '1 pack', where: 'Under both ends of every cross rail and every 40 or so along the skirting and back rails. Pack until the carcass tops are at 83.5 (BC1 81.8).', fix: '#F1', fixT: 'F1' },
   { n: 3, name: 'Upper cabinet hanger (pair)', qty: QTY.uppersN, where: 'UB1, UB2, UB3 on wall B and CU1, CU2, CU3 on wall C. One hanger in each top back corner, against the side.', fix: '#F2', fixT: 'F2' },
   { n: 4, name: 'Sink sub-top, 17 mm WPC', qty: 1, where: `On top of BC1, ${fmt(2 * BMOD)} × ${fmt(B_D - SUB.pocket)}, ${fmt(SUB.pocket)} behind the box front. BC1 is 1.7 shorter so the slab stays at 85. The sink rim sits in a recess on it and the slab clamps it: no clips. Cut from an offcut (it is in the cut list).`, fix: '#F4', fixT: 'F4' },
@@ -1745,6 +1753,7 @@ carcassView('carC', 'C', 356, ROOM.h, (s, Y) => {
   el('text', { x: UFACE / 2, y: Y(215) + 9, 'text-anchor': 'middle', class: 'openTxt' }, s, '= UB3');
   el('rect', { x: 56, y: Y(80.5), width: 4, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
   el('text', { x: 58, y: Y(5), 'text-anchor': 'middle', class: 'small' }, s, 'CB0');
+  el('rect', { x: 154, y: Y(CTR_H - TOP_T), width: 13, height: GBACK.h, fill: 'var(--cabfill)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);   // CB3-G grip back behind
   el('rect', { x: 154, y: Y(80.5), width: 13, height: 70, fill: 'var(--fixed)', stroke: 'var(--cab)', 'stroke-width': 0.5 }, s);
   el('text', { x: 160.5, y: Y(45), 'text-anchor': 'middle', class: 'small' }, s, 'CB3');
   el('rect', { x: 167, y: Y(CTR_H - TOP_T), width: 76, height: CTR_H - TOP_T, ...hid }, s);
@@ -1925,6 +1934,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   lab(xb - 3, (FRIDGE.w + yc) / 2 + 2, `${sk[0].code} ${fmt(sk[0].L)}`, 'end');
   lab((xi + xb) / 2 + 30, yc - 3, `${sk[1].code} ${fmt(sk[1].L)}`, 'middle');
   lab(xi + 3, iy + 14, `${sk[2].code} ${fmt(sk[2].L)}`, 'start');
+  lab(ISL.x + 1.5 + ISL_D + CB3V / 2, d - 20, 'CB3-R', 'middle', 'small', `rotate(-90 ${ISL.x + 1.5 + ISL_D + CB3V / 2 - 3} ${d - 20})`);
   lab(ISL.x - 4, (iy + d) / 2, 'ISLAND BACK 17 MM TO THE FLOOR', 'middle', 'small', `rotate(-90 ${ISL.x - 4} ${(iy + d) / 2})`);
   // dimension chains: box side lines
   const B = base.filter(c => c.el === 'B'), C = base.filter(c => c.el === 'C'), I = base.filter(c => c.el === 'I');
@@ -1936,10 +1946,12 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   dimH(s, xb, w, FRIDGE.w - 8, '5 + 1.7 + 47.6 + 1.7', FRIDGE.w);
   // piece list: one row per box, all 10 high × 17 mm on edge
   const cell = (c, k) => { const q = cabPieces(c).find(p => p.name.startsWith('Base frame') && p.name.includes(k)); return q ? `${q.qty} × ${fmt(q.L)}` : '—'; };
-  const n = sk.length + base.reduce((a, c) => a + cabPieces(c).filter(p => p.name.startsWith('Base frame')).reduce((m, p) => m + p.qty, 0), 0);
+  const cb3r = LOOSE.find(p => p.code === 'CB3-R');
+  const n = sk.length + 1 + base.reduce((a, c) => a + cabPieces(c).filter(p => p.name.startsWith('Base frame')).reduce((m, p) => m + p.qty, 0), 0);
   document.getElementById('frameKey').innerHTML = '<thead><tr><th>Under</th><th>Back rail</th><th>Cross rails (under the sides)</th><th>Front rail</th></tr></thead><tbody>' +
     base.map(c => `<tr><td class="code">${c.id}</td><td class="num">${cell(c, 'back rail')}</td><td class="num">${cell(c, 'cross rail')}</td><td class="num">${c.hidTo ? cell(c, 'front rail') + ' (corner part)' : 'skirting'}</td></tr>`).join('') +
     `<tr><td class="code">SK</td><td colspan="3">Skirtings = front rails: ${sk.map(p => `${p.code} ${fmt(p.L)}`).join(', ')}</td></tr>` +
+    `<tr><td class="code">CB3-R</td><td colspan="3">1 × ${fmt(cb3r.L)}, under the bottom behind CB3 (CB3-B ${fmt(B_D)} × ${fmt(CB3V)})</td></tr>` +
     `<tr><td></td><td colspan="3"><b>${n} pieces</b>, all 10 high × 17 mm on edge, in the cut list and the sheet layout</td></tr></tbody>`;
 })();
 
