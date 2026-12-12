@@ -24,7 +24,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **BC1 (sink):**
   - The box is 1.7 shorter and carries a 17 mm WPC sub-top, 94.7 × 52.7, set back 1.6 from the box front (`SUB.pocket`). This makes the front look like the other boxes.
   - Sandwich-mount undermount sink: the rim sits in a 1.5 mm recess and the slab clamps it. No clips.
-  - Finger pocket: an 8 mm grip back plus a pocket floor with a seal strip.
+  - Finger pocket: a 17 mm grip back plus a 17 mm pocket floor with a seal strip.
 - **Every base door has a closed finger pocket:**
   - A grip back behind the 3 cm gap, plus a pocket floor with a seal strip (`GBACK`).
   - CC1 (hob): an 8 mm grip back runs up to the slab, 2 behind the box front, in front of the hob cutout (`GBACK.hob`).
@@ -32,6 +32,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **Behind the fixed CB3 panel:**
   - CB3-G (grip back) and CB3-P (pocket floor) close the top gap.
   - CB3-B is a bottom flush with IC1, on rail CB3-R, so the strip is part of the corner storage.
+- **Parts finder (`kitchen/parts.html`):** search page for the carpenters, English / Malayalam. It reads `window.KITCHEN` from `index.html` in a hidden iframe, so any new data it needs must be added to that object (end of the index.html script). Joint texts are rule templates by piece name (`JOIN` in parts.html); a new piece name needs a rule there or it gets the generic text.
 - **3D page toggles:** Stone top, Cooktop, Sink, "Shutters & drawers", Upper cabinets, Base cabinets, Fridge.
 - **Boards:**
   - 17 mm: 13 sheets, 142 pieces (15 bought: 13 kitchen + 1 TV unit + 1 spare). Every pocket floor, the sink grip back and CB3-G are 17 mm; only the CC1 hob grip back is 8 mm.

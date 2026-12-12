@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen Parts Finder</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+/* Parts finder for the carpenters: type a code, get everything about that part. All data comes from index.html. */
+:root {
+  --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --dim: #1f6f78;
+  --cab: #7a5c3e; --cabfill: #efe4d6; --hit: #f3c64b; --hitline: #a5760b;
+  --sans: "IBM Plex Sans", "Noto Sans Malayalam", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --dim: #5cc2cc; --cab: #c9a57f; --cabfill: #2a2620; --hit: #8a6a12; --hitline: #f3c64b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 18px max(14px, env(safe-area-inset-left, 0px)) 80px; }
+h1 { margin: 4px 0 2px; font-size: 1.45rem; }
+.lead { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin: 6px 0 12px; }
+.lang button { border: 0; background: none; padding: 8px 16px; font: inherit; font-size: .95rem; color: var(--ink); cursor: pointer; min-height: 40px; }
+.lang button[aria-pressed="true"] { background: var(--dim); color: #fff; font-weight: 600; }
+form.q { display: flex; gap: 8px; position: sticky; top: var(--toc-top, 0px); z-index: 5; background: var(--paper); padding: 8px 0; }
+form.q input { flex: 1; min-width: 0; font: 600 1.25rem/1.2 var(--mono); padding: 12px 14px; border: 2px solid var(--dim); border-radius: 10px; background: var(--sheet); color: var(--ink); text-transform: uppercase; }
+form.q input::placeholder { text-transform: none; font-weight: 400; font-size: 1rem; color: var(--muted); }
+form.q button { font: 600 1rem var(--sans); padding: 0 18px; border: 0; border-radius: 10px; background: var(--dim); color: #fff; cursor: pointer; min-height: 48px; }
+.status { color: var(--muted); font-size: .9rem; margin: 6px 0 10px; }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 10px 0; }
+.card h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.card h2 .code { font-family: var(--mono); background: var(--dim); color: #fff; border-radius: 6px; padding: 1px 8px; margin-right: 8px; }
+.alias { background: #fff6d6; color: #5a4300; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+@media (prefers-color-scheme: dark) { .alias { background: #3a3016; color: #f3dc9a; } }
+dl.facts { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 8px 14px; margin: 12px 0 0; }
+dl.facts dt { color: var(--muted); font-size: .88rem; padding-top: 2px; }
+dl.facts dd { margin: 0; }
+@media (max-width: 520px) { dl.facts { grid-template-columns: 1fr; gap: 2px; } dl.facts dd { margin-bottom: 10px; } }
+.big { font: 600 1.15rem var(--mono); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 600 .92rem var(--mono); padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; min-height: 40px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.chip small { font: 400 .78rem var(--sans); color: var(--muted); }
+.chip:hover, .chip:focus-visible { border-color: var(--dim); color: var(--dim); }
+.groups h3 { margin: 18px 0 6px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-family: var(--mono); }
+.pieces details { border-top: 1px solid var(--line); padding: 8px 0; }
+.pieces details:first-of-type { border-top: 0; }
+.pieces summary { cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; list-style: none; }
+.pieces summary::-webkit-details-marker { display: none; }
+.pieces summary .n { font-weight: 600; }
+.pieces summary .sz { font-family: var(--mono); white-space: nowrap; }
+.pieces summary .sub { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
+.pieces details[open] summary .n::before { content: "▾ "; } .pieces summary .n::before { content: "▸ "; color: var(--muted); }
+.pieces .body { padding: 6px 0 2px 16px; font-size: .95rem; }
+.pieces details.hit { background: linear-gradient(90deg, rgba(243,198,75,.25), transparent); border-radius: 6px; }
+.joint { margin: 0; }
+.muted { color: var(--muted); }
+.figs { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.figs figure { margin: 0; flex: 1 1 260px; min-width: 0; }
+.figs svg { width: 100%; height: auto; max-height: 360px; display: block; background: var(--paper); border-radius: 8px; }
+.figs figcaption { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+svg text { font-family: var(--mono); fill: var(--ink); }
+.card a:not(.chip) { color: var(--dim); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.links a { color: var(--dim); font-weight: 600; }
+.err { color: #b3261e; }
+.foot { color: var(--muted); font-size: .85rem; margin-top: 24px; }
+iframe.src { position: absolute; width: 1200px; height: 800px; left: -99999px; top: 0; border: 0; visibility: hidden; }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Kitchen pages">
+      <span class="crumb">Kitchen</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="parts.html" aria-current="page">Parts finder</a>
+      <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="ml">മലയാളം</button>
+  </div>
+  <form class="q" role="search">
+    <input id="q" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code">
+    <button type="submit" data-t="find"></button>
+  </form>
+  <p class="status" id="status"></p>
+  <div id="out"></div>
+  <div class="groups" id="groups"></div>
+  <p class="foot" data-t="foot"></p>
+</main>
+<iframe class="src" id="src" src="index.html" title="Drawings data" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+(function () {
+// ---------- Words. Technical terms stay in English in both languages. ----------
+const L = {
+  en: {
+    title: 'Kitchen · Parts finder',
+    lead: 'Type a code from the drawing or the sheet layout: a box (BC1), a shutter or drawer (BB1, IB2), a corner (K2), a panel or skirting (CB3, SK-B), hardware (H3), or a sheet piece (5-12 = 17 mm sheet 5, piece 12; 8-1-4 = 8 mm sheet 1, piece 4).',
+    ph: 'Code, e.g. K2, BB1, IC1, SK-B, H3, 5-12', find: 'Find',
+    loading: 'Loading the drawings…', ready: n => `${n} codes ready. Tap a code below or type one.`,
+    fileErr: 'Open this page from the website or a local server (not as a file), so it can read the drawings.',
+    none: q => `No part with the code “${q}”. Check the code on the drawing.`, mean: 'Did you mean:',
+    many: (q, n) => `${n} parts match “${q}”:`,
+    what: 'What it is', where: 'Where it goes', size: 'Size', cut: 'Cut size', board: 'Board', edge: 'Edge band', grip: 'Grip edge',
+    joints: 'How it joins', hinges: 'Hinges', hw: 'Hardware on it', sheet: 'Cut from', pieces: 'Pieces of this box (tap a piece for how it joins)',
+    fronts: 'Fronts on this box', box: 'Box', note: 'Note', related: 'Related', open: 'Open in the drawings',
+    qty: 'qty', outside: 'outside W × H × D', fromTile: 'from tile', notCut: 'Not cut from a sheet (bought item)',
+    groups: { box: 'Boxes (carcasses)', corner: 'Hidden corners', front: 'Shutters, drawers, fixed panels', loose: 'Panels, fillers, skirting', hw: 'Hardware' },
+    foot: 'All sizes in cm unless marked mm. The finder reads the same data as the drawings page, so it always matches the latest drawings.',
+    left: 'left', right: 'right',
+    type: { door: 'Shutter (hinged)', drawer: 'Drawer front', pullout: 'Oil pull-out front', fixed: 'Fixed panel', filler: 'Filler', open: 'Open shelf' },
+    sheetRef: (th, s, n) => `${th} mm sheet ${s}, piece #${n}`,
+    sheetFig: (th, s) => `${th} mm sheet ${s} of the cutting layout. Highlighted: this part.`,
+    piece: 'Sheet piece',
+    ebAll: 'All four edges', ebBevel: 'All four edges, except the bevelled top edge: sand and seal it',
+    gripBevel: 'Top edge bevelled 45°, on the back half of the thickness', gripLip: n => `Drops ${n} below the box bottom, back bevel on that edge (pull from below)`,
+    space: 'space', hingeCap: 'Hinge centres in cm from the shutter top',
+    noPiece: (th, s, n, cnt, sheets) => cnt ? `${th} mm sheet ${s} has only ${cnt} pieces (1 – ${cnt}), so there is no piece ${n}.` : `There is no ${th} mm sheet ${s}. The layout has ${sheets} sheets of ${th} mm.`,
+    boxBase: 'Base cabinet box: stands on the WPC base frame (H1), slab on top.',
+    boxUpper: 'Upper cabinet box: hangs on 2 hangers (H3) at the top back corners.',
+    hingeTxt: (q, side, top, tile) => `${q} hinges on the ${side} edge. Hinge centres ${top} from the shutter top (${tile} from tile). Cup Ø35 × 11.5 mm deep, centre 21.5 mm in from the edge. Mounting plates on the inside of the box's ${side} side, 37 mm back from its front edge, at the same heights.`,
+    platesTxt: list => `Hinge mounting plates on this box: ${list}.`,
+    plateOn: (code, side) => `${code} on the ${side} side`,
+    noHinge: 'No hinges.',
+    frontJoin: {
+      door: 'Hangs on its hinges from the box side. Set the 3 mm gaps with the hinge screws. Retighten after 2–3 weeks.',
+      drawer: 'Screwed to the drawer box front from inside (4 screws). The box runs on the channels in IC2.',
+      pullout: 'Screwed to the basket frame from inside. The basket runs on its KA runners.',
+      fixed: 'Fixed, does not open. See the note for how it is fixed.', filler: 'Fixed filler strip. See the note.', open: 'Open shelf front edge.',
+    },
+    alias: (a, c) => `${a} is not a separate box: it is the hidden corner part of box ${c}.`,
+  },
+  ml: {
+    title: 'Kitchen · Parts finder (ഭാഗം കണ്ടെത്തുക)',
+    lead: 'Drawing-ലോ sheet layout-ലോ ഉള്ള code type ചെയ്യുക: box (BC1), shutter / drawer (BB1, IB2), corner (K2), panel / skirting (CB3, SK-B), hardware (H3), അല്ലെങ്കിൽ sheet piece (5-12 = 17 mm sheet 5-ലെ piece 12; 8-1-4 = 8 mm sheet 1-ലെ piece 4).',
+    ph: 'Code, ഉദാ: K2, BB1, IC1, SK-B, H3, 5-12', find: 'തിരയുക',
+    loading: 'Drawings load ചെയ്യുന്നു…', ready: n => `${n} codes തയ്യാർ. താഴെ ഒരു code തൊടുക, അല്ലെങ്കിൽ type ചെയ്യുക.`,
+    fileErr: 'ഈ page website-ൽ നിന്നോ local server-ൽ നിന്നോ തുറക്കുക (file ആയി അല്ല), എന്നാലേ drawings വായിക്കാൻ പറ്റൂ.',
+    none: q => `“${q}” എന്ന code-ൽ ഒരു part ഇല്ല. Drawing-ലെ code ഒന്നുകൂടി നോക്കുക.`, mean: 'ഇതാണോ ഉദ്ദേശിച്ചത്:',
+    many: (q, n) => `“${q}” ഉള്ള ${n} parts:`,
+    what: 'ഇത് എന്താണ്', where: 'എവിടെ വരുന്നു', size: 'Size (അളവ്)', cut: 'Cut size (മുറിക്കേണ്ട അളവ്)', board: 'Board', edge: 'Edge band', grip: 'Grip edge',
+    joints: 'എങ്ങനെ ജോയിന്റ് ചെയ്യണം', hinges: 'Hinges', hw: 'ഇതിൽ വരുന്ന hardware', sheet: 'ഏത് sheet-ൽ നിന്ന്', pieces: 'ഈ box-ന്റെ pieces (ജോയിന്റ് അറിയാൻ piece തൊടുക)',
+    fronts: 'ഈ box-ലെ shutters / drawers', box: 'Box', note: 'Note', related: 'ബന്ധപ്പെട്ടവ', open: 'Drawing-ൽ തുറക്കുക',
+    qty: 'എണ്ണം', outside: 'പുറം അളവ് W × H × D', fromTile: 'tile-ൽ നിന്ന്', notCut: 'Sheet-ൽ നിന്ന് മുറിക്കുന്നതല്ല (വാങ്ങുന്ന item)',
+    groups: { box: 'Boxes (carcass)', corner: 'മറഞ്ഞ corners', front: 'Shutters, drawers, fixed panels', loose: 'Panels, fillers, skirting', hw: 'Hardware' },
+    foot: 'എല്ലാ അളവുകളും cm-ൽ (mm എന്ന് എഴുതിയവ ഒഴികെ). Drawings page-ലെ അതേ data ആണ് ഇത് വായിക്കുന്നത്, അതിനാൽ എപ്പോഴും പുതിയ drawing-നോട് ഒത്തുവരും.',
+    left: 'ഇടത് (left)', right: 'വലത് (right)',
+    type: { door: 'Shutter (hinge ഉള്ള വാതിൽ)', drawer: 'Drawer front', pullout: 'Oil pull-out front', fixed: 'Fixed panel (തുറക്കാത്തത്)', filler: 'Filler', open: 'Open shelf' },
+    sheetRef: (th, s, n) => `${th} mm sheet ${s}, piece #${n}`,
+    sheetFig: (th, s) => `Cutting layout-ലെ ${th} mm sheet ${s}. മഞ്ഞ നിറത്തിൽ: ഈ part.`,
+    piece: 'Sheet piece',
+    ebAll: 'നാല് അരികിലും', ebBevel: 'നാല് അരികിലും, bevel ചെയ്ത top edge ഒഴികെ: അത് sand ചെയ്ത് seal ചെയ്യുക',
+    gripBevel: 'Top edge 45° bevel, കനത്തിന്റെ പിൻ പകുതിയിൽ', gripLip: n => `Box bottom-ൽ നിന്ന് ${n} താഴേക്ക് ഇറങ്ങി നിൽക്കും, ആ അരികിൽ back bevel (താഴെ നിന്ന് വലിക്കുക)`,
+    space: 'space', hingeCap: 'Hinge centres, shutter-ന്റെ മുകളിൽ നിന്ന് cm-ൽ',
+    noPiece: (th, s, n, cnt, sheets) => cnt ? `${th} mm sheet ${s}-ൽ ${cnt} pieces മാത്രം (1 – ${cnt}), piece ${n} ഇല്ല.` : `${th} mm sheet ${s} ഇല്ല. Layout-ൽ ${th} mm-ന്റെ ${sheets} sheets ആണ് ഉള്ളത്.`,
+    boxBase: 'Base cabinet box: WPC base frame (H1)-ന്റെ മുകളിൽ നിൽക്കും, മുകളിൽ slab.',
+    boxUpper: 'Upper cabinet box: മുകളിലെ രണ്ട് back corner-ലും ഉള്ള hangers (H3)-ൽ തൂങ്ങും.',
+    hingeTxt: (q, side, top, tile) => `${side} അരികിൽ ${q} hinges. Shutter-ന്റെ മുകളിൽ നിന്ന് ${top}-ൽ hinge centre (tile-ൽ നിന്ന് ${tile}). Cup Ø35, 11.5 mm ആഴം; centre അരികിൽ നിന്ന് 21.5 mm അകത്ത്. Mounting plate box-ന്റെ ${side} side-ന്റെ അകത്ത്, front edge-ൽ നിന്ന് 37 mm പിന്നിൽ, അതേ ഉയരങ്ങളിൽ.`,
+    platesTxt: list => `ഈ box-ലെ hinge mounting plates: ${list}.`,
+    plateOn: (code, side) => `${code}: ${side} side-ൽ`,
+    noHinge: 'Hinges ഇല്ല.',
+    frontJoin: {
+      door: 'Box side-ൽ നിന്ന് hinges-ൽ തൂങ്ങും. Hinge screws കൊണ്ട് 3 mm gap ശരിയാക്കുക. 2–3 ആഴ്ച കഴിഞ്ഞ് screws വീണ്ടും മുറുക്കുക.',
+      drawer: 'അകത്ത് നിന്ന് drawer box-ന്റെ front-ലേക്ക് screw ചെയ്യുക (4 screws). Box IC2-ലെ channels-ൽ ഓടും.',
+      pullout: 'അകത്ത് നിന്ന് basket frame-ലേക്ക് screw ചെയ്യുക. Basket അതിന്റെ KA runners-ൽ ഓടും.',
+      fixed: 'Fixed ആണ്, തുറക്കില്ല. എങ്ങനെ fix ചെയ്യണം എന്ന് note-ൽ നോക്കുക.', filler: 'Fixed filler strip. Note നോക്കുക.', open: 'Open shelf-ന്റെ front edge.',
+    },
+    alias: (a, c) => `${a} ഒരു വേറിട്ട box അല്ല: box ${c}-ന്റെ മറഞ്ഞ corner ഭാഗമാണ്.`,
+  },
+};
+// Joints for every kind of box piece, by name. [English, Malayalam]
+const JOIN = [
+  [/^Side, outer/, () => [
+    'Outer end side of the island, full height down to the floor (no base frame rail under it). The top, bottom and rails fit between the sides: screw through this side into their ends. It is clad with the island stone on the outside.',
+    'Island-ന്റെ പുറം end side, floor വരെ മുഴുവൻ ഉയരം (താഴെ base frame rail ഇല്ല). Top, bottom, rails sides-ന്റെ ഇടയിൽ: ഈ side-ലൂടെ അവയുടെ അറ്റത്തേക്ക് screw ചെയ്യുക. പുറത്ത് island stone cladding വരും.']],
+  [/^Oil pull-out basket/, () => [
+    'Bought unit (Hettich Cargo IQ 240, H7). Screw its KA runners to the inside of the two sides, level, flush with the box front. Then fix the basket and the front IB5 to it, as in its fitting sheet.',
+    'വാങ്ങിയ unit (Hettich Cargo IQ 240, H7). അതിന്റെ KA runners രണ്ട് sides-ന്റെയും അകത്ത് level ആയി, box front-നോട് flush ആയി screw ചെയ്യുക. പിന്നെ basket-ഉം front IB5-ഉം അതിന്റെ fitting sheet പ്രകാരം fix ചെയ്യുക.']],
+  [/^Side/, b => [
+    `Full height. The top, bottom and rails fit between the two sides: screw through the side into their ends (2–3 full-thread WPC screws each). The back panel screws onto its rear edge.${b ? ' Stands on a base frame cross rail, flush with its outer face.' : ''}`,
+    `മുഴുവൻ ഉയരം. Top, bottom, rails രണ്ട് sides-ന്റെയും ഇടയിൽ വരും: side-ലൂടെ അവയുടെ അറ്റത്തേക്ക് screw ചെയ്യുക (ഓരോന്നിനും 2–3 full-thread WPC screws). Back panel ഇതിന്റെ പിൻ അരികിൽ screw ചെയ്യുക.${b ? ' Base frame cross rail-ന്റെ മുകളിൽ, പുറം face-ന് flush ആയി നിൽക്കും.' : ''}`]],
+  [/^Bottom|^Fixed floor/, b => [
+    `Fits between the sides, screwed through each side. The back panel screws onto its rear edge.${b ? ' Sits on the base frame rails; screw down through it into the rails.' : ''}`,
+    `Sides-ന്റെ ഇടയിൽ വരും, ഓരോ side-ലൂടെയും screw ചെയ്യുക. Back panel ഇതിന്റെ പിൻ അരികിൽ screw ചെയ്യുക.${b ? ' Base frame rails-ന്റെ മുകളിൽ ഇരിക്കും; ഇതിലൂടെ താഴെ rails-ലേക്ക് screw ചെയ്യുക.' : ''}`]],
+  [/^Top, duct|^Top$/, () => [
+    'Fits between the sides at the top, screwed through each side. The hangers (H3) go in the two top back corners.',
+    'മുകളിൽ sides-ന്റെ ഇടയിൽ, ഓരോ side-ലൂടെയും screw ചെയ്യുക. രണ്ട് top back corner-ലും hanger (H3) വരും.']],
+  [/^Top rail, front/, () => [
+    'Flat between the sides at the top, flush with the side tops, right behind the grip back. Screw through each side. The slab rests on it.',
+    'മുകളിൽ sides-ന്റെ ഇടയിൽ പരന്ന് (flat), side-ന്റെ മുകളിനോട് flush, grip back-ന് തൊട്ടുപിന്നിൽ. ഓരോ side-ലൂടെയും screw ചെയ്യുക. Slab ഇതിന്മേൽ ഇരിക്കും.']],
+  [/^Top rail, back|^Back rail|^Sub-top rail/, () => [
+    'Between the sides at the back, flush with the side tops. Screw through each side.',
+    'പിന്നിൽ sides-ന്റെ ഇടയിൽ, side-ന്റെ മുകളിനോട് flush. ഓരോ side-ലൂടെയും screw ചെയ്യുക.']],
+  [/grip back/i, () => [
+    'On edge between the sides, set back from the box front by the amount in its name. Screw through each side (and into the top rail where there is one). The pocket floor is glued and pinned to its bottom edge.',
+    'Sides-ന്റെ ഇടയിൽ edge-ൽ നിർത്തി (on edge), പേരിൽ പറഞ്ഞ അത്രയും box front-ൽ നിന്ന് പിന്നിലേക്ക് (set back). ഓരോ side-ലൂടെയും screw ചെയ്യുക (top rail ഉണ്ടെങ്കിൽ അതിലേക്കും). Pocket floor ഇതിന്റെ താഴത്തെ അരികിൽ glue ചെയ്ത് pin അടിക്കുക.']],
+  [/pocket floor/i, () => [
+    'Flat between the sides, from the bottom of the grip back to the box front. Glue and pin to the grip back, screw through the sides. Stick the seal strip on its front edge: the closed shutter presses on it.',
+    'Sides-ന്റെ ഇടയിൽ പരന്ന്, grip back-ന്റെ താഴെ നിന്ന് box front വരെ. Grip back-ലേക്ക് glue + pin, sides-ലൂടെ screw. മുൻ അരികിൽ seal strip ഒട്ടിക്കുക: shutter അടയുമ്പോൾ അതിൽ അമരും.']],
+  [/^Shelf, adjustable/, () => [
+    'Loose shelf on 4 shelf pins (5 mm) in holes drilled in the sides. About 1 mm play each side.',
+    'Sides-ൽ drill ചെയ്ത holes-ൽ 4 shelf pins (5 mm), അതിന്മേൽ ഇരിക്കുന്ന shelf. ഓരോ വശത്തും ഏകദേശം 1 mm gap.']],
+  [/^Back panel \(down/, () => [
+    'Full width and down to the floor. The sides and bottom screw to it. It is also the backing for the island stone.',
+    'മുഴുവൻ വീതി, floor വരെ ഇറങ്ങും. Sides-ഉം bottom-ഉം ഇതിലേക്ക് screw ചെയ്യുക. Island stone-ന്റെ backing-ഉം ഇതാണ്.']],
+  [/^Back panel/, () => [
+    'Screwed onto the rear edges of the sides, top and bottom (it sits on the back, no groove). Screws about every 15.',
+    'Sides, top, bottom എന്നിവയുടെ പിൻ അരികുകളിൽ screw ചെയ്യുക (groove ഇല്ല, പിന്നിൽ വെച്ച് screw). ഏകദേശം 15 cm ഇടവിട്ട് screws.']],
+  [/^Base frame/, () => [
+    'On edge on the tile, 10 high. Level it with packers (H2) under it and run silicone along the floor. The box stands on top: screw down through the box bottom into it.',
+    'Tile-ൽ edge-ൽ നിർത്തി, 10 ഉയരം. താഴെ packers (H2) വെച്ച് level ആക്കുക, floor-നോട് ചേർന്ന് silicone. Box ഇതിന്റെ മുകളിൽ നിൽക്കും: box bottom-ലൂടെ താഴേക്ക് screw ചെയ്യുക.']],
+  [/^Sink sub-top/, () => [
+    'Sits on top of BC1, screwed down into the side cleats, the back rail and the sink grip back. The sink rim recess is routed round the cut-out. The slab is bonded on top.',
+    'BC1-ന്റെ മുകളിൽ ഇരിക്കും; side cleats, back rail, sink grip back എന്നിവയിലേക്ക് താഴേക്ക് screw ചെയ്യുക. Cut-out-ന് ചുറ്റും sink rim-ന് recess route ചെയ്യുക. Slab മുകളിൽ bond ചെയ്യും.']],
+  [/cleat/i, () => [
+    'Screwed to the inside top of each side. The sub-top screws down into it.',
+    'ഓരോ side-ന്റെയും അകത്ത് മുകളിൽ screw ചെയ്യുക. Sub-top ഇതിലേക്ക് താഴേക്ക് screw ചെയ്യും.']],
+  [/drawer box/, () => [
+    'Drawer box: the front and back fit between the two box sides; the 8 mm bottom screws underneath. A 500 mm channel screws to the outside of each side.',
+    'Drawer box: front-ഉം back-ഉം രണ്ട് box sides-ന്റെ ഇടയിൽ; 8 mm bottom താഴെ screw ചെയ്യുക. ഓരോ side-ന്റെയും പുറത്ത് 500 mm channel screw ചെയ്യുക.']],
+  [/centre support/, () => [
+    'Upright in the middle of the bottle shelf, between the bottom and the fixed floor above. Screw down through the floor and up through the bottom.',
+    'Bottle shelf-ന്റെ നടുവിൽ നിവർന്ന്, bottom-നും മുകളിലെ fixed floor-നും ഇടയിൽ. മുകളിൽ നിന്നും താഴെ നിന്നും screw ചെയ്യുക.']],
+  [/Front bottom rail/, () => [
+    'Flat between the sides at the front bottom; the hood body passes behind it. Screw through each side.',
+    'മുന്നിൽ താഴെ sides-ന്റെ ഇടയിൽ പരന്ന്; hood body ഇതിന് പിന്നിലൂടെ പോകും. ഓരോ side-ലൂടെയും screw ചെയ്യുക.']],
+];
+const joinOf = (name, base) => { for (const [re, f] of JOIN) if (re.test(name)) return f(base); return ['Fits between the sides of its box; screw through the sides. See the note.', 'Box-ന്റെ sides-ന്റെ ഇടയിൽ വരും; sides-ലൂടെ screw ചെയ്യുക. Note നോക്കുക.']; };
+const LOOSE_JOIN = [
+  [/^SK-/, () => JOIN.find(j => j[0].source === '^Base frame')[1]()],
+  [/^CB3-R$/, () => JOIN.find(j => j[0].source === '^Base frame')[1]()],
+  [/^F-/, () => ['Top filler: scribe it to the false ceiling, then screw it up through the top of the upper boxes behind it.', 'Top filler: false ceiling-നോട് scribe ചെയ്ത് ചേർക്കുക, പിന്നെ പിന്നിലുള്ള upper boxes-ന്റെ top-ലൂടെ മുകളിലേക്ക് screw ചെയ്യുക.']],
+];
+const WALLTXT = {
+  B: ['wall B elevation, measured from the wall A corner', 'wall B elevation-ൽ, wall A corner-ൽ നിന്ന് അളന്നത്'],
+  C: ['wall C elevation, measured from the wall B corner', 'wall C elevation-ൽ, wall B corner-ൽ നിന്ന് അളന്നത്'],
+  I: ['island working face, measured from wall C', 'island working face-ൽ, wall C-ൽ നിന്ന് അളന്നത്'],
+};
+const ALIAS = { K1: 'BC2', K2: 'IC1', '40A': 'UB3' };
+const ALIAS_TXT = {
+  K1: ['Hidden base corner, 56 × 56, at the B/C corner. Reached through BB3.', 'B/C corner-ലെ മറഞ്ഞ base corner, 56 × 56. BB3 വഴി എത്താം.'],
+  K2: ['Island corner, 76 × 56, where the island meets the C run. Reached through IB1. The strip behind the fixed CB3 panel (floor CB3-B) is part of it.', 'Island C run-നോട് ചേരുന്ന corner, 76 × 56. IB1 വഴി എത്താം. Fixed CB3 panel-ന് പിന്നിലെ ഭാഗവും (floor CB3-B) ഇതിൽ പെടും.'],
+  '40A': ['Hidden upper corner, 41.7 × 40, at the B/C corner. Reached through B5.', 'B/C corner-ലെ മറഞ്ഞ upper corner, 41.7 × 40. B5 വഴി എത്താം.'],
+};
+const BOX_HW = { BC1: [1, 2, 4, 8], BC2: [1, 2, 8], CC1: [1, 2, 8], IC1: [1, 2, 8], IC2: [1, 2, 6], IC3: [1, 2, 7], UB1: [3, 8], UB2: [3, 8], UB3: [3, 8], CU1: [3], CU2: [3, 5, 8], CU3: [3, 8] };
+
+// ---------- State ----------
+let lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('parts:lang') || 'en') === 'ml' ? 'ml' : 'en';
+const t = k => L[lang][k];
+const pick = pair => pair[lang === 'ml' ? 1 : 0];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let K = null, D = null, IDX = null, current = '';
+
+function setLang(l) {
+  lang = l; localStorage.setItem('parts:lang', l);
+  document.documentElement.lang = l === 'ml' ? 'ml' : 'en';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = t(e.dataset.t); if (typeof v === 'string') e.textContent = v; });
+  $('q').placeholder = t('ph');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  if (IDX) { $('status').textContent = t('ready')(IDX.size); renderGroups(); if (current) show(current, false); }
+  else $('status').textContent = t('loading');
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+// ---------- Build the index from the drawings page ----------
+function build() {
+  const fmt = K.fmt, I = new Map();
+  const secId = start => { const s = [...D.querySelectorAll('section.sheet')].find(s => (s.querySelector('h2') || {}).textContent?.startsWith(start)); return s && s.id; };
+  const link = (start, label) => { const id = secId(start); return id ? { href: `index.html#${id}`, label: label || start } : null; };
+  // every placed piece on every sheet, with its number from the cutting layout
+  const placed = [];
+  [17, 8].forEach(th => K.NEST[th].forEach((s, si) => s.strips.forEach(st => st.segs.forEach(sg => sg.items.forEach(it =>
+    placed.push({ th, s: si + 1, n: it.n, p: it.p, l: it.l, w: it.w, x: it.x, y: it.yy, sheet: s }))))));
+  const wallOf = { B: 'B', C: 'C', I: 'I' };
+  // Fronts, as in the shutter schedule
+  const rows = [
+    ...K.UPPER_B.map(u => ({ ...u, wall: 'B', lvl: 'upper' })), ...K.UPPER_C.map(u => ({ ...u, wall: 'C', lvl: 'upper' })),
+    ...K.withBF(K.BASE_B).map(u => ({ ...u, wall: 'B', lvl: 'base' })), ...K.withBF(K.BASE_C).map(u => ({ ...u, wall: 'C', lvl: 'base' })),
+    ...K.withBF(K.BASE_I).map(u => ({ ...u, wall: 'I', lvl: 'base' })),
+  ].filter(u => u.kind !== 'side' && !u.dup && u.code && u.code !== '—');
+  const boxOfFront = code => K.CABS.find(c => new RegExp(`\\b${code.replace(/[-]/g, '\\-')}\\b`).test(c.fronts));
+  K.CABS.forEach(c => {
+    const base = c.D > 45;
+    const pieces = K.cabPieces(c).map(p => ({ ...p, at: placed.filter(q => q.p.to === `${c.id} · ${c.name}` && q.p.name === p.name), join: joinOf(p.name, base) }));
+    I.set(c.id, { type: 'box', code: c.id, c, base, pieces, fronts: rows.filter(u => boxOfFront(u.code) === c),
+      links: [link('Carcass views', 'Carcass views'), link('Cabinet cut list', 'Cabinet cut list')].filter(Boolean) });
+  });
+  Object.keys(ALIAS).forEach(a => I.set(a, { type: 'alias', code: a, to: ALIAS[a] }));
+  rows.forEach(u => {
+    const c = boxOfFront(u.code);
+    const elev = { B: 'Wall B elevation', C: 'Wall C elevation', I: 'Island elevation' }[u.wall];
+    I.set(u.code, { type: 'front', code: u.code, u, c, at: placed.filter(q => q.p.front && q.p.code === u.code),
+      links: [link(elev, elev), link('Shutter schedule', 'Shutter schedule')].filter(Boolean) });
+  });
+  K.LOOSE.forEach(l => {
+    const at = placed.filter(q => q.p.to === l.code);
+    const prev = I.get(l.code);
+    if (prev && prev.type === 'front') { prev.loose = l; prev.at = prev.at.length ? prev.at : at; return; }
+    I.set(l.code, { type: 'loose', code: l.code, l, at, links: [link('Panels, fillers', 'Panels, fillers, skirting')].filter(Boolean) });
+  });
+  K.HW.forEach(h => I.set(`H${h.n}`, { type: 'hw', code: `H${h.n}`, h, links: [link('Hardware locations', 'Hardware locations'), h.fix ? { href: `index.html${h.fix}`, label: h.fixT } : null].filter(Boolean) }));
+  IDX = I; IDX.placed = placed; IDX.sheetLink = link('Sheet cutting layout', 'Sheet cutting layout');
+}
+
+// ---------- Drawings ----------
+const NS = 'http://www.w3.org/2000/svg';
+function sheetSvg(q) {
+  const s = q.sheet, ids = new Set(IDX.placed.filter(o => o.sheet === s && o.p === q.p).map(o => o.n));
+  let g = `<rect x="0" y="0" width="244" height="122" fill="var(--sheet)" stroke="var(--muted)" stroke-width=".6"/>`;
+  IDX.placed.filter(o => o.sheet === s).forEach(o => {
+    const hit = o === q || ids.has(o.n) && o.p === q.p;
+    g += `<rect x="${o.x}" y="${o.y}" width="${o.l}" height="${o.w}" fill="${hit ? 'var(--hit)' : 'var(--cabfill)'}" stroke="${hit ? 'var(--hitline)' : 'var(--cab)'}" stroke-width="${hit ? 1.4 : .4}"/>`;
+    const fs = Math.min(7, o.w * .7, o.l * .35);
+    if (fs >= 2.5) g += `<text x="${o.x + o.l / 2}" y="${o.y + o.w / 2 + fs * .35}" font-size="${fs}" text-anchor="middle" ${hit ? 'font-weight="700"' : 'fill-opacity=".55"'}>${o.n}</text>`;
+  });
+  return `<svg viewBox="-4 -4 252 130" role="img" aria-label="sheet">${g}</svg>`;
+}
+function frontSvg(u, h) {
+  const w = u.w - K.GAP, hh = h, sc = Math.min(200 / w, 300 / hh), W = w * sc, H = hh * sc, ox = 40, oy = 16;
+  let g = `<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="var(--cabfill)" stroke="var(--cab)" stroke-width="1.2" rx="2"/>`;
+  if (u.hinge) {
+    const hx = u.hinge === 'L' ? ox + 8 : ox + W - 8;
+    const sp = u.y2 - u.y1, ys = [K.HINGE_END, ...(K.hingeQty(u) === 3 ? [sp / 2] : []), sp - K.HINGE_END]; // same as the shutter schedule
+    ys.forEach(y => { g += `<circle cx="${hx}" cy="${oy + y * sc}" r="6" fill="none" stroke="var(--dim)" stroke-width="1.6"/><text x="${u.hinge === 'L' ? ox - 4 : ox + W + 4}" y="${oy + y * sc + 4}" font-size="11" text-anchor="${u.hinge === 'L' ? 'end' : 'start'}" fill="var(--dim)">${K.fmt(y)}</text>`; });
+    const vx = u.hinge === 'L' ? ox : ox + W, tx = u.hinge === 'L' ? ox + W : ox;
+    g += `<path d="M${tx} ${oy} L${vx} ${oy + H / 2} L${tx} ${oy + H}" fill="none" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width=".8"/>`;
+  }
+  if (u.bevel) g += `<line x1="${ox}" y1="${oy + 1.5}" x2="${ox + W}" y2="${oy + 1.5}" stroke="var(--dim)" stroke-width="3"/>`;
+  g += `<text x="${ox + W / 2}" y="${oy + H + 16}" font-size="12" text-anchor="middle">${K.fmt(w)}</text>`;
+  g += `<text x="${ox + W / 2}" y="${oy + H / 2}" font-size="13" text-anchor="middle" font-weight="700">${esc(u.code)}</text>`;
+  g += `<text x="${ox + W / 2}" y="${oy + H / 2 + 16}" font-size="11" text-anchor="middle">${K.fmt(w)} × ${K.fmt(hh)}</text>`;
+  return `<svg viewBox="0 0 ${W + 80} ${H + 30}" role="img" aria-label="front">${g}</svg>`;
+}
+
+// ---------- Render ----------
+const chip = (code, sub) => `<a class="chip" href="#${encodeURIComponent(code)}" data-code="${esc(code)}">${esc(code)}${sub ? ` <small>${esc(sub)}</small>` : ''}</a>`;
+const sheetRefs = at => at.length ? at.map(q => `<a href="#${q.th === 8 ? '8-' : ''}${q.s}-${q.n}" data-code="${q.th === 8 ? '8-' : ''}${q.s}-${q.n}">${t('sheetRef')(q.th, q.s, q.n)}</a>`).join(', ') : t('notCut');
+const linksHtml = ls => `<div class="links">${ls.map(l => `<a href="${l.href}">${t('open')}: ${esc(l.label)} →</a>`).join('')}</div>`;
+const sideW = s => (s === 'L' ? t('left') : t('right'));
+
+function hingeText(u) {
+  if (!u.hinge) return t('noHinge');
+  const h = u.y2 - u.y1, q = K.hingeQty(u), ys = [K.HINGE_END, ...(q === 3 ? [h / 2] : []), h - K.HINGE_END];
+  return t('hingeTxt')(q, sideW(u.hinge), ys.map(K.fmt).join(', '), ys.map(y => K.fmt(u.y2 - y)).join(', '));
+}
+function renderBox(e, alias, hitWords) {
+  const c = e.c;
+  const plates = e.fronts.filter(u => u.hinge).map(u => t('plateOn')(u.code, sideW(u.hinge)));
+  const hw = (BOX_HW[c.id] || []).map(n => chip(`H${n}`, (K.HW.find(h => h.n === n) || {}).name?.split(/[,(]/)[0]));
+  const pieces = e.pieces.map(p => {
+    const hit = hitWords && hitWords.every(w => p.name.toLowerCase().includes(w));
+    const sz = typeof p.L === 'number' ? `${K.fmt(p.L)} × ${K.fmt(p.W)} · ${p.th} mm` : '—';
+    return `<details${hit ? ' class="hit" open' : ''}><summary><span class="n">${esc(p.name)}</span><span class="sz">${p.qty} × ${sz}</span>
+      <span class="sub">${t('edge')}: ${esc(p.eb)} · ${t('sheet')}: ${sheetRefs(p.at)}</span></summary>
+      <div class="body"><p class="joint"><b>${t('joints')}:</b> ${esc(pick(p.join))}</p>${p.note ? `<p class="muted">${t('note')}: ${esc(p.note)}</p>` : ''}</div></details>`;
+  }).join('');
+  return `<article class="card"><h2><span class="code">${esc(c.id)}</span>${esc(c.name)}</h2>
+    ${alias ? `<p class="alias">${esc(t('alias')(alias, c.id))} ${esc(pick(ALIAS_TXT[alias]))}</p>` : ''}
+    <dl class="facts">
+      <dt>${t('what')}</dt><dd>${esc(e.base ? t('boxBase') : t('boxUpper'))}</dd>
+      <dt>${t('where')}</dt><dd>${esc(c.where)}</dd>
+      <dt>${t('size')}</dt><dd><span class="big">${K.fmt(c.W)} × ${K.fmt(c.H)} × ${K.fmt(c.D)}</span> <span class="muted">(${t('outside')})</span></dd>
+      <dt>${t('fronts')}</dt><dd><div class="chips">${e.fronts.map(u => chip(u.code, u.hinge ? `hinge ${sideW(u.hinge)}` : (L[lang].type[u.kind] || u.kind))).join('') || '—'}</div></dd>
+      <dt>${t('hinges')}</dt><dd>${plates.length ? esc(t('platesTxt')(plates.join('; '))) : t('noHinge')}</dd>
+      <dt>${t('hw')}</dt><dd><div class="chips">${hw.join('') || '—'}</div></dd>
+    </dl>
+    <h3 style="margin:16px 0 4px;font-size:1rem">${t('pieces')}</h3>
+    <div class="pieces">${pieces}</div>
+    ${linksHtml(e.links)}</article>`;
+}
+function renderFront(e) {
+  const u = e.u, h = u.y2 - u.y1, cutH = h - (u.exactH ? 0 : K.GAP);
+  const edgeGrip = u.bevel ? t('gripBevel') : u.lip ? t('gripLip')(K.fmt(u.lip)) : '—';
+  const where = `${pick(WALLTXT[u.wall])}: ${K.fmt(u.x)} – ${K.fmt(u.x + u.w)}; ${K.fmt(u.y1)} – ${K.fmt(u.y2)} ${t('fromTile')}`;
+  const cut = ['door', 'drawer', 'pullout'].includes(u.kind);
+  const l = e.loose;
+  const sizeTxt = cut ? `<span class="big">${K.fmt(u.w - K.GAP)} × ${K.fmt(cutH)}</span> · 17 mm` : l ? `<span class="big">${K.fmt(l.L)} × ${K.fmt(l.W)}</span> · ${l.th} mm` : `${K.fmt(u.w)} × ${K.fmt(h)}`;
+  const q = e.at[0];
+  return `<article class="card"><h2><span class="code">${esc(u.code)}</span>${esc(u.part)}</h2>
+    <dl class="facts">
+      <dt>${t('what')}</dt><dd>${esc(L[lang].type[u.kind] || u.kind)}</dd>
+      <dt>${t('where')}</dt><dd>${esc(where)}</dd>
+      <dt>${t('box')}</dt><dd>${e.c ? chip(e.c.id, e.c.name) : '—'}</dd>
+      <dt>${cut ? t('cut') : t('size')}</dt><dd>${sizeTxt} <span class="muted">(${t('space')} ${K.fmt(u.w)} × ${K.fmt(h)})</span></dd>
+      <dt>${t('edge')}</dt><dd>${cut ? (u.bevel ? t('ebBevel') : t('ebAll')) : esc(l ? l.eb : '—')}</dd>
+      ${cut ? `<dt>${t('grip')}</dt><dd>${esc(edgeGrip)}</dd>` : ''}
+      <dt>${t('hinges')}</dt><dd>${esc(hingeText(u))}</dd>
+      <dt>${t('joints')}</dt><dd>${esc(L[lang].frontJoin[u.kind] || '')}${l && l.note ? ` <span class="muted">${t('note')}: ${esc(l.note)}</span>` : ''}</dd>
+      <dt>${t('sheet')}</dt><dd>${sheetRefs(e.at)}</dd>
+    </dl>
+    <div class="figs">${cut ? `<figure>${frontSvg(u, cutH)}<figcaption>${u.hinge ? `${t('hingeCap')} · ${sideW(u.hinge)}` : ''}</figcaption></figure>` : ''}
+      ${q ? `<figure>${sheetSvg(q)}<figcaption>${esc(t('sheetFig')(q.th, q.s))}</figcaption></figure>` : ''}</div>
+    ${linksHtml(e.links)}</article>`;
+}
+function renderLoose(e) {
+  const l = e.l, q = e.at[0];
+  const j = LOOSE_JOIN.find(([re]) => re.test(l.code));
+  return `<article class="card"><h2><span class="code">${esc(l.code)}</span>${esc(l.name)}</h2>
+    <dl class="facts">
+      <dt>${t('size')}</dt><dd><span class="big">${K.fmt(l.L)} × ${K.fmt(l.W)}</span> · ${l.th} mm · ${t('qty')} ${l.qty}</dd>
+      <dt>${t('edge')}</dt><dd>${esc(l.eb)}</dd>
+      <dt>${t('joints')}</dt><dd>${j ? esc(pick(j[1]())) + ' ' : ''}${l.note ? `<span class="${j ? 'muted' : ''}">${esc(l.note)}</span>` : ''}</dd>
+      <dt>${t('sheet')}</dt><dd>${sheetRefs(e.at)}</dd>
+    </dl>
+    ${q ? `<div class="figs"><figure>${sheetSvg(q)}<figcaption>${esc(t('sheetFig')(q.th, q.s))}</figcaption></figure></div>` : ''}
+    ${linksHtml(e.links)}</article>`;
+}
+function renderHw(e) {
+  const h = e.h;
+  return `<article class="card"><h2><span class="code">${esc(e.code)}</span>${esc(h.name)}</h2>
+    <dl class="facts"><dt>${t('qty')}</dt><dd class="big">${esc(h.qty)}</dd><dt>${t('where')}</dt><dd>${esc(h.where)}</dd></dl>
+    ${linksHtml(e.links)}</article>`;
+}
+function renderPiece(q) {
+  const p = q.p, owner = p.front ? p.code : (IDX.has(p.code) ? p.code : (p.to || '').split(' · ')[0]);
+  const ownerE = IDX.get(owner);
+  let join = null;
+  if (ownerE && ownerE.type === 'box') { const pc = ownerE.pieces.find(x => x.name === p.name); if (pc) join = pick(pc.join); }
+  return `<article class="card"><h2><span class="code">${q.th === 8 ? '8-' : ''}${q.s}-${q.n}</span>${esc(p.name)}</h2>
+    <dl class="facts">
+      <dt>${t('piece')}</dt><dd>${t('sheetRef')(q.th, q.s, q.n)}</dd>
+      <dt>${t('cut')}</dt><dd><span class="big">${p.front ? `${K.fmt(p.b)} × ${K.fmt(p.a)}` : `${K.fmt(p.a)} × ${K.fmt(p.b)}`}</span> · ${q.th} mm</dd>
+      <dt>${t('edge')}</dt><dd>${esc(p.eb)}</dd>
+      <dt>${t('box')}</dt><dd>${owner ? chip(owner, p.to && p.to.includes(' · ') ? p.to.split(' · ')[1] : '') : '—'}</dd>
+      ${join ? `<dt>${t('joints')}</dt><dd>${esc(join)}</dd>` : ''}
+    </dl>
+    <div class="figs"><figure>${sheetSvg(q)}<figcaption>${esc(t('sheetFig')(q.th, q.s))}</figcaption></figure></div>
+    ${IDX.sheetLink ? linksHtml([IDX.sheetLink]) : ''}</article>`;
+}
+function renderGroups() {
+  const g = { box: [], corner: [], front: [], loose: [], hw: [] };
+  IDX.forEach(e => {
+    if (e.type === 'box') g.box.push(chip(e.code, e.c.name));
+    else if (e.type === 'alias') g.corner.push(chip(e.code, `→ ${e.to}`));
+    else if (e.type === 'front') g.front.push(chip(e.code));
+    else if (e.type === 'loose') g.loose.push(chip(e.code));
+    else if (e.type === 'hw') g.hw.push(chip(e.code, e.h.name.split(/[,(]/)[0]));
+  });
+  $('groups').innerHTML = Object.entries(g).map(([k, v]) => `<h3>${t('groups')[k]}</h3><div class="chips">${v.join('')}</div>`).join('');
+}
+
+// ---------- Search ----------
+function show(raw, push = true) {
+  const q = String(raw || '').trim().toUpperCase().replace(/\s+/g, ' ');
+  current = q; const out = $('out');
+  if (!q) { out.innerHTML = ''; return; }
+  if (push) history.replaceState(null, '', `#${encodeURIComponent(q)}`);
+  // sheet piece: 5-12 (17 mm) or 8-1-4 / 17-5-12
+  const m = q.match(/^(?:(8|17)\s*(?:MM)?\s*[-\/ ]\s*)?(\d{1,2})\s*[-\/#. ]\s*#?(\d{1,3})$/);
+  if (m) {
+    const th = m[1] ? +m[1] : 17, s = +m[2], n = +m[3];
+    const p = IDX.placed.find(o => o.th === th && o.s === s && o.n === n);
+    if (p) { out.innerHTML = renderPiece(p); return done(q); }
+    const cnt = IDX.placed.filter(o => o.th === th && o.s === s).length;
+    out.innerHTML = `<p class="err">${esc(t('noPiece')(th, s, n, cnt, K.NEST[th] ? K.NEST[th].length : 0))}</p>`;
+    return done(q);
+  }
+  const code = q.replace(/\s/g, '');
+  let e = IDX.get(code);
+  if (e) { out.innerHTML = e.type === 'alias' ? renderBox(IDX.get(e.to), code) : render(e); return done(q); }
+  // box code + words, e.g. "IC1 SIDE"
+  const [first, ...rest] = q.split(' ');
+  e = IDX.get(first);
+  if (e && e.type === 'box' && rest.length) { out.innerHTML = renderBox(e, null, rest.map(w => w.toLowerCase())); const h = out.querySelector('details.hit'); if (h) h.scrollIntoView({ block: 'center' }); return done(q); }
+  // free text over codes and names
+  const words = q.toLowerCase().split(' ');
+  const hits = [...IDX.values()].filter(x => {
+    const text = [x.code, x.c && x.c.name, x.u && x.u.part, x.l && x.l.name, x.h && x.h.name, x.type === 'alias' && pick(ALIAS_TXT[x.code])].filter(Boolean).join(' ').toLowerCase();
+    return words.every(w => text.includes(w));
+  });
+  if (hits.length === 1) { const h = hits[0]; out.innerHTML = h.type === 'alias' ? renderBox(IDX.get(h.to), h.code) : render(h); return done(q); }
+  out.innerHTML = hits.length
+    ? `<p>${esc(t('many')(q, hits.length))}</p><div class="chips">${hits.slice(0, 30).map(h => chip(h.code, (h.c && h.c.name) || (h.u && h.u.part) || (h.l && h.l.name) || (h.h && h.h.name) || '')).join('')}</div>`
+    : `<p class="err">${esc(t('none')(q))}</p>${(() => { const near = [...IDX.keys()].filter(k => k[0] === code[0]).slice(0, 16); return near.length ? `<p>${t('mean')}</p><div class="chips">${near.map(k => chip(k)).join('')}</div>` : ''; })()}`;
+  done(q);
+}
+const render = e => ({ box: renderBox, front: renderFront, loose: renderLoose, hw: renderHw }[e.type](e));
+function done(q) { $('q').value = q; }
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('[data-code]');
+  if (!a) return;
+  ev.preventDefault(); show(a.dataset.code); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.querySelector('form.q').addEventListener('submit', ev => { ev.preventDefault(); show($('q').value); $('q').blur(); });
+addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h && h !== current) show(h, false); });
+
+// ---------- Start: read the drawings page ----------
+setLang(lang);
+const fr = $('src');
+function start() {
+  try {
+    const w = fr.contentWindow;
+    if (!w || !w.KITCHEN) return false;
+    K = w.KITCHEN; D = fr.contentDocument;
+    build(); setLang(lang); renderGroups();
+    const h = decodeURIComponent(location.hash.slice(1)); if (h) show(h, false);
+    return true;
+  } catch (err) { $('status').innerHTML = `<span class="err">${esc(t('fileErr'))}</span>`; console.error(err); return true; }
+}
+fr.addEventListener('load', () => { let n = 0; const tick = () => { if (!start() && n++ < 50) setTimeout(tick, 100); }; tick(); });
+})();
+</script>
+</body>
+</html>

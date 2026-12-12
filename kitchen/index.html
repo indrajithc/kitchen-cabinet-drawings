@@ -162,6 +162,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <span class="crumb">Kitchen</span>
       <a href="index.html" aria-current="page">Drawings</a>
       <a href="3d.html">3D view</a>
+      <a href="parts.html">Parts finder</a>
       <a href="index.html#buying">Buying list</a>
       <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
@@ -2229,6 +2230,8 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   });
   t.appendChild(tb);
 })();
+// ---- Data for the carpenters' Parts finder (parts.html reads this page in the background) ----
+window.KITCHEN = { CABS, cabPieces, LOOSE, NEST, SHEET, HW, UPPER_B, UPPER_C, BASE_B, BASE_C, BASE_I, TPANEL, withBF, hingeQty, HINGE_END, GAP, T, fmt, SINK, SUB, GBACK, BRUN0, BMOD };
 // ---- Section menu (assets/toc.js), built last so every sheet is on the page ----
 initToc([
   { label: 'Overview', from: 'Project context' },

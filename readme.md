@@ -582,6 +582,29 @@ The kitchen, TV unit, beds and wardrobes drawing pages each have a section menu,
 - **Groups** fold and unfold, remembered per page. The search box filters by title; Enter jumps to the first match. The sheet being read is highlighted.
 - **Not printed:** the menu is hidden in print and the PDFs.
 
+## Kitchen parts finder (for the carpenters)
+
+`kitchen/parts.html` (header link "Parts finder", also on the home page card) is a search page for the workers. Type a code and it shows everything about that part:
+
+- **Codes it knows:**
+  - Boxes BC1 … CU3.
+  - Corners K1 (→ BC2), K2 (→ IC1) and 40A (→ UB3).
+  - Every shutter, drawer front and fixed panel (B1, BB1, IB2, C1, CB3 …).
+  - Panels, fillers and skirting (CB3-G, F-B, SK-B …).
+  - Hardware H1–H8.
+  - Sheet pieces from the cutting layout: `5-12` is 17 mm sheet 5, piece 12, and `8-1-4` is 8 mm sheet 1, piece 4.
+  - A box code plus a word opens that piece, e.g. `IC1 side`. Plain words search names, e.g. `hinge`.
+- **What a card shows:**
+  - What the part is and where it goes (wall, distance from the reference corner, height from tile).
+  - Outside size or cut size and the board thickness, edge band and grip edge.
+  - Hinges: side, count, centres from the shutter top and from tile, cup and mounting plate positions.
+  - How it joins to the other pieces, and the hardware on it.
+  - Which sheet and piece number it is cut from, with that sheet drawn and the piece highlighted.
+  - Every piece of a box, each opening to show its joints.
+  - Links to the matching sheet in the drawings.
+- **Language:** English or Malayalam (button, or `?lang=ml`). Technical terms stay in English in both. The choice is remembered.
+- **Data:** the page loads `index.html` in a hidden frame and reads `window.KITCHEN` (set at the end of the drawings script), so it always matches the drawings. It needs the website or a local server; it does not work when opened as a file. Deep links work: `parts.html#K2`.
+
 ## Buying list
 
 What has been bought is marked on the kitchen Buying list ("✓ Bought") and in the Bought column above, without prices. The bills, with expected and actual prices, are in [kitchen/purchases.md](kitchen/purchases.md).
