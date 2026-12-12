@@ -108,6 +108,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <button id="t-fridge" type="button" aria-pressed="true">Fridge</button>
       <button id="t-stone" type="button" aria-pressed="true" title="Hide the stone top, backsplash and island cladding to see the boxes">Stone top</button>
       <button id="t-hob" type="button" aria-pressed="true" title="Hide the cooktop">Cooktop</button>
+      <button id="t-sink" type="button" aria-pressed="true" title="Hide the sink bowl to see the sub-top, its cut-out and the box below">Sink</button>
       <button id="t-fronts" type="button" aria-pressed="true" title="Hide all shutters, drawers and the oil pull-out to see inside the boxes">Shutters &amp; drawers</button>
     </div>
     <div class="group" role="group" aria-label="Open shutters and drawers">
@@ -184,8 +185,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     fridge: mat(0xd9dde2, { metalness: 0.25, roughness: 0.4 }), glass: mat(0x9fc6d4, { transparent: true, opacity: 0.35, roughness: 0.1 }),
     shadow: mat(0x0c0f10),
   };
-  const groups = { uppers: new THREE.Group(), fridge: new THREE.Group(), hob: new THREE.Group() };
-  scene.add(groups.uppers); scene.add(groups.fridge); scene.add(groups.hob);
+  const groups = { uppers: new THREE.Group(), fridge: new THREE.Group(), hob: new THREE.Group(), sink: new THREE.Group() };
+  scene.add(groups.uppers); scene.add(groups.fridge); scene.add(groups.hob); scene.add(groups.sink);
 
   function box(x1, x2, y1, y2, z1, z2, m, parent) {
     const g = new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1));
@@ -403,11 +404,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // ---- Sink, tap, hob ----
   // Undermount bowl hanging under the slab: 25.4 deep (Ruhe 32×18×10), open at the cut-out. Its rim sits on the sub-top, clamped by the slab
   const bowlIn = mat(0xa9b1b6, { metalness: 0.55, roughness: 0.3, side: THREE.DoubleSide });
-  box(SX1, SX2, 58.1, 58.6, SZ1, SZ2, bowlIn);                                    // bowl bottom
-  box(SX1, SX1 + 0.4, 58.1, 83.5, SZ1, SZ2, bowlIn); box(SX2 - 0.4, SX2, 58.1, 83.5, SZ1, SZ2, bowlIn);
-  box(SX1, SX2, 58.1, 83.5, SZ1, SZ1 + 0.4, bowlIn); box(SX1, SX2, 58.1, 83.5, SZ2 - 0.4, SZ2, bowlIn);
+  const SK = groups.sink, RIM = 2.55, RIM_Y = 83.5 - 0.15;                        // Sink toggle: bowl, rim and drain
+  box(SX1, SX2, 58.1, 58.6, SZ1, SZ2, bowlIn, SK);                                // bowl bottom
+  box(SX1, SX1 + 0.4, 58.1, 83.5, SZ1, SZ2, bowlIn, SK); box(SX2 - 0.4, SX2, 58.1, 83.5, SZ1, SZ2, bowlIn, SK);
+  box(SX1, SX2, 58.1, 83.5, SZ1, SZ1 + 0.4, bowlIn, SK); box(SX1, SX2, 58.1, 83.5, SZ2 - 0.4, SZ2, bowlIn, SK);
+  // flat rim, 2.55 wide and 1.2 mm thick, in the 1.5 mm recess of the sub-top (seen when the stone is hidden)
+  box(SX1 - RIM, SX2 + RIM, RIM_Y, RIM_Y + 0.12, SZ1 - RIM, SZ1, bowlIn, SK); box(SX1 - RIM, SX2 + RIM, RIM_Y, RIM_Y + 0.12, SZ2, SZ2 + RIM, bowlIn, SK);
+  box(SX1 - RIM, SX1, RIM_Y, RIM_Y + 0.12, SZ1, SZ2, bowlIn, SK); box(SX2, SX2 + RIM, RIM_Y, RIM_Y + 0.12, SZ1, SZ2, bowlIn, SK);
   const drain = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 0.3, 24), M.dark);
-  drain.position.set((SX1 + SX2) / 2, 64.2, (SZ1 + SZ2) / 2); scene.add(drain);
+  drain.position.set((SX1 + SX2) / 2, 58.75, (SZ1 + SZ2) / 2); SK.add(drain);
   box(352, 356, 96, 100, 145, 149, M.steel);
   box(346, 352, 96.5, 98.5, 146, 148, M.steel);
   box(211, 287, 85, 86, 229.5, 274.5, M.dark, groups.hob);
@@ -532,6 +537,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     const on = tS.getAttribute('aria-pressed') !== 'true';
     stone.forEach(o => { o.visible = on; }); tS.setAttribute('aria-pressed', String(on));
   });
+  const tK = document.getElementById('t-sink');
+  function showSink(on) { groups.sink.visible = on; tK.setAttribute('aria-pressed', String(on)); }
+  tK.addEventListener('click', () => showSink(!groups.sink.visible));
   const tH = document.getElementById('t-hob');
   tH.addEventListener('click', () => {
     groups.hob.visible = !groups.hob.visible; tH.setAttribute('aria-pressed', String(groups.hob.visible));
@@ -611,6 +619,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   if (VIEWS[vq]) requestAnimationFrame(() => setView(vq, true));
   const fq = String(qs.get('fridge') || '').toLowerCase();
   if (['false', '0', 'no', 'off', 'hide'].includes(fq)) showFridge(false);
+  const sq = String(qs.get('sink') || '').toLowerCase();
+  if (['false', '0', 'no', 'off', 'hide'].includes(sq)) showSink(false);
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
 })();
 </script>
