@@ -268,10 +268,10 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li><b>Carcass joint.</b> Sides run full height. Top, bottom, rails and fixed shelves fit between the sides. Back panel screws onto the rear of the carcass.</li>
       <li><b>Base carcass.</b> 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on a 10 high WPC base frame (H1, detail F1), packed level. Top edges exactly at 83.5 and level: the slab sits on them.</li>
       <li><b>Upper carcass.</b> 40 deep including the 8 mm back. Hung on concealed adjustable hangers.</li>
-      <li><b>Shutters.</b> Full overlay, 35 mm cup soft-close hinges. Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.</li>
+      <li><b>Shutters.</b> Full overlay, 35 mm cup soft-close hinges: Hettich Onsys 4447i, 0 crank (item 9336570), 35 bought (33 + 2 spare), rated for doors up to 25 mm (shutters are 17). Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.</li>
       <li><b>Hinge marks.</b> In the elevations, the dashed V points to the hinge side. Small circles show each hinge cup.</li>
       <li><b>Hinge positions.</b> Cup centre 21.5 mm from the hinge edge. Top and bottom hinges 9 cm from the shutter ends. Shutters over 90 high (B3, B4, B5) get a third hinge in the middle.</li>
-      <li><b>Hinge fixing in WPC.</b> Screw-fixed cups (not press-in), 35 mm hole, 12 mm deep. Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.</li>
+      <li><b>Hinge fixing in WPC.</b> Screw-fixed cups (not press-in), 35 mm hole, 11.5 mm deep (Onsys spec). Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.</li>
       <li><b>Tall shutters.</b> Cut along the sheet length, band all four edges, store flat until fitting. Retighten screws and reset the 3 mm gaps after 2–3 weeks.</li>
       <li><b>Edge band.</b> 1 mm PVC, laminate colour, on every visible edge. All four shutter edges, except the bevelled top edge, which is sanded and sealed.</li>
       <li><b>Water.</b> Seal all cut edges in the sink cabinet with silicone or edge band.</li>
@@ -299,7 +299,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <div class="buys" id="buy"></div>
     <ul class="verify">
       <li class="noprint"><b>Prices are rough local rates</b> for planning, not quotes. Boards use the prices you gave: ₹5,000 for 17 mm, ₹2,000 for 8 mm.</li>
-      <li><b>Hinges:</b> buy all 33 from one Hettich range (Sensys, 110°, full overlay, soft-close), with the clip-on mounting plates. Do not mix hinge brands; the cups and plates differ.</li>
+      <li><b>Hinges:</b> <b>bought:</b> 35 Hettich Onsys 4447i, 0 crank, item 9336570 (soft-close, full overlay, 105° opening, for doors up to 25 mm; our shutters are 17). 33 are needed, so 2 are spare. Use their own mounting plates. Do not mix in other hinge brands; the cups and plates differ.</li>
       <li><b>Not included:</b> carpenter labour, the stone slab and its fabrication, tap, hob, and the chimney with its duct (fitted by the chimney team).</li>
       <li>Pictures are simple drawings of each item type, not product photos.</li>
     </ul>
@@ -375,7 +375,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
     <div class="draw" id="detOverlay"></div>
     <ul class="verify">
       <li><b>Full overlay.</b> Each shutter covers its own carcass side, less 1.5 mm. Two shutters meet with a 3 mm gap over the joint of two sides.</li>
-      <li><b>Hinge cup.</b> Ø35, 12 deep, cup edge 4 mm from the shutter edge. Mounting plate on the side, 37 mm back from the front edge.</li>
+      <li><b>Hinge cup.</b> Ø35, 11.5 deep, cup edge 4 mm from the shutter edge. Mounting plate on the side, 37 mm back from the front edge.</li>
       <li><b>Closing.</b> Soft-close hinges pull every shutter shut. No latches, no magnets, no push-to-open.</li>
       <li><b>Wall end.</b> Where a shutter meets a wall or panel (B1 at wall A, C5 at the opening), keep 3 mm to the wall face or use a 1.5 cm scribe filler if the wall is not straight.</li>
     </ul>
@@ -1381,7 +1381,7 @@ const QTY = {};   // filled by the cut list totals
   const rows = [
     ['17 mm WPC, 8 × 4 ft sheets', `${NEST[17].length} + 1 spare`, `${a17.toFixed(1)} m² incl. shutters and panels. Count from the sheet cutting layout`],
     ['8 mm WPC, 8 × 4 ft sheets', `${NEST[8].length}`, `${a8.toFixed(1)} m² backs and drawer bottoms. Count from the sheet cutting layout`],
-    ['Concealed hinge 35 mm, soft-close, full overlay', `${hinges}`, `${doors.length} shutters. Self-closing, keeps every shutter shut`],
+    ['Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i)', `${hinges}`, `${doors.length} shutters. Bought 35: ${hinges} + ${35 - hinges} spare`],
     ['Drawer channel 500 mm, soft-close, pair', '3', 'IB2, IB3, IB4'],
     ['Oil pull-out basket, 250 mm cabinet', '1', 'IB5'],
     ['Levelling packers, plastic, 1–5 mm', '1 pack (about 50)', 'Under the base frame rails. See H2. The frame itself is in the cut list (H1)'],
@@ -1400,7 +1400,7 @@ const QTY = {};   // filled by the cut list totals
   const BUY = [
     { icon: 'board', name: '17 mm WPC board, 8 × 4 ft', spec: '3-layer prelam, 0.65 g/cc or heavier. Same brand and shade for every sheet', qty: NEST[17].length + 1, unit: 'sheet', lo: 5000, hi: 5000, note: `${NEST[17].length} from the cutting layout + 1 spare` },
     { icon: 'board8', name: '8 mm WPC board, 8 × 4 ft', spec: 'Same brand. For backs and drawer bottoms', qty: NEST[8].length, unit: 'sheet', lo: 2000, hi: 2000, note: 'Backs and drawer bottoms' },
-    { icon: 'hinge', name: 'Hettich Sensys concealed hinge, 110°, full overlay, soft-close', spec: 'Ø35 cup, integrated soft-close, clip-on mounting plate included', qty: hinges, unit: 'hinge', lo: 350, hi: 550, note: `${doors.length} shutters, 2 or 3 per shutter` },
+    { icon: 'hinge', name: 'Hettich Onsys 4447i concealed hinge, full overlay, soft-close', spec: '0 crank, item 9336570. Ø35 cup, 11.5 deep, 105° opening, integrated soft-close, doors 14–25 mm. Bought: 35', qty: hinges, unit: 'hinge', lo: 350, hi: 550, note: `${doors.length} shutters, 2 or 3 per shutter. ${35 - hinges} spare from the 35 bought` },
     { icon: 'slide', name: 'Drawer channel 500 mm, soft-close, ball-bearing (pair)', spec: 'Hettich or Ebco, side-mount, full extension', qty: 3, unit: 'pair', lo: 900, hi: 1500, note: 'IB2, IB3, IB4' },
     { icon: 'basket', name: 'Oil pull-out basket for 250 mm cabinet', spec: 'SS 304, 3 tier, with soft-close runner', qty: 1, unit: 'set', lo: 2500, hi: 4500, note: 'IB5' },
     { icon: 'packer', name: 'Levelling packers, plastic, 1–5 mm', spec: 'Horseshoe or wedge packers, mixed thickness. No legs: the boxes stand on a WPC base frame from the cut list', qty: 1, unit: 'pack of about 50', lo: 200, hi: 400, note: 'Under the base frame rails' },
@@ -1429,7 +1429,7 @@ const HW = [
   { n: 5, name: 'Duct Ø150 + wall collar + non-return flap (chimney installer)', qty: '1 set', where: 'Supplied and fitted by the chimney installation team, not on the buying list. Hood top → hole in the CU2 top → false ceiling, along wall C about 13 from it → through wall B. Collar on the inside face, flap on the outside.', fix: '#F5', fixT: 'F5' },
   { n: 6, name: 'Drawer channel 500 mm (pair)', qty: 3, where: 'On both sides inside IC2, one pair for each drawer IB2, IB3, IB4.', fix: '#secDrawer', fixT: 'Drawer cabinet IC2' },
   { n: 7, name: 'Oil pull-out basket 250 mm', qty: 1, where: 'Inside IC3 at the island free end, front IB5.', fix: '#secPull', fixT: 'Oil pull-out IC3' },
-  { n: 8, name: 'Hettich Sensys hinge', qty: QTY.hinges, where: `All ${QTY.doors} shutters. Hinge side, number and height for each shutter are in the shutter schedule. Not marked on the plan.`, fix: '#secSched', fixT: 'Shutter schedule, Shutter closing' },
+  { n: 8, name: 'Hettich Onsys 4447i hinge', qty: QTY.hinges, where: `All ${QTY.doors} shutters. Hinge side, number and height for each shutter are in the shutter schedule. Not marked on the plan.`, fix: '#secSched', fixT: 'Shutter schedule, Shutter closing' },
 ];
 
 // ---- Sink cabinet side section (wall on left, front on right), 1 cm = 3 units ----
@@ -1875,9 +1875,9 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   // Doors in front
   el('rect', { x: 10, y: 3, width: 118.5, height: 17, ...board }, s);
   el('rect', { x: 131.5, y: 3, width: 128.5, height: 17, ...board }, s);
-  // Hinge cups (35 wide, 12 deep), edge 4 from door edge
-  el('rect', { x: 128.5 - 4 - 35, y: 8, width: 35, height: 12, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
-  el('rect', { x: 131.5 + 4, y: 8, width: 35, height: 12, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  // Hinge cups (35 wide, 11.5 deep), edge 4 from door edge
+  el('rect', { x: 128.5 - 4 - 35, y: 8.5, width: 35, height: 11.5, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
+  el('rect', { x: 131.5 + 4, y: 8.5, width: 35, height: 11.5, fill: 'var(--sheet)', stroke: 'var(--dim)', 'stroke-width': 0.8 }, s);
   // Mounting plates on sides, 37 back
   el('rect', { x: 108, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);
   el('rect', { x: 147, y: 20 + 37 - 4, width: 5, height: 8, fill: 'var(--fridgeline)' }, s);

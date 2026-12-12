@@ -363,10 +363,10 @@ No handles anywhere.
 - Carcass joint. Sides run full height. Top, bottom, rails and fixed shelves fit between the sides. Back panel screws onto the rear of the carcass.
 - Base carcass. 73.5 high (10 to 83.5 from tile), 54.3 deep including the 8 mm back. Stands on a 10 high WPC base frame (H1, F1), packed level. Top edges exactly at 83.5 and level: the slab sits on them.
 - Upper carcass. 40 deep including the 8 mm back. Hung on concealed adjustable hangers.
-- Shutters. Full overlay, 35 mm cup soft-close hinges. Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.
+- Shutters. Full overlay, 35 mm cup soft-close hinges: Hettich Onsys 4447i, 0 crank (item 9336570), 35 bought (33 + 2 spare), rated for doors up to 25 mm (shutters are 17). Up to 90 high: 2 hinges. Over 90: 3 hinges. Gap 3 mm between shutters.
 - Hinge marks. In the elevations, the dashed V points to the hinge side. Small circles show each hinge cup.
 - Hinge positions. Cup centre 21.5 mm from the hinge edge. Top and bottom hinges 9 cm from the shutter ends. Shutters over 90 high (B3, B4, B5) get a third hinge in the middle.
-- Hinge fixing in WPC. Screw-fixed cups (not press-in), 35 mm hole, 12 mm deep. Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.
+- Hinge fixing in WPC. Screw-fixed cups (not press-in), 35 mm hole, 11.5 mm deep (Onsys spec). Mounting plates on plastic expansion dowels or Euro screws in pre-drilled holes. Full-thread 4 × 16 mm screws. Board density 0.65 g/cc or more.
 - Tall shutters. Cut along the sheet length, band all four edges, store flat until fitting. Retighten screws and reset the 3 mm gaps after 2–3 weeks.
 - Edge band. 1 mm PVC, laminate colour, on every visible edge. All four shutter edges, except the bevelled top edge, which is sanded and sealed.
 - Water. Seal all cut edges in the sink cabinet with silicone or edge band.
@@ -556,7 +556,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|
 | 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.6 m² incl. shutters and panels. Count from the sheet cutting layout |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.5 m² backs and drawer bottoms. Count from the sheet cutting layout |
-| Concealed hinge 35 mm, soft-close, full overlay | 33 | 15 shutters. Self-closing, keeps every shutter shut |
+| Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters. Bought 35: 33 + 2 spare |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) |
