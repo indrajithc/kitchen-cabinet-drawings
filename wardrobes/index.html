@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pocket Wardrobes</title>
-<link rel="stylesheet" href="../assets/site.css?v=20261211">
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: same drafting sheet as the kitchen. Every drawing is generated from the DATA block in the script. */
@@ -237,7 +237,8 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 </div>
 
-<script src="../assets/buy.js"></script>
+<script src="../assets/buy.js?v=20261212c"></script>
+<script src="../assets/toc.js?v=20261212c"></script>
 <script src="../assets/hw.js"></script>
 <script>
 // ===== DATA (cm). Change here; every drawing, list and sheet layout follows. =====
@@ -885,6 +886,13 @@ function nestLabel(sv, it) {
     L(s, ox, oy + T * 6 + 14, `LONG ${HANDLE.main} · CENTRE AT ${HANDLE.at}, 3 FROM THE EDGE`);
   }
 })();
+// ---- Section menu (assets/toc.js), built last so every sheet is on the page ----
+initToc([
+  { label: 'Overview', from: 'What we are building' },
+  { label: 'Fronts, cut list and buying', from: 'Shutter and front schedule' },
+  { label: 'Hardware and install', from: 'Hardware locations' },
+  { label: 'Wardrobes', from: 'W1' },
+]);
 </script>
 </body>
 </html>

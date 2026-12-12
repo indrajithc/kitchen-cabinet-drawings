@@ -569,6 +569,15 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws | — |
 
 
+## Section menu
+
+The kitchen, TV unit, beds and wardrobes drawing pages each have a section menu, built by the shared `assets/toc.js` with styles in `assets/site.css` (`.toc`). Each page calls `initToc([...groups])` last in its script, so sheets added by the script are listed too.
+
+- **Wide screens (1380 px and up):** a fixed panel on the left. « hides it, and the "☰ Sections" button brings it back. The choice is remembered.
+- **Phones and narrow windows:** the "☰ Sections" button opens it as a drawer over a dimmed page. A tap on a section, the backdrop, × or Esc closes it.
+- **Groups** fold and unfold, remembered per page. The search box filters by title; Enter jumps to the first match. The sheet being read is highlighted.
+- **Not printed:** the menu is hidden in print and the PDFs.
+
 ## Buying list
 
 What has been bought is marked on the kitchen Buying list ("✓ Bought") and in the Bought column above, without prices. The bills, with expected and actual prices, are in [kitchen/purchases.md](kitchen/purchases.md).

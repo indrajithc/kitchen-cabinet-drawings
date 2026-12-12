@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Floating TV Unit</title>
-<link rel="stylesheet" href="../assets/site.css?v=20261211">
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: same drafting sheet as the kitchen and bed sets. */
@@ -191,7 +191,8 @@ svg text.halo { paint-order: stroke; stroke: var(--wallfill); stroke-width: 0.35
   </section>
 </main>
 
-<script src="../assets/buy.js"></script>
+<script src="../assets/buy.js?v=20261212c"></script>
+<script src="../assets/toc.js?v=20261212c"></script>
 <script src="../assets/hw.js"></script>
 <script>
 // ---- Data (cm) ----
@@ -493,6 +494,13 @@ const HWP = (() => {
     lab(s, X(HWP.mid - 105), Y(BOX.bot) + 5, 'CABLES RUN IN THE 3.4 GAP BEHIND THE DIVIDERS', 3);
   }
 })();
+// ---- Section menu (assets/toc.js), built last so every sheet is on the page ----
+initToc([
+  { label: 'Overview', from: 'What we are building' },
+  { label: 'Drawings', from: 'Wall elevation' },
+  { label: 'Cut list and buying', from: 'Sheet cutting layout' },
+  { label: 'Hardware and fitting', from: 'Hardware locations' },
+]);
 </script>
 </body>
 </html>

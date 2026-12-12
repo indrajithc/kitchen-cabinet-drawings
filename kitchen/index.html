@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kitchen Cabinet Drawings</title>
-<link rel="stylesheet" href="../assets/site.css?v=20261211">
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: drafting sheet. Plan view, one elevation per wall, door schedule, items to verify. */
@@ -469,7 +469,8 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 </div>
 
-<script src="../assets/buy.js"></script>
+<script src="../assets/buy.js?v=20261212c"></script>
+<script src="../assets/toc.js?v=20261212c"></script>
 <script>
 // ---- Data (cm). Plan coords: x from side D toward wall B, y from wall A toward wall C. ----
 const ROOM = { w: 356, d: 282, h: 268, t: 12 };
@@ -2228,6 +2229,14 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   });
   t.appendChild(tb);
 })();
+// ---- Section menu (assets/toc.js), built last so every sheet is on the page ----
+initToc([
+  { label: 'Overview', from: 'Project context' },
+  { label: 'Plan and elevations', from: 'Plan view' },
+  { label: 'Cut list and buying', from: 'Shutter schedule' },
+  { label: 'Cabinet details', from: 'Sink cabinet section' },
+  { label: 'Hardware and install', from: 'Hardware locations' },
+]);
 </script>
 </body>
 </html>
