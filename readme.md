@@ -215,7 +215,7 @@ C-shaped counter plus an island:
 | Item | Model / size | Position |
 |---|---|---|
 | Fridge | Space 100 W × 75 D × 190 H | A/B corner, doors toward side D |
-| Sink | Single bowl undermount, **76 × 46 (assumed)** | Wall B, 109.3 to 185.3 from the wall A corner, centred on base units BB1 + BB2. 7 from slab front |
+| Sink | **Ruhe 32 × 18 × 10** handmade single bowl, SS 304, 1.2 mm (bought, delivery expected 21 Dec 2026). Bowl 76.2 × 40.7, 25.4 deep; outside 81.3 × 45.8, rim 2.55 | Wall B, 109.2 to 185.4 from the wall A corner, centred on base units BB1 + BB2. Cutout 11 from slab front, 8.3 from the wall |
 | Tap | Wall-mounted | Wall B, about 98 from tile, just below the window sill |
 | Hob | Faber Superia HT763 BR AI, 3 brass burners, gas. **76 × 45**, slab cutout **73 × 43** | Wall C counter, 69 to 145 from wall B, 22 from the island |
 | Chimney | Faber Hood Silencio BLDC HC SC FL BK IN 90-T. **90 W × 41 D × 49.5 H**, 1500 m³/h | Centred at 107 from wall B (62 to 152). Bottom at **164**, which is 79 above the counter |
@@ -291,6 +291,8 @@ In order, with the reason for each change:
 20. Backsplash on wall C in the same Calacatta slab, 85 to 164, full 243 length.
 21. Turned into a static site to host and share with workers: home page with projects, kitchen drawings and 3D in `kitchen/`, Download PDF and Print buttons on every page. TV unit and room wardrobes will be added as new folders.
 22. Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).
+23. Sink bought: Ruhe 32 × 18 × 10 handmade, SS 304, 1.2 mm (bowl 76.2 × 40.7 × 25.4, outside 81.3 × 45.8, rim 2.55). Cutout moved to 11 from the slab front so the wider rim stays on the sub-top. Hardware bought: Onsys 0 crank hinges, KA channels, Cargo IQ 240 bottle pull-out; boards and edge band bought.
+24. Finger pockets in 17 mm: every pocket floor, the sink grip back and CB3-G changed from 8 mm to 17 mm (stronger, better screw hold, cut from 17 mm offcuts). Only the CC1 hob grip back stays 8 mm, so it keeps clear of the hob cut-out. Still 13 sheets of 17 mm.
 
 ## Handle-free system
 
@@ -381,11 +383,11 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 71.8 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 91.3 | 53.5 | 17 | Front |  |
-| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76 × 46 (the bowl opening, same as the slab cutout), 9.3 from the left end, 5 from the back. Rout a 1.5 mm deep recess for the sink rim around it (about 1 mm of WPC stays in front of it, detail F4). Seal the cut edges |
+| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76.2 × 40.7 (the bowl opening, same as the slab cutout), 9.3 from the left end, 8.3 from the back. Rout a 1.5 mm deep recess for the sink rim around it, about 81.5 × 46, traced from the real sink (detail F4); about 1.1 of WPC stays in front of it. Seal the cut edges |
 | Sub-top cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Sub-top screws down into these |
 | Sub-top rail, back, on edge | 1 | 91.3 | 6 | 17 | — | Flush with the top of the sides, against the back. Stops the strip behind the bowl sagging. No shelf |
-| Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 8 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 0.9 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
-| Grip pocket floor | 1 | 91.3 | 1.6 | 8 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
+| Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 17 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 2 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
+| Grip pocket floor | 1 | 91.3 | 1.6 | 17 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
 | Back panel | 1 | 94.7 | 71.8 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
 | Base frame, back rail, on edge | 1 | 94.7 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
 | Base frame, cross rail under each side, on edge | 2 | 47.6 | 10 | 17 | — | Under each side, flush with its outer face, from the back rail to the skirting. Packed level, silicone along the floor |
@@ -398,7 +400,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 83.9 | 53.5 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 83.9 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 83.9 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 83.9 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
+| Grip pocket floor | 1 | 83.9 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Top rail, back | 1 | 83.9 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 83.7 | 50.5 | 17 | Front |  |
 | Back panel | 1 | 87.3 | 73.5 | 8 | — |  |
@@ -413,7 +415,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 90.6 | 53.5 | 17 | Front |  |
 | Back rail, flat at top | 1 | 90.6 | 8 | 17 | — | Stays clear of hob cutout (8.5 – 51.5 from slab front) |
 | Grip back, on edge, in front of the hob cutout (set back 2) | 1 | 90.6 | 8 | 8 | Front | 75.5 – 83.5 from tile, up to the slab, 2 behind the box front, just in front of the hob cutout (8.5 from the slab front). Closes the finger gap fully and carries the stone strip in front of the cutout |
-| Grip pocket floor | 1 | 90.6 | 2 | 8 | Front | At 75.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
+| Grip pocket floor | 1 | 90.6 | 2 | 17 | Front | At 75.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
 | Base frame, back rail, on edge | 1 | 94 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
@@ -427,7 +429,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 100.1 | 71.1 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 100.1 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail |
 | Top rail, front (set back 4.7) | 1 | 100.1 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 100.1 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
+| Grip pocket floor | 1 | 100.1 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
 | Top rail, back | 1 | 100.1 | 10 | 17 | — |  |
 | Shelf, adjustable | 1 | 99.9 | 68.1 | 17 | Front |  |
 | Back panel (down to the floor) | 1 | 103.5 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
@@ -442,10 +444,10 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 46.6 | 71.1 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 46.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 46.6 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 46.6 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
+| Grip pocket floor | 1 | 46.6 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Grip back between drawers, IB4 / IB3 (set back 3) | 1 | 46.6 | 9.5 | 17 | Front | Fixed to the sides, 33 – 42.5 from tile, between the drawer boxes |
 | Grip back between drawers, IB3 / IB2 (set back 3) | 1 | 46.6 | 7.5 | 17 | Front | Fixed to the sides, 59.5 – 67 from tile, between the drawer boxes |
-| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 8 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge |
+| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 17 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
@@ -468,7 +470,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
 | Grip back, on edge (set back 3) | 1 | 21.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
 | Top rail, front (set back 4.7) | 1 | 21.6 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 21.6 | 3 | 8 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge. Two notches 2 × 2 at the front corners for the basket frame |
+| Grip pocket floor | 1 | 21.6 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge. Two notches 2 × 2 at the front corners for the basket frame |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 1 | 66.1 | 10 | 17 | — | Under the inner side (the outer side runs to the floor), flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
@@ -540,8 +542,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
 | CB0 | Corner filler, base | 1 | 70 | 4 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side |
 | CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. The space behind it opens into the IC1 corner part |
-| CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 8 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
-| CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 8 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
+| CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
+| CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 17 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
 | CB3-B | Bottom behind CB3 | 1 | 54.3 | 14.7 | 17 | — | At 10, flush with the IC1 bottom, from CB3 to wall C. The space behind CB3 becomes part of the IC1 corner storage |
 | CB3-R | Base frame rail under the CB3 bottom, on edge | 1 | 49.3 | 10 | 17 | — | Centred under CB3-B, from the back of SK-C to wall C. Packed level, silicone along the floor |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
@@ -554,15 +556,15 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note | Bought |
 |---|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.6 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey) |
-| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.5 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.8 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
+| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.3 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
 | Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 | Cargo IQ 240 mm bottle pull-out, 2 tier, on KA runners (check its inside width against IC3) |
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) | — |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet | — |
 | Shelf supports | 36 | 9 adjustable shelves | — |
-| Undermount sink, single bowl, SS 304: bowl opening 76 × 46, about 20 deep, flat rim about 1.5 wide and 1–1.5 mm thick (outside about 79 × 49). Ask for the bowl size, shops often quote the outside | 1 | BC1, sandwich mount. Buy before the sub-top recess and slab cutout | — |
+| Undermount sink, single bowl, SS 304: Ruhe 32 × 18 × 10 handmade, bowl 76.2 × 40.7 × 25.4 deep, outside 81.3 × 45.8 | 1 | BC1, rim sandwiched between the sub-top and the slab | Ruhe 32 × 18 × 10, 304, no tap hole (delivery expected 21 Dec 2026) |
 | Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket | — |
 | Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim above and below, sub-top cut edges, base frame along the tile | — |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges | 60 m Allure 0.8 × 22, HG |
@@ -628,7 +630,7 @@ The kitchen drawings page has three more sheets before the install order. Each m
   - F1: base frame section. Skirting as the front rail, cross rail under the side, packers, screws down through the carcass bottom, silicone to the tile.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
   - F3: sandwich sink rim. The rim sits in a 1.5 mm routed recess on the WPC sub-top with silicone above and below, and the slab clamps it. No clips.
-  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76 × 46 at the slab cutout position (9.3 from each end, 5 from the back, 3.3 from the front), rim recess about 79 × 49 traced from the sink, back rail and grip back below.
+  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76.2 × 40.7 at the slab cutout position (9.3 from each end, 8.3 from the back, 3.7 from the front), rim recess about 81.5 × 46 traced from the sink, back rail and grip back below.
   - F5: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
 ## Sheet cutting layout
@@ -642,9 +644,9 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 
 ## Sink cabinet (ready for the undermount sink)
 
-- Ready for the undermount sink. No front rail and no shelf. Only a 6 back rail and two 4 high side cleats under the slab. The bowl (76 × 46, hanging 20) fits inside the 90.1 clear width with 7 to spare each side.
-- Sink sub-top (sandwich mount). BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top on a back rail and a front grip back, set back 1.6 from the box front, so the slab stays at 85 and the front looks like the other boxes. The sink rim sits in a 1.5 mm recess on the sub-top and the slab clamps it: no clips, no studs or epoxy in the stone, no stainless bar. Both cutouts are 76 × 46, 9 from the slab front and 5 from the wall. The sink can only be replaced by lifting the slab.
-- Below the bowl. 51.8 clear from the cabinet floor (11.7) to the bowl bottom (63.5) for the trap, waste pipe and a bin.
+- Ready for the undermount sink. No front rail and no shelf. Only a 6 back rail and two 4 high side cleats under the slab. The bowl (Ruhe 32 × 18 × 10: 76.2 × 40.7, hanging 25.4) fits inside the 91.3 clear width with 7.6 to spare each side; with its rim (81.3 outside) 5 to spare.
+- Sink sub-top (sandwich mount). BC1 is 1.7 shorter (71.8) and carries a 17 mm WPC sub-top on a back rail and a front grip back, set back 1.6 from the box front, so the slab stays at 85 and the front looks like the other boxes. The sink rim sits in a 1.5 mm recess on the sub-top and the slab clamps it: no clips, no studs or epoxy in the stone, no stainless bar. Both cutouts are 76.2 × 40.7, 11 from the slab front and 8.3 from the wall, so the 2.55 rim ends 0.65 inside the sub-top front edge. The sink can only be replaced by lifting the slab.
+- Below the bowl. 46.4 clear from the cabinet floor (11.7) to the bowl bottom (58.1) for the trap, waste pipe and a bin.
 - Pipes. Waste out through the back panel at about 40 from tile. Water inlet about 55 from tile, to the wall tap at 98.
 
 ## Install order
@@ -653,7 +655,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
 4. Fix fillers CB0 and CB3, then behind CB3 its bottom (CB3-B on rail CB3-R), grip back and pocket floor (CB3-G, CB3-P). K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
-5. Fabricator templates the slab on the fixed carcasses: sink cutout 76 × 46 over the sub-top cutout, hob cutout 73 × 43, drip groove.
+5. Fabricator templates the slab on the fixed carcasses: sink cutout 76.2 × 40.7 over the sub-top cutout (check against the real sink), hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
 8. Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.
@@ -712,7 +714,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - [x] **K2 island corner:** opened into IC1. IC1 runs to wall C (103.5 long) and K2 is reached through IB1, like K1 through BB3.
 - [ ] **Budget extras:** branded hinges and channels, prelaminated WPC inside the boxes, buffer.
 - [ ] **Print set:** keep or drop the wall A page (it shows only the fridge panel).
-- [ ] **Sink:** real model and size (76 × 46 assumed).
+- [x] **Sink:** bought, Ruhe 32 × 18 × 10 (bowl 76.2 × 40.7 × 25.4). Delivery expected 21 Dec 2026. Still to do: measure the real rim and corner radius before the recess and the slab cutout are made.
 - [ ] **Duct:** real diameter (Ø15 assumed) and the wall B exit position.
 - [ ] **Board:** cut one bevelled 17 mm WPC sample and check the core colour before cutting all shutters.
 - [ ] **Slab:** confirm 45° mitre joints and the 5 strip at the bottom of the island back. Final slab count from the fabricator.

@@ -20,7 +20,7 @@ Last updated: 2026-12-12.
 | **Board bill total** | | | | **₹82,020.02** | | **₹76,480 – ₹76,900** |
 
 Notes:
-- **17 mm:** ₹4,960 a sheet with GST, against ₹5,000 expected. The extra cost is the 15th sheet, which gives 2 spare sheets instead of 1.
+- **17 mm:** ₹4,960 a sheet with GST, against ₹5,000 expected. The 15 sheets cover the kitchen (13) and the TV unit (1), with 1 spare. One sheet's cost (₹4,960) belongs to the TV unit.
 - **8 mm:** ₹1,900 to ₹2,230 a sheet with GST, against ₹2,000 expected. The two brands should be checked for the same thickness before cutting.
 - **Edge band:** ₹21 a metre with GST. That is above the ₹8 – ₹15 estimate, but the band is 0.8 mm HG, not plain 1 mm PVC.
 
@@ -40,27 +40,36 @@ Notes:
 - **Bottle pull-out:** ₹1,500 – ₹3,500 over the estimate. The estimate was for a plain SS 3-tier basket, and this is a branded Hettich 2-tier unit. It is the 240 mm cabinet size, so it suits IC3 (250 outside, 21.6 inside). It runs on KA runners, which are sold separately: one KA 5332 500 mm pair is for it. Check the inside width it needs on its box or fitting sheet before IC3 is cut.
 - **Channels:** 4 sets bought, ₹4,082 in all. One KA 5332 pair is for the bottle pull-out. That leaves 3 pairs for the 3 drawers: KA 4732 soft-close 450, KA 4732 soft-close 500 and KA 5332 500, which is not soft-close. Which pair goes on which drawer is still open.
 
-## 3. Still to buy: expected prices
+## 3. Sink (Ruhe, bought online)
+
+| Item bought | Qty | Price | Expected | Delivery |
+|---|---|---|---|---|
+| Ruhe handmade single bowl sink 32 × 18 × 10, SS 304, 1.2 mm, no tap hole ([product](https://ruheindia.com/products/handmade-single-bowl-kitchen-sink-32-x-18-x-10)) | 1 | ₹12,241 (listed price; confirm from the invoice) | ₹6,000 – ₹15,000 | Expected Monday 21 Dec 2026 |
+
+Notes:
+- Inside the estimate. Bowl 76.2 × 40.7, 25.4 deep; outside 81.3 × 45.8.
+- The order link is in the owner's Ruhe account. It is not kept here.
+
+## 4. Still to buy: expected prices
 
 | Item | Qty | Expected each | Expected total |
 |---|---|---|---|
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | ₹200 – ₹400 | ₹200 – ₹400 |
 | Concealed adjustable upper cabinet hanger (pair) | 6 pairs | ₹250 – ₹500 | ₹1,500 – ₹3,000 |
 | Shelf support pin, 5 mm | 36 | ₹3 – ₹6 | ₹108 – ₹216 |
-| Undermount sink, single bowl, SS 304 | 1 | ₹6,000 – ₹15,000 | ₹6,000 – ₹15,000 |
 | Sanitary silicone, clear, neutral cure | 3 tubes | ₹250 – ₹450 | ₹750 – ₹1,350 |
 | Self-adhesive seal strip, about 3 mm | 5 m | ₹40 – ₹120 | ₹200 – ₹600 |
 | Full-thread WPC screws, 50 mm and 35 mm | 2 boxes | ₹150 – ₹300 | ₹300 – ₹600 |
-| **Total** | | | **₹9,058 – ₹21,166** |
+| **Total** | | | **₹3,058 – ₹6,166** |
 
-When something is bought, move its line into section 1 or 2 with the actual price, and mark it as bought on the kitchen page (`bought` on its Buying list entry in `kitchen/index.html`, with no price).
+When something is bought, move its line into sections 1–3 with the actual price, and mark it as bought on the kitchen page (`bought` on its Buying list entry in `kitchen/index.html`, with no price).
 
-## 4. Summary
+## 5. Summary
 
 | | Expected | Actual |
 |---|---|---|
-| Items bought so far (sections 1 and 2) | ₹93,230 – ₹1,04,050 | ₹1,06,242.02 |
-| Still to buy: packers, upper hangers, shelf pins, sink, silicone, seal strip, screws | ₹9,058 – ₹21,166 | not bought yet |
-| **Kitchen materials and hardware, whole** | **about ₹1,02,300 – ₹1,25,200** | **₹1,06,242 so far + ₹9,058 – ₹21,166 still to buy = about ₹1,15,300 – ₹1,27,400** |
+| Items bought so far (sections 1–3) | ₹99,230 – ₹1,19,050 | ₹1,18,483.02 |
+| Still to buy: packers, upper hangers, shelf pins, silicone, seal strip, screws | ₹3,058 – ₹6,166 | not bought yet |
+| **Kitchen materials and hardware, whole** | **about ₹1,02,300 – ₹1,25,200** | **₹1,18,483 so far + ₹3,058 – ₹6,166 still to buy = about ₹1,21,500 – ₹1,24,600** |
 
-The sink (₹6,000 – ₹15,000 expected) is the biggest item still to buy. Carpentry labour is not included in any of these figures.
+The remaining items are small, and the carpenter will buy them. Carpentry labour is not included in any of these figures.

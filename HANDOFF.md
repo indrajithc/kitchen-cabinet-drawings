@@ -34,8 +34,8 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
   - CB3-B is a bottom flush with IC1, on rail CB3-R, so the strip is part of the corner storage.
 - **3D page toggles:** Stone top, Cooktop, "Shutters & drawers", Upper cabinets, Fridge.
 - **Boards:**
-  - 17 mm: 13 + 1 spare sheets, 131 pieces.
-  - 8 mm: 3 sheets, 23 pieces.
+  - 17 mm: 13 sheets, 142 pieces (15 bought: 13 kitchen + 1 TV unit + 1 spare). Every pocket floor, the sink grip back and CB3-G are 17 mm; only the CC1 hob grip back is 8 mm.
+  - 8 mm: 3 sheets, 12 pieces (3 bought).
   - Materials and hardware: about ₹1,02,300 – ₹1,25,200.
 - **Hardware key H1–H8:**
   - H1: base frame

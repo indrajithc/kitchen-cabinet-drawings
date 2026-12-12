@@ -148,7 +148,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const W = 356, D = 282, H = 268;
   const BMOD = 142 / 3, B0 = 100;           // wall B modules start at the fridge space
   const LIP = 2.5, T = 1.7, G = 0.15;        // upper lip, board, half shutter gap
-  const SX1 = 305, SX2 = 351, SZ1 = 100 + 142 / 3 - 38, SZ2 = SZ1 + 76;   // sink cut-out: 9 from the slab front, 5 from the wall
+  const SX1 = 307, SX2 = 347.7, SZ1 = 100 + 142 / 3 - 38.1, SZ2 = SZ1 + 76.2;   // Ruhe 32×18×10 bowl cut-out 76.2 × 40.7: 11 from the slab front, 8.3 from the wall
   const SUB_T = 1.7, SUB_Y = 83.5 - SUB_T;   // BC1 is 1.7 shorter; 17 mm WPC sub-top on it, sink rim sandwiched under the slab
 
   const scene = new THREE.Scene();
@@ -288,8 +288,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     box(303.3, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(303.3, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
     box(303.3, SX1, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass); box(SX2, 356, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass);
     // back rail under it, 6 high, on edge; finger pocket at the front
-    box(303.3, 304.1, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);      // sink grip back, 8 mm, 1.6 behind the box front
-    box(301.7, 303.3, 75.5, 76.3, z1 + T, z2 - T, M.baseCarcass);       // pocket floor
+    box(303.3, 305, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);        // sink grip back, 17 mm, 1.6 behind the box front
+    box(301.7, 303.3, 75.5, 77.2, z1 + T, z2 - T, M.baseCarcass);       // pocket floor, 17 mm
     box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
   }
   hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
@@ -298,7 +298,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const topRails = (front, back, z1, z2, gh = 8, floor = true) => {
     const d = Math.sign(back - front), x = (a, b) => [Math.min(a, b), Math.max(a, b)];
     box(...x(front + 3 * d, front + 4.7 * d), 83.5 - gh, 83.5, z1 + T, z2 - T, M.baseCarcass);
-    if (floor) box(...x(front, front + 3 * d), 83.5 - gh, 83.5 - gh + 0.8, z1 + T, z2 - T, M.baseCarcass);   // pocket floor, 8 mm
+    if (floor) box(...x(front, front + 3 * d), 83.5 - gh, 83.5 - gh + 1.7, z1 + T, z2 - T, M.baseCarcass);   // pocket floor, 17 mm
     box(...x(front + 4.7 * d, front + 14.7 * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
     box(...x(back - T * d, back - (T + 10) * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
   };
@@ -310,13 +310,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(296, 301.7, 10, 83.5, 227.7, 282, M.baseCarcass);                        // behind CB0
   hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
   box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
-  box(202 + T, 296 - T, 75.5, 76.3, 227.7, 229.7, M.baseCarcass);                // CC1 pocket floor
+  box(202 + T, 296 - T, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);                // CC1 pocket floor, 17 mm
   box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
   box(189, 202, 10.5, 80.5, 226, 227.7, M.base);                                // CB3
   // behind CB3: grip back + pocket floor (closes the grip gap), bottom flush with IC1 on its own frame rail
-  box(187.3, 202, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                     // CB3-G
-  box(187.3, 202, 75.5, 76.3, 227.7, 229.7, M.baseCarcass);                     // CB3-P
+  box(187.3, 202, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);                     // CB3-G, 17 mm
+  box(187.3, 202, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);                     // CB3-P, 17 mm
   box(187.3, 202, 10, 11.7, 227.7, 282, M.baseCarcass);                         // CB3-B
   box(193.8, 195.5, 0, 10, 232.7, 282, M.plinth);                               // CB3-R
 
@@ -343,7 +343,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     box(182.3, 184, 0, FB, 232.7, 280.3, P);             // IC1 front rail under the K2 part
   }
   [[178.5, 282], [128.5, 178.5], [103.5, 128.5]].forEach(([z1, z2]) => topRails(187.3, 114.5, z1, z2));   // IC1, IC2, IC3: grip back + pocket floor
-  [[33, 42.5], [59.5, 67]].forEach(([a, b]) => { box(182.6, 184.3, a, b, 128.5 + T, 178.5 - T, M.baseCarcass); box(184.3, 187.3, a, a + 0.8, 128.5 + T, 178.5 - T, M.baseCarcass); });   // IC2 grip backs + pocket floors between the drawers
+  [[33, 42.5], [59.5, 67]].forEach(([a, b]) => { box(182.6, 184.3, a, b, 128.5 + T, 178.5 - T, M.baseCarcass); box(184.3, 187.3, a, a + 1.7, 128.5 + T, 178.5 - T, M.baseCarcass); });   // IC2 grip backs + pocket floors between the drawers
   hingeDoor(bevelDoor('top', 'I', 189, 178.5 + G, 226 - G, 10.5, 80.5, M.base), 'I', 'R', 'IB1');   // IB1, hinge on the drawer side
   // IB2–IB4: front + 44 × 50 drawer box on 500 mm channels
   [[65.5, 80.5, 67.5, 75, 'IB2'], [40.5, 62.5, 43, 59, 'IB3'], [10.5, 37.5, 12.5, 32.5, 'IB4']].forEach(([a, b, y1, y2, c]) => {
@@ -379,7 +379,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
 
   // ---- Slab 15 mm ----
-  // B counter slab with the undermount sink cut-out (x 305–351, z 109.3–185.3): no rim on top
+  // B counter slab with the undermount sink cut-out (x 307–347.7, z 109.2–185.4): no rim on top
   box(296, 356, 83.5, 85, 100, SZ1, M.slab);
   box(296, 356, 83.5, 85, SZ2, 282, M.slab);
   box(296, SX1, 83.5, 85, SZ1, SZ2, M.slab);
@@ -401,11 +401,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
 
   // ---- Sink, tap, hob ----
-  // Undermount bowl hanging under the slab: 20 deep, open at the cut-out. Its rim sits on the sub-top, clamped by the slab
+  // Undermount bowl hanging under the slab: 25.4 deep (Ruhe 32×18×10), open at the cut-out. Its rim sits on the sub-top, clamped by the slab
   const bowlIn = mat(0xa9b1b6, { metalness: 0.55, roughness: 0.3, side: THREE.DoubleSide });
-  box(SX1, SX2, 63.5, 64, SZ1, SZ2, bowlIn);                                    // bowl bottom
-  box(SX1, SX1 + 0.4, 63.5, 83.5, SZ1, SZ2, bowlIn); box(SX2 - 0.4, SX2, 63.5, 83.5, SZ1, SZ2, bowlIn);
-  box(SX1, SX2, 63.5, 83.5, SZ1, SZ1 + 0.4, bowlIn); box(SX1, SX2, 63.5, 83.5, SZ2 - 0.4, SZ2, bowlIn);
+  box(SX1, SX2, 58.1, 58.6, SZ1, SZ2, bowlIn);                                    // bowl bottom
+  box(SX1, SX1 + 0.4, 58.1, 83.5, SZ1, SZ2, bowlIn); box(SX2 - 0.4, SX2, 58.1, 83.5, SZ1, SZ2, bowlIn);
+  box(SX1, SX2, 58.1, 83.5, SZ1, SZ1 + 0.4, bowlIn); box(SX1, SX2, 58.1, 83.5, SZ2 - 0.4, SZ2, bowlIn);
   const drain = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 0.3, 24), M.dark);
   drain.position.set((SX1 + SX2) / 2, 64.2, (SZ1 + SZ2) / 2); scene.add(drain);
   box(352, 356, 96, 100, 145, 149, M.steel);
