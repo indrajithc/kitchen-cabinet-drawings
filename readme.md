@@ -29,6 +29,7 @@ Handy 3D links (add to the end of a 3D page link):
 | Kitchen from a given side | `?view=corner` · `b` · `c` · `island` · `top` |
 | Kitchen without the fridge | `?fridge=hide` |
 | Kitchen without the sink bowl (sub-top and cut-out visible) | `?sink=hide` |
+| Kitchen without the base and island cabinets (skirting and base frame visible) | `?base=hide` |
 | A given bedroom | `?room=GF-M` · `FF-M` · `GF-S` · `FF-S` |
 | Bed lifted | `?lift=45` |
 | Bed hinge close-up | `?view=hinge` |

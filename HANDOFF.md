@@ -32,7 +32,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **Behind the fixed CB3 panel:**
   - CB3-G (grip back) and CB3-P (pocket floor) close the top gap.
   - CB3-B is a bottom flush with IC1, on rail CB3-R, so the strip is part of the corner storage.
-- **3D page toggles:** Stone top, Cooktop, Sink, "Shutters & drawers", Upper cabinets, Fridge.
+- **3D page toggles:** Stone top, Cooktop, Sink, "Shutters & drawers", Upper cabinets, Base cabinets, Fridge.
 - **Boards:**
   - 17 mm: 13 sheets, 142 pieces (15 bought: 13 kitchen + 1 TV unit + 1 spare). Every pocket floor, the sink grip back and CB3-G are 17 mm; only the CC1 hob grip back is 8 mm.
   - 8 mm: 3 sheets, 12 pieces (3 bought).

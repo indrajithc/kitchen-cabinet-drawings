@@ -105,6 +105,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     </div>
     <div class="group">
       <button id="t-uppers" type="button" aria-pressed="true">Upper cabinets</button>
+      <button id="t-base" type="button" aria-pressed="true" title="Hide the base and island cabinets (boxes, shutters, drawers, pull-out) to see the skirting and the base frame">Base cabinets</button>
       <button id="t-fridge" type="button" aria-pressed="true">Fridge</button>
       <button id="t-stone" type="button" aria-pressed="true" title="Hide the stone top, backsplash and island cladding to see the boxes">Stone top</button>
       <button id="t-hob" type="button" aria-pressed="true" title="Hide the cooktop">Cooktop</button>
@@ -545,11 +546,22 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     groups.hob.visible = !groups.hob.visible; tH.setAttribute('aria-pressed', String(groups.hob.visible));
   });
   // Shutters, drawers and the oil pull-out: hide every moving part to see the carcass, rails and grip pockets.
-  const tR = document.getElementById('t-fronts');
-  tR.addEventListener('click', () => {
-    const on = tR.getAttribute('aria-pressed') !== 'true';
-    movers.forEach(m => { m.obj.visible = on; }); tR.setAttribute('aria-pressed', String(on));
-  });
+  // Base cabinets: every base and island box, panel, shutter, drawer and the pull-out. The skirting and the
+  // base frame (plinth), stone, sink and cooktop stay, so you can see what the boxes stand on.
+  const inside = (o, root) => { for (let p = o; p; p = p.parent) if (p === root) return true; return false; };
+  const baseMovers = movers.filter(m => !inside(m.obj, U));
+  const baseFixed = [];
+  scene.traverse(o => { if (o.isMesh && (o.material === M.base || o.material === M.baseCarcass) && !inside(o, U) && !baseMovers.some(m => inside(o, m.obj))) baseFixed.push(o); });
+  let baseOn = true, frontsOn = true;
+  const tR = document.getElementById('t-fronts'), tB = document.getElementById('t-base');
+  function applyBase() {
+    baseFixed.forEach(o => { o.visible = baseOn; });
+    movers.forEach(m => { m.obj.visible = frontsOn && (baseOn || !baseMovers.includes(m)); });
+    tB.setAttribute('aria-pressed', String(baseOn)); tR.setAttribute('aria-pressed', String(frontsOn));
+  }
+  function showBase(on) { baseOn = on; applyBase(); }
+  tB.addEventListener('click', () => showBase(!baseOn));
+  tR.addEventListener('click', () => { frontsOn = !frontsOn; applyBase(); });
 
   // ---- Open: buttons, and tap a shutter / drawer to open just that one ----
   const oD = document.getElementById('o-doors'), oR = document.getElementById('o-drawers');
@@ -619,6 +631,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   if (VIEWS[vq]) requestAnimationFrame(() => setView(vq, true));
   const fq = String(qs.get('fridge') || '').toLowerCase();
   if (['false', '0', 'no', 'off', 'hide'].includes(fq)) showFridge(false);
+  const bq = String(qs.get('base') || '').toLowerCase();
+  if (['false', '0', 'no', 'off', 'hide'].includes(bq)) showBase(false);
   const sq = String(qs.get('sink') || '').toLowerCase();
   if (['false', '0', 'no', 'off', 'hide'].includes(sq)) showSink(false);
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
