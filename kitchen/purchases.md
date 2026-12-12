@@ -1,6 +1,6 @@
 # Kitchen purchases: expected vs actual prices
 
-Private cost record for the kitchen cabinet work. The drawings page and the PDF show what was bought, but no prices. This file holds the prices.
+Private cost record for the kitchen cabinet work. The kitchen page and its PDF show no prices at all, only quantities and what was bought. Every price, expected and actual, is kept in this file.
 
 - **Expected** is the rough 2026 estimate from the kitchen Buying list (low – high, ₹).
 - **Actual** is from the two bills.
@@ -40,7 +40,22 @@ Notes:
 - **Bottle pull-out:** ₹1,500 – ₹3,500 over the estimate. The estimate was for a plain SS 3-tier basket, and this is a branded Hettich 2-tier unit. It is the 240 mm cabinet size, so it suits IC3 (250 outside, 21.6 inside). It runs on KA runners, which are sold separately: one KA 5332 500 mm pair is for it. Check the inside width it needs on its box or fitting sheet before IC3 is cut.
 - **Channels:** 4 sets bought, ₹4,082 in all. One KA 5332 pair is for the bottle pull-out. That leaves 3 pairs for the 3 drawers: KA 4732 soft-close 450, KA 4732 soft-close 500 and KA 5332 500, which is not soft-close. Which pair goes on which drawer is still open.
 
-## 3. Summary
+## 3. Still to buy: expected prices
+
+| Item | Qty | Expected each | Expected total |
+|---|---|---|---|
+| Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | ₹200 – ₹400 | ₹200 – ₹400 |
+| Concealed adjustable upper cabinet hanger (pair) | 6 pairs | ₹250 – ₹500 | ₹1,500 – ₹3,000 |
+| Shelf support pin, 5 mm | 36 | ₹3 – ₹6 | ₹108 – ₹216 |
+| Undermount sink, single bowl, SS 304 | 1 | ₹6,000 – ₹15,000 | ₹6,000 – ₹15,000 |
+| Sanitary silicone, clear, neutral cure | 3 tubes | ₹250 – ₹450 | ₹750 – ₹1,350 |
+| Self-adhesive seal strip, about 3 mm | 5 m | ₹40 – ₹120 | ₹200 – ₹600 |
+| Full-thread WPC screws, 50 mm and 35 mm | 2 boxes | ₹150 – ₹300 | ₹300 – ₹600 |
+| **Total** | | | **₹9,058 – ₹21,166** |
+
+When something is bought, move its line into section 1 or 2 with the actual price, and mark it as bought on the kitchen page (`bought` on its Buying list entry in `kitchen/index.html`, with no price).
+
+## 4. Summary
 
 | | Expected | Actual |
 |---|---|---|

@@ -1,6 +1,6 @@
 /* Shared "Buying list" cards for every project page.
-   renderBuy(listId, totalId, items, totalLabel)
-   item = { icon, name, spec, qty, unit, lo, hi, note, ref?, see?, bought? }  (ref = link to the drawing, see = its label; bought = what was bought, no price)  (lo / hi = price each in ₹)
+   renderBuy(listId, totalId, items, totalLabel, opts)  (opts.noPrice: quantities only, no prices anywhere on the page)
+   item = { icon, name, spec, qty, unit, lo, hi, note, ref?, see?, bought?, got? }  (ref = link to the drawing, see = its label; bought = what was bought, no price; got = bought quantity, shown next to Need)  (lo / hi = price each in ₹)
    Prices show on screen only; site.css hides them in print and in the PDF. */
 window.BUY_ICON = {
   board: '<rect x="8" y="22" width="44" height="6" rx="1"/><rect x="11" y="15" width="44" height="6" rx="1"/><rect x="14" y="8" width="44" height="6" rx="1"/><path d="M8 34h44M8 38h30" stroke-dasharray="2 2"/>',
@@ -37,11 +37,15 @@ window.BUY_ICON = {
   lock: '<circle cx="32" cy="24" r="12"/><circle cx="32" cy="22" r="3"/><path d="M32 25v5"/>',
   handle: '<path d="M10 30v-8h44v8"/><path d="M10 22h44"/><circle cx="14" cy="30" r="2"/><circle cx="50" cy="30" r="2"/>',
 };
-window.renderBuy = function (listId, totalId, items, label) {
+window.renderBuy = function (listId, totalId, items, label, opts) {
+  const noPrice = opts && opts.noPrice;
   const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const plural = (q, u) => q > 1 && !['m', 'kg'].includes(u) ? (u === 'box' ? 'boxes' : u.endsWith('s') ? u : u + 's') : u;
   let lo = 0, hi = 0;
   document.getElementById(listId).innerHTML = items.map(it => {
+    if (noPrice) return `<article class="buy${it.bought ? ' got' : ''}"><svg viewBox="0 0 64 48" aria-hidden="true">${window.BUY_ICON[it.icon] || ''}</svg>
+      <div><h3>${it.name}</h3>${it.spec ? `<p>${it.spec}</p>` : ''}${it.note ? `<p class="for">For: ${it.note}</p>` : ''}${it.ref ? `<p class="for">Where: <a href="${it.ref}">${it.see}</a></p>` : ''}${it.bought ? `<p class="got">✓ Bought: ${it.bought}</p>` : ''}</div>
+      <div class="price"><b>Need: ${it.qty} ${plural(it.qty, it.unit)}</b>${it.got != null ? `<b class="gotq">Bought: ${it.got}</b>` : ''}</div></article>`;
     lo += it.qty * it.lo; hi += it.qty * it.hi;
     const each = it.lo === it.hi ? rs(it.lo) : `${rs(it.lo)} – ${rs(it.hi)}`;
     const tot = it.lo === it.hi ? rs(it.qty * it.lo) : `${rs(it.qty * it.lo)} – ${rs(it.qty * it.hi)}`;
@@ -50,6 +54,6 @@ window.renderBuy = function (listId, totalId, items, label) {
       <div class="price"><b>${it.qty} ${plural(it.qty, it.unit)}</b><span>${each} each</span><strong>${tot}</strong></div></article>`;
   }).join('');
   const r100 = n => rs(Math.round(n / 100) * 100);
-  if (totalId) document.getElementById(totalId).innerHTML = `${label || 'Materials and hardware'}: <b>about ${r100(lo)} – ${r100(hi)}</b>.`;
+  if (totalId && !noPrice) document.getElementById(totalId).innerHTML = `${label || 'Materials and hardware'}: <b>about ${r100(lo)} – ${r100(hi)}</b>.`;
   return { lo, hi };
 };

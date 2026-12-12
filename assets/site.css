@@ -74,6 +74,7 @@
 .buy p.for { color: var(--ink); }
 .buy.got { border-color: #2e7d32; }
 .buy p.got { color: #2e7d32; font-weight: 600; margin-top: 4px; }
+.buy .price b.gotq { color: #2e7d32; margin-left: auto; }
 .buy .price { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; border-top: 1px solid var(--line); padding-top: 8px; }
 .buy .price span { color: var(--muted); }
 .buy .price strong { font-weight: 600; font-size: .85rem; margin-left: auto; }

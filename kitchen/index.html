@@ -294,11 +294,10 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   </section>
 
   <section class="sheet" id="buying">
-    <div class="sheet-head"><h2>Buying list</h2><span class="tag">What to buy<span class="noprint"> · rough 2026 prices · get 2–3 quotes</span></span></div>
-    <p class="note buy-total" id="buyTotal"></p>
+    <div class="sheet-head"><h2>Buying list</h2><span class="tag">What to buy · ✓ = bought</span></div>
     <div class="buys" id="buy"></div>
     <ul class="verify">
-      <li class="noprint"><b>Prices are rough local rates</b> for planning, not quotes. Boards use the prices you gave: ₹5,000 for 17 mm, ₹2,000 for 8 mm.</li>
+      <li><b>Prices</b> are not on this page or in the PDF. Expected and actual prices are kept in a separate file, kitchen/purchases.md.</li>
       <li><b>Hinges:</b> <b>bought:</b> 35 Hettich Onsys 4447i, 0 crank, item 9336570 (soft-close, full overlay, 105° opening, for doors up to 25 mm; our shutters are 17). 33 are needed, so 2 are spare. Use their own mounting plates. Do not mix in other hinge brands; the cups and plates differ.</li>
       <li><b>Not included:</b> carpenter labour, the stone slab and its fabrication, tap, hob, and the chimney with its duct (fitted by the chimney team).</li>
       <li>Pictures are simple drawings of each item type, not product photos.</li>
@@ -1396,27 +1395,27 @@ const QTY = {};   // filled by the cut list totals
   const h = document.getElementById('hw');
   h.innerHTML = '<thead><tr><th>Item</th><th>Qty</th><th>Note</th><th>Bought</th></tr></thead><tbody>' +
     rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td><td>${r[3] || '—'}</td></tr>`).join('') + '</tbody>';
-  // ---- Buying list: same quantities as the totals above, with a rough 2026 price each (assets/buy.js) ----
+  // ---- Buying list: same quantities as the totals above. No prices here: they are in kitchen/purchases.md ----
   const BUY = [
-    { icon: 'board', name: '17 mm WPC board, 8 × 4 ft', spec: '3-layer prelam, 0.65 g/cc or heavier. Same brand and shade for every sheet', qty: NEST[17].length + 1, unit: 'sheet', lo: 5000, hi: 5000, note: `${NEST[17].length} from the cutting layout + 1 spare`, bought: '15 sheets, K Board WPC 3-layer, grey, 17 mm. The layout needs 13, so 2 are spare' },
-    { icon: 'board8', name: '8 mm WPC board, 8 × 4 ft', spec: 'Same brand. For backs and drawer bottoms', qty: NEST[8].length, unit: 'sheet', lo: 2000, hi: 2000, note: 'Backs and drawer bottoms', bought: '3 sheets: 1 K Board 8 mm and 2 Thomson Woodplus 8 mm. Two brands: check that both measure the same before cutting' },
-    { icon: 'hinge', name: 'Hettich Onsys 4447i concealed hinge, full overlay, soft-close', spec: '0 crank, item 9336570. Ø35 cup, 11.5 deep, 105° opening, integrated soft-close, doors 14–25 mm', qty: hinges, unit: 'hinge', lo: 350, hi: 550, note: `${doors.length} shutters, 2 or 3 per shutter`, bought: '35 Hettich Onsys, 0 crank, item 9336570. 33 needed + 2 spare' },
-    { icon: 'slide', name: 'Drawer channel 500 mm, soft-close, ball-bearing (pair)', spec: 'Hettich or Ebco, side-mount, full extension', qty: 3, unit: 'pair', lo: 900, hi: 1500, note: 'IB2, IB3, IB4', bought: '4 pairs: Hettich KA 4732 soft-close 450 mm (9318195) ×1, KA 4732 soft-close 500 mm (9318197) ×1, KA 5332 telescopic 500 mm (9382865) ×2, not soft-close. The plan has 3 pairs of 500 mm soft-close' },
-    { icon: 'basket', name: 'Oil pull-out basket for 250 mm cabinet', spec: 'SS 304, 3 tier, with soft-close runner', qty: 1, unit: 'set', lo: 2500, hi: 4500, note: 'IB5', bought: 'Hettich Cargo IQ 300 series bottle pull-out, 2 tier, for a 240 mm cabinet (9247908), on KA runners (the KA 5332 500 mm pair). IC3 is 250 (21.6 inside): check the inside width it needs before IC3 is cut' },
-    { icon: 'packer', name: 'Levelling packers, plastic, 1–5 mm', spec: 'Horseshoe or wedge packers, mixed thickness. No legs: the boxes stand on a WPC base frame from the cut list', qty: 1, unit: 'pack of about 50', lo: 200, hi: 400, note: 'Under the base frame rails' },
-    { icon: 'hanger', name: 'Concealed adjustable upper cabinet hanger (pair)', spec: 'With wall rail or hook plate', qty: uppersN, unit: 'pair', lo: 250, hi: 500, note: 'One pair per upper cabinet' },
-    { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: shelves * 4, unit: 'pin', lo: 3, hi: 6, note: `${shelves} adjustable shelves` },
-    { icon: 'sink', name: 'Undermount sink, single bowl, SS 304', spec: 'Bowl opening 76 × 46 (inside), about 20 deep. Flat rim about 1.5 wide and 1–1.5 mm thick all round, so outside about 79 × 49. Shops often quote the outside size: ask for the bowl size. Bring its template to the carpenter and the fabricator', qty: 1, unit: 'piece', lo: 6000, hi: 15000, note: 'BC1, sandwich mount. Buy it before the sub-top recess and the slab cutout are made' },
-    { icon: 'tube', name: 'Sanitary silicone, clear, neutral cure', spec: 'Mould-resistant, safe on stone and steel', qty: 3, unit: 'tube', lo: 250, hi: 450, note: 'Sink rim above and below, sub-top cut edges, base frame along the tile' },
-    { icon: 'band', name: 'Self-adhesive seal strip, about 3 mm', spec: 'Nylon brush strip or soft rubber D-profile, in a colour close to the board', qty: 5, unit: 'm', lo: 40, hi: 120, note: 'Front edge of every grip pocket floor (base cabinets), so the closed shutter seals the pocket', ref: '#detA', see: 'Detail A, base shutter top' },
-    { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade; buy from the board dealer', qty: 60, unit: 'm', lo: 8, hi: 15, note: 'Visible edges', bought: '60 m Allure edge band, 0.8 × 22, HG' },
-    { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', lo: 150, hi: 300, note: '' },
+    { icon: 'board', name: '17 mm WPC board, 8 × 4 ft', spec: '3-layer prelam, 0.65 g/cc or heavier. Same brand and shade for every sheet', qty: NEST[17].length + 1, unit: 'sheet', note: `${NEST[17].length} from the cutting layout + 1 spare`, got: '15 sheets', bought: '15 sheets, K Board WPC 3-layer, grey, 17 mm. The layout needs 13, so 2 are spare' },
+    { icon: 'board8', name: '8 mm WPC board, 8 × 4 ft', spec: 'Same brand. For backs and drawer bottoms', qty: NEST[8].length, unit: 'sheet', note: 'Backs and drawer bottoms', got: '3 sheets', bought: '3 sheets: 1 K Board 8 mm and 2 Thomson Woodplus 8 mm. Two brands: check that both measure the same before cutting' },
+    { icon: 'hinge', name: 'Hettich Onsys 4447i concealed hinge, full overlay, soft-close', spec: '0 crank, item 9336570. Ø35 cup, 11.5 deep, 105° opening, integrated soft-close, doors 14–25 mm', qty: hinges, unit: 'hinge', note: `${doors.length} shutters, 2 or 3 per shutter`, got: '35 hinges', bought: '35 Hettich Onsys, 0 crank, item 9336570. 33 needed + 2 spare' },
+    { icon: 'slide', name: 'Drawer channel 500 mm, soft-close, ball-bearing (pair)', spec: 'Hettich or Ebco, side-mount, full extension', qty: 3, unit: 'pair', note: 'IB2, IB3, IB4', got: '4 pairs', bought: '4 pairs: Hettich KA 4732 soft-close 450 mm (9318195) ×1, KA 4732 soft-close 500 mm (9318197) ×1, KA 5332 telescopic 500 mm (9382865) ×2, not soft-close. The plan has 3 pairs of 500 mm soft-close' },
+    { icon: 'basket', name: 'Oil pull-out basket for 250 mm cabinet', spec: 'SS 304, 3 tier, with soft-close runner', qty: 1, unit: 'set', note: 'IB5', got: '1 set', bought: 'Hettich Cargo IQ 300 series bottle pull-out, 2 tier, for a 240 mm cabinet (9247908), on KA runners (the KA 5332 500 mm pair). IC3 is 250 (21.6 inside): check the inside width it needs before IC3 is cut' },
+    { icon: 'packer', name: 'Levelling packers, plastic, 1–5 mm', spec: 'Horseshoe or wedge packers, mixed thickness. No legs: the boxes stand on a WPC base frame from the cut list', qty: 1, unit: 'pack of about 50', note: 'Under the base frame rails' },
+    { icon: 'hanger', name: 'Concealed adjustable upper cabinet hanger (pair)', spec: 'With wall rail or hook plate', qty: uppersN, unit: 'pair', note: 'One pair per upper cabinet' },
+    { icon: 'pin', name: 'Shelf support pin, 5 mm', spec: 'Metal, with sleeve', qty: shelves * 4, unit: 'pin', note: `${shelves} adjustable shelves` },
+    { icon: 'sink', name: 'Undermount sink, single bowl, SS 304', spec: 'Bowl opening 76 × 46 (inside), about 20 deep. Flat rim about 1.5 wide and 1–1.5 mm thick all round, so outside about 79 × 49. Shops often quote the outside size: ask for the bowl size. Bring its template to the carpenter and the fabricator', qty: 1, unit: 'piece', note: 'BC1, sandwich mount. Buy it before the sub-top recess and the slab cutout are made' },
+    { icon: 'tube', name: 'Sanitary silicone, clear, neutral cure', spec: 'Mould-resistant, safe on stone and steel', qty: 3, unit: 'tube', note: 'Sink rim above and below, sub-top cut edges, base frame along the tile' },
+    { icon: 'band', name: 'Self-adhesive seal strip, about 3 mm', spec: 'Nylon brush strip or soft rubber D-profile, in a colour close to the board', qty: 5, unit: 'm', note: 'Front edge of every grip pocket floor (base cabinets), so the closed shutter seals the pocket', ref: '#detA', see: 'Detail A, base shutter top' },
+    { icon: 'band', name: 'PVC edge band 1 mm, laminate colour', spec: 'Match the board shade; buy from the board dealer', qty: 60, unit: 'm', note: 'Visible edges', got: '60 m', bought: '60 m Allure edge band, 0.8 × 22, HG' },
+    { icon: 'screw', name: 'Full-thread WPC screws, 50 mm and 35 mm', spec: '', qty: 2, unit: 'box', note: '' },
   ];
   const SEE = { board: ['#nest', 'Sheet cutting layout'], board8: ['#nest', 'Sheet cutting layout'], hinge: ['#hwWhere', 'H8 · shutter schedule'],
     slide: ['#hwWhere', 'H6 on the hardware plan'], basket: ['#hwWhere', 'H7 on the hardware plan'], packer: ['#secFrame', 'Base frame plan · detail F1'], hanger: ['#hwWhere', 'H3 on the hardware plan · detail F2'],
     sink: ['#secSinkViews', 'Sink cabinet views · details F3, F4'], tube: ['#F3', 'Detail F3, sink rim'], duct: ['#hwWhere', 'H5 on the hardware plan · detail F5'] };
   BUY.forEach(b => { if (SEE[b.icon]) [b.ref, b.see] = SEE[b.icon]; });
-  renderBuy('buy', 'buyTotal', BUY);
+  renderBuy('buy', null, BUY, null, { noPrice: true });
   Object.assign(QTY, { hinges, doors: doors.length, uppersN });
 })();
 
