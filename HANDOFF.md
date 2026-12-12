@@ -32,6 +32,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **Behind the fixed CB3 panel:**
   - CB3-G (grip back) and CB3-P (pocket floor) close the top gap.
   - CB3-B is a bottom flush with IC1, on rail CB3-R, so the strip is part of the corner storage.
+- **Parts finders on every project:** `tv/`, `beds/`, `wardrobes/` `parts.html` use `assets/parts.js` + `assets/parts.css`; their data comes from the drawings page via `w.eval()`, hardware keys via `window.HW_KEYS` (set in `assets/hw.js`). Joint texts live in each `parts.html`.
 - **Parts finder (`kitchen/parts.html`):** search page for the carpenters, English / Malayalam. It reads `window.KITCHEN` from `index.html` in a hidden iframe, so any new data it needs must be added to that object (end of the index.html script). Joint texts are rule templates by piece name (`JOIN` in parts.html); a new piece name needs a rule there or it gets the generic text.
 - **3D page toggles:** Stone top, Cooktop, Sink, "Shutters & drawers", Upper cabinets, Base cabinets, Fridge.
 - **Boards:**

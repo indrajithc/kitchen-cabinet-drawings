@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wardrobe Parts Finder</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/parts.css?v=20261212d">
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Wardrobes pages">
+      <span class="crumb">Wardrobes</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="parts.html" aria-current="page">Parts finder</a>
+      <a class="btn-dl" href="wardrobes-plan.pdf" download="Pocket-Wardrobes.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap"></main>
+<script src="../assets/parts.js?v=20261212d"></script>
+<script>
+// Wardrobes: types W1, W2 (every piece, by box), fronts W1-D1 … W2-L3, hardware H1–H10, sheet pieces. Data read from index.html.
+initParts({
+  title: { en: 'Wardrobes · Parts finder', ml: 'Wardrobes · Parts finder (ഭാഗം കണ്ടെത്തുക)' },
+  lead: {
+    en: 'Type a code from the drawing: a wardrobe (W1, W2), a front (W1-S1 shutter, W1-D2 drawer, W2-L3 loft), hardware (H1 – H10), or a sheet piece (2-7 = 17 mm sheet 2, piece 7; 8-1-3 = 8 mm sheet 1, piece 3). "W1 partition" opens that piece of W1.',
+    ml: 'Drawing-ലെ code type ചെയ്യുക: wardrobe (W1, W2), front (W1-S1 shutter, W1-D2 drawer, W2-L3 loft), hardware (H1 – H10), അല്ലെങ്കിൽ sheet piece (2-7 = 17 mm sheet 2-ലെ piece 7; 8-1-3 = 8 mm sheet 1-ലെ piece 3). "W1 partition" എന്ന് type ചെയ്താൽ W1-ന്റെ ആ piece തുറക്കും.',
+  },
+  ph: { en: 'Code, e.g. W1, W1-S2, W2-D1, H4, 2-7', ml: 'Code, ഉദാ: W1, W1-S2, W2-D1, H4, 2-7' },
+  groups: [
+    { key: 'type', en: 'Wardrobes (all pieces)', ml: 'Wardrobes (എല്ലാ pieces-ഉം)' },
+    { key: 'front', en: 'Shutters and drawer fronts', ml: 'Shutters, drawer fronts' },
+    { key: 'hw', en: 'Hardware', ml: 'Hardware' },
+  ],
+  build(w, find) {
+    const V = n => w.eval(n);
+    const TYPES = V('TYPES'), geo = V('geo'), fronts = V('fronts'), pieces = V('pieces'), NEST = V('NEST'), SHEET = V('SHEET'), hingeN = V('hingeN'), fmt = V('fmt');
+    const FILL = V('FILL'), GAP = V('GAP'), T = V('T'), PLINTH = V('PLINTH'), LEDGE = V('LEDGE'), MAIN_TOP = V('MAIN_TOP'), LOFT_TOP = V('LOFT_TOP'), LOCKER = V('LOCKER'), SHELVES = V('SHELVES'), DRAWER = V('DRAWER'), CEIL = V('CEIL'), BASE_DEP = V('BASE_DEP'), DEP = V('DEP');
+    const typeOf = unit => unit.replace(/[abc]$/, '');
+    const sheets = partsKit.sheetsFromNest(NEST, SHEET, p => {
+      const [unit, box] = p.to.split(' · ');
+      const owner = p.front ? p.tag.replace(unit, typeOf(unit)) : typeOf(unit);
+      return { name: p.name, unit, box, tag: p.tag, owner, ownerSub: p.front ? '' : box, cut: p.front ? `${fmt(p.b)} × ${fmt(p.a)}` : `${fmt(p.a)} × ${fmt(p.b)}`, eb: p.eb };
+    });
+    const refsOf = test => partsKit.refsWhere(sheets, test);
+    // Joints by box and piece name: [test, English, Malayalam]
+    const J = [
+      [(b, n) => b === 'Drawer box' && n === 'Side', 'Ends of the drawer box, full height. Top, bottom and partitions fit between them: screw through the side. The box stands on 6 adjustable legs (H8). Channels (H4) on the inside faces.', 'Drawer box-ന്റെ രണ്ട് അറ്റം, മുഴുവൻ ഉയരം. Top, bottom, partitions ഇവയുടെ ഇടയിൽ: side-ലൂടെ screw ചെയ്യുക. Box 6 adjustable legs (H8)-ൽ നിൽക്കും. അകത്തെ face-ൽ channels (H4).'],
+      [(b, n) => n === 'Side', 'Full height of its box. Top and bottom fit between the two sides: screw through the side into their ends. The 8 mm back panel screws onto the rear edges. Screw the boxes to each other through the touching top and bottom.', 'Box-ന്റെ മുഴുവൻ ഉയരം. Top-ഉം bottom-ഉം രണ്ട് sides-ന്റെ ഇടയിൽ: side-ലൂടെ അവയുടെ അറ്റത്തേക്ക് screw ചെയ്യുക. 8 mm back panel പിൻ അരികുകളിൽ screw ചെയ്യുക. ചേർന്നിരിക്കുന്ന top, bottom വഴി boxes തമ്മിൽ screw ചെയ്യുക.'],
+      [(b, n) => n.startsWith('Top (the ledge)'), `Between the drawer box sides, screwed through each side. Its front ${BASE_DEP - DEP} sticks out past the main box as the ledge. The main box sits on it: screw up through it into the main box bottom.`, `Drawer box sides-ന്റെ ഇടയിൽ, ഓരോ side-ലൂടെയും screw ചെയ്യുക. മുന്നിലെ ${BASE_DEP - DEP} main box-ന് പുറത്തേക്ക് ledge ആയി നിൽക്കും. Main box ഇതിന്മേൽ ഇരിക്കും: ഇതിലൂടെ മുകളിലേക്ക് main box bottom-ലേക്ക് screw ചെയ്യുക.`],
+      [(b, n) => n === 'Top' || n === 'Bottom', 'Fits between the sides of its box, screwed through each side. Where two boxes meet, screw this top to the bottom of the box above.', 'Box-ന്റെ sides-ന്റെ ഇടയിൽ, ഓരോ side-ലൂടെയും screw ചെയ്യുക. രണ്ട് boxes ചേരുന്നിടത്ത്, ഈ top മുകളിലെ box-ന്റെ bottom-ലേക്ക് screw ചെയ്യുക.'],
+      [(b, n) => n === 'Partition', 'Upright between the top and bottom, screwed through them into its ends. Front flush with the box front. Back panel screwed to its rear edge.', 'Top-ന്റെയും bottom-ന്റെയും ഇടയിൽ നിവർന്ന്, അവയിലൂടെ ഇതിന്റെ അറ്റത്തേക്ക് screw ചെയ്യുക. Front box front-നോട് flush. Back panel ഇതിന്റെ പിൻ അരികിൽ screw ചെയ്യുക.'],
+      [(b, n) => n === 'Back panel', '8 mm, screwed onto the rear edges of the sides, top, bottom and partitions (no groove). Screws about every 15. Then fix the box to the wall with the L-brackets (H10).', '8 mm, sides, top, bottom, partitions എന്നിവയുടെ പിൻ അരികുകളിൽ screw ചെയ്യുക (groove ഇല്ല). ഏകദേശം 15 cm ഇടവിട്ട് screws. പിന്നെ L-brackets (H10) കൊണ്ട് box wall-ൽ fix ചെയ്യുക.'],
+      [(b, n) => n === 'Drawer side', `Drawer box: the front and back fit between the two sides. The 8 mm bottom screws underneath. A ${DRAWER.slide * 10} mm channel (H4) screws to the outside of each side.`, `Drawer box: front-ഉം back-ഉം രണ്ട് sides-ന്റെ ഇടയിൽ. 8 mm bottom അടിയിൽ screw ചെയ്യുക. ഓരോ side-ന്റെയും പുറത്ത് ${DRAWER.slide * 10} mm channel (H4).`],
+      [(b, n) => n.startsWith('Drawer front + back'), 'Fits between the two drawer sides, screwed through the sides. The drawer front (D1 – D3) screws to the front one from inside.', 'രണ്ട് drawer sides-ന്റെ ഇടയിൽ, sides-ലൂടെ screw ചെയ്യുക. Drawer front (D1 – D3) അകത്ത് നിന്ന് മുന്നിലേതിലേക്ക് screw ചെയ്യുക.'],
+      [(b, n) => n === 'Drawer bottom', 'Screwed under the drawer box (sides, front and back).', 'Drawer box-ന്റെ അടിയിൽ (sides, front, back) screw ചെയ്യുക.'],
+      [(b, n) => n.startsWith('Shelf, fixed'), `Locker roof in the left bay, bottom face at ${LOCKER.top} from tile. Screwed through the left side and the partition.`, `Left bay-ലെ locker roof, അടിഭാഗം tile-ൽ നിന്ന് ${LOCKER.top}. Left side-ലൂടെയും partition-ലൂടെയും screw ചെയ്യുക.`],
+      [(b, n) => n === 'Locker door', `Set back ${LOCKER.setback} inside the box. 2 inset hinges (H2) on the left side panel, cam lock (H3) on the partition side.`, `Box-ന്റെ അകത്ത് ${LOCKER.setback} പിന്നിലേക്ക്. Left side panel-ൽ 2 inset hinges (H2), partition വശത്ത് cam lock (H3).`],
+      [(b, n) => n.startsWith('Shelf, left bay'), `Loose shelf on 4 shelf supports in holes drilled in the left side and the partition, at ${SHELVES.slice(1).join(', ')} from tile.`, `Left side-ലും partition-ലും drill ചെയ്ത holes-ലെ 4 shelf supports-ൽ ഇരിക്കുന്ന shelf, tile-ൽ നിന്ന് ${SHELVES.slice(1).join(', ')}-ൽ.`],
+      [(b, n) => n.startsWith('Wall filler, main'), 'Scribe to the wall. Fixed on a 3 × 3 batten screwed to the box side.', 'Wall-നോട് scribe ചെയ്ത് ചേർക്കുക. Box side-ൽ screw ചെയ്ത 3 × 3 batten-ൽ fix ചെയ്യുക.'],
+      [(b, n) => n.startsWith('Wall filler'), 'Scribe to the wall and fix to the drawer box side on a batten.', 'Wall-നോട് scribe ചെയ്ത് drawer box side-ൽ batten വെച്ച് fix ചെയ്യുക.'],
+      [(b, n) => n === 'Ceiling filler', `Scribe the top edge to the false ceiling (${CEIL}), then screw it up through the loft top.`, `മുകൾ അരിക് false ceiling (${CEIL})-നോട് scribe ചെയ്യുക, പിന്നെ loft top-ലൂടെ മുകളിലേക്ക് screw ചെയ്യുക.`],
+      [(b, n) => n === 'Skirting', `On the skirting clips (H9) on the 3 front legs, ${PLINTH} high, set back 5 from the drawer fronts.`, `3 front legs-ലെ skirting clips (H9)-ൽ, ${PLINTH} ഉയരം, drawer fronts-ൽ നിന്ന് 5 പിന്നിൽ.`],
+    ];
+    const joinOf = (b, n) => { const r = J.find(([f]) => f(b, n)); return r ? { en: r[1], ml: r[2] } : null; };
+    const BOXN = { 'Drawer box': ['Drawer box', 'Drawer box'], 'Drawers ×3': ['Drawers ×3', 'Drawers ×3'], 'Main box': ['Main box', 'Main box'], 'Loft box': ['Loft box', 'Loft box'], Fillers: ['Fillers and skirting', 'Fillers, skirting'] };
+    const items = [];
+    TYPES.forEach(t => {
+      const g = geo(t), F = fronts(t), P = pieces(t).filter(p => !p.front);
+      const units = t.qty > 1 ? Array.from({ length: t.qty }, (_, u) => `${t.id}${'abc'[u]}`) : [t.id];
+      const parts = [];
+      let lastBox = null;
+      P.forEach(p => {
+        if (p.box !== lastBox) { lastBox = p.box; const b = BOXN[p.box] || [p.box, p.box]; parts.push({ grp: { en: b[0], ml: b[1] } }); }
+        parts.push({ name: p.name, size: `${p.qty} × ${fmt(p.L)} × ${fmt(p.W)} · ${p.th} mm`, eb: p.eb, note: p.note,
+          refs: refsOf(o => typeOf(o.unit) === t.id && o.box === p.box && o.name === p.name), join: joinOf(p.box, p.name) });
+      });
+      items.push({
+        code: t.id, group: 'type', title: `${t.name} · ${t.W} wide`, sub: `${t.W} wide × ${t.qty}`,
+        facts: [
+          ['what', { en: `Pocket wardrobe in 3 stacked boxes: drawer box ${PLINTH} – ${LEDGE}, main box ${LEDGE} – ${MAIN_TOP}, loft box ${MAIN_TOP} – ${fmt(LOFT_TOP)} from tile. Make ${t.qty}${units.length > 1 ? ` (${units.join(', ')} on the sheet labels)` : ''}.`,
+            ml: `3 boxes ഒന്നിന് മുകളിൽ ഒന്ന്: drawer box ${PLINTH} – ${LEDGE}, main box ${LEDGE} – ${MAIN_TOP}, loft box ${MAIN_TOP} – ${fmt(LOFT_TOP)} (tile-ൽ നിന്ന്). ${t.qty} എണ്ണം ഉണ്ടാക്കുക${units.length > 1 ? ` (sheet labels-ൽ ${units.join(', ')})` : ''}.` }],
+          ['where', `${t.rooms} · pocket ${t.D} deep × ${t.W} wide`],
+          ['size', `<span class="big">${fmt(g.Wc)} × ${fmt(LOFT_TOP - PLINTH)}</span> carcass W × H · depth ${BASE_DEP} at the drawers, ${DEP} above · ${FILL} wall filler each side`],
+          ['hinges', { en: `Main and loft shutters: S1/L1 on the left side, S2/L2 on the partition, S3/L3 on the right side.`, ml: `Main, loft shutters: S1/L1 left side-ൽ, S2/L2 partition-ൽ, S3/L3 right side-ൽ.` }],
+          [{ en: 'Fronts', ml: 'Shutters / drawers' }, `<div class="chips">${F.map(f => `<a class="chip" href="#${f.code}" data-code="${f.code}">${f.code}</a>`).join('')}</div>`],
+        ],
+        parts,
+        links: [find(`${t.id} ·`), find('Cut list'), find('Sheet cutting layout')],
+        search: P.map(p => p.name).join(' '),
+      });
+      F.forEach(f => {
+        const x1 = FILL + f.i * g.cell + GAP / 2, n = f.hinge ? hingeN(f.h) : 0, ys = partsKit.hingeYs(f.h, n);
+        const panel = [['left side', 'left side'], ['partition', 'partition'], ['right side', 'right side']][f.i];
+        const side = f.hinge === 'L' ? ['left', 'ഇടത് (left)'] : ['right', 'വലത് (right)'];
+        const hingeTxt = f.hinge ? {
+          en: `${n} hinges (H1) on the ${side[0]} edge. Centres ${ys.map(fmt).join(', ')} from the shutter top (${ys.map(y => fmt(f.y1 + f.h - y)).join(', ')} from tile). Cup Ø35, centre 21.5 mm in from the edge. Plates on the box ${panel[0]}, at the same heights.`,
+          ml: `${side[1]} അരികിൽ ${n} hinges (H1). Shutter-ന്റെ മുകളിൽ നിന്ന് ${ys.map(fmt).join(', ')}-ൽ centres (tile-ൽ നിന്ന് ${ys.map(y => fmt(f.y1 + f.h - y)).join(', ')}). Cup Ø35, centre അരികിൽ നിന്ന് 21.5 mm അകത്ത്. Plates box-ന്റെ ${panel[1]}-ൽ, അതേ ഉയരങ്ങളിൽ.`,
+        } : { en: `No hinges: on a pair of ${DRAWER.slide * 10} mm channels (H4).`, ml: `Hinges ഇല്ല: ${DRAWER.slide * 10} mm channels (H4)-ൽ ഓടും.` };
+        const join = f.kind === 'drawer'
+          ? { en: 'Screwed to the drawer box front from inside (4 screws). Short bar handle (H7), centred, 4 below the top.', ml: 'അകത്ത് നിന്ന് drawer box front-ലേക്ക് screw ചെയ്യുക (4 screws). Short bar handle (H7), നടുവിൽ, മുകളിൽ നിന്ന് 4 താഴെ.' }
+          : { en: `Hangs on its hinges. Set the 3 mm gaps with the hinge screws.${f.mirror ? ' Mirror (H6) glued on the face.' : ''} Handle (H7) on the opening edge.`, ml: `Hinges-ൽ തൂങ്ങും. Hinge screws കൊണ്ട് 3 mm gap ശരിയാക്കുക.${f.mirror ? ' Face-ൽ mirror (H6) ഒട്ടിക്കുക.' : ''} തുറക്കുന്ന അരികിൽ handle (H7).` };
+        const fig = (() => {
+          const sc = Math.min(160 / f.w, 260 / f.h), W = f.w * sc, H = f.h * sc, ox = 40, oy = 10;
+          let s = `<rect x="${ox}" y="${oy}" width="${W}" height="${H}" fill="var(--cabfill)" stroke="var(--cab)" stroke-width="1.2" rx="2"/>`;
+          if (f.mirror) s += `<rect x="${ox + 3 * sc}" y="${oy + (f.y1 + f.h - (V('MIRROR').y2)) * sc}" width="${W - 6 * sc}" height="${(V('MIRROR').y2 - V('MIRROR').y1) * sc}" fill="#bcdbe6" fill-opacity=".6" stroke="var(--dim)" stroke-width=".6"/>`;
+          ys.forEach(y => { const hx = f.hinge === 'L' ? ox + 8 : ox + W - 8; s += `<circle cx="${hx}" cy="${oy + y * sc}" r="6" fill="none" stroke="var(--dim)" stroke-width="1.6"/><text x="${f.hinge === 'L' ? ox - 4 : ox + W + 4}" y="${oy + y * sc + 4}" font-size="11" text-anchor="${f.hinge === 'L' ? 'end' : 'start'}" fill="var(--dim)">${fmt(y)}</text>`; });
+          s += `<text x="${ox + W / 2}" y="${oy + H / 2}" font-size="13" text-anchor="middle" font-weight="700">${f.code}</text><text x="${ox + W / 2}" y="${oy + H / 2 + 16}" font-size="11" text-anchor="middle">${fmt(f.w)} × ${fmt(f.h)}</text>`;
+          return `<figure><svg viewBox="0 0 ${W + 80} ${H + 20}" role="img" aria-label="front">${s}</svg><figcaption>${f.hinge ? 'Hinge centres in cm from the shutter top' : ''}</figcaption></figure>`;
+        })();
+        items.push({
+          code: f.code, group: 'front', title: f.kind === 'drawer' ? 'Drawer front' : `${f.zone} shutter`, sub: f.zone,
+          facts: [
+            ['what', f.kind === 'drawer' ? { en: 'Drawer front', ml: 'Drawer front' } : { en: 'Shutter (hinged), full overlay', ml: 'Shutter (hinge ഉള്ള വാതിൽ), full overlay' }],
+            ['where', { en: `${t.id}, ${fmt(x1)} – ${fmt(x1 + f.w)} from the left wall; ${fmt(f.y1)} – ${fmt(f.y1 + f.h)} from tile`, ml: `${t.id}, ഇടത് wall-ൽ നിന്ന് ${fmt(x1)} – ${fmt(x1 + f.w)}; tile-ൽ നിന്ന് ${fmt(f.y1)} – ${fmt(f.y1 + f.h)}` }],
+            [{ en: 'Wardrobe', ml: 'Wardrobe' }, `<a class="chip" href="#${t.id}" data-code="${t.id}">${t.id}</a>`],
+            ['cut', `<span class="big">${fmt(f.w)} × ${fmt(f.h)}</span> · 17 mm · × ${t.qty}`],
+            ['edge', { en: 'All four edges', ml: 'നാല് അരികിലും' }],
+            ['hinges', hingeTxt],
+            ['joins', join],
+          ],
+          join, fig,
+          refs: refsOf(o => o.owner === f.code),
+          links: [find(`${t.id} ·`), find('Shutter and front schedule')],
+        });
+      });
+    });
+    const hw = partsKit.hw(w).map(h => ({ ...h, links: [find('Hardware locations'), ...h.links] }));
+    return { items: [...items, ...hw], sheets };
+  },
+});
+</script>
+</body>
+</html>

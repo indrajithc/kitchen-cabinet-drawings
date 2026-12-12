@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bed Frame Parts Finder</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/parts.css?v=20261212d">
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Beds pages">
+      <span class="crumb">Beds</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="parts.html" aria-current="page">Parts finder</a>
+      <a class="btn-dl" href="beds-plan.pdf" download="Floating-Bed-Frames.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap"></main>
+<script src="../assets/parts.js?v=20261212d"></script>
+<script>
+// Beds: steel parts F1–F9 and wall brackets W1–W2 (King and Queen lengths), rooms, hardware H1–H6. Data read from index.html.
+initParts({
+  title: { en: 'Beds · Parts finder', ml: 'Beds · Parts finder (ഭാഗം കണ്ടെത്തുക)' },
+  lead: {
+    en: 'Type a code from the drawing: a steel part (F1 – F9), a wall bracket part (W1, W2), a room (GF-M, FF-S …) or hardware (H1 – H6). Every part shows the King and the Queen size.',
+    ml: 'Drawing-ലെ code type ചെയ്യുക: steel part (F1 – F9), wall bracket part (W1, W2), room (GF-M, FF-S …), അല്ലെങ്കിൽ hardware (H1 – H6). ഓരോ part-നും King, Queen അളവുകൾ കാണിക്കും.',
+  },
+  ph: { en: 'Code, e.g. F1, F5, W2, GF-M, H1', ml: 'Code, ഉദാ: F1, F5, W2, GF-M, H1' },
+  groups: [
+    { key: 'frame', en: 'Bed frame (moves)', ml: 'Bed frame (ഉയരുന്ന ഭാഗം)' },
+    { key: 'wall', en: 'Wall hinge brackets (fixed)', ml: 'Wall hinge brackets (fixed)' },
+    { key: 'room', en: 'Rooms', ml: 'Rooms' },
+    { key: 'hw', en: 'Hardware', ml: 'Hardware' },
+  ],
+  build(w, find) {
+    const V = n => w.eval(n);
+    const steel = V('steel'), frame = V('frame'), ROOMS = V('ROOMS'), LEG = V('LEG'), SPAN = V('SPAN'), STAY = V('STAY'), PLY_J = V('PLY_J'), fmt = V('fmt'), FR = V('FR'), WG = V('WG');
+    const K = steel('K').filter(r => r.code), Q = steel('Q').filter(r => r.code);
+    const span = fmt(SPAN);
+    const JOIN = {
+      F1: ['The two long sides of the frame, on edge (60 high, 40 wide). Both ends mitred 45° and welded to the head and foot rails F2. The cross rails F3 are welded between them, tops flush. The stay rod F6 hinges under one of them.',
+        'Frame-ന്റെ രണ്ട് നീളമുള്ള വശങ്ങൾ, on edge (60 ഉയരം, 40 വീതി). രണ്ട് അറ്റവും 45° mitre ചെയ്ത് head, foot rails F2-നോട് weld ചെയ്യുക. Cross rails F3 ഇവയുടെ ഇടയിൽ weld ചെയ്യുക, മുകൾ flush. Stay rod F6 ഒന്നിന്റെ അടിയിൽ hinge ചെയ്യും.'],
+      F2: ['Head and foot ends, on edge. Mitred 45° and welded to the side rails F1. The hinge lugs F7 are welded on the back face of the head rail, and the foot corner stops F9 on the outer face of the foot rail. The centre rail F4 starts and ends on them.',
+        'Head, foot അറ്റങ്ങൾ, on edge. 45° mitre ചെയ്ത് side rails F1-നോട് weld ചെയ്യുക. Hinge lugs F7 head rail-ന്റെ പിൻ face-ൽ, foot corner stops F9 foot rail-ന്റെ പുറം face-ൽ weld ചെയ്യുക. Centre rail F4 ഇവയിൽ തുടങ്ങി ഇവയിൽ അവസാനിക്കും.'],
+      F3: [`Welded between the two side rails F1, top flush with F1, centres every ${span} along the length. The plywood joints fall on the middle of cross rails ${PLY_J.join(' and ')}. The legs F5 are under the 4th.`,
+        `രണ്ട് side rails F1-ന്റെ ഇടയിൽ weld ചെയ്യുക, മുകൾ F1-നോട് flush, നീളത്തിൽ ${span} ഇടവിട്ട് centres. Plywood joints cross rails ${PLY_J.join(', ')}-ന്റെ നടുവിൽ വരും. Legs F5 നാലാമത്തേതിന്റെ അടിയിൽ.`],
+      F4: ['Short pieces on the centre line, welded between the head rail, each cross rail and the foot rail, tops flush. They carry the middle of the plywood.',
+        'Centre line-ൽ ചെറിയ pieces, head rail, ഓരോ cross rail, foot rail എന്നിവയുടെ ഇടയിൽ weld ചെയ്യുക, മുകൾ flush. Plywood-ന്റെ നടുഭാഗം ഇവ താങ്ങും.'],
+      F5: [`Welded under the 4th cross rail, ${LEG.inSide} in from each side, with 2 gussets each. ${FR.bot} long: the frame underside is ${FR.bot} from the floor. Base plate 70 × 70 × 4 welded on the bottom, rubber pad (H3) under it.`,
+        `നാലാമത്തെ cross rail-ന്റെ അടിയിൽ, ഓരോ side-ൽ നിന്നും ${LEG.inSide} അകത്ത്, ഓരോന്നിനും 2 gussets വെച്ച് weld ചെയ്യുക. നീളം ${FR.bot}: frame-ന്റെ അടിഭാഗം floor-ൽ നിന്ന് ${FR.bot}. അടിയിൽ base plate 70 × 70 × 4 weld ചെയ്യുക, അതിന് താഴെ rubber pad (H3).`],
+      F6: [`Hinged on a lug under one side rail, ${STAY.at} from the head. Lift the bed and swing the rod down to hold it open. Rubber cap on the end; a hook clip holds it folded under the rail (H4).`,
+        `ഒരു side rail-ന്റെ അടിയിൽ head-ൽ നിന്ന് ${STAY.at}-ൽ ഉള്ള lug-ൽ hinge ചെയ്യുക. Bed ഉയർത്തി rod താഴേക്ക് ഇട്ട് തുറന്ന് നിർത്താം. അറ്റത്ത് rubber cap; മടക്കി വെക്കുമ്പോൾ hook clip rail-ന്റെ അടിയിൽ പിടിക്കും (H4).`],
+      F9: ['Welded on the outer face of the foot rail at both corners: one leg of the angle flat on the rail face, the other standing 15 mm above the plywood. It stops the mattress sliding off the foot end.',
+        'Foot rail-ന്റെ പുറം face-ൽ രണ്ട് corner-ലും weld ചെയ്യുക: angle-ന്റെ ഒരു leg rail face-ൽ പരന്ന്, മറ്റേത് plywood-ന് 15 mm മുകളിൽ നിൽക്കും. Mattress foot അറ്റത്ത് തെന്നി പോകാതെ തടയും.'],
+      F7: ['Welded on the back face of the head rail F2 at each corner. The pipe half of the barrel hinge (H1) is welded on its top edge.',
+        'Head rail F2-ന്റെ പിൻ face-ൽ ഓരോ corner-ലും weld ചെയ്യുക. Barrel hinge (H1)-ന്റെ pipe half ഇതിന്റെ മുകൾ അരികിൽ weld ചെയ്യുക.'],
+      W1: ['Welded square to the wall plate W2. The rod half of the barrel hinge (H1) is welded on its top edge, rod pointing to the bed centre, and goes into the pipe half on F7.',
+        'Wall plate W2-നോട് square ആയി weld ചെയ്യുക. Barrel hinge (H1)-ന്റെ rod half ഇതിന്റെ മുകൾ അരികിൽ, rod bed-ന്റെ നടുവിലേക്ക് ചൂണ്ടി weld ചെയ്യുക; അത് F7-ലെ pipe half-ലേക്ക് കയറും.'],
+      W2: ['Fixed flat on the head wall with 2 M10 sleeve anchors (H2), 5 outside the frame side line. The arm plate W1 is welded to it.',
+        'Head wall-ൽ പരന്ന്, 2 M10 sleeve anchors (H2) കൊണ്ട് fix ചെയ്യുക, frame side line-ന് 5 പുറത്ത്. Arm plate W1 ഇതിലേക്ക് weld ചെയ്യുക.'],
+    };
+    const HWON = { F1: ['H4'], F2: ['H1'], F5: ['H3'], F6: ['H4'], F7: ['H1'], W1: ['H1'], W2: ['H2'], F3: ['H5'], F4: ['H5'] };
+    const chips = cs => `<div class="chips">${cs.map(c => `<a class="chip" href="#${c}" data-code="${c}">${c}</a>`).join('')}</div>`;
+    const len = r => (r.wd ? `${fmt(r.len * 10)} × ${fmt(r.wd * 10)} mm` : `${fmt(r.len)}`);
+    const items = K.map(r => {
+      const q = Q.find(x => x.code === r.code), j = JOIN[r.code];
+      const same = len(q) === len(r);
+      return {
+        code: r.code, group: r.code[0] === 'W' ? 'wall' : 'frame', title: r.part, sub: r.part, search: r.sec,
+        facts: [
+          ['what', `${r.sec}${r.wd ? '' : ' MS tube / section'}`],
+          [{ en: 'Size per bed', ml: 'ഒരു bed-ന്' }, `<span class="big">${r.qty} × ${same ? len(r) : `${len(r)} (King) · ${len(q)} (Queen)`}</span>${r.wd ? '' : ' cm'}`],
+          ['joins', j ? { en: j[0], ml: j[1] } : null],
+          ['hw', HWON[r.code] ? chips(HWON[r.code]) : null],
+          ['note', r.note],
+        ],
+        join: j ? { en: j[0], ml: j[1] } : null,
+        links: [find('Frame plan'), r.code === 'F5' || r.code === 'F6' ? find('Leg and stay') : null, /F7|W1|W2/.test(r.code) ? find('Barrel hinge') : null, find('Cut list')],
+      };
+    });
+    const rooms = ROOMS.map(r => {
+      const f = frame(r.bed);
+      return {
+        code: r.id, group: 'room', title: r.name, sub: r.bed === 'K' ? 'King' : 'Queen',
+        facts: [
+          [{ en: 'Room', ml: 'Room' }, `${r.w} × ${r.d}`],
+          [{ en: 'Bed', ml: 'Bed' }, `<span class="big">${r.bed === 'K' ? 'King' : 'Queen'}</span> · ${r.mt}″ mattress`],
+          [{ en: 'Frame outside', ml: 'Frame പുറം അളവ്' }, `<span class="big">${fmt(f.W)} × ${fmt(f.L)}</span> (W × L)`],
+          ['where', { en: `Bed centred on the head wall, frame head ${WG} from the wall when closed.`, ml: `Bed head wall-ന്റെ നടുവിൽ; അടച്ചിരിക്കുമ്പോൾ frame head wall-ൽ നിന്ന് ${WG}.` }],
+        ],
+        links: [find('Room placement')],
+      };
+    });
+    const hw = partsKit.hw(w).map(h => ({ ...h, links: [find('Hardware locations'), ...h.links] }));
+    return { items: [...items, ...rooms, ...hw] };
+  },
+});
+</script>
+</body>
+</html>

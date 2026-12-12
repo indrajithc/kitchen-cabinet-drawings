@@ -582,7 +582,18 @@ The kitchen, TV unit, beds and wardrobes drawing pages each have a section menu,
 - **Groups** fold and unfold, remembered per page. The search box filters by title; Enter jumps to the first match. The sheet being read is highlighted.
 - **Not printed:** the menu is hidden in print and the PDFs.
 
-## Kitchen parts finder (for the carpenters)
+## Parts finders (for the carpenters and the welder)
+
+Every project has a `parts.html` search page (header link "Parts finder", also on each home page card): type a code, get everything about that part, in English or Malayalam. Technical terms stay in English, and the language choice is shared by all four pages.
+
+- **Kitchen** (`kitchen/parts.html`): has its own script, described below.
+- **TV unit, beds, wardrobes:** share the engine `assets/parts.js` and the styles `assets/parts.css` (the kitchen uses the same CSS). Each `parts.html` has a short `build()` that reads the drawings page's top-level data through the hidden frame (`w.eval('NAME')`), plus joint texts for each part in both languages. The hardware key rows come from `window.HW_KEYS`, which `assets/hw.js` fills when the page calls `hwKey()`.
+  - **TV unit:** boards T1 – T5 (where, cut size, joints, hardware), H1 – H6, and sheet pieces `1-1` … `1-8` from the one-sheet layout.
+  - **Beds:** steel parts F1 – F9 and W1 – W2 with King and Queen lengths and how each is welded, the 4 rooms (GF-M … FF-S) with bed and frame size, and H1 – H6. No sheet pieces.
+  - **Wardrobes:** W1 and W2 (every piece, grouped by box, each with its joints and the sheet pieces it is cut from), every front W1-D1 … W2-L3 (position, cut size, hinge count and centres, which panel takes the plates), H1 – H10, and sheet pieces (`2-7`, `8-1-3`). `W1 partition` opens that piece.
+- A new piece name needs a joint text in that project's `parts.html`, or it shows none.
+
+### Kitchen parts finder
 
 `kitchen/parts.html` (header link "Parts finder", also on the home page card) is a search page for the workers. Type a code and it shows everything about that part:
 
