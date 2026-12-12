@@ -552,24 +552,26 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 ## Board and hardware totals
 
-| Item | Qty | Note |
-|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.6 m² incl. shutters and panels. Count from the sheet cutting layout |
-| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.5 m² backs and drawer bottoms. Count from the sheet cutting layout |
-| Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters. Bought 35: 33 + 2 spare |
-| Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 |
-| Oil pull-out basket, 250 mm cabinet | 1 | IB5 |
-| Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) |
-| Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet |
-| Shelf supports | 36 | 9 adjustable shelves |
-| Undermount sink, single bowl, SS 304: bowl opening 76 × 46, about 20 deep, flat rim about 1.5 wide and 1–1.5 mm thick (outside about 79 × 49). Ask for the bowl size, shops often quote the outside | 1 | BC1, sandwich mount. Buy before the sub-top recess and slab cutout |
-| Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket |
-| Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim above and below, sub-top cut edges, base frame along the tile |
-| PVC edge band 1 mm, laminate colour | about 60 m | Visible edges |
-| WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws |
+| Item | Qty | Note | Bought |
+|---|---|---|---|
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.6 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey) |
+| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.5 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
+| Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
+| Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |
+| Oil pull-out basket, 250 mm cabinet | 1 | IB5 | Cargo IQ 240 mm bottle pull-out, 2 tier, on KA runners (check its inside width against IC3) |
+| Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) | — |
+| Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet | — |
+| Shelf supports | 36 | 9 adjustable shelves | — |
+| Undermount sink, single bowl, SS 304: bowl opening 76 × 46, about 20 deep, flat rim about 1.5 wide and 1–1.5 mm thick (outside about 79 × 49). Ask for the bowl size, shops often quote the outside | 1 | BC1, sandwich mount. Buy before the sub-top recess and slab cutout | — |
+| Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket | — |
+| Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim above and below, sub-top cut edges, base frame along the tile | — |
+| PVC edge band 1 mm, laminate colour | about 60 m | Visible edges | 60 m Allure 0.8 × 22, HG |
+| WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws | — |
 
 
 ## Buying list
+
+What has been bought is marked on the kitchen Buying list ("✓ Bought") and in the Bought column above, without prices. The bills, with expected and actual prices, are in [kitchen/purchases.md](kitchen/purchases.md).
 
 Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** section, built by the shared `assets/buy.js` with styles in `assets/site.css`. Prices show on the website only: print and the PDFs hide them (quantities stay). The kitchen drawings page has a **Buying list** section (header link "Buying list"): one card per item with a simple drawing, the quantity from the totals, a rough 2026 price each and in total. Boards at ₹5,000 (17 mm) and ₹2,000 (8 mm), owner prices. Hinges: Hettich Sensys 110° full overlay soft-close, all 33 from one range. Materials and hardware come to about ₹1,02,300 – ₹1,25,200 including the sink, without labour, stone, tap, hob and chimney.
 
