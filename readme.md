@@ -296,7 +296,7 @@ In order, with the reason for each change:
 22. Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).
 23. Sink bought: Ruhe 32 × 18 × 10 handmade, SS 304, 1.2 mm (bowl 76.2 × 40.7 × 25.4, outside 81.3 × 45.8, rim 2.55). Cutout moved to 11 from the slab front so the wider rim stays on the sub-top. Hardware bought: Onsys 0 crank hinges, KA channels, Cargo IQ 240 bottle pull-out; boards and edge band bought.
 24. Finger pockets in 17 mm: every pocket floor, the sink grip back and CB3-G changed from 8 mm to 17 mm (stronger, better screw hold, cut from 17 mm offcuts). Only the CC1 hob grip back stays 8 mm, so it keeps clear of the hob cut-out. Still 13 sheets of 17 mm.
-25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it, and the strip behind CB3 is already part of the K2 corner (through IB1). A fixed shelf CB3-S (14.7 × 54.1) at 45, flush with the IC1 shelf, makes that strip two levels.
+25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it, and the strip behind CB3 is already part of the K2 corner (through IB1). A fixed shelf CB3-S (14.7 × 54.1) at 45, flush with the IC1 shelf, makes that strip two levels. The IC1 shelf is fixed at 45 and full depth (70.9), so the two meet with a 2 mm seam (a batten under it) instead of a 3 cm slot.
 
 ## Handle-free system
 
@@ -435,7 +435,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Top rail, front (set back 4.7) | 1 | 100.1 | 10 | 17 | — | Flat, right behind the grip back |
 | Grip pocket floor | 1 | 100.1 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
 | Top rail, back | 1 | 100.1 | 10 | 17 | — |  |
-| Shelf, adjustable | 1 | 99.9 | 68.1 | 17 | Front |  |
+| Shelf, fixed at 45, full depth | 1 | 99.9 | 70.9 | 17 | Front | Bottom at 45, screwed through both sides. Full depth to the box front (0.2 short), so it meets the CB3-S shelf with a 2 mm seam and nothing falls between. A 3 × 3 batten under the seam, along the K2 part only, screwed up into both shelves |
 | Back panel (down to the floor) | 1 | 103.5 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
 | Base frame, front rail under the corner part, on edge | 1 | 47.6 | 10 | 17 | — | In line with SK-I, from the back of SK-C to the cross rail at wall C. Carries the hidden front of the K2 part |
@@ -549,7 +549,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
 | CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 17 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
 | CB3-B | Bottom behind CB3 | 1 | 54.3 | 14.7 | 17 | — | At 10, flush with the IC1 bottom, from CB3 to wall C. The space behind CB3 becomes part of the IC1 corner storage |
-| CB3-S | Shelf behind CB3, fixed | 1 | 54.1 | 14.7 | 17 | Island edge | Bottom at 45, top flush with the IC1 shelf (set the IC1 shelf at 45 too), so things slide across from IC1. On a 3 × 3 batten screwed to the outer face of CC1 Side R and one on the back of CB3; screw down into both. The island edge stays free. Clear of the CB2 hinge plates on the other face of that side |
+| CB3-S | Shelf behind CB3, fixed | 1 | 54.1 | 14.7 | 17 | Island edge | Bottom at 45, top flush with the IC1 shelf (fixed at 45, full depth), meeting it with a 2 mm seam, so things slide across and nothing falls between. On a 3 × 3 batten screwed to the outer face of CC1 Side R and one on the back of CB3; screw down into both. The island edge sits on the batten under the seam (see the IC1 shelf). Clear of the CB2 hinge plates on the other face of that side |
 | CB3-R | Base frame rail under the CB3 bottom, on edge | 1 | 49.3 | 10 | 17 | — | Centred under CB3-B, from the back of SK-C to wall C. Packed level, silicone along the floor |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
