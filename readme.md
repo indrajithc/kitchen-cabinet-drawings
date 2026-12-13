@@ -296,7 +296,7 @@ In order, with the reason for each change:
 22. Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).
 23. Sink bought: Ruhe 32 × 18 × 10 handmade, SS 304, 1.2 mm (bowl 76.2 × 40.7 × 25.4, outside 81.3 × 45.8, rim 2.55). Cutout moved to 11 from the slab front so the wider rim stays on the sub-top. Hardware bought: Onsys 0 crank hinges, KA channels, Cargo IQ 240 bottle pull-out; boards and edge band bought.
 24. Finger pockets in 17 mm: every pocket floor, the sink grip back and CB3-G changed from 8 mm to 17 mm (stronger, better screw hold, cut from 17 mm offcuts). Only the CC1 hob grip back stays 8 mm, so it keeps clear of the hob cut-out. Still 13 sheets of 17 mm.
-25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it, and the strip behind CB3 is already part of the K2 corner (through IB1). The IC1 shelf is one L-shaped piece, fixed at 45: full depth in front of IB1, and a 14.7 tab runs on behind CB3 to the CC1 side, so the strip is two levels with no seam. The IC1 wall C side runs on 14.7 behind CB3 to the CC1 side (85.8 long), so the strip is closed at the back too.
+25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it. Instead the strips behind CB3 (14.7) and CB0 (5.7) become part of IC1 and BC2: their wall C side, bottom and shelf each run on into the strip as one piece (bottoms and shelves L-shaped, shelves fixed at 45, full depth), to the CC1 side. Nothing can fall into the strips, CB3-B and its rail CB3-R are gone, and CB0-G / CB0-P close the grip gap above CB0 like CB3-G / CB3-P.
 
 ## Handle-free system
 
@@ -400,13 +400,14 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 73.5 | 53.5 | 17 | Front |  |
-| Bottom | 1 | 83.9 | 53.5 | 17 | Front |  |
-| Grip back, on edge (set back 3) | 1 | 83.9 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Side | 1 | 73.5 | 53.5 | 17 | Front | BB3 end |
+| Side, wall C end (runs on behind CB0) | 1 | 73.5 | 59.2 | 17 | — | Wall C end. Runs 5.7 past the box front, behind CB0, to the CC1 side, so the strip behind CB0 is closed at the back. 2 L-brackets to the CC1 side. Hidden: no edge band |
+| Bottom, L-shaped (runs on behind CB0) | 1 | 83.9 | 59.2 | 17 | Front | Cut 83.9 × 59.2, then notch out 31.3 × 5.7 at the BB3-end front corner, so it is L-shaped: over the K1 part a 5.7 tab runs on past the box front, behind CB0, to the CC1 side, flush at 10. Screwed through both sides (the wall C side runs on too); 2 L-brackets from the tab end to the CC1 side. No frame rail needed under the tab |
+| Grip back, on edge (set back 3) | 1 | 83.9 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail |
 | Top rail, front (set back 4.7) | 1 | 83.9 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 83.9 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
+| Grip pocket floor | 1 | 83.9 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
 | Top rail, back | 1 | 83.9 | 10 | 17 | — |  |
-| Shelf, adjustable | 1 | 83.7 | 50.5 | 17 | Front |  |
+| Shelf, fixed at 45, L-shaped (runs on behind CB0) | 1 | 83.7 | 59 | 17 | Front | Cut 83.7 × 59, then notch out 31.3 × 5.7 at the BB3-end front corner, so it is L-shaped: full depth to the box front (0.2 short) in front of BB3, and over the K1 part a 5.7 tab runs on past the box front, behind CB0, to the CC1 side. Bottom at 45, screwed through both sides (the wall C side runs on behind CB0 too); the tab end sits on a 3 × 3 batten on the outer face of the CC1 side. Fit it while building the box, before the top rails, and set the box in place before CB0 |
 | Back panel | 1 | 87.3 | 73.5 | 8 | — |  |
 | Base frame, back rail, on edge | 1 | 87.3 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
 | Base frame, cross rail under each side, on edge | 2 | 47.6 | 10 | 17 | — | Under each side, flush with its outer face, from the back rail to the skirting. Packed level, silicone along the floor |
@@ -431,12 +432,12 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 1 | 73.5 | 71.1 | 17 | Front | IB1 end |
 | Side, wall C end (runs on behind CB3) | 1 | 73.5 | 85.8 | 17 | — | Wall C end. Runs 14.7 past the box front, behind CB3, to the CC1 side, so the strip behind CB3 is closed at the back. 2 L-brackets to the CC1 side. Hidden: no edge band |
-| Bottom | 1 | 100.1 | 71.1 | 17 | Front |  |
+| Bottom, L-shaped (runs on behind CB3) | 1 | 100.1 | 85.8 | 17 | Front | Cut 100.1 × 85.8, then notch out 47.5 × 14.7 at the IB1-end front corner, so it is L-shaped: over the K2 part a 14.7 tab runs on past the box front, behind CB3, to the CC1 side, flush at 10. Screwed through both sides (the wall C side runs on too); 2 L-brackets from the tab end to the CC1 side. No frame rail needed under the tab |
 | Grip back, on edge (set back 3) | 1 | 100.1 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail |
 | Top rail, front (set back 4.7) | 1 | 100.1 | 10 | 17 | — | Flat, right behind the grip back |
 | Grip pocket floor | 1 | 100.1 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
 | Top rail, back | 1 | 100.1 | 10 | 17 | — |  |
-| Shelf, fixed at 45, L-shaped (runs on behind CB3) | 1 | 99.9 | 85.6 | 17 | Front | Cut 99.9 × 85.6, then notch out 47.5 × 14.7 at the IB1-end front corner, so it is L-shaped: full depth to the box front (0.2 short) in front of IB1, and over the K2 part a 14.7 tab runs on past the box front, behind CB3, to the CC1 side. Bottom at 45, screwed through both IC1 sides (the wall C side runs on behind CB3 too); the tab end sits on a 3 × 3 batten on the outer face of CC1 Side R. Fit it while building the box, before the top rails, and set IC1 in place before CB3 |
+| Shelf, fixed at 45, L-shaped (runs on behind CB3) | 1 | 99.9 | 85.6 | 17 | Front | Cut 99.9 × 85.6, then notch out 47.5 × 14.7 at the IB1-end front corner, so it is L-shaped: full depth to the box front (0.2 short) in front of IB1, and over the K2 part a 14.7 tab runs on past the box front, behind CB3, to the CC1 side. Bottom at 45, screwed through both sides (the wall C side runs on behind CB3 too); the tab end sits on a 3 × 3 batten on the outer face of the CC1 side. Fit it while building the box, before the top rails, and set the box in place before CB3 |
 | Back panel (down to the floor) | 1 | 103.5 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
 | Base frame, front rail under the corner part, on edge | 1 | 47.6 | 10 | 17 | — | In line with SK-I, from the back of SK-C to the cross rail at wall C. Carries the hidden front of the K2 part |
@@ -547,10 +548,10 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
 | CB0 | Corner filler, base | 1 | 70 | 5.7 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side. 4 shows; the extra 1.7 runs behind the BB3 edge and closes the 17 × 17 hole at the inside corner |
 | CB3 | Island corner panel, base | 1 | 70 | 14.7 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. 13 shows; the extra 1.7 runs behind the IB1 edge, out to the IC1 box front, and closes the 17 × 17 hole at the corner. The space behind it opens into the IC1 corner part |
+| CB0-G | Grip back behind CB0, on edge (set back 2) | 1 | 5.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB0, in line with the CC1 grip back. Closes the grip gap above CB0. L-brackets to the CC1 side and the BC2 wall C side |
+| CB0-P | Grip pocket floor behind CB0 | 1 | 5.7 | 2 | 17 | Front | At 75.5, from the grip back to CB0. Seal strip on its front edge |
 | CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
 | CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 17 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
-| CB3-B | Bottom behind CB3 | 1 | 52.6 | 14.7 | 17 | — | At 10, flush with the IC1 bottom, from CB3 to the IC1 wall C side. The space behind CB3 becomes part of the IC1 corner storage |
-| CB3-R | Base frame rail under the CB3 bottom, on edge | 1 | 49.3 | 10 | 17 | — | Centred under CB3-B, from the back of SK-C to wall C. Packed level, silicone along the floor |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
 | SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Base frame front rail. Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
@@ -561,7 +562,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note | Bought |
 |---|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.1 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.2 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.3 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
 | Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |
@@ -681,7 +682,7 @@ The other three pages follow the kitchen pattern. Each has a "Hardware locations
 The kitchen drawings page has three more sheets before the install order. Each main buying-list card links to them ("Where: …").
 
 - **Hardware locations · plan.** Numbered marks H1–H8 show exactly where each main item goes. The table under the plan gives the quantity, the position and the fixing detail.
-  - H1, WPC base frame (no legs): 16 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), IC1 a front rail under its hidden corner part, and one rail (CB3-R) carries the bottom behind CB3, because their 17 mm backs and the IC3 outer side stand on the floor.
+  - H1, WPC base frame (no legs): 15 rails plus the 3 skirtings, all in the cut list. The skirting is the front rail, 5 behind the shutter face. BC1, BC2 and CC1 get a back rail against the wall and a cross rail under each side. The island boxes get a cross rail under each side (not under the IC3 outer side), and IC1 a front rail under its hidden corner part, because their 17 mm backs and the IC3 outer side stand on the floor.
   - H2, levelling packers: under both ends of every cross rail and about every 40 along the skirting and back rails.
   - H3: upper hangers. H4: 17 mm WPC sink sub-top on BC1. H5: duct. H6: drawer channels. H7: oil basket. H8: hinges, which refer to the shutter schedule.
 - **Base frame · plan.** All the H1 frame rails to scale under the box lines (skirtings as front rails, back rails, cross rails under every box side, the IC1 corner front rail), dimension chains to mark the box side lines on the tile, a per-box rail table (19 pieces) and the build steps: mark, level from the high point with packers, join, silicone, set and fix the boxes.
@@ -713,7 +714,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
-4. Fix fillers CB0 and CB3, then behind CB3 its bottom (CB3-B on rail CB3-R), grip back and pocket floor (CB3-G, CB3-P). The IC1 shelf already runs on behind CB3. K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
+4. Fix fillers CB0 and CB3, then their grip backs and pocket floors (CB0-G, CB0-P, CB3-G, CB3-P). The bottoms, shelves and wall C sides of BC2 and IC1 already run on behind CB0 and CB3. K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout 76.2 × 40.7 over the sub-top cutout (check against the real sink), hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.

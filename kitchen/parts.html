@@ -180,7 +180,6 @@ const JOIN = [
 const joinOf = (name, base) => { for (const [re, f] of JOIN) if (re.test(name)) return f(base); return ['Fits between the sides of its box; screw through the sides. See the note.', 'Box-ന്റെ sides-ന്റെ ഇടയിൽ വരും; sides-ലൂടെ screw ചെയ്യുക. Note നോക്കുക.']; };
 const LOOSE_JOIN = [
   [/^SK-/, () => JOIN.find(j => j[0].source === '^Base frame')[1]()],
-  [/^CB3-R$/, () => JOIN.find(j => j[0].source === '^Base frame')[1]()],
   [/^F-/, () => ['Top filler: scribe it to the false ceiling, then screw it up through the top of the upper boxes behind it.', 'Top filler: false ceiling-നോട് scribe ചെയ്ത് ചേർക്കുക, പിന്നെ പിന്നിലുള്ള upper boxes-ന്റെ top-ലൂടെ മുകളിലേക്ക് screw ചെയ്യുക.']],
 ];
 const WALLTXT = {
@@ -190,8 +189,8 @@ const WALLTXT = {
 };
 const ALIAS = { K1: 'BC2', K2: 'IC1', '40A': 'UB3' };
 const ALIAS_TXT = {
-  K1: ['Hidden base corner, 56 × 56, at the B/C corner. Reached through BB3.', 'B/C corner-ലെ മറഞ്ഞ base corner, 56 × 56. BB3 വഴി എത്താം.'],
-  K2: ['Island corner, 76 × 56, where the island meets the C run. Reached through IB1. The strip behind the fixed CB3 panel (floor CB3-B) is part of it.', 'Island C run-നോട് ചേരുന്ന corner, 76 × 56. IB1 വഴി എത്താം. Fixed CB3 panel-ന് പിന്നിലെ ഭാഗവും (floor CB3-B) ഇതിൽ പെടും.'],
+  K1: ['Hidden base corner, 56 × 56, at the B/C corner. Reached through BB3. The BC2 bottom, shelf and wall C side run on into the strip behind CB0.', 'B/C corner-ലെ മറഞ്ഞ base corner, 56 × 56. BB3 വഴി എത്താം.'],
+  K2: ['Island corner, 76 × 56, where the island meets the C run. Reached through IB1. The strip behind the fixed CB3 panel is part of it: the IC1 bottom, shelf and wall C side run on into it.', 'Island C run-നോട് ചേരുന്ന corner, 76 × 56. IB1 വഴി എത്താം. Fixed CB3 panel-ന് പിന്നിലെ ഭാഗവും ഇതിൽ പെടും: IC1-ന്റെ bottom, shelf, wall C side അതിലേക്ക് നീളുന്നു.'],
   '40A': ['Hidden upper corner, 41.7 × 40, at the B/C corner. Reached through B5.', 'B/C corner-ലെ മറഞ്ഞ upper corner, 41.7 × 40. B5 വഴി എത്താം.'],
 };
 const BOX_HW = { BC1: [1, 2, 4, 8], BC2: [1, 2, 8], CC1: [1, 2, 8], IC1: [1, 2, 8], IC2: [1, 2, 6], IC3: [1, 2, 7], UB1: [3, 8], UB2: [3, 8], UB3: [3, 8], CU1: [3], CU2: [3, 5, 8], CU3: [3, 8] };
@@ -264,6 +263,10 @@ function sheetSvg(q) {
     const hit = o === q || ids.has(o.n) && o.p === q.p;
     g += `<rect x="${o.x}" y="${o.y}" width="${o.l}" height="${o.w}" fill="${hit ? 'var(--hit)' : 'var(--cabfill)'}" stroke="${hit ? 'var(--hitline)' : 'var(--cab)'}" stroke-width="${hit ? 1.4 : .4}"/>`;
     const fs = Math.min(7, o.w * .7, o.l * .35);
+    if (o.p.notch) {   // L-shaped piece: notch at one corner, cut out after the rectangle
+      const same = Math.abs(o.l - o.p.a) < 0.05, nx = same ? o.p.notch[0] : o.p.notch[1], ny = same ? o.p.notch[1] : o.p.notch[0];
+      g += `<rect x="${o.x + o.l - nx}" y="${o.y}" width="${nx}" height="${ny}" fill="var(--sheet)" stroke="var(--muted)" stroke-width=".4" stroke-dasharray="2 1"/>`;
+    }
     if (fs >= 2.5) g += `<text x="${o.x + o.l / 2}" y="${o.y + o.w / 2 + fs * .35}" font-size="${fs}" text-anchor="middle" ${hit ? 'font-weight="700"' : 'fill-opacity=".55"'}>${o.n}</text>`;
   });
   return `<svg viewBox="-4 -4 252 130" role="img" aria-label="sheet">${g}</svg>`;

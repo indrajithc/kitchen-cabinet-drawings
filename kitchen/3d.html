@@ -240,7 +240,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       const back = open === '-x' ? [x2 - t, x2] : [x1, x1 + t];
       nm('Back panel', box(back[0], back[1], y1, y2, z1, z2, m, P));
       const [s1, s2] = open === '-x' ? ['Side L', 'Side R'] : ['Side R', 'Side L'];   // as seen standing in front of the box
-      nm(s1, box(x1, x2, y1, y2, z1, z1 + t, m, P)); nm(s2, box(x1, x2 + (o.sideOut || 0), y1, y2, z2 - t, z2, m, P));   // sideOut: the z2 side runs on past the box front
+      const so = o.sideOut || 0;   // sideOut: the z2 (wall C) side runs on past the box front
+      nm(s1, box(x1, x2, y1, y2, z1, z1 + t, m, P)); nm(s2, box(open === '-x' ? x1 - so : x1, open === '+x' ? x2 + so : x2, y1, y2, z2 - t, z2, m, P));
       if (bot) nm('Bottom', box(x1, x2, y1, y1 + t, z1 + t, z2 - t, m, P));
       if (o.top) nm('Top', box(x1, x2, y2 - t, y2, z1 + t, z2 - t, m, P));
       const fg = o.fullShelf ? 0.2 : 2, f1 = open === '-x' ? x1 + fg : x1 + t, f2 = open === '-x' ? x2 - t : x2 - fg;   // shelf front gap (fullShelf: to the box front)
@@ -252,6 +253,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       if (o.top) nm('Top', box(x1 + t, x2 - t, y2 - t, y2, z1, z2 - t, m, P));
       (o.shelves || []).forEach(h => nm('Shelf', box(x1 + t, x2 - t, h, h + t, z1 + 2, z2 - t, m, P)));
     }
+  }
+  // One L-shaped board lying flat (bottom or shelf that runs on behind CB3 / CB0): outline in plan (x, z), bottom face at y
+  function lSlab(pts, y, code, piece) {
+    const sh = new THREE.Shape(); sh.moveTo(...pts[0]); pts.slice(1).forEach(p => sh.lineTo(...p)); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false }); g.rotateX(Math.PI / 2);   // extruded down 1.7
+    const mesh = new THREE.Mesh(g, M.baseCarcass); mesh.position.y = y + T; mesh.castShadow = mesh.receiveShadow = true;
+    Object.assign(mesh.userData, { code, piece }); scene.add(mesh); return mesh;
   }
   // ---- Movable shutters and drawers ----
   // orient: B faces −x (wall B), C faces −z (wall C), I faces +x (island). Hinge L/R as seen standing in front of it.
@@ -314,7 +322,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     PIECE = 'Pocket floor'; box(301.7, 303.3, 75.5, 77.2, z1 + T, z2 - T, M.baseCarcass);       // pocket floor, 17 mm
     PIECE = 'Sub-top rail, back'; box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass); PIECE = '';
   }
-  CODE = 'BC2'; hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
+  CODE = 'BC2'; hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { bottom: false, sideOut: 301.7 - 296 });   // wall C side runs on behind CB0 to CC1
+  {   // BC2 bottom and shelf: L-shaped, over the K1 part a 5.7 tab runs on behind CB0 to the CC1 side
+    const z0 = B0 + 2 * BMOD + T;
+    lSlab([[301.7, z0], [356, z0], [356, 280.3], [296, 280.3], [296, 227.7], [301.7, 227.7]], 10, 'BC2', 'Bottom, L-shaped (runs on behind CB0)');
+    lSlab([[301.9, z0 + 0.1], [354.3, z0 + 0.1], [354.3, 280.2], [296.2, 280.2], [296.2, 227.8], [301.9, 227.8]], 45, 'BC2', 'Shelf, L-shaped (runs on behind CB0)');
+  }   // BC2 blind corner (K1)
   // Under the slab (cut list): grip back on edge 3 behind the box front, so the finger gap does not show the inside;
   // flat top rail right behind it; flat back rail at the back
   const topRails = (front, back, z1, z2, gh = 8, floor = true) => {
@@ -329,7 +342,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     hingeDoor(bevelDoor('top', 'B', 300, a + G, b - G, 10.5, 80.5, M.base), 'B', h, c));
 
   // ---- Base: wall C run (shutter face at z = 226) ----
-  CODE = 'CB0'; PIECE = 'Behind CB0'; box(296, 301.7, 10, 83.5, 227.7, 282, M.baseCarcass); PIECE = '';   // behind CB0
+  CODE = 'CB0-G'; PIECE = 'Grip back'; box(296, 301.7, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);   // behind CB0: grip back + pocket floor close the grip gap
+  CODE = 'CB0-P'; PIECE = 'Pocket floor'; box(296, 301.7, 75.5, 77.2, 227.7, 229.7, M.baseCarcass); CODE = null; PIECE = '';
   CODE = 'CC1'; hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
   PIECE = 'Grip back 8 mm'; box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
   PIECE = 'Pocket floor'; box(202 + T, 296 - T, 75.5, 77.2, 227.7, 229.7, M.baseCarcass); PIECE = '';   // CC1 pocket floor, 17 mm
@@ -339,20 +353,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // behind CB3: grip back + pocket floor (closes the grip gap), bottom flush with IC1 on its own frame rail
   CODE = 'CB3-G'; PIECE = 'Grip back'; box(187.3, 202, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);     // CB3-G, 17 mm
   CODE = 'CB3-P'; PIECE = 'Pocket floor'; box(187.3, 202, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);     // CB3-P, 17 mm
-  CODE = 'CB3-B'; PIECE = 'Bottom'; box(187.3, 202, 10, 11.7, 227.7, 280.3, M.baseCarcass);       // CB3-B, up to the IC1 wall C side
   CODE = 'IC1';
-  {   // IC1 shelf: one L-shaped piece at 45. Full depth in front of IB1; over the K2 part a tab runs on behind CB3 to the CC1 side
-    const L = new THREE.Shape(), pts = [[116.2, 180.3], [187.1, 180.3], [187.1, 227.8], [201.8, 227.8], [201.8, 280.2], [116.2, 280.2]];
-    L.moveTo(...pts[0]); pts.slice(1).forEach(p => L.lineTo(...p)); L.closePath();
-    const g = new THREE.ExtrudeGeometry(L, { depth: T, bevelEnabled: false }); g.rotateX(Math.PI / 2);   // shape (x, z), extruded down 1.7
-    const sh = new THREE.Mesh(g, M.baseCarcass); sh.position.y = 45 + T; sh.castShadow = sh.receiveShadow = true;
-    Object.assign(sh.userData, { code: 'IC1', piece: 'Shelf, L-shaped (runs on behind CB3)' }); scene.add(sh);
-  }
+  // IC1 bottom and shelf: L-shaped, full depth in front of IB1; over the K2 part a 14.7 tab runs on behind CB3 to the CC1 side
+  lSlab([[114.5, 180.2], [187.3, 180.2], [187.3, 227.7], [202, 227.7], [202, 280.3], [114.5, 280.3]], 10, 'IC1', 'Bottom, L-shaped (runs on behind CB3)');
+  lSlab([[116.2, 180.3], [187.1, 180.3], [187.1, 227.8], [201.8, 227.8], [201.8, 280.2], [116.2, 280.2]], 45, 'IC1', 'Shelf, L-shaped (runs on behind CB3)');
   CODE = null; PIECE = '';
-  CODE = 'CB3-R'; PIECE = 'Frame rail'; box(193.8, 195.5, 0, 10, 232.7, 282, M.plinth); CODE = null; PIECE = '';  // CB3-R
 
   // ---- Island: cabinets face the walkway (shutter face at x = 189) ----
-  CODE = 'IC1'; hollow(114.5, 187.3, 10, 83.5, 178.5, 282, '+x', M.baseCarcass, null, { sideOut: 202 - 187.3 });   // wall C side runs on behind CB3 to CC1 (one 85.8 piece); its shelf is the one L-shaped piece below   // IC1, runs into the K2 corner (226 – 282), reached through IB1
+  CODE = 'IC1'; hollow(114.5, 187.3, 10, 83.5, 178.5, 282, '+x', M.baseCarcass, null, { sideOut: 202 - 187.3, bottom: false });   // wall C side runs on behind CB3 to CC1 (one 85.8 piece); its shelf is the one L-shaped piece below   // IC1, runs into the K2 corner (226 – 282), reached through IB1
   CODE = 'IC2'; hollow(114.5, 187.3, 10, 83.5, 128.5, 178.5, '+x', M.baseCarcass);           // IC2 drawers
   CODE = 'IC3'; hollow(114.5, 187.3, 10, 83.5, 103.5, 128.5, '+x', M.baseCarcass); CODE = null;   // IC3 oil pull-out
   // ---- H1 base frame (no legs), 17 mm on edge, 10 high: same rails as the cut list ----

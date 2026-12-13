@@ -17,7 +17,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **Base:** no legs. A WPC base frame, 17 mm on edge and 10 high:
   - The skirtings SK-B, SK-C and SK-I are the front rails, 5 behind the shutter face.
   - Each wall box has a back rail against the wall, and every box side has a cross rail under it.
-  - IC1 has a front rail under its corner part. CB3-R is the rail under the bottom behind CB3.
+  - IC1 has a front rail under its corner part.
   - Levelling packers (H2) go under the rails, and the frame is siliconed to the tile.
   - Drawn on the "Base frame · plan" sheet (`#secFrame`) and in detail F1.
   - Code: `FRAME`, `FRAME_RAILS()`, `PACK_PTS()`.
@@ -31,7 +31,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **K2 island corner:** now part of IC1. IC1 is 103.5 long and runs to wall C, reached through IB1 (`hidTo`). Panel P2 and cleat SC1 were removed.
 - **Behind the fixed CB3 panel:**
   - CB3-G (grip back) and CB3-P (pocket floor) close the top gap.
-  - CB3-B is a bottom flush with IC1, on rail CB3-R, so the strip is part of the corner storage.
+  - The strips behind CB3 (14.7) and CB0 (5.7) belong to IC1 and BC2: their wall C side, bottom and shelf run on to the CC1 side as one piece each (L-shaped bottoms and shelves, fixed at 45). CB0-G / CB0-P and CB3-G / CB3-P close the grip gaps above them.
 - **3D Labels on every 3D page:** stickers with code + piece name, hover highlight, click/tap to pin (tip with Parts finder link). TV, beds, wardrobes use `assets/labels3d.js`; new meshes need `userData.code` / `piece` (the pages' `tag()` helper), then `labels.refresh()` runs after each build.
 - **Parts finders on every project:** `tv/`, `beds/`, `wardrobes/` `parts.html` use `assets/parts.js` + `assets/parts.css`; their data comes from the drawings page via `w.eval()`, hardware keys via `window.HW_KEYS` (set in `assets/hw.js`). Joint texts live in each `parts.html`.
 - **Parts finder (`kitchen/parts.html`):** search page for the carpenters, English / Malayalam. It reads `window.KITCHEN` from `index.html` in a hidden iframe, so any new data it needs must be added to that object (end of the index.html script). Joint texts are rule templates by piece name (`JOIN` in parts.html); a new piece name needs a rule there or it gets the generic text.

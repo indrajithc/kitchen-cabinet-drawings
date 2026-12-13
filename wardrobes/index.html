@@ -627,12 +627,25 @@ function nestLabel(sv, it) {
   f1 = Math.min(fit(String(it.n), 4.2), D * 0.85);
   el('text', { x: cx, y: cy + f1 * 0.35, 'text-anchor': 'middle', class: 'nnum', style: `font-size:${f1.toFixed(2)}px`, ...tr }, sv, String(it.n));
 }
+// Same-size pieces share a colour on the sheet layouts, so they can be cut at one saw setting. One-off sizes stay plain.
+const SIZE_HUES = [200, 32, 130, 280, 350, 58, 172, 250, 12, 95, 315, 222];
+function sizeColours(nest) {
+  const key = (th, it) => th + ':' + [it.l, it.w].map(v => Math.round(v * 10) / 10).sort((a, b) => b - a).join('x');
+  const count = {};
+  Object.keys(nest).forEach(th => nest[th].forEach(s => s.strips.forEach(st => st.segs.forEach(sg => sg.items.forEach(it => { const k = key(th, it); count[k] = (count[k] || 0) + 1; })))));
+  const col = {};
+  Object.keys(count).filter(k => count[k] > 1).sort().forEach((k, i) => { col[k] = `hsl(${SIZE_HUES[i % 12]} ${i < 12 ? 60 : 40}% ${i < 24 ? 84 : 76}%)`; });
+  const f = (th, it) => col[key(th, it)];
+  f.groups = Object.keys(col).length;
+  return f;
+}
 (function nestDraw() {
   FS = 1;
   const host = document.getElementById('nest'), t = SHEET.trim;
+  const SIZEC = sizeColours(NEST);
   const area = th => NEST[th].reduce((a, s) => a + s.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0), 0) / 1e4;
   const sum = document.createElement('p');
-  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²) for all three wardrobes.`;
+  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²) for all three wardrobes. Pieces of the same size share a colour (${SIZEC.groups} sizes repeat): cut them together at one saw setting. One-off sizes stay plain.`;
   host.appendChild(sum);
   [17, 8].forEach(th => NEST[th].forEach((s, si) => {
     const box = document.createElement('div'); box.className = 'nsheet'; host.appendChild(box);
@@ -647,7 +660,8 @@ function nestLabel(sv, it) {
     const sv = svg(d.id, [-10, -8, SHEET.L + 16, SHEET.W + 14]);
     rect(sv, 0, 0, SHEET.L, SHEET.W, 'nwaste');
     items.forEach(it => {
-      rect(sv, it.x, it.yy, it.l, it.w, it.p.front ? 'nfront' : 'npart');
+      const r = rect(sv, it.x, it.yy, it.l, it.w, it.p.front ? 'nfront' : 'npart'), sc = SIZEC(th, it);
+      if (sc) r.style.fill = sc;
       nestLabel(sv, it);
     });
     dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`, 3.6);
@@ -667,7 +681,7 @@ function nestLabel(sv, it) {
     const tw = document.createElement('div'); tw.className = 'tbl'; box.appendChild(tw);
     const tb = document.createElement('table'); tw.appendChild(tb);
     tb.innerHTML = '<thead><tr><th>#</th><th>Piece</th><th>Goes to</th><th>Cut L × W</th><th>Edge band</th></tr></thead><tbody>' +
-      items.map(it => `<tr><td class="num">${it.n}</td><td>${it.p.name}</td><td class="code">${it.p.to}</td><td class="num">${fmt(it.p.grain ? it.l : Math.max(it.l, it.w))} × ${fmt(it.p.grain ? it.w : Math.min(it.l, it.w))}</td><td>${it.p.eb}</td></tr>`).join('') + '</tbody>';
+      items.map(it => `<tr><td class="num"${SIZEC(th, it) ? ` style="background:${SIZEC(th, it)}"` : ''}>${it.n}</td><td>${it.p.name}</td><td class="code">${it.p.to}</td><td class="num">${fmt(it.p.grain ? it.l : Math.max(it.l, it.w))} × ${fmt(it.p.grain ? it.w : Math.min(it.l, it.w))}</td><td>${it.p.eb}</td></tr>`).join('') + '</tbody>';
   }));
 })();
 
