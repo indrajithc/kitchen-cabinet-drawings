@@ -83,6 +83,7 @@ svg .rod { stroke: var(--steel); stroke-width: 1.4; stroke-linecap: round; }
 svg .nwaste { fill: var(--paper); stroke: var(--wall); stroke-width: 0.6; }
 svg .npart { fill: var(--cabfill); stroke: var(--cab); stroke-width: 0.4; }
 svg .nfront { fill: var(--top); stroke: var(--cab); stroke-width: 0.4; }
+svg a.npiece { cursor: pointer; } svg a.npiece:hover rect.npart, svg a.npiece:hover rect.nfront { stroke: var(--dim); stroke-width: 1.2; }
 svg .nnum { font-family: var(--sans); font-weight: 600; fill: var(--ink); }
 svg .nsize { font-size: 2.8px; fill: var(--muted); }
 #nest svg .dimtxt { font-size: 3.6px; }
@@ -645,7 +646,7 @@ function sizeColours(nest) {
   const SIZEC = sizeColours(NEST);
   const area = th => NEST[th].reduce((a, s) => a + s.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0), 0) / 1e4;
   const sum = document.createElement('p');
-  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²) for all three wardrobes. Pieces of the same size share a colour (${SIZEC.groups} sizes repeat): cut them together at one saw setting. One-off sizes stay plain.`;
+  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²) for all three wardrobes. Pieces of the same size share a colour (${SIZEC.groups} sizes repeat): cut them together at one saw setting. One-off sizes stay plain.<span class="noprint"> Click a piece to see it in the 3D view.</span>`;
   host.appendChild(sum);
   [17, 8].forEach(th => NEST[th].forEach((s, si) => {
     const box = document.createElement('div'); box.className = 'nsheet'; host.appendChild(box);
@@ -660,9 +661,12 @@ function sizeColours(nest) {
     const sv = svg(d.id, [-10, -8, SHEET.L + 16, SHEET.W + 14]);
     rect(sv, 0, 0, SHEET.L, SHEET.W, 'nwaste');
     items.forEach(it => {
-      const r = rect(sv, it.x, it.yy, it.l, it.w, it.p.front ? 'nfront' : 'npart'), sc = SIZEC(th, it);
+      const [unit, bx] = it.p.to.split(' · '), type = unit.replace(/[abc]$/, '');   // click: this piece in 3D (wardrobe type, piece by box and name)
+      const g = el('a', { href: `3d.html?ui=${type === 'W1' ? '' : `w-${type},-w-W1`}&piece=${encodeURIComponent(it.p.front ? `${it.p.tag.replace(unit, type)}~` : `${type}~${bx} ${it.p.name}`)}`, target: '_blank', class: 'npiece' }, sv);
+      el('title', {}, g, `${it.n} · ${it.p.name} (${it.p.to}): open in the 3D view`);
+      const r = rect(g, it.x, it.yy, it.l, it.w, it.p.front ? 'nfront' : 'npart'), sc = SIZEC(th, it);
       if (sc) r.style.fill = sc;
-      nestLabel(sv, it);
+      nestLabel(g, it);
     });
     dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`, 3.6);
     dimV(sv, 0, SHEET.W, -3, `${SHEET.W}`, 3.6);

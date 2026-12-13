@@ -395,10 +395,10 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 71.8 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 91.3 | 53.5 | 17 | Front |  |
-| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76.2 × 40.7 (the bowl opening, same as the slab cutout), 9.3 from the left end, 8.3 from the back. Rout a 1.5 mm deep recess for the sink rim around it, about 81.5 × 46, traced from the real sink (detail F4); about 1.1 of WPC stays in front of it. Seal the cut edges |
+| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76.2 × 40.7 (the bowl opening, same as the slab cutout), 9.2 from the left end, 8.3 from the back. Rout a 1.5 mm deep recess for the sink rim around it, about 81.5 × 46, traced from the real sink (detail F4); about 1 of WPC stays in front of it. Seal the cut edges |
 | Sub-top cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Sub-top screws down into these |
 | Sub-top rail, back, on edge | 1 | 91.3 | 6 | 17 | — | Flush with the top of the sides, against the back. Stops the strip behind the bowl sagging. No shelf |
-| Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 17 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 2 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip |
+| Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 17 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 2 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip. Screw through the sides and up into the sub-top |
 | Grip pocket floor | 1 | 91.3 | 1.6 | 17 | Front | At 75.5, joins the bottom of the sink grip back to the box front. Seal strip on its front edge |
 | Back panel | 1 | 94.7 | 71.8 | 8 | — | Cut-outs for waste (Ø5 at 40) and water (at 55) |
 | Base frame, back rail, on edge | 1 | 94.7 | 10 | 17 | — | Against the wall, under the back of the box. Packed level on the tile, silicone along the floor |
@@ -427,7 +427,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side | 2 | 73.5 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 90.6 | 53.5 | 17 | Front |  |
 | Back rail, flat at top | 1 | 90.6 | 8 | 17 | — | Stays clear of hob cutout (8.5 – 51.5 from slab front) |
-| Grip back, on edge, in front of the hob cutout (set back 2) | 1 | 90.6 | 8 | 8 | Front | 75.5 – 83.5 from tile, up to the slab, 2 behind the box front, just in front of the hob cutout (8.5 from the slab front). Closes the finger gap fully and carries the stone strip in front of the cutout |
+| Grip back, on edge, in front of the hob cutout (set back 2) | 1 | 90.6 | 8 | 8 | Front | 75.5 – 83.5 from tile, up to the slab, 2 behind the box front, so it stays just in front of the hob cutout (8.5 from the slab front). Closes the finger gap fully and carries the stone strip in front of the cutout. Screw through the sides |
 | Grip pocket floor | 1 | 90.6 | 2 | 17 | Front | At 75.5, joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
 | Shelf, adjustable | 1 | 90.4 | 50.5 | 17 | Front | Keep 15 or more below the hob base |
 | Back panel | 1 | 94 | 73.5 | 8 | — | Hole Ø5 for the gas hose |
@@ -456,15 +456,15 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 73.5 | 71.1 | 17 | Front |  |
 | Bottom | 1 | 46.6 | 71.1 | 17 | Front |  |
-| Grip back, on edge (set back 3) | 1 | 46.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Grip back, on edge (set back 3) | 1 | 46.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail |
 | Top rail, front (set back 4.7) | 1 | 46.6 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 46.6 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge |
-| Grip back between drawers, IB4 / IB3 (set back 3) | 1 | 46.6 | 9.5 | 17 | Front | Fixed to the sides, 33 – 42.5 from tile, between the drawer boxes |
-| Grip back between drawers, IB3 / IB2 (set back 3) | 1 | 46.6 | 7.5 | 17 | Front | Fixed to the sides, 59.5 – 67 from tile, between the drawer boxes |
-| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 17 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge |
+| Grip pocket floor | 1 | 46.6 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge |
 | Top rail, back | 1 | 46.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 50 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 2 | 66.1 | 10 | 17 | — | Under each side, flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
+| Grip back between drawers, IB4 / IB3 (set back 3) | 1 | 46.6 | 9.5 | 17 | Front | Fixed to the sides, 33 – 42.5 from tile, 3 behind the box front, between the drawer boxes. Closes the finger gap between the fronts |
+| Grip back between drawers, IB3 / IB2 (set back 3) | 1 | 46.6 | 7.5 | 17 | Front | Fixed to the sides, 59.5 – 67 from tile, 3 behind the box front, between the drawer boxes. Closes the finger gap between the fronts |
+| Grip pocket floor, between drawers | 2 | 46.6 | 3 | 17 | Front | At 33 and 59.5, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge |
 | IB2 drawer box side | 2 | 50 | 7.5 | 17 | Top | Box 44 wide × 50 deep × 7.5 high |
 | IB2 drawer box front + back | 2 | 40.6 | 7.5 | 17 | Top |  |
 | IB2 drawer box bottom | 1 | 44 | 50 | 8 | — | Screwed under the box |
@@ -482,9 +482,9 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Side, inner | 1 | 73.5 | 71.1 | 17 | Front |  |
 | Side, outer (down to the floor) | 1 | 83.5 | 71.1 | 17 | Front | Runs down to the floor. Backing for the island end stone |
 | Bottom | 1 | 21.6 | 71.1 | 17 | Front |  |
-| Grip back, on edge (set back 3) | 1 | 21.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside |
+| Grip back, on edge (set back 3) | 1 | 21.6 | 8 | 17 | Front | Under the slab, 3 behind the box front. Closes the finger gap: you see this board, not the inside. Screw through the sides and into the top rail |
 | Top rail, front (set back 4.7) | 1 | 21.6 | 10 | 17 | — | Flat, right behind the grip back |
-| Grip pocket floor | 1 | 21.6 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Seal strip on its front edge. Two notches 2 × 2 at the front corners for the basket frame |
+| Grip pocket floor | 1 | 21.6 | 3 | 17 | Front | Joins the bottom of the grip back to the box front, so the finger pocket is closed. Glue and pin to the grip back, screw through the sides. Seal strip on its front edge. Two notches 2 × 2 at the front corners for the basket frame |
 | Top rail, back | 1 | 21.6 | 10 | 17 | — |  |
 | Back panel (down to the floor) | 1 | 25 | 83.5 | 17 | — | Runs down to the floor. Backing for the island back stone |
 | Base frame, cross rail under each side, on edge | 1 | 66.1 | 10 | 17 | — | Under the inner side (the outer side runs to the floor), flush with its outer face, from the back panel to the skirting. Packed level, silicone along the floor |
@@ -570,14 +570,14 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note | Bought |
 |---|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.2 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.3 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.3 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
 | Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 | Cargo IQ 240 mm bottle pull-out, 2 tier, on KA runners (check its inside width against IC3) |
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) | — |
 | Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet | — |
-| Shelf supports | 36 | 9 adjustable shelves | — |
+| Shelf supports | 28 | 7 adjustable shelves (the BC2 and IC1 shelves are fixed, screwed) | — |
 | Undermount sink, single bowl, SS 304: Ruhe 32 × 18 × 10 handmade, bowl 76.2 × 40.7 × 25.4 deep, outside 81.3 × 45.8 | 1 | BC1, rim sandwiched between the sub-top and the slab | Ruhe 32 × 18 × 10, 304, no tap hole (delivery expected 21 Dec 2026) |
 | Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket | — |
 | Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim above and below, sub-top cut edges, base frame along the tile | — |
@@ -698,7 +698,7 @@ The kitchen drawings page has three more sheets before the install order. Each m
   - F1: base frame section. Skirting as the front rail, cross rail under the side, packers, screws down through the carcass bottom, silicone to the tile.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
   - F3: sandwich sink rim. The rim sits in a 1.5 mm routed recess on the WPC sub-top with silicone above and below, and the slab clamps it. No clips.
-  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76.2 × 40.7 at the slab cutout position (9.3 from each end, 8.3 from the back, 3.7 from the front), rim recess about 81.5 × 46 traced from the sink, back rail and grip back below.
+  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76.2 × 40.7 at the slab cutout position (9.2 from each end, 8.3 from the back, 3.7 from the front), rim recess about 81.5 × 46 traced from the sink, back rail and grip back below.
   - F5: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
 ## Sheet cutting layout
@@ -796,7 +796,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 ## Floating beds (Rev 7, budget build, draft for the welder)
 
 - **Rooms:** ground floor and first floor main bedrooms 360 × 360 (King 78″ × 72″), ground floor and first floor secondary 360 × 330, bed head on the 360 wall (Queen 78″ × 66″). Mattresses: Wakefit ShapeSense Orthopedic, 8″ in the ground floor main, 6″ elsewhere.
-- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×1.6 rectangular tube on edge (2.0 mm for heavy jumping); 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 38–40 kg steel per bed (King 39.9, Queen 38.0).
+- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×1.6 rectangular tube on edge (2.0 mm for heavy jumping); 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 38–40 kg steel per bed (King 40.0, Queen 38.1).
 - **Top:** 12 mm MR plywood in 3 panels, glued (PU adhesive) and screwed every 15 cm to every rail, Ø25 vent holes on a 15 cm grid.
 - **Why this strength:** the first draft (50×25×1.6 rails, 40×20 cross rails, 12 mm ply) would bend at the 40–45 cm foot overhang if someone jumped on the foot edge and would feel springy. The upgraded frame stays within safe stress when jumping and feels like a normal solid bed. It cannot tip: the bed's weight holds the head pins down and the legs sit right under a cross rail.
 - **Head:** the frame sits **3 cm from the wall**. Two **mirrored weld-on barrel hinges** (bullet hinge Ø20 × 100, heavy duty, grease nipple): the rod half on a wall bracket (6 mm wall plate 100 × 150 with 2 × M10 anchors + 33 × 35 arm), the pipe half on a 50 × 30 lug on the head rail back face. Axis 3.3 cm from the wall, 34.3 cm from the floor (level with the ply top). Both rods point to the bed centre, so the bed cannot come off or lift on a jump. Fit: slide the brackets onto the bed's pipes, then bolt them to the wall. Ply starts 2 cm in from the head end, clear of the pipes.

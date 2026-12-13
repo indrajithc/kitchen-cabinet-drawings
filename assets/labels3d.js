@@ -3,7 +3,7 @@
    faces when the Labels button is on. Pointing at a piece paints it yellow and names it; a click or tap pins it,
    with a link to it in the Parts finder (click empty space, × or Esc to let go).
 
-   const labels = Labels3D({ THREE, scene, camera, renderer, stage, button,
+   const labels = Labels3D({ THREE, scene, camera, renderer, stage, button, controls (for pin focus),
      room: () => ({ x, z }),      where the viewer stands: flat stickers read from there
      link: (code, piece) => '…',  Parts finder search for the piece (default: the code)
    });
@@ -145,14 +145,37 @@ window.Labels3D = function (o) {
   cvs.addEventListener('pointermove', e => { if (on && !pinned && e.pointerType === 'mouse' && !e.buttons) hilite(pieceAt(e), e.clientX, e.clientY); });
   cvs.addEventListener('pointerleave', () => { if (on && !pinned) hilite(null); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) hilite(null); });
-  // pin a piece by code and name (from a shared link): turns the labels on and points the tip at the piece
-  function pin(code, piece) {
-    let m = null;
-    scene.traverse(x => { if (!m && x.isMesh && x.userData.code === code && (x.userData.piece || '') === piece && !x.userData.sticker) m = x; });
+  // pin a piece by code and name (from a link): exact 3D name, or the cut list name matched by shared words
+  // ("W1 Side" → "Main box Side L"). focus: turn the camera to it. Turns the labels on.
+  function findPiece(code, piece) {
+    const all = []; scene.traverse(x => { if (x.isMesh && !x.userData.sticker && x.userData.code) all.push(x); });
+    const exact = all.find(x => x.userData.code === code && (x.userData.piece || '') === piece);
+    if (exact) return exact;
+    const STOP = new Set(['on', 'edge', 'the', 'a', 'at', 'to', 'of', 'set', 'each', 'under', 'flat', 'in']);
+    const words = t => String(t).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9+ ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
+    const want = words(piece);
+    let best = null, bs = -1;
+    all.filter(x => x.userData.code === code).forEach(x => {
+      const have = words(x.userData.piece || '');
+      const hit = want.filter(w => have.includes(w)).length, sc = hit - 0.1 * (have.length - hit);   // fewer extra words wins a tie
+      if (sc > bs) { bs = sc; best = x; }
+    });
+    return best;
+  }
+  function pin(code, piece, focus) {
+    const m = findPiece(code, piece);
     if (!m) return false;
     set(true);
-    const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(camera), r = cvs.getBoundingClientRect();
-    hilite(m, r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height, true);
+    if (focus) {
+      const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()), r0 = o.room ? o.room() : { x: c.x, z: c.z + 200 };
+      const from = new THREE.Vector3(r0.x, c.y, r0.z).sub(c).setY(0);
+      if (from.lengthSq() < 1) from.set(0, 0, 1);
+      o.controls.target.copy(c); camera.position.copy(c).addScaledVector(from.normalize(), 140).add(new THREE.Vector3(0, 60, 0)); o.controls.update();
+    }
+    requestAnimationFrame(() => {
+      const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(camera), r = cvs.getBoundingClientRect();
+      hilite(m, r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height, true);
+    });
     return true;
   }
   const current = () => (pinned && hl ? { code: hl.userData.code, piece: hl.userData.piece || '' } : null);

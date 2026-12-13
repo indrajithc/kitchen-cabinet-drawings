@@ -56,11 +56,11 @@ Notes:
 |---|---|---|---|
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | ₹200 – ₹400 | ₹200 – ₹400 |
 | Concealed adjustable upper cabinet hanger (pair) | 6 pairs | ₹250 – ₹500 | ₹1,500 – ₹3,000 |
-| Shelf support pin, 5 mm | 36 | ₹3 – ₹6 | ₹108 – ₹216 |
+| Shelf support pin, 5 mm | 28 | ₹3 – ₹6 | ₹84 – ₹168 |
 | Sanitary silicone, clear, neutral cure | 3 tubes | ₹250 – ₹450 | ₹750 – ₹1,350 |
 | Self-adhesive seal strip, about 3 mm | 5 m | ₹40 – ₹120 | ₹200 – ₹600 |
 | Full-thread WPC screws, 50 mm and 35 mm | 2 boxes | ₹150 – ₹300 | ₹300 – ₹600 |
-| **Total** | | | **₹3,058 – ₹6,166** |
+| **Total** | | | **₹3,034 – ₹6,118** |
 
 When something is bought, move its line into sections 1–3 with the actual price, and mark it as bought on the kitchen page (`bought` on its Buying list entry in `kitchen/index.html`, with no price).
 
@@ -69,7 +69,7 @@ When something is bought, move its line into sections 1–3 with the actual pric
 | | Expected | Actual |
 |---|---|---|
 | Items bought so far (sections 1–3) | ₹99,230 – ₹1,19,050 | ₹1,18,483.02 |
-| Still to buy: packers, upper hangers, shelf pins, silicone, seal strip, screws | ₹3,058 – ₹6,166 | not bought yet |
-| **Kitchen materials and hardware, whole** | **about ₹1,02,300 – ₹1,25,200** | **₹1,18,483 so far + ₹3,058 – ₹6,166 still to buy = about ₹1,21,500 – ₹1,24,600** |
+| Still to buy: packers, upper hangers, shelf pins, silicone, seal strip, screws | ₹3,034 – ₹6,118 | not bought yet |
+| **Kitchen materials and hardware, whole** | **about ₹1,02,300 – ₹1,25,200** | **₹1,18,483 so far + ₹3,034 – ₹6,118 still to buy = about ₹1,21,500 – ₹1,24,600** |
 
 The remaining items are small, and the carpenter will buy them. Carpentry labour is not included in any of these figures.

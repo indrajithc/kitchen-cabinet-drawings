@@ -120,8 +120,8 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
-<script src="../assets/labels3d.js?v=20261213c"></script>
-<script src="../assets/urlstate3d.js?v=20261213a"></script>
+<script src="../assets/labels3d.js?v=20261213d"></script>
+<script src="../assets/urlstate3d.js?v=20261213b"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -241,7 +241,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     tag(box(bx, bx + W, y0, y1, 0, RW, MT.steel, B), 'F2', 'Head rail'); tag(box(bx, bx + W, y0, y1, L - RW, L, MT.steel, B), 'F2', 'Foot rail', [0, 0, 1]);          // head and foot rails
     const crossN = CROSS_N, span = (L - 2 * RW) / (crossN + 1);
     for (let i = 1; i <= crossN; i++) { const z = RW + span * i; tag(box(bx + RW, bx + W - RW, -4, 0, z - 2, z + 2, MT.steel, B), 'F3', `Cross rail ${i}`, [0, 0, 1]); }   // 40x40 cross rails
-    tag(box(bx + W / 2 - 2, bx + W / 2 + 2, -4, 0, RW, L - RW, MT.steel, B), 'F4', 'Centre rail', [1, 0, 0]);                                     // centre rail
+    for (let i = 0; i <= crossN; i++) { const za = RW + span * i + (i ? 2 : 0), zb = RW + span * (i + 1) - (i < crossN ? 2 : 0); tag(box(bx + W / 2 - 2, bx + W / 2 + 2, -4, 0, za, zb, MT.steel, B), 'F4', `Centre rail segment ${i + 1}`, [1, 0, 0]); }   // between head rail, cross rails and foot rail                                     // centre rail
     // legs (lift with the bed)
     const lz = RW + crossN * span - LEG.size / 2;    // legs centred under the 4th cross rail
     LEG.inFoot = Math.round((L - lz - LEG.size) * 10) / 10;
@@ -375,11 +375,12 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const rq = String(qs.get('room') || '').toUpperCase();
   if (ROOMS[rq]) roomSel.value = rq;
   const lq = Number(qs.get('lift')); if (lq > 0 && lq <= 45) { liftIn.value = String(Math.round(lq)); }
-  labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, button: document.getElementById('t-labels'), room: () => ({ x: cur ? cur.r.w / 2 : 180, z: cur ? cur.r.d + 100 : 400 }) }) : null;
+  labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, controls, button: document.getElementById('t-labels'), room: () => ({ x: cur ? cur.r.w / 2 : 180, z: cur ? cur.r.d + 100 : 400 }) }) : null;
   if (labels && ['true', '1', 'yes', 'on', 'show'].includes(String(qs.get('labels') || '').toLowerCase())) labels.set(true);
   resize(); build(roomSel.value); setView(['side', 'low', 'top', 'hinge'].includes(String(qs.get('view'))) ? String(qs.get('view')) : 'corner', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  window.PAGE3D = { scene };   // for checks
   if (window.UrlState3D) UrlState3D({ camera, controls, labels, skip: ['t-full'] });   // toggles, camera and pinned piece live in the link
 
   (function loop(now) {

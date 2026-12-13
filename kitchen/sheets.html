@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen Sheet Layout</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Sheet layout page: the drawings page's own "Sheet cutting layout" section, shown on its own, with a piece filter.
+   It is read from index.html in a hidden frame, so it always matches the drawings and the PDF. */
+.find { position: sticky; top: var(--toc-top, 0px); z-index: 5; background: var(--paper, #f4f6f5); padding: 10px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.find input { flex: 1 1 260px; font: 600 1.05rem ui-monospace, monospace; padding: 10px 12px; border: 2px solid #1f6f78; border-radius: 10px; }
+.find span { color: #5d6b6f; font-size: .9rem; }
+.dim a.npiece { opacity: .18; }
+.dim a.npiece.on { opacity: 1; }
+.dim a.npiece.on rect { stroke: #a5760b !important; stroke-width: 1.4 !important; }
+iframe.src { position: absolute; width: 1200px; height: 800px; left: -99999px; top: 0; border: 0; visibility: hidden; }
+#status { color: #5d6b6f; }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Kitchen pages">
+      <span class="crumb">Kitchen</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="parts.html">Parts finder</a>
+      <a href="sheets.html" aria-current="page">Sheet layout</a>
+      <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1>Kitchen · Sheet layout</h1>
+  <p class="lead">Every 8 × 4 ft sheet with its numbered pieces. <b>Click any piece to open it in the 3D view</b>, highlighted, with the camera turned to it. Same colour = same size. L-shaped pieces show their notch dashed. The same layout is in the drawings and the PDF.</p>
+  <div class="find"><input id="q" type="search" placeholder="Show only: code or name, e.g. IC1, BC2 shelf, SK-, 17 mm sheet 5" aria-label="Filter pieces"><span id="count"></span></div>
+  <p id="status">Loading the drawings…</p>
+  <div id="host"></div>
+</main>
+<iframe class="src" id="src" src="index.html" title="Drawings data" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+(function () {
+  const fr = document.getElementById('src'), host = document.getElementById('host'), q = document.getElementById('q'), count = document.getElementById('count');
+  function start() {
+    let D;
+    try { D = fr.contentDocument; } catch (e) { document.getElementById('status').textContent = 'Open this page from the website or a local server (not as a file).'; return true; }
+    if (!D || D.readyState !== 'complete' || !D.querySelector('.toc') || !D.getElementById('nest')) return false;
+    // the drawings page's styles for the sheet drawings, then its whole "Sheet cutting layout" section
+    D.querySelectorAll('head style').forEach(st => document.head.appendChild(st.cloneNode(true)));
+    const sec = D.getElementById('nest').closest('section');
+    const copy = document.importNode(sec, true);
+    copy.querySelectorAll('.sheet-head h2').forEach(h => h.remove());
+    host.appendChild(copy);
+    document.getElementById('status').remove();
+    filter();
+    return true;
+  }
+  // filter: dim every piece that does not match (code, name, or "sheet N"); the matching sheets stay open
+  function filter() {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    host.querySelectorAll('.nsheet').forEach(box => {
+      const head = (box.querySelector('h3') || {}).textContent || '';
+      const sheetHit = v && head.toLowerCase().includes(v);
+      let any = false;
+      box.querySelectorAll('a.npiece').forEach(a => {
+        const t = (a.querySelector('title') || {}).textContent || '';
+        const on = !v || sheetHit || t.toLowerCase().includes(v);
+        a.classList.toggle('on', !!v && on); if (on) { any = true; n++; }
+      });
+      box.classList.toggle('dim', !!v);
+      box.hidden = !!v && !any;
+    });
+    count.textContent = v ? `${n} pieces` : '';
+    const u = new URL(location.href); v ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
+  }
+  q.value = new URLSearchParams(location.search).get('q') || '';
+  q.addEventListener('input', filter);
+  fr.addEventListener('load', () => { let n = 0; const tick = () => { if (!start() && n++ < 80) setTimeout(tick, 100); }; tick(); });
+})();
+</script>
+</body>
+</html>

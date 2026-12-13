@@ -22,7 +22,7 @@
   </div>
 </div>
 <main class="wrap"></main>
-<script src="../assets/parts.js?v=20261212d"></script>
+<script src="../assets/parts.js?v=20261213a"></script>
 <script>
 // Wardrobes: types W1, W2 (every piece, by box), fronts W1-D1 … W2-L3, hardware H1–H10, sheet pieces. Data read from index.html.
 initParts({
@@ -39,13 +39,14 @@ initParts({
   ],
   build(w, find) {
     const V = n => w.eval(n);
+    const d3 = (code, name, type) => `3d.html?${type && type !== 'W1' ? `ui=w-${type},-w-W1&` : ''}piece=${encodeURIComponent(`${code}~${name || ''}`)}`;   // 3D view, that wardrobe, the piece pinned
     const TYPES = V('TYPES'), geo = V('geo'), fronts = V('fronts'), pieces = V('pieces'), NEST = V('NEST'), SHEET = V('SHEET'), hingeN = V('hingeN'), fmt = V('fmt');
     const FILL = V('FILL'), GAP = V('GAP'), T = V('T'), PLINTH = V('PLINTH'), LEDGE = V('LEDGE'), MAIN_TOP = V('MAIN_TOP'), LOFT_TOP = V('LOFT_TOP'), LOCKER = V('LOCKER'), SHELVES = V('SHELVES'), DRAWER = V('DRAWER'), CEIL = V('CEIL'), BASE_DEP = V('BASE_DEP'), DEP = V('DEP');
     const typeOf = unit => unit.replace(/[abc]$/, '');
     const sheets = partsKit.sheetsFromNest(NEST, SHEET, p => {
       const [unit, box] = p.to.split(' · ');
       const owner = p.front ? p.tag.replace(unit, typeOf(unit)) : typeOf(unit);
-      return { name: p.name, unit, box, tag: p.tag, owner, ownerSub: p.front ? '' : box, cut: p.front ? `${fmt(p.b)} × ${fmt(p.a)}` : `${fmt(p.a)} × ${fmt(p.b)}`, eb: p.eb };
+      return { name: p.name, unit, box, tag: p.tag, owner, ownerSub: p.front ? '' : box, view3d: p.front ? d3(owner, '', typeOf(unit)) : d3(typeOf(unit), `${box} ${p.name}`, typeOf(unit)), cut: p.front ? `${fmt(p.b)} × ${fmt(p.a)}` : `${fmt(p.a)} × ${fmt(p.b)}`, eb: p.eb };
     });
     const refsOf = test => partsKit.refsWhere(sheets, test);
     // Joints by box and piece name: [test, English, Malayalam]
@@ -78,10 +79,10 @@ initParts({
       P.forEach(p => {
         if (p.box !== lastBox) { lastBox = p.box; const b = BOXN[p.box] || [p.box, p.box]; parts.push({ grp: { en: b[0], ml: b[1] } }); }
         parts.push({ name: p.name, size: `${p.qty} × ${fmt(p.L)} × ${fmt(p.W)} · ${p.th} mm`, eb: p.eb, note: p.note,
-          refs: refsOf(o => typeOf(o.unit) === t.id && o.box === p.box && o.name === p.name), join: joinOf(p.box, p.name) });
+          refs: refsOf(o => typeOf(o.unit) === t.id && o.box === p.box && o.name === p.name), join: joinOf(p.box, p.name), view3d: d3(t.id, `${p.box} ${p.name}`, t.id) });
       });
       items.push({
-        code: t.id, group: 'type', title: `${t.name} · ${t.W} wide`, sub: `${t.W} wide × ${t.qty}`,
+        code: t.id, group: 'type', title: `${t.name} · ${t.W} wide`, sub: `${t.W} wide × ${t.qty}`, view3d: t.id === 'W1' ? '3d.html' : `3d.html?ui=w-${t.id},-w-W1`,
         facts: [
           ['what', { en: `Pocket wardrobe in 3 stacked boxes: drawer box ${PLINTH} – ${LEDGE}, main box ${LEDGE} – ${MAIN_TOP}, loft box ${MAIN_TOP} – ${fmt(LOFT_TOP)} from tile. Make ${t.qty}${units.length > 1 ? ` (${units.join(', ')} on the sheet labels)` : ''}.`,
             ml: `3 boxes ഒന്നിന് മുകളിൽ ഒന്ന്: drawer box ${PLINTH} – ${LEDGE}, main box ${LEDGE} – ${MAIN_TOP}, loft box ${MAIN_TOP} – ${fmt(LOFT_TOP)} (tile-ൽ നിന്ന്). ${t.qty} എണ്ണം ഉണ്ടാക്കുക${units.length > 1 ? ` (sheet labels-ൽ ${units.join(', ')})` : ''}.` }],
@@ -124,7 +125,7 @@ initParts({
             ['hinges', hingeTxt],
             ['joins', join],
           ],
-          join, fig,
+          join, fig, view3d: d3(f.code, '', t.id),
           refs: refsOf(o => o.owner === f.code),
           links: [find(`${t.id} ·`), find('Shutter and front schedule')],
         });

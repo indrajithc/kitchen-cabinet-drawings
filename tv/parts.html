@@ -22,7 +22,7 @@
   </div>
 </div>
 <main class="wrap"></main>
-<script src="../assets/parts.js?v=20261212d"></script>
+<script src="../assets/parts.js?v=20261213a"></script>
 <script>
 // TV unit: parts T1–T5 from the cut list, hardware H1–H6 from the hardware key. Data read from index.html.
 initParts({
@@ -35,6 +35,7 @@ initParts({
   groups: [{ key: 'board', en: 'Boards (17 mm)', ml: 'Boards (17 mm)' }, { key: 'hw', en: 'Hardware', ml: 'Hardware' }],
   build(w, find) {
     const V = n => w.eval(n);
+    const d3 = (code, name, ui) => `3d.html?${ui ? `ui=${ui}&` : ''}piece=${encodeURIComponent(`${code}~${name || ''}`)}`;   // 3D view with the piece pinned
     const BOX = V('BOX'), T = V('T'), CLEAT = V('CLEAT'), KERF = V('KERF'), PARTS = V('PARTS'), HWP = V('HWP'), fmt = V('fmt');
     const top = BOX.bot + BOX.H;
     // The one sheet, same places as the drawn layout
@@ -45,7 +46,7 @@ initParts({
     pos.push(['T5', 2, y3 + 30 + KERF, 220, 8], ['T5', 2, y3 + 38 + 2 * KERF, 220, 8]);
     const sheets = { 17: [{ L: 244, W: 122, items: pos.map(([c, x, y, l, wd], i) => {
       const p = PARTS.find(p => p.code === c);
-      return { n: i + 1, x, y, l, w: wd, name: `${c} ${p.name}`, owner: c, ownerSub: p.name, cut: `${fmt(p.l)} × ${fmt(p.w)}`, eb: /Edge-band the front/.test(p.note) ? 'Front' : '' };
+      return { n: i + 1, x, y, l, w: wd, name: `${c} ${p.name}`, owner: c, ownerSub: p.name, view3d: d3(c, p.name), cut: `${fmt(p.l)} × ${fmt(p.w)}`, eb: /Edge-band the front/.test(p.note) ? 'Front' : '' };
     }) }] };
     const refs = c => sheets[17][0].items.filter(o => o.owner === c).map(o => ({ th: 17, s: 1, n: o.n }));
     const divs = HWP.divs.map(fmt).join(' and ');
@@ -80,7 +81,7 @@ initParts({
         ['hw', chips(HWON[p.code])],
         ['note', p.note],
       ],
-      join: { en: JOIN[p.code][0], ml: JOIN[p.code][1] },
+      join: { en: JOIN[p.code][0], ml: JOIN[p.code][1] }, view3d: d3(p.code, p.name),
       refs: refs(p.code),
       links: [find('Cut list'), find('Side section'), find('Hardware locations')],
     }));

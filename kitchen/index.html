@@ -98,6 +98,7 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
 svg .nwaste { fill: var(--paper); stroke: var(--wall); stroke-width: 0.6; }
 svg .npart { fill: var(--cabfill); stroke: var(--cab); stroke-width: 0.4; }
 svg .nfront { fill: var(--top); stroke: var(--cab); stroke-width: 0.4; }
+svg a.npiece { cursor: pointer; } svg a.npiece:hover rect.npart, svg a.npiece:hover rect.nfront { stroke: var(--dim); stroke-width: 1.2; }
 svg .nnum { font-family: var(--sans); font-weight: 600; fill: var(--ink); }
 svg .nsize { font-size: 2.8px; fill: var(--muted); }
 #nest svg .dimtxt { font-size: 3.6px; }
@@ -163,6 +164,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <a href="index.html" aria-current="page">Drawings</a>
       <a href="3d.html">3D view</a>
       <a href="parts.html">Parts finder</a>
+      <a href="sheets.html">Sheet layout</a>
       <a href="index.html#buying">Buying list</a>
       <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
@@ -1270,7 +1272,7 @@ function sizeColours(nest) {
   const t = SHEET.trim;
   const sum = document.createElement('p'); sum.className = 'note';
   const area = th => NEST[th].reduce((a, s) => a + s.strips.reduce((b, st) => b + st.segs.reduce((c, sg) => c + sg.items.reduce((d, it) => d + it.l * it.w, 0), 0), 0), 0) / 1e4;
-  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²). Buy one spare 17 mm sheet for mistakes and the scribe fillers. Pieces of the same size share a colour (${SIZEC.groups} sizes repeat): cut them together at one saw setting. One-off sizes stay plain.`;
+  sum.innerHTML = `<b>${NEST[17].length} sheets of 17 mm</b> (${area(17).toFixed(1)} m² of parts) and <b>${NEST[8].length} sheets of 8 mm</b> (${area(8).toFixed(1)} m²). Buy one spare 17 mm sheet for mistakes and the scribe fillers. Pieces of the same size share a colour (${SIZEC.groups} sizes repeat): cut them together at one saw setting. One-off sizes stay plain.<span class="noprint"> Click a piece to see it in the 3D view.</span>`;
   host.appendChild(sum);
   [17, 8].forEach(th => NEST[th].forEach((s, si) => {
     const box = document.createElement('div'); box.className = 'nsheet'; host.appendChild(box);
@@ -1285,18 +1287,19 @@ function sizeColours(nest) {
     const sv = svg(d.id, [-10, -8, SHEET.L + 16, SHEET.W + 14]);
     el('rect', { x: 0, y: 0, width: SHEET.L, height: SHEET.W, class: 'nwaste' }, sv);
     items.forEach(it => {
-      const sc = SIZEC(th, it);
-      el('rect', Object.assign({ x: it.x, y: it.yy, width: it.l, height: it.w, class: it.p.front ? 'nfront' : 'npart' }, sc ? { style: `fill:${sc}` } : {}), sv);
+      const sc = SIZEC(th, it), g = el('a', { href: `3d.html?piece=${encodeURIComponent(`${it.p.code}~${it.p.name}`)}`, target: '_blank', class: 'npiece' }, sv);   // click: this piece in 3D
+      el('title', {}, g, `${it.n} · ${it.p.name} (${it.p.to}): open in the 3D view`);
+      el('rect', Object.assign({ x: it.x, y: it.yy, width: it.l, height: it.w, class: it.p.front ? 'nfront' : 'npart' }, sc ? { style: `fill:${sc}` } : {}), g);
       if (it.p.notch) {   // L-shaped piece: the notch is cut out after the rectangle (offcut), drawn at one corner
         const same = Math.abs(it.l - it.p.a) < 0.05, nx = same ? it.p.notch[0] : it.p.notch[1], ny = same ? it.p.notch[1] : it.p.notch[0];
-        el('rect', { x: it.x + it.l - nx, y: it.yy, width: nx, height: ny, class: 'nwaste', 'stroke-dasharray': '2 1' }, sv);
-        if (nx > 18 && ny > 6) el('text', { x: it.x + it.l - nx / 2, y: it.yy + ny / 2 + 1.2, 'text-anchor': 'middle', class: 'nsize', style: 'font-size:3px' }, sv, `NOTCH ${fmt(it.p.notch[0])} × ${fmt(it.p.notch[1])}`);
+        el('rect', { x: it.x + it.l - nx, y: it.yy, width: nx, height: ny, class: 'nwaste', 'stroke-dasharray': '2 1' }, g);
+        if (nx > 18 && ny > 6) el('text', { x: it.x + it.l - nx / 2, y: it.yy + ny / 2 + 1.2, 'text-anchor': 'middle', class: 'nsize', style: 'font-size:3px' }, g, `NOTCH ${fmt(it.p.notch[0])} × ${fmt(it.p.notch[1])}`);
       }
       if (it.p.notch) {   // label the solid part of the L (the bigger of the two rectangles beside the notch), sized as the full board
         const same = Math.abs(it.l - it.p.a) < 0.05, nx = same ? it.p.notch[0] : it.p.notch[1], ny = same ? it.p.notch[1] : it.p.notch[0];
         const below = { ...it, yy: it.yy + ny, w: it.w - ny }, left = { ...it, l: it.l - nx };
-        nestLabel(sv, Object.assign(below.l * below.w >= left.l * left.w ? below : left, { sz: `${fmt(it.l)} × ${fmt(it.w)} L` }));
-      } else nestLabel(sv, it);
+        nestLabel(g, Object.assign(below.l * below.w >= left.l * left.w ? below : left, { sz: `${fmt(it.l)} × ${fmt(it.w)} L` }));
+      } else nestLabel(g, it);
     });
     dimH(sv, 0, SHEET.L, -3, `${SHEET.L} (8 ft) · sheet length`);
     dimV(sv, 0, SHEET.W, -3, `${SHEET.W}`);
@@ -1413,7 +1416,7 @@ const QTY = {};   // filled by the cut list totals
   fronts.forEach(u => { a17 += (u.w - GAP) * (u.y2 - u.y1) / 10000; });
   const doors = fronts.filter(u => u.hinge);
   const hinges = doors.filter(u => !u.push).reduce((n, u) => n + hingeQty(u), 0);
-    const shelves = CABS.reduce((n, c) => n + cabPieces(c).filter(p => p.name.startsWith('Shelf')).reduce((m, p) => m + p.qty, 0), 0);
+    const shelves = CABS.reduce((n, c) => n + cabPieces(c).filter(p => p.name.startsWith('Shelf, adjustable')).reduce((m, p) => m + p.qty, 0), 0);   // fixed shelves are screwed, no pins
   const uppersN = CABS.filter(c => c.D === U_D).length;
   const rows = [
     ['17 mm WPC, 8 × 4 ft sheets', `${NEST[17].length} + 1 spare`, `${a17.toFixed(1)} m² incl. shutters and panels. Count from the sheet cutting layout`, '15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare'],

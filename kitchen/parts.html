@@ -17,6 +17,7 @@
       <a href="index.html">Drawings</a>
       <a href="3d.html">3D view</a>
       <a href="parts.html" aria-current="page">Parts finder</a>
+      <a href="sheets.html">Sheet layout</a>
       <a class="btn-dl" href="kitchen-plan.pdf" download="Kitchen-Cabinet-Drawings.pdf">Download PDF</a>
     </nav>
   </div>
@@ -43,7 +44,7 @@
 // ---------- Words. Technical terms stay in English in both languages. ----------
 const L = {
   en: {
-    title: 'Kitchen · Parts finder',
+    title: 'Kitchen · Parts finder', show3d: 'Show in 3D',
     lead: 'Type a code from the drawing or the sheet layout: a box (BC1), a shutter or drawer (BB1, IB2), a corner (K2), a panel or skirting (CB3, SK-B), hardware (H3), or a sheet piece (5-12 = 17 mm sheet 5, piece 12; 8-1-4 = 8 mm sheet 1, piece 4).',
     ph: 'Code, e.g. K2, BB1, IC1, SK-B, H3, 5-12', find: 'Find',
     loading: 'Loading the drawings…', ready: n => `${n} codes ready. Tap a code below or type one.`,
@@ -80,7 +81,7 @@ const L = {
     alias: (a, c) => `${a} is not a separate box: it is the hidden corner part of box ${c}.`,
   },
   ml: {
-    title: 'Kitchen · Parts finder (ഭാഗം കണ്ടെത്തുക)',
+    title: 'Kitchen · Parts finder (ഭാഗം കണ്ടെത്തുക)', show3d: '3D-ൽ കാണുക',
     lead: 'Drawing-ലോ sheet layout-ലോ ഉള്ള code type ചെയ്യുക: box (BC1), shutter / drawer (BB1, IB2), corner (K2), panel / skirting (CB3, SK-B), hardware (H3), അല്ലെങ്കിൽ sheet piece (5-12 = 17 mm sheet 5-ലെ piece 12; 8-1-4 = 8 mm sheet 1-ലെ piece 4).',
     ph: 'Code, ഉദാ: K2, BB1, IC1, SK-B, H3, 5-12', find: 'തിരയുക',
     loading: 'Drawings load ചെയ്യുന്നു…', ready: n => `${n} codes തയ്യാർ. താഴെ ഒരു code തൊടുക, അല്ലെങ്കിൽ type ചെയ്യുക.`,
@@ -291,7 +292,8 @@ function frontSvg(u, h) {
 // ---------- Render ----------
 const chip = (code, sub) => `<a class="chip" href="#${encodeURIComponent(code)}" data-code="${esc(code)}">${esc(code)}${sub ? ` <small>${esc(sub)}</small>` : ''}</a>`;
 const sheetRefs = at => at.length ? at.map(q => `<a href="#${q.th === 8 ? '8-' : ''}${q.s}-${q.n}" data-code="${q.th === 8 ? '8-' : ''}${q.s}-${q.n}">${t('sheetRef')(q.th, q.s, q.n)}</a>`).join(', ') : t('notCut');
-const linksHtml = ls => `<div class="links">${ls.map(l => `<a href="${l.href}">${t('open')}: ${esc(l.label)} →</a>`).join('')}</div>`;
+const to3d = (code, name) => `3d.html?piece=${encodeURIComponent(`${code}~${name || ''}`)}`;   // the 3D view, this piece pinned, camera turned to it
+const linksHtml = (ls, d3) => `<div class="links">${d3 ? `<a href="${d3}" target="_blank" rel="noopener">${t('show3d')} →</a>` : ''}${ls.map(l => `<a href="${l.href}">${t('open')}: ${esc(l.label)} →</a>`).join('')}</div>`;
 const sideW = s => (s === 'L' ? t('left') : t('right'));
 
 function hingeText(u) {
@@ -308,7 +310,7 @@ function renderBox(e, alias, hitWords) {
     const sz = typeof p.L === 'number' ? `${K.fmt(p.L)} × ${K.fmt(p.W)} · ${p.th} mm` : '—';
     return `<details${hit ? ' class="hit" open' : ''}><summary><span class="n">${esc(p.name)}</span><span class="sz">${p.qty} × ${sz}</span>
       <span class="sub">${t('edge')}: ${esc(p.eb)} · ${t('sheet')}: ${sheetRefs(p.at)}</span></summary>
-      <div class="body"><p class="joint"><b>${t('joints')}:</b> ${esc(pick(p.join))}</p>${p.note ? `<p class="muted">${t('note')}: ${esc(p.note)}</p>` : ''}</div></details>`;
+      <div class="body"><p class="joint"><b>${t('joints')}:</b> ${esc(pick(p.join))}</p>${p.note ? `<p class="muted">${t('note')}: ${esc(p.note)}</p>` : ''}<p><a href="${to3d(c.id, p.name)}" target="_blank" rel="noopener">${t('show3d')} →</a></p></div></details>`;
   }).join('');
   return `<article class="card"><h2><span class="code">${esc(c.id)}</span>${esc(c.name)}</h2>
     ${alias ? `<p class="alias">${esc(t('alias')(alias, c.id))} ${esc(pick(ALIAS_TXT[alias]))}</p>` : ''}
@@ -322,7 +324,7 @@ function renderBox(e, alias, hitWords) {
     </dl>
     <h3 style="margin:16px 0 4px;font-size:1rem">${t('pieces')}</h3>
     <div class="pieces">${pieces}</div>
-    ${linksHtml(e.links)}</article>`;
+    ${linksHtml(e.links, to3d(c.id, ''))}</article>`;
 }
 function renderFront(e) {
   const u = e.u, h = u.y2 - u.y1, cutH = h - (u.exactH ? 0 : K.GAP);
@@ -346,7 +348,7 @@ function renderFront(e) {
     </dl>
     <div class="figs">${cut ? `<figure>${frontSvg(u, cutH)}<figcaption>${u.hinge ? `${t('hingeCap')} · ${sideW(u.hinge)}` : ''}</figcaption></figure>` : ''}
       ${q ? `<figure>${sheetSvg(q)}<figcaption>${esc(t('sheetFig')(q.th, q.s))}</figcaption></figure>` : ''}</div>
-    ${linksHtml(e.links)}</article>`;
+    ${linksHtml(e.links, to3d(u.code, ''))}</article>`;
 }
 function renderLoose(e) {
   const l = e.l, q = e.at[0];
@@ -359,7 +361,7 @@ function renderLoose(e) {
       <dt>${t('sheet')}</dt><dd>${sheetRefs(e.at)}</dd>
     </dl>
     ${q ? `<div class="figs"><figure>${sheetSvg(q)}<figcaption>${esc(t('sheetFig')(q.th, q.s))}</figcaption></figure></div>` : ''}
-    ${linksHtml(e.links)}</article>`;
+    ${linksHtml(e.links, to3d(l.code, l.name))}</article>`;
 }
 function renderHw(e) {
   const h = e.h;
@@ -381,7 +383,7 @@ function renderPiece(q) {
       ${join ? `<dt>${t('joints')}</dt><dd>${esc(join)}</dd>` : ''}
     </dl>
     <div class="figs"><figure>${sheetSvg(q)}<figcaption>${esc(t('sheetFig')(q.th, q.s))}</figcaption></figure></div>
-    ${IDX.sheetLink ? linksHtml([IDX.sheetLink]) : ''}</article>`;
+    ${linksHtml(IDX.sheetLink ? [IDX.sheetLink] : [], to3d(p.code, p.name))}</article>`;
 }
 function renderGroups() {
   const g = { box: [], corner: [], front: [], loose: [], hw: [] };

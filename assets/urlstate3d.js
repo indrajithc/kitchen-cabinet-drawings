@@ -5,7 +5,7 @@
    piece= the pinned piece (labels), "CODE~Piece name"
    Load this file before the page script: it notes the buttons' starting state from the HTML first.
    At the end of the page script: UrlState3D({ camera, controls, labels, skip: ['t-full'] })
-   labels: { pin(code, piece) → true if found, current() → { code, piece } | null, onChange(cb) } (optional). */
+   labels: { pin(code, piece, focus) → true if found (focus: turn the camera to it), current() → { code, piece } | null, onChange(cb) } (optional). */
 (function () {
   const pressed = b => b.getAttribute('aria-pressed') === 'true';
   const START = new Map([...document.querySelectorAll('button[aria-pressed][id]')].map(b => [b.id, pressed(b)]));
@@ -36,7 +36,7 @@
       if (cam.length === 6 && cam.every(Number.isFinite)) {
         camera.position.set(cam[0], cam[1], cam[2]); controls.target.set(cam[3], cam[4], cam[5]); controls.update();
       }
-      if (piece && labels) { const [c, p] = piece.split('~'); labels.pin(c, p || ''); }
+      if (piece && labels) { const [c, p] = piece.split('~'); labels.pin(c, p || '', !(cam.length === 6)); }   // no camera in the link: turn to the piece
       ready = true; write();
     }));
 

@@ -8,7 +8,7 @@
      build(w, find) → { items, sheets }   w = the drawings window (w.eval('NAME') reads a top-level const),
                                           find('Sheet title start') → link to that sheet in index.html
    })
-   item = { code, group, title, sub (button note), alias: { to, note }, facts: [[label, html]],
+   item = { code, group, title, sub (button note), alias: { to, note }, facts: [[label, html]], view3d (link to the 3D view, piece pinned),
             parts: [{ grp, name, size, eb, refs, join, note }], refs: [{ th, s, n }], links: [{ label, href }], search }
      label / text values may be a string or { en, ml }. html values are the page's own data.
    sheets = { 17: [{ L, W, items: [{ n, x, y, l, w, name, owner, cut, eb }] }], 8: [...] }
@@ -16,7 +16,7 @@
 window.initParts = function (cfg) {
   const L = {
     en: {
-      find: 'Find', loading: 'Loading the drawings…', ready: n => `${n} codes ready. Tap a code below or type one.`,
+      find: 'Find', show3d: 'Show in 3D', loading: 'Loading the drawings…', ready: n => `${n} codes ready. Tap a code below or type one.`,
       fileErr: 'Open this page from the website or a local server (not as a file), so it can read the drawings.',
       none: q => `No part with the code “${q}”. Check the code on the drawing.`, mean: 'Did you mean:',
       many: (q, n) => `${n} parts match “${q}”:`,
@@ -29,7 +29,7 @@ window.initParts = function (cfg) {
       foot: 'All sizes in cm unless marked mm. The finder reads the same data as the drawings page, so it always matches the latest drawings.',
     },
     ml: {
-      find: 'തിരയുക', loading: 'Drawings load ചെയ്യുന്നു…', ready: n => `${n} codes തയ്യാർ. താഴെ ഒരു code തൊടുക, അല്ലെങ്കിൽ type ചെയ്യുക.`,
+      find: 'തിരയുക', show3d: '3D-ൽ കാണുക', loading: 'Drawings load ചെയ്യുന്നു…', ready: n => `${n} codes തയ്യാർ. താഴെ ഒരു code തൊടുക, അല്ലെങ്കിൽ type ചെയ്യുക.`,
       fileErr: 'ഈ page website-ൽ നിന്നോ local server-ൽ നിന്നോ തുറക്കുക (file ആയി അല്ല), എന്നാലേ drawings വായിക്കാൻ പറ്റൂ.',
       none: q => `“${q}” എന്ന code-ൽ ഒരു part ഇല്ല. Drawing-ലെ code ഒന്നുകൂടി നോക്കുക.`, mean: 'ഇതാണോ ഉദ്ദേശിച്ചത്:',
       many: (q, n) => `“${q}” ഉള്ള ${n} parts:`,
@@ -78,7 +78,7 @@ window.initParts = function (cfg) {
   const pcode = r => `${r.th === 17 ? '' : r.th + '-'}${r.s}-${r.n}`;
   const chip = (code, sub) => `<a class="chip" href="#${encodeURIComponent(code)}" data-code="${esc(code)}">${esc(code)}${sub ? ` <small>${esc(tr(sub))}</small>` : ''}</a>`;
   const refsHtml = refs => (refs && refs.length ? refs.map(r => `<a href="#${pcode(r)}" data-code="${pcode(r)}">${t('sheetRef')(r.th, r.s, r.n)}${r.tag ? ` (${esc(r.tag)})` : ''}</a>`).join(', ') : t('notCut'));
-  const linksHtml = ls => (ls && ls.length ? `<div class="links">${ls.filter(Boolean).map(l => `<a href="${l.href}">${t('open')}: ${esc(tr(l.label))} →</a>`).join('')}</div>` : '');
+  const linksHtml = (ls, d3) => ((ls && ls.filter(Boolean).length) || d3 ? `<div class="links">${d3 ? `<a href="${d3}" target="_blank" rel="noopener">${t('show3d')} →</a>` : ''}${(ls || []).filter(Boolean).map(l => `<a href="${l.href}">${t('open')}: ${esc(tr(l.label))} →</a>`).join('')}</div>` : '');   // d3: link to the 3D view with the piece pinned
   const factsHtml = fs => `<dl class="facts">${fs.filter(f => f && f[1] != null && f[1] !== '').map(([k, v]) => `<dt>${esc(lab(k))}</dt><dd>${tr(v)}</dd>`).join('')}</dl>`;
   function sheetSvg(r) {
     const sh = SHEETS[r.th] && SHEETS[r.th][r.s - 1];
@@ -101,7 +101,7 @@ window.initParts = function (cfg) {
       const hit = words && words.every(w => tr(p.name).toLowerCase().includes(w) || String(p.name.en || p.name).toLowerCase().includes(w));
       return `<details${hit ? ' class="hit" open' : ''}><summary><span class="n">${esc(tr(p.name))}</span><span class="sz">${esc(p.size || '')}</span>
         <span class="sub">${p.eb ? `${t('edge')}: ${esc(p.eb)} · ` : ''}${t('sheet')}: ${refsHtml(p.refs)}</span></summary>
-        <div class="body">${p.join ? `<p class="joint"><b>${t('joins')}:</b> ${esc(tr(p.join))}</p>` : ''}${p.note ? `<p class="muted">${t('note')}: ${esc(p.note)}</p>` : ''}</div></details>`;
+        <div class="body">${p.join ? `<p class="joint"><b>${t('joins')}:</b> ${esc(tr(p.join))}</p>` : ''}${p.note ? `<p class="muted">${t('note')}: ${esc(p.note)}</p>` : ''}${p.view3d ? `<p><a href="${p.view3d}" target="_blank" rel="noopener">${t('show3d')} →</a></p>` : ''}</div></details>`;
     }).join('');
     const r = e.refs && e.refs[0];
     return `<article class="card"><h2><span class="code">${esc(e.code)}</span>${esc(tr(e.title))}</h2>
@@ -109,7 +109,7 @@ window.initParts = function (cfg) {
       ${factsHtml([...(e.facts || []), e.refs ? ['sheet', refsHtml(e.refs)] : null])}
       ${e.fig || r ? `<div class="figs">${e.fig ? tr(e.fig) : ''}${r ? sheetSvg(r) : ''}</div>` : ''}
       ${parts ? `<h3 class="sub">${t('parts')}</h3><div class="pieces">${parts}</div>` : ''}
-      ${linksHtml(e.links)}</article>`;
+      ${linksHtml(e.links, e.view3d)}</article>`;
   }
   function renderPiece(o, th, s) {
     const ow = IDX.get(o.owner);
@@ -124,7 +124,7 @@ window.initParts = function (cfg) {
         ['owner', o.owner ? chip(o.owner, o.ownerSub) + (o.tag ? ` <span class="muted">${esc(o.tag)}</span>` : '') : null],
         ['joins', join ? esc(join) : null],
       ])}
-      <div class="figs">${sheetSvg({ th, s, n: o.n })}</div>${linksHtml([IDX.sheetLink])}</article>`;
+      <div class="figs">${sheetSvg({ th, s, n: o.n })}</div>${linksHtml([IDX.sheetLink], o.view3d)}</article>`;
   }
   function renderGroups() {
     const g = {};

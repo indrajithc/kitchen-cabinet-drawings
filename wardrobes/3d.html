@@ -102,8 +102,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
-<script src="../assets/labels3d.js?v=20261213c"></script>
-<script src="../assets/urlstate3d.js?v=20261213a"></script>
+<script src="../assets/labels3d.js?v=20261213d"></script>
+<script src="../assets/urlstate3d.js?v=20261213b"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -228,15 +228,16 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     carcass(LEDGE, MAIN_TOP, DEP, [px], 'Main box');
     carcass(MAIN_TOP, LOFT_TOP, DEP, [px], 'Loft box');
     // Left bay: fixed locker roof + adjustable shelves
-    SHELVES.forEach((h, i) => tag(box(x0 + T, px, h, h + T, BK, i ? DEP - 3 : DEP, MT.carc, unit), id, i ? 'Main box Shelf, adjustable' : 'Main box Shelf, fixed (locker roof)', { grp: `${id} Main box` }));
+    SHELVES.forEach((h, i) => tag(box(x0 + T + (i ? 0.1 : 0), px - (i ? 0.1 : 0), h, h + T, BK, i ? DEP - 3 : DEP, MT.carc, unit), id, i ? 'Main box Shelf, adjustable' : 'Main box Shelf, fixed (locker roof)', { grp: `${id} Main box` }));   // adjustable: 1 mm play each side
     // Hanging rod
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, xe - T - px - T, 16), MT.steel);
     rod.rotation.z = Math.PI / 2; rod.position.set((px + T + xe - T) / 2, ROD, DEP / 2); unit.add(rod); tag(rod, 'H5', 'Oval rod');
     [px + T, xe - T - 2].forEach(x => tag(box(x, x + 2, ROD - 2.5, ROD + 2.5, DEP / 2 - 2.5, DEP / 2 + 2.5, MT.steel, unit), 'H5', 'Rod end bracket'));
     // Fillers and skirting
-    tag(box(0, FILL, LEDGE, LOFT_TOP, DEP - 8, DEP, MT.front, unit), id, 'Wall filler, main + loft, L', FRONT); tag(box(W - FILL, W, LEDGE, LOFT_TOP, DEP - 8, DEP, MT.front, unit), id, 'Wall filler, main + loft, R', FRONT);
-    tag(box(0, FILL, PLINTH, LEDGE, BASE_DEP - 8, BASE_DEP, MT.front, unit), id, 'Wall filler, drawer box, L', FRONT); tag(box(W - FILL, W, PLINTH, LEDGE, BASE_DEP - 8, BASE_DEP, MT.front, unit), id, 'Wall filler, drawer box, R', FRONT);
-    tag(box(0, W, LOFT_TOP, CEIL, DEP - 4, DEP, MT.front, unit), id, 'Ceiling filler', FRONT);
+    // fillers: 17 mm boards at the box front (the wall fillers sit on 3 × 3 battens on the box sides)
+    tag(box(0, FILL, LEDGE, LOFT_TOP, DEP - T, DEP, MT.front, unit), id, 'Wall filler, main + loft, L', FRONT); tag(box(W - FILL, W, LEDGE, LOFT_TOP, DEP - T, DEP, MT.front, unit), id, 'Wall filler, main + loft, R', FRONT);
+    tag(box(0, FILL, PLINTH, LEDGE, BASE_DEP - T, BASE_DEP, MT.front, unit), id, 'Wall filler, drawer box, L', FRONT); tag(box(W - FILL, W, PLINTH, LEDGE, BASE_DEP - T, BASE_DEP, MT.front, unit), id, 'Wall filler, drawer box, R', FRONT);
+    tag(box(0.2, W - 0.2, LOFT_TOP, CEIL, DEP - T, DEP, MT.front, unit), id, 'Ceiling filler', FRONT);   // cut 4 high, scribed down to the gap
     tag(box(0.2, W - 0.2, 0, PLINTH, BASE_DEP - 5 - T, BASE_DEP - 5, MT.edge, unit), id, 'Skirting', FRONT);
     box(x0 + 2, xe - 2, 0, PLINTH, 4, BASE_DEP - 8, MT.dark, unit);
 
@@ -371,7 +372,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const qs = new URLSearchParams(location.search);
   const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
   const start = TYPES[String(qs.get('w')).toUpperCase()] ? String(qs.get('w')).toUpperCase() : 'W1';
-  labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, button: document.getElementById('t-labels'),
+  labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, controls, button: document.getElementById('t-labels'),
     room: () => ({ x: cur ? cur.W / 2 : 70, z: cur ? cur.D + 300 : 500 }),
     // Parts finder search: the wardrobe code plus the piece name as the cut list has it ("W1 Side", "W1 Drawer side")
     link: (code, piece) => (/^W\d$/.test(code) ? `${code} ${piece.replace(/^(Drawer|Main|Loft) box /, '').replace(/,? [LR]$/, '').replace(/ \d$/, '').split(',')[0]}` : code) }) : null;
@@ -381,6 +382,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'front', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  window.PAGE3D = { scene };   // for checks
   if (window.UrlState3D) UrlState3D({ camera, controls, labels, skip: ['t-full'] });   // toggles, camera and pinned piece live in the link
   let last = performance.now();
   (function loop(now) {

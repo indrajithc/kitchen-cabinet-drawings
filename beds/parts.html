@@ -22,7 +22,7 @@
   </div>
 </div>
 <main class="wrap"></main>
-<script src="../assets/parts.js?v=20261212d"></script>
+<script src="../assets/parts.js?v=20261213a"></script>
 <script>
 // Beds: steel parts F1–F9 and wall brackets W1–W2 (King and Queen lengths), rooms, hardware H1–H6. Data read from index.html.
 initParts({
@@ -40,8 +40,11 @@ initParts({
   ],
   build(w, find) {
     const V = n => w.eval(n);
+    const d3 = (code, name, ui) => `3d.html?${ui ? `ui=${ui}&` : ''}piece=${encodeURIComponent(`${code}~${name || ''}`)}`;   // 3D view with the piece pinned
     const steel = V('steel'), frame = V('frame'), ROOMS = V('ROOMS'), LEG = V('LEG'), SPAN = V('SPAN'), STAY = V('STAY'), PLY_J = V('PLY_J'), fmt = V('fmt'), FR = V('FR'), WG = V('WG');
-    const K = steel('K').filter(r => r.code), Q = steel('Q').filter(r => r.code);
+    // one finder entry per code: rows that share a code (F4: middle and end segments) are listed together
+    const merge = rows => { const m = []; rows.filter(r => r.code).forEach(r => { const e = m.find(x => x.code === r.code); if (e) e.parts.push(r); else m.push({ ...r, parts: [r] }); }); return m; };
+    const K = merge(steel('K')), Q = merge(steel('Q'));
     const span = fmt(SPAN);
     const JOIN = {
       F1: ['The two long sides of the frame, on edge (60 high, 40 wide). Both ends mitred 45° and welded to the head and foot rails F2. The cross rails F3 are welded between them, tops flush. The stay rod F6 hinges under one of them.',
@@ -70,24 +73,23 @@ initParts({
     const len = r => (r.wd ? `${fmt(r.len * 10)} × ${fmt(r.wd * 10)} mm` : `${fmt(r.len)}`);
     const items = K.map(r => {
       const q = Q.find(x => x.code === r.code), j = JOIN[r.code];
-      const same = len(q) === len(r);
       return {
-        code: r.code, group: r.code[0] === 'W' ? 'wall' : 'frame', title: r.part, sub: r.part, search: r.sec,
+        code: r.code, group: r.code[0] === 'W' ? 'wall' : 'frame', title: r.parts.length > 1 ? r.part.split(',')[0] : r.part, sub: r.parts.length > 1 ? r.part.split(',')[0] : r.part, search: r.sec,
         facts: [
           ['what', `${r.sec}${r.wd ? '' : ' MS tube / section'}`],
-          [{ en: 'Size per bed', ml: 'ഒരു bed-ന്' }, `<span class="big">${r.qty} × ${same ? len(r) : `${len(r)} (King) · ${len(q)} (Queen)`}</span>${r.wd ? '' : ' cm'}`],
+          [{ en: 'Size per bed', ml: 'ഒരു bed-ന്' }, r.parts.map((p, i) => { const pq = q.parts[i], sm = len(pq) === len(p); return `<span class="big">${p.qty} × ${sm ? len(p) : `${len(p)} (King) · ${len(pq)} (Queen)`}</span>${p.wd ? '' : ' cm'}${r.parts.length > 1 ? ` <span class="muted">${p.part.split(', ')[1] || ''}</span>` : ''}`; }).join('<br>')],
           ['joins', j ? { en: j[0], ml: j[1] } : null],
           ['hw', HWON[r.code] ? chips(HWON[r.code]) : null],
-          ['note', r.note],
+          ['note', r.parts.map(p => p.note).join(' · ')],
         ],
-        join: j ? { en: j[0], ml: j[1] } : null,
+        join: j ? { en: j[0], ml: j[1] } : null, view3d: d3(r.code, r.part),
         links: [find('Frame plan'), r.code === 'F5' || r.code === 'F6' ? find('Leg and stay') : null, /F7|W1|W2/.test(r.code) ? find('Barrel hinge') : null, find('Cut list')],
       };
     });
     const rooms = ROOMS.map(r => {
       const f = frame(r.bed);
       return {
-        code: r.id, group: 'room', title: r.name, sub: r.bed === 'K' ? 'King' : 'Queen',
+        code: r.id, group: 'room', title: r.name, sub: r.bed === 'K' ? 'King' : 'Queen', view3d: `3d.html?ui=room=${r.id}`,
         facts: [
           [{ en: 'Room', ml: 'Room' }, `${r.w} × ${r.d}`],
           [{ en: 'Bed', ml: 'Bed' }, `<span class="big">${r.bed === 'K' ? 'King' : 'Queen'}</span> · ${r.mt}″ mattress`],

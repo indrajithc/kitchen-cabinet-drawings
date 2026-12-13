@@ -95,8 +95,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
-<script src="../assets/labels3d.js?v=20261213c"></script>
-<script src="../assets/urlstate3d.js?v=20261213a"></script>
+<script src="../assets/labels3d.js?v=20261213d"></script>
+<script src="../assets/urlstate3d.js?v=20261213b"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -153,15 +153,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const tag = (mesh, code, piece, face) => { Object.assign(mesh.userData, { code, piece, grp: 'box' }, face ? { face } : {}); return mesh; };
   const boards = [
     tag(box(x0, x0 + BOX.L, yt - T, yt, 0, BOX.D, MT.board, unit), 'T1', 'Top'), tag(box(x0, x0 + BOX.L, yb, yb + T, 0, BOX.D, MT.board, unit), 'T2', 'Bottom'),
-    tag(box(x0, x0 + T, yb + T, yt - T, 0, BOX.D, MT.board, unit), 'T3', 'Side L'), tag(box(x0 + BOX.L - T, x0 + BOX.L, yb + T, yt - T, 0, BOX.D, MT.board, unit), 'T3', 'Side R'),
+    tag(box(x0, x0 + T, yb, yt, 0, BOX.D, MT.board, unit), 'T3', 'Side L'), tag(box(x0 + BOX.L - T, x0 + BOX.L, yb, yt, 0, BOX.D, MT.board, unit), 'T3', 'Side R'),   // full 25 high: mitred to the top and bottom
   ];
   for (let i = 1; i <= 2; i++) { const x = x0 + T + i * BAY + (i - 1) * T; boards.push(tag(box(x, x + T, yb + T, yt - T, CLEAT, BOX.D, MT.board, unit), 'T4', `Divider ${i}`, [1, 0, 0])); }
   // front edge band lines
   [[yt - 0.15], [yb + 0.15]].forEach(([y]) => box(x0, x0 + BOX.L, y - 0.15, y + 0.15, BOX.D - 0.05, BOX.D + 0.02, MT.edge, unit));
   // cleat (hidden inside, under the top at the back)
   const xc = WALL.w / 2 - 110;
-  tag(box(xc, xc + 220, yt - T - 8, yt - T - 1, 0, T, MT.cleat, unit), 'T5', 'Cleat strip, on the wall', [0, 0, 1]);
-  tag(box(xc, xc + 220, yt - T - 6.5, yt - T, T, 2 * T, MT.cleat, unit), 'T5', 'Cleat strip, under the top', [0, 0, 1]);
+  tag(box(xc, xc + 220, yt - T - 9, yt - T - 1, 0, T, MT.cleat, unit), 'T5', 'Cleat strip, on the wall', [0, 0, 1]);   // 8 wide strips, 45° bevels interlock (drawn square)
+  tag(box(xc, xc + 220, yt - T - 8, yt - T, T, 2 * T, MT.cleat, unit), 'T5', 'Cleat strip, under the top', [0, 0, 1]);
   // corner L-brackets and anti-tilt brackets
   [x0 + T, x0 + BOX.L - T - 2.5].forEach(x => { tag(box(x, x + 2.5, yt - T - 2.5, yt - T, CLEAT + 0.5, CLEAT + 0.8, MT.steel, unit), 'H3', 'Corner L-bracket'); tag(box(x, x + 2.5, yb + T, yb + T + 2.5, CLEAT + 0.5, CLEAT + 0.8, MT.steel, unit), 'H3', 'Corner L-bracket'); });
   [x0 + 30, x0 + BOX.L - 35].forEach(x => { tag(box(x, x + 5, yb + T, yb + T + 0.3, 0, 5, MT.steel, unit), 'H2', 'Anti-tilt bracket'); tag(box(x, x + 5, yb + T, yb + T + 5, 0, 0.3, MT.steel, unit), 'H2', 'Anti-tilt bracket'); });
@@ -247,11 +247,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const qs = new URLSearchParams(location.search);
   const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
   if (qs.get('tv') === '65') document.getElementById('tv-65').click();
-  const labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, button: document.getElementById('t-labels'), room: () => ({ x: WALL.w / 2, z: 300 }) }) : null;
+  const labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, controls, button: document.getElementById('t-labels'), room: () => ({ x: WALL.w / 2, z: 300 }) }) : null;
   if (labels) { labels.refresh(); if (['true', '1', 'yes', 'on', 'show'].includes(String(qs.get('labels') || '').toLowerCase())) labels.set(true); }
   resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'front', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  window.PAGE3D = { scene };   // for checks
   if (window.UrlState3D) UrlState3D({ camera, controls, labels, skip: ['t-full'] });   // toggles, camera and pinned piece live in the link
   (function loop(now) {
     now = now || performance.now();
