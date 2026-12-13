@@ -561,7 +561,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note | Bought |
 |---|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.0 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.1 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.3 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
 | Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |

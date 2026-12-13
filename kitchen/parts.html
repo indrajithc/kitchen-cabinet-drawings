@@ -414,6 +414,7 @@ function show(raw, push = true) {
   // box code + words, e.g. "IC1 SIDE"
   const [first, ...rest] = q.split(' ');
   e = IDX.get(first);
+  if (e && e.type === 'alias') e = IDX.get(e.to);   // K2 shelf → IC1 shelf
   if (e && e.type === 'box' && rest.length) { out.innerHTML = renderBox(e, null, rest.map(w => w.toLowerCase())); const h = out.querySelector('details.hit'); if (h) h.scrollIntoView({ block: 'center' }); return done(q); }
   // free text over codes and names
   const words = q.toLowerCase().split(' ');
