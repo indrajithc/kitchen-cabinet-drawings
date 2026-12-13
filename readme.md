@@ -296,6 +296,7 @@ In order, with the reason for each change:
 22. Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).
 23. Sink bought: Ruhe 32 × 18 × 10 handmade, SS 304, 1.2 mm (bowl 76.2 × 40.7 × 25.4, outside 81.3 × 45.8, rim 2.55). Cutout moved to 11 from the slab front so the wider rim stays on the sub-top. Hardware bought: Onsys 0 crank hinges, KA channels, Cargo IQ 240 bottle pull-out; boards and edge band bought.
 24. Finger pockets in 17 mm: every pocket floor, the sink grip back and CB3-G changed from 8 mm to 17 mm (stronger, better screw hold, cut from 17 mm offcuts). Only the CC1 hob grip back stays 8 mm, so it keeps clear of the hob cut-out. Still 13 sheets of 17 mm.
+25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it, and the strip behind CB3 is already part of the K2 corner (through IB1).
 
 ## Handle-free system
 
@@ -543,8 +544,8 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | Code | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|---|
 | C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
-| CB0 | Corner filler, base | 1 | 70 | 4 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side |
-| CB3 | Island corner panel, base | 1 | 70 | 13 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. The space behind it opens into the IC1 corner part |
+| CB0 | Corner filler, base | 1 | 70 | 5.7 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side. 4 shows; the extra 1.7 runs behind the BB3 edge and closes the 17 × 17 hole at the inside corner |
+| CB3 | Island corner panel, base | 1 | 70 | 14.7 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. 13 shows; the extra 1.7 runs behind the IB1 edge, out to the IC1 box front, and closes the 17 × 17 hole at the corner. The space behind it opens into the IC1 corner part |
 | CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
 | CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 17 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
 | CB3-B | Bottom behind CB3 | 1 | 54.3 | 14.7 | 17 | — | At 10, flush with the IC1 bottom, from CB3 to wall C. The space behind CB3 becomes part of the IC1 corner storage |

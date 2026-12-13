@@ -333,9 +333,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   CODE = 'CC1'; hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
   PIECE = 'Grip back 8 mm'; box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
   PIECE = 'Pocket floor'; box(202 + T, 296 - T, 75.5, 77.2, 227.7, 229.7, M.baseCarcass); PIECE = '';   // CC1 pocket floor, 17 mm
-  CODE = 'CB0'; PIECE = 'Filler'; box(296, 300, 10.5, 80.5, 226, 227.7, M.base); CODE = null; PIECE = '';     // CB0 filler
+  CODE = 'CB0'; PIECE = 'Filler'; box(296, 301.7, 10.5, 80.5, 226, 227.7, M.base); CODE = null; PIECE = '';   // 1.7 runs behind the BB3 edge: closes the inside corner     // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
-  CODE = 'CB3'; PIECE = 'Fixed panel'; box(189, 202, 10.5, 80.5, 226, 227.7, M.base); PIECE = '';                  // CB3
+  CODE = 'CB3'; PIECE = 'Fixed panel'; box(187.3, 202, 10.5, 80.5, 226, 227.7, M.base); PIECE = '';   // 1.7 runs behind the IB1 edge: closes the inside corner                  // CB3
   // behind CB3: grip back + pocket floor (closes the grip gap), bottom flush with IC1 on its own frame rail
   CODE = 'CB3-G'; PIECE = 'Grip back'; box(187.3, 202, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);     // CB3-G, 17 mm
   CODE = 'CB3-P'; PIECE = 'Pocket floor'; box(187.3, 202, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);     // CB3-P, 17 mm
