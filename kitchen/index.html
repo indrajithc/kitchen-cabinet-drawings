@@ -98,6 +98,8 @@ svg .openTxt { fill: var(--open); font-size: 7.5px; font-family: var(--sans); }
 svg .nwaste { fill: var(--paper); stroke: var(--wall); stroke-width: 0.6; }
 svg .npart { fill: var(--cabfill); stroke: var(--cab); stroke-width: 0.4; }
 svg .nfront { fill: var(--top); stroke: var(--cab); stroke-width: 0.4; }
+@media screen { .sheets-moved .nsheet { display: none; } }   /* on screen the sheets live on sheets.html; print / PDF keeps them here */
+.btn-sheets { display: inline-block; font-weight: 600; padding: 8px 14px; border-radius: 8px; background: var(--dim); color: #fff !important; text-decoration: none; margin-right: 8px; }
 svg a.npiece { cursor: pointer; } svg a.npiece:hover rect.npart, svg a.npiece:hover rect.nfront { stroke: var(--dim); stroke-width: 1.2; }
 svg .nnum { font-family: var(--sans); font-weight: 600; fill: var(--ink); }
 svg .nsize { font-size: 2.8px; fill: var(--muted); }
@@ -309,6 +311,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
 
   <section class="sheet nest-head">
     <div class="sheet-head"><h2>Sheet cutting layout</h2><span class="tag">8 × 4 ft sheets · cm · 4 mm saw kerf · 5 mm edge trim</span></div>
+    <p class="noprint sheets-only-here"><a class="btn-sheets" href="sheets.html">Open the Sheet layout page →</a> Every sheet with its numbered pieces: tap a colour to pick out all pieces of one size, tap a piece to see it in 3D. The full sheets are in the PDF and in print.</p>
     <ul class="verify">
       <li><b>How to read.</b> Each drawing is one full sheet seen from the good face, long side left to right. Every piece has a number. The table under it says where that piece goes.</li>
       <li><b>Cutting order.</b> Rip each strip along the full sheet length first. Then crosscut the strip to lengths. Where a crosscut piece holds two or more parts, rip it again.</li>
@@ -316,7 +319,7 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
       <li><b>Shutters and drawer fronts</b> (dark fill) keep their height along the sheet length. Other pieces may turn.</li>
       <li><b>Check the real sheet size first.</b> Layouts use 244 × 122 with 5 mm trimmed off every edge. Edge band comes after cutting.</li>
     </ul>
-    <div id="nest"></div>
+    <div id="nest" class="sheets-moved"></div>
   </section>
 
   <section class="sheet" id="secSink">
@@ -1287,7 +1290,8 @@ function sizeColours(nest) {
     const sv = svg(d.id, [-10, -8, SHEET.L + 16, SHEET.W + 14]);
     el('rect', { x: 0, y: 0, width: SHEET.L, height: SHEET.W, class: 'nwaste' }, sv);
     items.forEach(it => {
-      const sc = SIZEC(th, it), g = el('a', { href: `3d.html?piece=${encodeURIComponent(`${it.p.code}~${it.p.name}`)}`, target: '_blank', class: 'npiece' }, sv);   // click: this piece in 3D
+      const sc = SIZEC(th, it), g = el('a', { href: `3d.html?piece=${encodeURIComponent(`${it.p.code}~${it.p.name}`)}`, target: '_blank', class: 'npiece',
+        'data-size': `${th} mm · ${fmt(Math.max(it.l, it.w))} × ${fmt(Math.min(it.l, it.w))}${it.p.notch ? ' L' : ''}`, 'data-color': sc || '' }, sv);   // Sheet layout page: colour legend   // click: this piece in 3D
       el('title', {}, g, `${it.n} · ${it.p.name} (${it.p.to}): open in the 3D view`);
       el('rect', Object.assign({ x: it.x, y: it.yy, width: it.l, height: it.w, class: it.p.front ? 'nfront' : 'npart' }, sc ? { style: `fill:${sc}` } : {}), g);
       if (it.p.notch) {   // L-shaped piece: the notch is cut out after the rectangle (offcut), drawn at one corner

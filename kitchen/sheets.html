@@ -12,6 +12,12 @@
 .find { position: sticky; top: var(--toc-top, 0px); z-index: 5; background: var(--paper, #f4f6f5); padding: 10px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .find input { flex: 1 1 260px; font: 600 1.05rem ui-monospace, monospace; padding: 10px 12px; border: 2px solid #1f6f78; border-radius: 10px; }
 .find span { color: #5d6b6f; font-size: .9rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.legend button { display: inline-flex; align-items: center; gap: 6px; font: 500 .82rem ui-monospace, monospace; padding: 5px 9px; border-radius: 8px; border: 1px solid #c9d2d3; background: #fff; cursor: pointer; min-height: 34px; color: #1d2a2e; }
+.legend button i { width: 18px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.25); }
+.legend button[aria-pressed="true"] { border: 2px solid #1d2a2e; font-weight: 700; }
+.legend-note { color: #5d6b6f; font-size: .85rem; margin: 0; }
+.nsheet[hidden] { display: none !important; }   /* sheets with no matching piece */
 .dim a.npiece { opacity: .18; }
 .dim a.npiece.on { opacity: 1; }
 .dim a.npiece.on rect { stroke: #a5760b !important; stroke-width: 1.4 !important; }
@@ -35,7 +41,9 @@ iframe.src { position: absolute; width: 1200px; height: 800px; left: -99999px; t
 </div>
 <main class="wrap">
   <h1>Kitchen · Sheet layout</h1>
-  <p class="lead">Every 8 × 4 ft sheet with its numbered pieces. <b>Click any piece to open it in the 3D view</b>, highlighted, with the camera turned to it. Same colour = same size. L-shaped pieces show their notch dashed. The same layout is in the drawings and the PDF.</p>
+  <p class="lead">Every 8 × 4 ft sheet with its numbered pieces. <b>Click any piece to open it in the 3D view</b>, highlighted, with the camera turned to it. L-shaped pieces show their notch dashed. The same layout prints in the drawings PDF.</p>
+  <p class="legend-note">Same colour = same size, cut at one saw setting. Tap a colour to pick out all its pieces on every sheet (tap again to clear):</p>
+  <div class="legend" id="legend"></div>
   <div class="find"><input id="q" type="search" placeholder="Show only: code or name, e.g. IC1, BC2 shelf, SK-, 17 mm sheet 5" aria-label="Filter pieces"><span id="count"></span></div>
   <p id="status">Loading the drawings…</p>
   <div id="host"></div>
@@ -52,15 +60,29 @@ iframe.src { position: absolute; width: 1200px; height: 800px; left: -99999px; t
     D.querySelectorAll('head style').forEach(st => document.head.appendChild(st.cloneNode(true)));
     const sec = D.getElementById('nest').closest('section');
     const copy = document.importNode(sec, true);
-    copy.querySelectorAll('.sheet-head h2').forEach(h => h.remove());
+    copy.querySelectorAll('.sheet-head h2, .sheets-only-here').forEach(h => h.remove());
+    copy.querySelectorAll('.sheets-moved').forEach(e => e.classList.remove('sheets-moved'));
     host.appendChild(copy);
     document.getElementById('status').remove();
+    // colour legend: one button per repeated size (pieces that share a colour)
+    const groups = new Map();
+    host.querySelectorAll('a.npiece').forEach(a => { const c = a.getAttribute('data-color'); if (!c) return; const k = a.getAttribute('data-size'); const g = groups.get(k) || { c, n: 0 }; g.n++; groups.set(k, g); });
+    const leg = document.getElementById('legend');
+    [...groups.entries()].sort((a, b) => b[1].n - a[1].n).forEach(([k, g]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.size = k;
+      b.innerHTML = `<i style="background:${g.c}"></i>${k} · ${g.n} pcs`;
+      b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; leg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', String(on)); size = on ? k : ''; filter(); });
+      if (k === size) b.setAttribute('aria-pressed', 'true');
+      leg.appendChild(b);
+    });
     filter();
     return true;
   }
   // filter: dim every piece that does not match (code, name, or "sheet N"); the matching sheets stay open
+  let size = new URLSearchParams(location.search).get('size') || '';
   function filter() {
     const v = q.value.trim().toLowerCase();
+    const any0 = v || size;
     let n = 0;
     host.querySelectorAll('.nsheet').forEach(box => {
       const head = (box.querySelector('h3') || {}).textContent || '';
@@ -68,14 +90,14 @@ iframe.src { position: absolute; width: 1200px; height: 800px; left: -99999px; t
       let any = false;
       box.querySelectorAll('a.npiece').forEach(a => {
         const t = (a.querySelector('title') || {}).textContent || '';
-        const on = !v || sheetHit || t.toLowerCase().includes(v);
-        a.classList.toggle('on', !!v && on); if (on) { any = true; n++; }
+        const on = (!v || sheetHit || t.toLowerCase().includes(v)) && (!size || a.getAttribute('data-size') === size);
+        a.classList.toggle('on', !!any0 && on); if (on) { any = true; n++; }
       });
-      box.classList.toggle('dim', !!v);
-      box.hidden = !!v && !any;
+      box.classList.toggle('dim', !!any0);
+      box.hidden = !!any0 && !any;
     });
-    count.textContent = v ? `${n} pieces` : '';
-    const u = new URL(location.href); v ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
+    count.textContent = any0 ? `${n} pieces` : '';
+    const u = new URL(location.href); v ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); size ? u.searchParams.set('size', size) : u.searchParams.delete('size'); history.replaceState(null, '', u);   // the link keeps the selection
   }
   q.value = new URLSearchParams(location.search).get('q') || '';
   q.addEventListener('input', filter);
