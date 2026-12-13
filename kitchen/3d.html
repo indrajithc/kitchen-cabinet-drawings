@@ -55,6 +55,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #stage { height: max(380px, calc(100svh - 250px)); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+/* Labels: the tip that names the piece under the pointer (stickers are drawn in the 3D scene) */
+#ptip { position: absolute; z-index: 3; max-width: calc(100% - 16px); padding: 6px 9px; border-radius: 6px; background: rgba(29,42,46,.94); color: #fff;
+  font: 13px/1.35 var(--sans, system-ui, sans-serif); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+#ptip b { font-family: var(--mono, ui-monospace, monospace); color: #f3c64b; }
+#ptip span { color: #c9d2d3; }
+#ptip a { color: #8fd6dd; font-weight: 600; margin-left: 6px; white-space: nowrap; }
 #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 #err[hidden] { display: none; }
 #err { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #1d2a2e; font-size: .9rem; }
@@ -112,6 +118,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       <button id="t-hob" type="button" aria-pressed="true" title="Hide the cooktop">Cooktop</button>
       <button id="t-sink" type="button" aria-pressed="true" title="Hide the sink bowl to see the sub-top, its cut-out and the box below">Sink</button>
       <button id="t-fronts" type="button" aria-pressed="true" title="Hide all shutters, drawers and the oil pull-out to see inside the boxes">Shutters &amp; drawers</button>
+      <button id="t-labels" type="button" aria-pressed="false" title="Print every piece's code and name on the piece itself (shutters, sides, backs, shelves, rails …). Point at or tap a piece to highlight it">Labels</button>
     </div>
     <div class="group" role="group" aria-label="Open shutters and drawers">
       <span class="label">Open</span>
@@ -124,6 +131,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   <div id="stage">
     <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
+    <div id="ptip" hidden></div>
     <button id="t-full" class="fs" type="button" aria-pressed="false" title="Full screen">⤢ Full screen</button>
     <div class="pad" role="group" aria-label="Move camera">
       <button id="m-up" class="k up2" type="button" title="Move up (E)">Up</button>
@@ -190,11 +198,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const groups = { uppers: new THREE.Group(), fridge: new THREE.Group(), hob: new THREE.Group(), sink: new THREE.Group() };
   scene.add(groups.uppers); scene.add(groups.fridge); scene.add(groups.hob); scene.add(groups.sink);
 
+  let CODE = null, PIECE = '';   // part code (BC1, UB2, SK-B …) and piece name (Side L, Grip back …) of the mesh being built: shown by the Labels stickers and highlight
+  const nm = (piece, mesh) => { mesh.userData.piece = piece; return mesh; };
   function box(x1, x2, y1, y2, z1, z2, m, parent) {
     const g = new THREE.BoxGeometry(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1));
     const mesh = new THREE.Mesh(g, m);
     mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
     mesh.castShadow = true; mesh.receiveShadow = true;
+    if (CODE) { mesh.userData.code = CODE; mesh.userData.piece = PIECE; }
     (parent || scene).add(mesh);
     return mesh;
   }
@@ -223,18 +234,19 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     const P = parent || scene, t = T, bot = o.bottom !== false;
     if (open === '-x' || open === '+x') {
       const back = open === '-x' ? [x2 - t, x2] : [x1, x1 + t];
-      box(back[0], back[1], y1, y2, z1, z2, m, P);
-      box(x1, x2, y1, y2, z1, z1 + t, m, P); box(x1, x2, y1, y2, z2 - t, z2, m, P);
-      if (bot) box(x1, x2, y1, y1 + t, z1 + t, z2 - t, m, P);
-      if (o.top) box(x1, x2, y2 - t, y2, z1 + t, z2 - t, m, P);
+      nm('Back panel', box(back[0], back[1], y1, y2, z1, z2, m, P));
+      const [s1, s2] = open === '-x' ? ['Side L', 'Side R'] : ['Side R', 'Side L'];   // as seen standing in front of the box
+      nm(s1, box(x1, x2, y1, y2, z1, z1 + t, m, P)); nm(s2, box(x1, x2, y1, y2, z2 - t, z2, m, P));
+      if (bot) nm('Bottom', box(x1, x2, y1, y1 + t, z1 + t, z2 - t, m, P));
+      if (o.top) nm('Top', box(x1, x2, y2 - t, y2, z1 + t, z2 - t, m, P));
       const f1 = open === '-x' ? x1 + 2 : x1 + t, f2 = open === '-x' ? x2 - t : x2 - 2;
-      (o.shelves || []).forEach(h => box(f1, f2, h, h + t, z1 + t, z2 - t, m, P));
+      (o.shelves || []).forEach(h => nm('Shelf', box(f1, f2, h, h + t, z1 + t, z2 - t, m, P)));
     } else {
-      box(x1, x2, y1, y2, z2 - t, z2, m, P);
-      box(x1, x1 + t, y1, y2, z1, z2, m, P); box(x2 - t, x2, y1, y2, z1, z2, m, P);
-      if (bot) box(x1 + t, x2 - t, y1, y1 + t, z1, z2 - t, m, P);
-      if (o.top) box(x1 + t, x2 - t, y2 - t, y2, z1, z2 - t, m, P);
-      (o.shelves || []).forEach(h => box(x1 + t, x2 - t, h, h + t, z1 + 2, z2 - t, m, P));
+      nm('Back panel', box(x1, x2, y1, y2, z2 - t, z2, m, P));
+      nm('Side R', box(x1, x1 + t, y1, y2, z1, z2, m, P)); nm('Side L', box(x2 - t, x2, y1, y2, z1, z2, m, P));
+      if (bot) nm('Bottom', box(x1 + t, x2 - t, y1, y1 + t, z1, z2 - t, m, P));
+      if (o.top) nm('Top', box(x1 + t, x2 - t, y2 - t, y2, z1, z2 - t, m, P));
+      (o.shelves || []).forEach(h => nm('Shelf', box(x1 + t, x2 - t, h, h + t, z1 + 2, z2 - t, m, P)));
     }
   }
   // ---- Movable shutters and drawers ----
@@ -249,11 +261,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     if (o.w === 'z') pz = edge === 'min' ? bb.min.z : bb.max.z; else px = edge === 'min' ? bb.min.x : bb.max.x;
     const c = bb.getCenter(new THREE.Vector3()), dx = c.x - px, dz = c.z - pz;
     const sgn = (dz * nx - dx * nz) > 0 ? 1 : -1;      // rotating by +90° sends (dx, dz) to (dz, −dx)
+    Object.assign(mesh.userData, { code, piece: 'Shutter', face: orient === 'B' ? [-1, 0, 0] : orient === 'I' ? [1, 0, 0] : [0, 0, -1] });
     const g = new THREE.Group(); g.position.set(px, 0, pz); mesh.parent.add(g); g.add(mesh);
     mesh.position.x -= px; mesh.position.z -= pz;
     const mv = { kind: 'hinge', obj: g, sgn, k: 0, goal: 0, code }; movers.push(mv); tag(g, mv); return mv;
   }
   function slider(objs, orient, dist, code, parent) {
+    Object.assign(objs[0].userData, { code, piece: code === 'IB5' ? 'Pull-out front' : 'Drawer front', face: ORIENT[orient].n[0] ? [ORIENT[orient].n[0], 0, 0] : [0, 0, ORIENT[orient].n[1]] });
+    objs.forEach(o => { if (!o.userData.code) Object.assign(o.userData, { code, piece: 'Basket' }); });
     const g = new THREE.Group(); (parent || scene).add(g); objs.forEach(o => g.add(o));
     const mv = { kind: 'slide', obj: g, n: ORIENT[orient].n, dist, k: 0, goal: 0, code }; movers.push(mv); tag(g, mv); return mv;
   }
@@ -283,77 +298,80 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   box(280.6, 281, 4, 186, 49.8, 50.2, M.dark, groups.fridge);
 
   // ---- Base: wall B run (shutter face at x = 300) ----
-  hollow(301.7, 356, 10, SUB_Y, 100, B0 + 2 * BMOD, '-x', M.baseCarcass);                // BC1 sink cabinet, 1.7 shorter, no shelf
+  CODE = 'BC1'; hollow(301.7, 356, 10, SUB_Y, 100, B0 + 2 * BMOD, '-x', M.baseCarcass);                // BC1 sink cabinet, 1.7 shorter, no shelf
   {
     const z1 = 100, z2 = B0 + 2 * BMOD;
     // H4 sub-top with the bowl cut-out (same as the slab cut-out)
     // set back 1.6 from the box front, flush with the grip back, so the front reads like the other boxes
-    box(303.3, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(303.3, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
+    PIECE = 'Sink sub-top'; box(303.3, 356, SUB_Y, 83.5, z1, SZ1, M.baseCarcass); box(303.3, 356, SUB_Y, 83.5, SZ2, z2, M.baseCarcass);
     box(303.3, SX1, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass); box(SX2, 356, SUB_Y, 83.5, SZ1, SZ2, M.baseCarcass);
     // back rail under it, 6 high, on edge; finger pocket at the front
-    box(303.3, 305, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);        // sink grip back, 17 mm, 1.6 behind the box front
-    box(301.7, 303.3, 75.5, 77.2, z1 + T, z2 - T, M.baseCarcass);       // pocket floor, 17 mm
-    box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass);
+    PIECE = 'Sink grip back'; box(303.3, 305, 75.5, SUB_Y, z1 + T, z2 - T, M.baseCarcass);        // sink grip back, 17 mm, 1.6 behind the box front
+    PIECE = 'Pocket floor'; box(301.7, 303.3, 75.5, 77.2, z1 + T, z2 - T, M.baseCarcass);       // pocket floor, 17 mm
+    PIECE = 'Sub-top rail, back'; box(356 - 2 * T, 356 - T, SUB_Y - 6, SUB_Y, z1 + T, z2 - T, M.baseCarcass); PIECE = '';
   }
-  hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
+  CODE = 'BC2'; hollow(301.7, 356, 10, 83.5, B0 + 2 * BMOD, 282, '-x', M.baseCarcass, null, { shelves: [45] });   // BC2 blind corner (K1)
   // Under the slab (cut list): grip back on edge 3 behind the box front, so the finger gap does not show the inside;
   // flat top rail right behind it; flat back rail at the back
   const topRails = (front, back, z1, z2, gh = 8, floor = true) => {
     const d = Math.sign(back - front), x = (a, b) => [Math.min(a, b), Math.max(a, b)];
-    box(...x(front + 3 * d, front + 4.7 * d), 83.5 - gh, 83.5, z1 + T, z2 - T, M.baseCarcass);
-    if (floor) box(...x(front, front + 3 * d), 83.5 - gh, 83.5 - gh + 1.7, z1 + T, z2 - T, M.baseCarcass);   // pocket floor, 17 mm
-    box(...x(front + 4.7 * d, front + 14.7 * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
-    box(...x(back - T * d, back - (T + 10) * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass);
+    nm('Grip back', box(...x(front + 3 * d, front + 4.7 * d), 83.5 - gh, 83.5, z1 + T, z2 - T, M.baseCarcass));
+    if (floor) nm('Pocket floor', box(...x(front, front + 3 * d), 83.5 - gh, 83.5 - gh + 1.7, z1 + T, z2 - T, M.baseCarcass));   // 17 mm
+    nm('Top rail, front', box(...x(front + 4.7 * d, front + 14.7 * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass));
+    nm('Top rail, back', box(...x(back - T * d, back - (T + 10) * d), 83.5 - T, 83.5, z1 + T, z2 - T, M.baseCarcass));
   };
-  topRails(301.7, 356, B0 + 2 * BMOD, 282);                                     // BC2
+  topRails(301.7, 356, B0 + 2 * BMOD, 282); CODE = null;                        // BC2
   [[B0, B0 + BMOD, 'L', 'BB1'], [B0 + BMOD, B0 + 2 * BMOD, 'R', 'BB2'], [B0 + 2 * BMOD, 226, 'L', 'BB3']].forEach(([a, b, h, c]) =>
     hingeDoor(bevelDoor('top', 'B', 300, a + G, b - G, 10.5, 80.5, M.base), 'B', h, c));
 
   // ---- Base: wall C run (shutter face at z = 226) ----
-  box(296, 301.7, 10, 83.5, 227.7, 282, M.baseCarcass);                        // behind CB0
-  hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
-  box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
-  box(202 + T, 296 - T, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);                // CC1 pocket floor, 17 mm
-  box(296, 300, 10.5, 80.5, 226, 227.7, M.base);                                // CB0 filler
+  CODE = 'CB0'; PIECE = 'Behind CB0'; box(296, 301.7, 10, 83.5, 227.7, 282, M.baseCarcass); PIECE = '';   // behind CB0
+  CODE = 'CC1'; hollow(202, 296, 10, 83.5, 227.7, 282, '-z', M.baseCarcass, null, { shelves: [40] });   // CC1 hob cabinet
+  PIECE = 'Grip back 8 mm'; box(202 + T, 296 - T, 75.5, 83.5, 229.7, 230.5, M.baseCarcass);                // CC1 grip back, 8 mm, up to the slab, in front of the hob cutout
+  PIECE = 'Pocket floor'; box(202 + T, 296 - T, 75.5, 77.2, 227.7, 229.7, M.baseCarcass); PIECE = '';   // CC1 pocket floor, 17 mm
+  CODE = 'CB0'; PIECE = 'Filler'; box(296, 300, 10.5, 80.5, 226, 227.7, M.base); CODE = null; PIECE = '';     // CB0 filler
   [[249, 296, 'L', 'CB1'], [202, 249, 'R', 'CB2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('top', 'C', 226, a + G, b - G, 10.5, 80.5, M.base), 'C', h, c));
-  box(189, 202, 10.5, 80.5, 226, 227.7, M.base);                                // CB3
+  CODE = 'CB3'; PIECE = 'Fixed panel'; box(189, 202, 10.5, 80.5, 226, 227.7, M.base); PIECE = '';                  // CB3
   // behind CB3: grip back + pocket floor (closes the grip gap), bottom flush with IC1 on its own frame rail
-  box(187.3, 202, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);                     // CB3-G, 17 mm
-  box(187.3, 202, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);                     // CB3-P, 17 mm
-  box(187.3, 202, 10, 11.7, 227.7, 282, M.baseCarcass);                         // CB3-B
-  box(193.8, 195.5, 0, 10, 232.7, 282, M.plinth);                               // CB3-R
+  CODE = 'CB3-G'; PIECE = 'Grip back'; box(187.3, 202, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);     // CB3-G, 17 mm
+  CODE = 'CB3-P'; PIECE = 'Pocket floor'; box(187.3, 202, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);     // CB3-P, 17 mm
+  CODE = 'CB3-B'; PIECE = 'Bottom'; box(187.3, 202, 10, 11.7, 227.7, 282, M.baseCarcass);         // CB3-B
+  CODE = 'CB3-R'; PIECE = 'Frame rail'; box(193.8, 195.5, 0, 10, 232.7, 282, M.plinth); CODE = null; PIECE = '';  // CB3-R
 
   // ---- Island: cabinets face the walkway (shutter face at x = 189) ----
-  hollow(114.5, 187.3, 10, 83.5, 178.5, 282, '+x', M.baseCarcass, null, { shelves: [45] });   // IC1, runs into the K2 corner (226 – 282), reached through IB1
-  hollow(114.5, 187.3, 10, 83.5, 128.5, 178.5, '+x', M.baseCarcass);           // IC2 drawers
-  hollow(114.5, 187.3, 10, 83.5, 103.5, 128.5, '+x', M.baseCarcass);           // IC3 oil pull-out
+  CODE = 'IC1'; hollow(114.5, 187.3, 10, 83.5, 178.5, 282, '+x', M.baseCarcass, null, { shelves: [45] });   // IC1, runs into the K2 corner (226 – 282), reached through IB1
+  CODE = 'IC2'; hollow(114.5, 187.3, 10, 83.5, 128.5, 178.5, '+x', M.baseCarcass);           // IC2 drawers
+  CODE = 'IC3'; hollow(114.5, 187.3, 10, 83.5, 103.5, 128.5, '+x', M.baseCarcass); CODE = null;   // IC3 oil pull-out
   // ---- H1 base frame (no legs), 17 mm on edge, 10 high: same rails as the cut list ----
   {
     const FB = 10, P = M.plinth, b1 = B0 + 2 * BMOD;
     // skirtings = front rails, 5 behind the shutter faces
-    box(305, 306.7, 0, FB, 100, 231, P);                 // SK-B
-    box(184, 305, 0, FB, 231, 232.7, P);                 // SK-C
-    box(182.3, 184, 0, FB, 103.5, 231, P);               // SK-I
+    CODE = 'SK-B'; PIECE = 'Skirting'; box(305, 306.7, 0, FB, 100, 231, P);  // SK-B
+    CODE = 'SK-C'; PIECE = 'Skirting'; box(184, 305, 0, FB, 231, 232.7, P);  // SK-C
+    CODE = 'SK-I'; PIECE = 'Skirting'; box(182.3, 184, 0, FB, 103.5, 231, P); CODE = 'H1'; PIECE = 'Base frame rail';   // SK-I
     // wall runs: back rails at the wall, cross rails under every box side
     box(354.3, 356, 0, FB, 100, 282, P);                 // BC1 + BC2 back rails
     box(202, 296, 0, FB, 280.3, 282, P);                 // CC1 back rail
     [[100, 101.7], [b1 - T, b1], [b1, b1 + T], [280.3, 282]].forEach(([z1, z2]) => box(306.7, 354.3, 0, FB, z1, z2, P));   // BC1, BC2
     [[202, 203.7], [294.3, 296]].forEach(([x1, x2]) => box(x1, x2, 0, FB, 232.7, 280.3, P));                                 // CC1
     // island: the 17 mm back and the IC3 outer side run to the floor; cross rails under the other sides
-    box(114.5, 116.2, 0, FB, 103.5, 282, M.baseCarcass);   // back panels below the boxes
-    box(114.5, 187.3, 0, FB, 103.5, 105.2, M.baseCarcass); // IC3 outer side below the box
+    CODE = 'IC1'; nm('Back panel (to floor)', box(114.5, 116.2, 0, FB, 103.5, 282, M.baseCarcass)); CODE = 'H1';   // back panels below the boxes
+    CODE = 'IC3'; nm('Side L, outer (to floor)', box(114.5, 187.3, 0, FB, 103.5, 105.2, M.baseCarcass)); CODE = 'H1'; // IC3 outer side below the box
     [[126.8, 128.5], [128.5, 130.2], [176.8, 178.5], [178.5, 180.2], [280.3, 282]].forEach(([z1, z2]) => box(116.2, 182.3, 0, FB, z1, z2, P));   // IC3, IC2, IC1
-    box(182.3, 184, 0, FB, 232.7, 280.3, P);             // IC1 front rail under the K2 part
+    box(182.3, 184, 0, FB, 232.7, 280.3, P); CODE = null; PIECE = '';   // IC1 front rail under the K2 part
   }
-  [[178.5, 282], [128.5, 178.5], [103.5, 128.5]].forEach(([z1, z2]) => topRails(187.3, 114.5, z1, z2));   // IC1, IC2, IC3: grip back + pocket floor
-  [[33, 42.5], [59.5, 67]].forEach(([a, b]) => { box(182.6, 184.3, a, b, 128.5 + T, 178.5 - T, M.baseCarcass); box(184.3, 187.3, a, a + 1.7, 128.5 + T, 178.5 - T, M.baseCarcass); });   // IC2 grip backs + pocket floors between the drawers
+  [[178.5, 282, 'IC1'], [128.5, 178.5, 'IC2'], [103.5, 128.5, 'IC3']].forEach(([z1, z2, c]) => { CODE = c; topRails(187.3, 114.5, z1, z2); });   // grip back + pocket floor
+  CODE = 'IC2'; [[33, 42.5], [59.5, 67]].forEach(([a, b]) => { nm('Grip back', box(182.6, 184.3, a, b, 128.5 + T, 178.5 - T, M.baseCarcass)); nm('Pocket floor', box(184.3, 187.3, a, a + 1.7, 128.5 + T, 178.5 - T, M.baseCarcass)); });   // IC2 grip backs + pocket floors between the drawers
+  CODE = null;
   hingeDoor(bevelDoor('top', 'I', 189, 178.5 + G, 226 - G, 10.5, 80.5, M.base), 'I', 'R', 'IB1');   // IB1, hinge on the drawer side
   // IB2–IB4: front + 44 × 50 drawer box on 500 mm channels
   [[65.5, 80.5, 67.5, 75, 'IB2'], [40.5, 62.5, 43, 59, 'IB3'], [10.5, 37.5, 12.5, 32.5, 'IB4']].forEach(([a, b, y1, y2, c]) => {
     const parts = [bevelDoor('top', 'I', 189, 128.5 + G, 178.5 - G, a, b, M.base)];
     const z1 = 131.5, z2 = 175.5, xf = 187.3, xb = xf - 50;
-    parts.push(box(xb, xf, y1, y2, z1, z1 + T, M.baseCarcass), box(xb, xf, y1, y2, z2 - T, z2, M.baseCarcass),
-      box(xb, xb + T, y1, y2, z1, z2, M.baseCarcass), box(xb, xf, y1 - 0.8, y1, z1, z2, M.plinth));
+    CODE = c;
+    parts.push(nm('Drawer box side', box(xb, xf, y1, y2, z1, z1 + T, M.baseCarcass)), nm('Drawer box side', box(xb, xf, y1, y2, z2 - T, z2, M.baseCarcass)),
+      nm('Drawer box back', box(xb, xb + T, y1, y2, z1, z2, M.baseCarcass)), nm('Drawer box bottom', box(xb, xf, y1 - 0.8, y1, z1, z2, M.plinth)));
+    CODE = null;
     slider(parts, 'I', 40, c);
   });
   // IB5 oil pull-out: front + 3-tier steel basket
@@ -426,25 +444,25 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // ---- Uppers (40 carcass, shutter face 41.7 from wall) ----
   const U = groups.uppers;
   // Wall B
-  hollow(316, 356, 195.5, 264, 0, 100, '-x', M.upperCarcass, U, { top: true, shelves: [230] });            // UB1
-  hollow(316, 356, 166.5, 264, 100, B0 + 2 * BMOD, '-x', M.upperCarcass, U, { top: true, shelves: [205, 235] });   // UB2
-  hollow(316, 356, 166.5, 264, B0 + 2 * BMOD, 282, '-x', M.upperCarcass, U, { top: true, shelves: [205, 235] });   // UB3
+  CODE = 'UB1'; hollow(316, 356, 195.5, 264, 0, 100, '-x', M.upperCarcass, U, { top: true, shelves: [230] });            // UB1
+  CODE = 'UB2'; hollow(316, 356, 166.5, 264, 100, B0 + 2 * BMOD, '-x', M.upperCarcass, U, { top: true, shelves: [205, 235] });   // UB2
+  CODE = 'UB3'; hollow(316, 356, 166.5, 264, B0 + 2 * BMOD, 282, '-x', M.upperCarcass, U, { top: true, shelves: [205, 235] });   // UB3
   [[0, 50, 'L', 'B1'], [50, 100, 'R', 'B2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('bottom', 'B', 314.3, a + G, b - G, 193, 264, M.upper, U), 'B', h, c));
   [[B0, B0 + BMOD, 'L', 'B3'], [B0 + BMOD, B0 + 2 * BMOD, 'R', 'B4'], [B0 + 2 * BMOD, 240.3, 'L', 'B5']].forEach(([a, b, h, c]) =>
     hingeDoor(bevelDoor('bottom', 'B', 314.3, a + G, b - G, 164, 264, M.upper, U), 'B', h, c));
-  box(314.3, 316, 264, 268, 0, 240.3, M.upper, U);                              // top filler F-B
+  CODE = 'F-B'; PIECE = 'Top filler'; box(314.3, 316, 264, 268, 0, 240.3, M.upper, U);                // top filler F-B
   // Wall C
-  hollow(113, 202, 164, 264, 242, 282, '-z', M.upperCarcass, U, { top: true, shelves: [183.5, 222] });   // CU3: C6 floor at 164, C4/C5 floor at 183.5, shelf at 222
-  box(156.65, 158.35, 165.7, 183.5, 243, 280.3, M.upperCarcass, U);             // C6 centre support
-  hollow(202, 296, 174, 264, 242, 282, '-z', M.upperCarcass, U, { top: true, bottom: false });   // CU2 chimney box, open bottom
-  box(203.7, 294.3, 179, 189, 242, 243.7, M.upperCarcass, U);                   // CU2 front bottom rail
+  CODE = 'CU3'; hollow(113, 202, 164, 264, 242, 282, '-z', M.upperCarcass, U, { top: true, shelves: [183.5, 222] });   // CU3: C6 floor at 164, C4/C5 floor at 183.5, shelf at 222
+  nm('C6 centre support', box(156.65, 158.35, 165.7, 183.5, 243, 280.3, M.upperCarcass, U));   // C6 centre support
+  CODE = 'CU2'; hollow(202, 296, 174, 264, 242, 282, '-z', M.upperCarcass, U, { top: true, bottom: false });   // CU2 chimney box, open bottom
+  nm('Front bottom rail', box(203.7, 294.3, 179, 189, 242, 243.7, M.upperCarcass, U)); CODE = null;   // CU2 front bottom rail
   const duct = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 90, 20), M.steel); duct.position.set(249, 219, 262); U.add(duct);
-  box(296, 314.3, 164, 264, 242, 282, M.upperCarcass, U);                       // CU1
-  box(296, 314.3, 164, 264, 240.3, 242, M.upper, U);                            // C1 fixed
+  CODE = 'CU1'; PIECE = 'Closed box'; box(296, 314.3, 164, 264, 242, 282, M.upperCarcass, U);         // CU1
+  CODE = 'C1'; PIECE = 'Fixed panel'; box(296, 314.3, 164, 264, 240.3, 242, M.upper, U); CODE = null; PIECE = '';   // C1 fixed
   [[249, 296, 'L', 'C2'], [202, 249, 'R', 'C3']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('bottom', 'C', 240.3, a + G, b - G, 176.5, 264, M.upper, U), 'C', h, c));
   [[157.5, 202, 'L', 'C4'], [113, 157.5, 'R', 'C5']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('bottom', 'C', 240.3, a + G, b - G, 181, 264, M.upper, U), 'C', h, c));
-  box(113, 202, 164, 165.7, 240.3, 242, M.upper, U);                            // C6 shelf front edge
-  box(113, 314.3, 264, 268, 240.3, 242, M.upper, U);                            // top filler F-C
+  CODE = 'C6'; PIECE = 'Shelf front edge'; box(113, 202, 164, 165.7, 240.3, 242, M.upper, U);              // C6 shelf front edge
+  CODE = 'F-C'; PIECE = 'Top filler'; box(113, 314.3, 264, 268, 240.3, 242, M.upper, U); CODE = null; PIECE = '';   // top filler F-C
   // Hood canopy
   box(204, 294, 164, 174, 241, 282, M.steel, U);
   box(206, 292, 163.9, 164, 243, 280, M.dark, U);
@@ -564,6 +582,108 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   tB.addEventListener('click', () => showBase(!baseOn));
   tR.addEventListener('click', () => { frontsOn = !frontsOn; applyBase(); });
 
+  // ---- Labels: every piece carries its code and name (CODE / PIECE above). The Labels button prints them as stickers
+  // on the pieces' own faces (fronts on the room side, box pieces on the side facing into their box), and
+  // pointing at a piece (tap on a phone) paints it yellow and names it. Stickers ride on their piece, so they
+  // open, hide and show with it.
+  const FACE = { 'C1': [0, 0, -1], 'C6': [0, 0, -1], 'CB3': [0, 0, -1], 'CB0 Filler': [0, 0, -1], 'F-B': [-1, 0, 0], 'F-C': [0, 0, -1],
+    'SK-B': [-1, 0, 0], 'SK-C': [0, 0, -1], 'SK-I': [1, 0, 0], 'CU1': [0, -1, 0] };
+  const CORNER = { BC2: { name: 'K1', z: [226, 282] }, IC1: { name: 'K2', z: [226, 282] }, UB3: { name: '40A', z: [240.3, 282] } };
+  const pieces = [];
+  scene.updateMatrixWorld(true);
+  scene.traverse(o => { if (o.isMesh && o.userData.code && o.material !== M.steel) pieces.push(o); });
+  const cbox = {};   // whole-box bounds per code, to find the inside of each box
+  pieces.forEach(o => { const b = new THREE.Box3().setFromObject(o); (cbox[o.userData.code] = cbox[o.userData.code] || new THREE.Box3().makeEmpty()).union(b); });
+  const stickers = [];
+  function stickerTex(text, kind) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), H = 64, f = 'bold 40px ui-monospace, Menlo, Consolas, monospace';
+    x.font = f; const W = Math.ceil(x.measureText(text).width) + 28;
+    c.width = W; c.height = H; x.font = f;
+    x.fillStyle = kind === 'front' ? 'rgba(255,255,255,.95)' : kind === 'corner' ? 'rgba(255,240,190,.95)' : 'rgba(31,111,120,.92)';
+    x.strokeStyle = kind === 'corner' ? '#a5760b' : '#134a50'; x.lineWidth = 4;
+    x.beginPath(); x.roundRect ? x.roundRect(2, 2, W - 4, H - 4, 10) : x.rect(2, 2, W - 4, H - 4); x.fill(); x.stroke();
+    x.fillStyle = kind === 'box' ? '#fff' : kind === 'corner' ? '#5a4300' : '#1d2a2e'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(text, W / 2, H / 2 + 2);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    return { t, aspect: W / H };
+  }
+  const AX = ['x', 'y', 'z'], v3 = (a) => new THREE.Vector3(...a);
+  // a sticker on one face of a world-space box b: n = outward normal (unit axis), text along the longer face edge
+  function addSticker(host, b, n, text, kind, maxH, low) {
+    const size = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+    const na = AX[n.findIndex(v => v !== 0)], others = AX.filter(a => a !== na);
+    let along = n[1] !== 0 ? (size[others[0]] >= size[others[1]] ? others[0] : others[1]) : AX.find(a => a !== na && a !== 'y');
+    const across = others.find(a => a !== along);
+    const { t, aspect } = stickerTex(text, kind);
+    let h = Math.min(maxH, size[across] * 0.6), w = h * aspect;
+    if (w > size[along] * 0.9) { w = size[along] * 0.9; h = w / aspect; }
+    if (h < 0.9) return;   // too small to read: the highlight still names it
+    const N = v3(n), pos = c.clone();
+    // box panels: keep clear of the shelves (which cross the middle) and the chimney duct: 30 % up, 35 % along
+    if (low && n[1] === 0 && size.y > 30) pos.y = b.min.y + Math.max(size.y * 0.3, h / 2 + 2);
+    if (low && size[along] > 60) pos[along] = b.min[along] + size[along] * 0.35;
+    pos[na] = (n[AX.indexOf(na)] > 0 ? b.max[na] : b.min[na]) + 0.12 * Math.sign(n[AX.indexOf(na)]);
+    const up = n[1] !== 0 ? v3([0, 0, 0]) : new THREE.Vector3(0, 1, 0);
+    let X;
+    if (n[1] !== 0) {   // flat face: text reads from the room side, its top toward the back of the box
+      const ROOM = { x: 215, z: 141 };
+      up.set(0, 0, 0); up[across] = c[across] >= ROOM[across] ? 1 : -1;
+      X = new THREE.Vector3().crossVectors(up, N);
+    }
+    else X = new THREE.Vector3().crossVectors(up, N);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, up, N));
+    m.position.copy(pos); m.renderOrder = 2; m.visible = false; m.userData.sticker = true;
+    host.attach(m); stickers.push(m);
+  }
+  pieces.forEach(o => {
+    const { code, piece } = o.userData, b = new THREE.Box3().setFromObject(o), size = b.getSize(new THREE.Vector3());
+    let n = o.userData.face || FACE[`${code} ${piece}`] || FACE[code];
+    const front = !!n;
+    if (!n) {   // thinnest axis; the face toward the middle of its box
+      const a = AX.reduce((m, k) => (size[k] < size[m] ? k : m), 'x'), cb = cbox[code], mid = cb.getCenter(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+      n = [0, 0, 0]; n[AX.indexOf(a)] = (mid[a] - c[a]) >= 0 ? 1 : -1;
+      if (Math.abs(mid[a] - c[a]) < 0.5) n[AX.indexOf(a)] = a === 'y' ? 1 : (a === 'x' ? (c.x > 178 ? -1 : 1) : -1);
+    }
+    const isFront = front && /Shutter|front|Fixed|Filler|filler|Skirting/.test(piece);
+    addSticker(o, b, n, isFront ? code : `${code} ${piece}`.trim(), isFront ? 'front' : 'box', isFront ? 11 : 7, !isFront);
+    // the hidden corner name on the back panel inside it
+    const cn = CORNER[code];
+    if (cn && piece === 'Back panel') {
+      const cb = b.clone(); cb.min.z = Math.max(cb.min.z, cn.z[0]); cb.max.z = Math.min(cb.max.z, cn.z[1]);
+      cb.min.y = cb.max.y - (cb.max.y - cb.min.y) * 0.45;   // upper part of the back, clear of the box label
+      addSticker(o, cb, n, `${cn.name} corner`, 'corner', 9);
+    }
+  });
+  const lblBtn = document.getElementById('t-labels');
+  let labelsOn = false;
+  function showLabels(on) { labelsOn = on; stickers.forEach(m => { m.visible = on; }); lblBtn.setAttribute('aria-pressed', String(on)); if (!on) hilite(null); }
+  lblBtn.addEventListener('click', () => showLabels(!labelsOn));
+  // highlight: the pointed piece turns yellow; a tip names it and links to the Parts finder
+  const HL = mat(0xf3c64b, { emissive: lin(0x6b4e00), roughness: 0.5 });
+  const tip = document.getElementById('ptip');
+  let hl = null;
+  function hilite(o, px, py) {
+    if (hl && hl !== o) { hl.material = hl.userData.mat0; hl = null; }
+    if (!o) { tip.hidden = true; return; }
+    if (hl !== o) { o.userData.mat0 = o.material; o.material = HL; hl = o; }
+    const { code, piece } = o.userData, cn = CORNER[code];
+    tip.innerHTML = `<b>${code}</b> ${piece || ''}${cn ? ` <span>(box with the ${cn.name} corner)</span>` : ''} <a href="parts.html#${encodeURIComponent(code + (piece && !/Shutter|front|Fixed|Filler|filler|Skirting|Basket/.test(piece) ? ' ' + piece.split(/[ ,(]/)[0] : ''))}" target="_blank" rel="noopener">Parts finder →</a>`;
+    tip.hidden = false;
+    const r = stage.getBoundingClientRect(), tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(8, px - r.left + 14), r.width - tw - 8) + 'px';
+    tip.style.top = Math.max(8, py - r.top - 44) + 'px';
+  }
+  function pieceAt(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && shown(h.object) && !(h.object.userData.sticker && !labelsOn));
+    if (!hit) return null;
+    for (let p = hit.object; p; p = p.parent) if (p.isMesh && p.userData.code && !p.userData.sticker) return p;
+    return null;
+  }
+
   // ---- Open: buttons, and tap a shutter / drawer to open just that one ----
   const oD = document.getElementById('o-doors'), oR = document.getElementById('o-drawers');
   const syncBtns = () => {
@@ -580,15 +700,24 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && shown(h.object));
-    return hit && hit.object.userData.mover;
+    if (!hit) return null;
+    for (let p = hit.object; p; p = p.parent) if (p.userData.mover) return p.userData.mover;
+    return null;
   }
   let down = null;
   cvs.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
   cvs.addEventListener('pointerup', e => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { down = null; return; }
-    down = null; const mv = pick(e); if (mv) { mv.goal = mv.goal ? 0 : 1; syncBtns(); }
+    down = null;
+    if (labelsOn && e.pointerType !== 'mouse') hilite(pieceAt(e), e.clientX, e.clientY);   // phone: a tap names the piece
+    const mv = pick(e); if (mv) { mv.goal = mv.goal ? 0 : 1; syncBtns(); }
   });
-  cvs.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) cvs.style.cursor = pick(e) ? 'pointer' : ''; });
+  cvs.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) return;
+    cvs.style.cursor = pick(e) ? 'pointer' : '';
+    if (labelsOn) hilite(pieceAt(e), e.clientX, e.clientY);
+  });
+  cvs.addEventListener('pointerleave', () => { if (labelsOn) hilite(null); });
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -634,6 +763,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   if (['false', '0', 'no', 'off', 'hide'].includes(fq)) showFridge(false);
   const bq = String(qs.get('base') || '').toLowerCase();
   if (['false', '0', 'no', 'off', 'hide'].includes(bq)) showBase(false);
+  const lq = String(qs.get('labels') || '').toLowerCase();
+  if (['true', '1', 'yes', 'on', 'show'].includes(lq)) showLabels(true);
   const sq = String(qs.get('sink') || '').toLowerCase();
   if (['false', '0', 'no', 'off', 'hide'].includes(sq)) showSink(false);
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });

@@ -30,6 +30,7 @@ Handy 3D links (add to the end of a 3D page link):
 | Kitchen without the fridge | `?fridge=hide` |
 | Kitchen without the sink bowl (sub-top and cut-out visible) | `?sink=hide` |
 | Kitchen without the base and island cabinets (skirting and base frame visible) | `?base=hide` |
+| Kitchen with the part codes shown | `?labels=show` |
 | A given bedroom | `?room=GF-M` · `FF-M` · `GF-S` · `FF-S` |
 | Bed lifted | `?lift=45` |
 | Bed hinge close-up | `?view=hinge` |
@@ -572,6 +573,17 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges | 60 m Allure 0.8 × 22, HG |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws | — |
 
+
+## Kitchen 3D labels
+
+The kitchen 3D page has a **Labels** button (off by default; `?labels=show` turns it on). Every piece in the model carries its code and name, and the button prints them on the pieces themselves, like stickers:
+
+- **Fronts:** shutters, drawer fronts, the pull-out front, the fixed panels C1, CB0, CB3, the fillers F-B, F-C and the skirtings SK-B, SK-C, SK-I show their code on the room side. A shutter's sticker opens with it.
+- **Inside the boxes:** every side, back panel, bottom, top, shelf, top rail, grip back, pocket floor, the sink sub-top and its rails, the drawer box parts and the C6 support show "code + piece" (e.g. "BC1 Side L", "IC2 Grip back", "UB2 Shelf"), on the face that looks into the box. Side L / Side R are as seen standing in front of the box. Hide "Shutters & drawers" or open them to read these.
+- **Hidden corners:** a yellow "K1 corner", "K2 corner" or "40A corner" sticker on the back panel inside that corner.
+- **Point at a piece** (tap on a phone) with Labels on: that one piece turns yellow and a tip names it, with a link to it in the Parts finder.
+- Pieces too small for a readable sticker (thin rails seen on edge) are still named by the highlight.
+- Code: every `box()` made while `CODE` / `PIECE` are set carries them (`hollow()` names its own sides, back, bottom, top and shelves); the stickers are built from those tags after the model is made.
 
 ## Section menu
 
