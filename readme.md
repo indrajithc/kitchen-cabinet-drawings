@@ -697,6 +697,9 @@ The kitchen drawings page has three more sheets before the install order. Each m
 
 The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws every 8 × 4 ft sheet with each piece numbered, and lists where each piece goes. The layout is computed from the same cut list, so it updates when any size changes.
 
+- **Same size, same colour:** pieces of the same size share a colour on the sheet drawings and in the "#" column of each sheet table, so they can be cut together at one saw setting. One-off sizes stay plain. The wardrobes page does the same.
+- **L-shaped pieces** (the IC1 and BC2 bottoms and shelves, which run on behind CB3 and CB0) are nested as their full rectangle, marked "L", with the notch drawn dashed at one corner: cut the rectangle, then cut the notch out. The Parts finder mini sheet shows the notch too.
+
 - Sheet 244 × 122, 5 mm trimmed off every edge, 4 mm saw kerf.
 - Panel-saw order: rip strips along the full length, crosscut to length, then rip any crosscut piece that holds two or more parts.
 - Shutters and drawer fronts keep their height along the sheet length. Other pieces may turn.
