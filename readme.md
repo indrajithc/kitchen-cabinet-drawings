@@ -30,7 +30,7 @@ Handy 3D links (add to the end of a 3D page link):
 | Kitchen without the fridge | `?fridge=hide` |
 | Kitchen without the sink bowl (sub-top and cut-out visible) | `?sink=hide` |
 | Kitchen without the base and island cabinets (skirting and base frame visible) | `?base=hide` |
-| Kitchen with the part codes shown | `?labels=show` |
+| Any 3D page with the piece labels on | `?labels=show` |
 | A given bedroom | `?room=GF-M` · `FF-M` · `GF-S` · `FF-S` |
 | Bed lifted | `?lift=45` |
 | Bed hinge close-up | `?view=hinge` |
@@ -574,7 +574,16 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws | — |
 
 
-## Kitchen 3D labels
+## 3D labels
+
+Every 3D page (kitchen, TV unit, beds, wardrobes) has a **Labels** button (off by default; `?labels=show` turns it on).
+
+- **Stickers:** each piece's code and name is printed on the piece itself. Fronts show their code on the room side. Box pieces show "code + piece" on the face that looks into their box: "T3 Side L", "F1 Side rail, right", "W1 Main box Partition".
+- **Hover:** pointing at a piece paints it yellow and names it.
+- **Click or tap:** pins the piece, so the tip stays put with a working "Parts finder →" link. Click empty space, × or Esc to let go. In the kitchen, a click with Labels on only pins; use the Open buttons to open shutters.
+- **Code:** the kitchen has this built into `kitchen/3d.html`. The other three use the shared `assets/labels3d.js` (`Labels3D({...})`). The page tags each mesh with `userData.code` and `piece`, plus `face` / `front` / `grp` where needed, and calls `labels.refresh()` after building the model, while shutters are shut and the bed is down.
+
+### Kitchen details
 
 The kitchen 3D page has a **Labels** button (off by default; `?labels=show` turns it on). Every piece in the model carries its code and name, and the button prints them on the pieces themselves, like stickers:
 

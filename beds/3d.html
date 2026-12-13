@@ -96,6 +96,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       <button id="t-matt" type="button" aria-pressed="true">Mattress</button>
       <button id="t-ply" type="button" aria-pressed="true">Plywood</button>
       <button id="t-hb" type="button" aria-pressed="true">Headboard</button>
+      <button id="t-labels" type="button" aria-pressed="false" title="Print each part's code and name on it (F1 Side rail, W2 Wall plate …). Point at or tap a part to highlight it">Labels</button>
     </div>
     <div class="group" role="group" aria-label="Camera view">
       <span class="label">View</span>
@@ -119,6 +120,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
+<script src="../assets/labels3d.js?v=20261213b"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -194,6 +196,9 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
   const liftIn = document.getElementById('lift');
+  let labels = null;   // part stickers + highlight (assets/labels3d.js)
+  // tag: code and part name from the steel cut list, for the Labels stickers and highlight
+  const tag = (mesh, code, piece, face, more) => { Object.assign(mesh.userData, { code, piece, grp: 'frame' }, face ? { face } : {}, more || {}); return mesh; };
   let hbMesh = null, inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
 
   function build(key) {
@@ -213,10 +218,10 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     wall(r.d, [r.w, H / 2, r.d / 2], -Math.PI / 2);
 
     // Wall hinge brackets: wall plate + arm + rod half of the barrel hinge (outside the side rails)
-    [[bx - HG.half, bx - 3.3, bx - 8], [bx + W, bx + W + 2.7, bx + W - 2]].forEach(([xh, xa, xp]) => {
-      box(xp, xp + 10, 26, 41, 0, 0.6, MT.steel, world);                         // wall plate 100 x 150
-      box(xa, xa + 0.6, 29.5, 33, 0.6, WG + PIN.z, MT.steel, world);            // arm plate
-      cylX(xh, xh + HG.half, PIN.y, WG + PIN.z, HG.r, MT.pin, world);            // rod half (fixed)
+    [[bx - HG.half, bx - 3.3, bx - 8, 'left'], [bx + W, bx + W + 2.7, bx + W - 2, 'right']].forEach(([xh, xa, xp, sd]) => {
+      tag(box(xp, xp + 10, 26, 41, 0, 0.6, MT.steel, world), 'W2', `Wall plate, ${sd}`, [0, 0, 1]);          // wall plate 100 x 150
+      tag(box(xa, xa + 0.6, 29.5, 33, 0.6, WG + PIN.z, MT.steel, world), 'W1', `Arm plate, ${sd}`);        // arm plate
+      tag(cylX(xh, xh + HG.half, PIN.y, WG + PIN.z, HG.r, MT.pin, world), 'H1', `Barrel hinge rod half, ${sd}`);   // rod half (fixed)
     });
 
     // Headboard on the wall: 12 ply + 25 foam ≈ 4 cm, Z-clips at the top, spacer blocks at the bottom
@@ -231,34 +236,34 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     bedGroup = new THREE.Group(); world.add(bedGroup);                         // pivot = pin centre
     const B = new THREE.Group(); B.position.set(0, FR.top - PIN.y, -PIN.z); bedGroup.add(B); inner = B;
     const y0 = -RH, y1 = 0;
-    box(bx, bx + RW, y0, y1, 0, L, MT.steel, B); box(bx + W - RW, bx + W, y0, y1, 0, L, MT.steel, B);      // side rails 60x40
-    box(bx, bx + W, y0, y1, 0, RW, MT.steel, B); box(bx, bx + W, y0, y1, L - RW, L, MT.steel, B);          // head and foot rails
+    tag(box(bx, bx + RW, y0, y1, 0, L, MT.steel, B), 'F1', 'Side rail, left', [-1, 0, 0]); tag(box(bx + W - RW, bx + W, y0, y1, 0, L, MT.steel, B), 'F1', 'Side rail, right', [1, 0, 0]);   // side rails 60x40
+    tag(box(bx, bx + W, y0, y1, 0, RW, MT.steel, B), 'F2', 'Head rail'); tag(box(bx, bx + W, y0, y1, L - RW, L, MT.steel, B), 'F2', 'Foot rail', [0, 0, 1]);          // head and foot rails
     const crossN = CROSS_N, span = (L - 2 * RW) / (crossN + 1);
-    for (let i = 1; i <= crossN; i++) { const z = RW + span * i; box(bx + RW, bx + W - RW, -4, 0, z - 2, z + 2, MT.steel, B); }   // 40x40 cross rails
-    box(bx + W / 2 - 2, bx + W / 2 + 2, -4, 0, RW, L - RW, MT.steel, B);                                     // centre rail
+    for (let i = 1; i <= crossN; i++) { const z = RW + span * i; tag(box(bx + RW, bx + W - RW, -4, 0, z - 2, z + 2, MT.steel, B), 'F3', `Cross rail ${i}`, [0, 0, 1]); }   // 40x40 cross rails
+    tag(box(bx + W / 2 - 2, bx + W / 2 + 2, -4, 0, RW, L - RW, MT.steel, B), 'F4', 'Centre rail', [1, 0, 0]);                                     // centre rail
     // legs (lift with the bed)
     const lz = RW + crossN * span - LEG.size / 2;    // legs centred under the 4th cross rail
     LEG.inFoot = Math.round((L - lz - LEG.size) * 10) / 10;
     [bx + LEG.inSide, bx + W - LEG.inSide - LEG.size].forEach(x => {
-      box(x, x + LEG.size, -FR.top, y0, lz, lz + LEG.size, MT.steel, B);
-      box(x - 1, x + LEG.size + 1, -FR.top, -FR.top + 0.3, lz - 1, lz + LEG.size + 1, MT.steel, B);
-      box(x - 1, x + LEG.size + 1, -FR.top - 0.5, -FR.top, lz - 1, lz + LEG.size + 1, MT.rubber, B);
+      tag(box(x, x + LEG.size, -FR.top, y0, lz, lz + LEG.size, MT.steel, B), 'F5', 'Leg', [0, 0, 1]);
+      tag(box(x - 1, x + LEG.size + 1, -FR.top, -FR.top + 0.3, lz - 1, lz + LEG.size + 1, MT.steel, B), 'F5', 'Leg base plate');
+      tag(box(x - 1, x + LEG.size + 1, -FR.top - 0.5, -FR.top, lz - 1, lz + LEG.size + 1, MT.rubber, B), 'H3', 'Rubber pad');
     });
     const py = PIN.y - FR.top;                                                     // hinge axis above the frame top
     [bx, bx + W - HG.half].forEach(x => {
-      box(x, x + HG.half, -2, 1, -0.6, 0, MT.steel, B);                            // lug on the head rail back face
-      cylX(x, x + HG.half, py, PIN.z, HG.r, MT.steel, B);                           // pipe half (moves with the bed)
+      tag(box(x, x + HG.half, -2, 1, -0.6, 0, MT.steel, B), 'F7', 'Hinge lug', [0, 0, -1]);   // lug on the head rail back face
+      tag(cylX(x, x + HG.half, py, PIN.z, HG.r, MT.steel, B), 'H1', 'Barrel hinge pipe half'); // pipe half (moves with the bed)
     });
     // plywood: 3 panels
     const pz = [0, L / 3, 2 * L / 3, L];
-    [bx, bx + W - 5].forEach(x => box(x, x + 5, -2.5, FR.ply + 1.5, L, L + 0.3, MT.steel, B));   // foot corner stops on the outer face of the foot rail
+    [bx, bx + W - 5].forEach(x => tag(box(x, x + 5, -2.5, FR.ply + 1.5, L, L + 0.3, MT.steel, B), 'F9', 'Foot corner stop', [0, 0, 1]));   // foot corner stops on the outer face of the foot rail
     pz[0] = 2;                                                                     // ply starts 2 cm in, clear of the hinges
-    for (let i = 0; i < 3; i++) plyMesh.push(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B));
+    for (let i = 0; i < 3; i++) plyMesh.push(tag(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B), 'H5', `Plywood panel ${i + 1}`, [0, 1, 0], { max: 14 }));
     // mattress
     const mm = new THREE.Mesh(new THREE.BoxGeometry(mw, mt, ml), [MT.mattSide, MT.mattSide, MT.matt, MT.mattSide, MT.mattSide, MT.mattSide]);
     mm.position.set(bx + MS + mw / 2, FR.ply + mt / 2, MH + ml / 2); mm.castShadow = true; mm.receiveShadow = true; B.add(mm); mattMesh.push(mm);
     // stay rod (shown when lifted)
-    stay = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 1, 12), MT.stay); stay.castShadow = true; world.add(stay);
+    stay = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 1, 12), MT.stay); stay.castShadow = true; world.add(stay); tag(stay, 'F6', 'Stay rod');
 
     // Dimensions: fixed ones in world, bed ones in the bed group
     dims = new THREE.Group(); world.add(dims);
@@ -287,6 +292,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)}`],
       ['Head', `${WG} cm from the wall`, '2 mirrored barrel hinges'],
     ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
+    if (labels) labels.refresh();   // while the bed is still down
     setState();
   }
 
@@ -368,6 +374,8 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const rq = String(qs.get('room') || '').toUpperCase();
   if (ROOMS[rq]) roomSel.value = rq;
   const lq = Number(qs.get('lift')); if (lq > 0 && lq <= 45) { liftIn.value = String(Math.round(lq)); }
+  labels = window.Labels3D ? Labels3D({ THREE, scene, camera, renderer, stage, button: document.getElementById('t-labels'), room: () => ({ x: cur ? cur.r.w / 2 : 180, z: cur ? cur.r.d + 100 : 400 }) }) : null;
+  if (labels && ['true', '1', 'yes', 'on', 'show'].includes(String(qs.get('labels') || '').toLowerCase())) labels.set(true);
   resize(); build(roomSel.value); setView(['side', 'low', 'top', 'hinge'].includes(String(qs.get('view'))) ? String(qs.get('view')) : 'corner', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
