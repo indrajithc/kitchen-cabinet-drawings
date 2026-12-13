@@ -339,9 +339,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // behind CB3: grip back + pocket floor (closes the grip gap), bottom flush with IC1 on its own frame rail
   CODE = 'CB3-G'; PIECE = 'Grip back'; box(187.3, 202, 75.5, 83.5, 229.7, 231.4, M.baseCarcass);     // CB3-G, 17 mm
   CODE = 'CB3-P'; PIECE = 'Pocket floor'; box(187.3, 202, 75.5, 77.2, 227.7, 229.7, M.baseCarcass);     // CB3-P, 17 mm
-  CODE = 'CB3-B'; PIECE = 'Bottom'; box(187.3, 202, 10, 11.7, 227.7, 282, M.baseCarcass);         // CB3-B
-  CODE = 'CB3-S'; PIECE = 'Shelf, fixed'; box(187.3, 202, 45, 46.7, 227.8, 281.9, M.baseCarcass);    // CB3-S, flush with the IC1 shelf (2 mm seam)
-  CODE = 'IC1'; PIECE = 'Batten under the shelf seam'; box(185.8, 188.8, 42, 45, 228, 280.3, M.baseCarcass); CODE = null; PIECE = '';
+  CODE = 'CB3-B'; PIECE = 'Bottom'; box(187.3, 202, 10, 11.7, 227.7, 280.3, M.baseCarcass);       // CB3-B, up to the IC1 wall C side
+  CODE = 'IC1'; PIECE = 'Side L, part behind CB3'; box(187.3, 202, 10, 83.5, 280.3, 282, M.baseCarcass);   // the IC1 wall C side runs on to the CC1 side
+  PIECE = 'Shelf, tab behind CB3'; box(187.1, 201.8, 45, 46.7, 227.8, 280.2, M.baseCarcass); CODE = null; PIECE = '';   // the L-shaped IC1 shelf runs on behind CB3
   CODE = 'CB3-R'; PIECE = 'Frame rail'; box(193.8, 195.5, 0, 10, 232.7, 282, M.plinth); CODE = null; PIECE = '';  // CB3-R
 
   // ---- Island: cabinets face the walkway (shutter face at x = 189) ----
