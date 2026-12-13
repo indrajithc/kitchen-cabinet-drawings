@@ -296,7 +296,7 @@ In order, with the reason for each change:
 22. Island stone joints set to 45° mitres on all corners (top to back, top to end, back to end).
 23. Sink bought: Ruhe 32 × 18 × 10 handmade, SS 304, 1.2 mm (bowl 76.2 × 40.7 × 25.4, outside 81.3 × 45.8, rim 2.55). Cutout moved to 11 from the slab front so the wider rim stays on the sub-top. Hardware bought: Onsys 0 crank hinges, KA channels, Cargo IQ 240 bottle pull-out; boards and edge band bought.
 24. Finger pockets in 17 mm: every pocket floor, the sink grip back and CB3-G changed from 8 mm to 17 mm (stronger, better screw hold, cut from 17 mm offcuts). Only the CC1 hob grip back stays 8 mm, so it keeps clear of the hob cut-out. Still 13 sheets of 17 mm.
-25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it, and the strip behind CB3 is already part of the K2 corner (through IB1).
+25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it, and the strip behind CB3 is already part of the K2 corner (through IB1). A fixed shelf CB3-S (14.7 × 54.1) at 45, flush with the IC1 shelf, makes that strip two levels.
 
 ## Handle-free system
 
@@ -549,6 +549,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
 | CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 17 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
 | CB3-B | Bottom behind CB3 | 1 | 54.3 | 14.7 | 17 | — | At 10, flush with the IC1 bottom, from CB3 to wall C. The space behind CB3 becomes part of the IC1 corner storage |
+| CB3-S | Shelf behind CB3, fixed | 1 | 54.1 | 14.7 | 17 | Island edge | Bottom at 45, top flush with the IC1 shelf (set the IC1 shelf at 45 too), so things slide across from IC1. On a 3 × 3 batten screwed to the outer face of CC1 Side R and one on the back of CB3; screw down into both. The island edge stays free. Clear of the CB2 hinge plates on the other face of that side |
 | CB3-R | Base frame rail under the CB3 bottom, on edge | 1 | 49.3 | 10 | 17 | — | Centred under CB3-B, from the back of SK-C to wall C. Packed level, silicone along the floor |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
 | F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
@@ -560,7 +561,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note | Bought |
 |---|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.8 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
+| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 31.9 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
 | 8 mm WPC, 8 × 4 ft sheets | 3 | 6.3 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
 | Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |
@@ -712,7 +713,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 1. Mark level lines on the walls: 10 (base carcass bottom), 83.5 (slab underside), 164 (upper line), 264 (upper top). Check the false ceiling at 268.
 2. Finish gas, water, waste and electrical points before any carcass goes in.
 3. Lay the base frames (skirting, back rails, cross rails, detail F1), pack them level and silicone them to the tile. Fix base carcasses BC1, BC2, CC1 and island IC1–IC3 on them, screwed down into the rails. Level every top at 83.5 (BC1 at 81.8). Fix the H4 sub-top on BC1 and rout the rim recess. Screw neighbours together.
-4. Fix fillers CB0 and CB3, then behind CB3 its bottom (CB3-B on rail CB3-R), grip back and pocket floor (CB3-G, CB3-P). K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
+4. Fix fillers CB0 and CB3, then behind CB3 its bottom (CB3-B on rail CB3-R), shelf CB3-S, grip back and pocket floor (CB3-G, CB3-P). K2 is the corner part of IC1, open inside. The island cabinets' 17 mm backs and the outer side of IC3 run down to the floor. They are the backing for the island stone cladding.
 5. Fabricator templates the slab on the fixed carcasses: sink cutout 76.2 × 40.7 over the sub-top cutout (check against the real sink), hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
