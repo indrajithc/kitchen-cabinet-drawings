@@ -32,6 +32,8 @@ Handy 3D links (add to the end of a 3D page link):
 | Kitchen without the base and island cabinets (skirting and base frame visible) | `?base=hide` |
 | Any 3D page with the piece labels on | `?labels=show` |
 
+**Show in 3D:** every Parts finder card (all projects) has a "Show in 3D" link that opens the 3D view with that piece pinned.
+
 **The link follows what you do.** On every 3D page the address bar keeps the current state, so a reload or a shared link opens the same view (`assets/urlstate3d.js`):
 
 - `ui=`: every toggle, colour and option changed from the page's start ("-t-stone" = Stone top off, "c-navy", "w-W2", "room=GF-S", "lift=30").
@@ -706,6 +708,9 @@ The kitchen drawings page has three more sheets before the install order. Each m
 The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws every 8 × 4 ft sheet with each piece numbered, and lists where each piece goes. The layout is computed from the same cut list, so it updates when any size changes.
 
 - **Same size, same colour:** pieces of the same size share a colour on the sheet drawings and in the "#" column of each sheet table, so they can be cut together at one saw setting. One-off sizes stay plain. The wardrobes page does the same.
+- **Click a piece → 3D:** every piece on the kitchen and wardrobe sheet drawings is a link. It opens the 3D view in a new tab with that piece pinned (Labels on), the camera turned to it, and the shutters hidden first if the piece is inside a box. The 3D page matches the cut list name to its piece by code and shared words ("Side" → "Side L", "IB2 drawer box side" → IB2 "Drawer box side").
+- **Sheet layout page:** `kitchen/sheets.html` (header link "Sheet layout") shows the same layout on its own, with a filter: type a code, a name or "sheet 5" to show only those pieces. It reads the drawings page in a hidden frame, so it always matches the drawings and the PDF.
+- **How good is the layout:** pieces are packed in full-length rip strips, then crosscut (easy on a panel saw). The page tries 8 strategies and keeps the fewest sheets. A check of about 107,000 shuffled orders found nothing better than 13 sheets of 17 mm (about 84 % of the board used; area alone would allow 11, but not with strip cutting and kerf) and 3 sheets of 8 mm (the minimum). Laid out together with the TV unit, kitchen + TV still fit 13 sheets.
 - **L-shaped pieces** (the IC1 and BC2 bottoms and shelves, which run on behind CB3 and CB0) are nested as their full rectangle, marked "L", with the notch drawn dashed at one corner: cut the rectangle, then cut the notch out. The Parts finder mini sheet shows the notch too.
 
 - Sheet 244 × 122, 5 mm trimmed off every edge, 4 mm saw kerf.
