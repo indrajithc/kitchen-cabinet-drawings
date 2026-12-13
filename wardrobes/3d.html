@@ -102,7 +102,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
-<script src="../assets/labels3d.js?v=20261213b"></script>
+<script src="../assets/labels3d.js?v=20261213c"></script>
+<script src="../assets/urlstate3d.js?v=20261213a"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -380,6 +381,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'front', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  if (window.UrlState3D) UrlState3D({ camera, controls, labels, skip: ['t-full'] });   // toggles, camera and pinned piece live in the link
   let last = performance.now();
   (function loop(now) {
     now = now || performance.now();

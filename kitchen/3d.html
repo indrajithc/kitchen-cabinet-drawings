@@ -154,6 +154,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
+<script src="../assets/urlstate3d.js?v=20261213a"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -684,10 +685,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const HL = mat(0xf3c64b, { emissive: lin(0x6b4e00), roughness: 0.5 });
   const tip = document.getElementById('ptip');
   let hl = null, pinned = false;
+  const pinSubs = [];   // told when the pinned piece changes (UrlState3D keeps it in the link)
   // hover names a piece; a click or tap pins it so the Parts finder link can be clicked (empty space, × or Esc lets go)
   function hilite(o, px, py, pin) {
     if (hl && hl !== o) { hl.material = hl.userData.mat0; hl = null; }
+    const was = pinned;
     pinned = !!(o && pin); tip.classList.toggle('pin', pinned);
+    if (was || pinned) pinSubs.forEach(f => f());
     if (!o) { tip.hidden = true; return; }
     if (hl !== o) { o.userData.mat0 = o.material; o.material = HL; hl = o; }
     const { code, piece } = o.userData, cn = CORNER[code];
@@ -698,6 +702,19 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     tip.style.left = Math.min(Math.max(8, px - r.left + 14), r.width - tw - 8) + 'px';
     tip.style.top = Math.max(8, py - r.top - 44) + 'px';
   }
+  // for links: pin a piece by code and name, and say which one is pinned
+  const labelApi = {
+    pin(code, piece) {
+      let m = null; scene.traverse(x => { if (!m && x.isMesh && !x.userData.sticker && x.userData.code === code && (x.userData.piece || '') === piece) m = x; });
+      if (!m) return false;
+      showLabels(true);
+      const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(camera), r = renderer.domElement.getBoundingClientRect();
+      hilite(m, r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height, true);
+      return true;
+    },
+    current: () => (pinned && hl ? { code: hl.userData.code, piece: hl.userData.piece || '' } : null),
+    onChange: f => pinSubs.push(f),
+  };
   function pieceAt(e) {
     const r = renderer.domElement.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -792,6 +809,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   if (['true', '1', 'yes', 'on', 'show'].includes(lq)) showLabels(true);
   const sq = String(qs.get('sink') || '').toLowerCase();
   if (['false', '0', 'no', 'off', 'hide'].includes(sq)) showSink(false);
+  if (window.UrlState3D) UrlState3D({ camera, controls, labels: labelApi, skip: ['t-full'] });   // toggles, camera and pinned piece live in the link
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
 })();
 </script>

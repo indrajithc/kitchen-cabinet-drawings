@@ -103,9 +103,12 @@ window.Labels3D = function (o) {
   // ---- highlight: hover names a piece; a click or tap pins it, so the Parts finder link can be clicked ----
   const HL = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xf3c64b).convertSRGBToLinear(), emissive: new THREE.Color(0x6b4e00).convertSRGBToLinear(), roughness: 0.5 });
   let hl = null, pinned = false;
+  const subs = [];   // told when the pinned piece changes (UrlState3D)
   function hilite(mesh, px, py, pin) {
     if (hl && hl !== mesh) { hl.material = hl.userData.mat0; hl = null; }
+    const was = pinned && hl;
     pinned = !!(mesh && pin);
+    if (was !== (pinned && mesh) || pinned) subs.forEach(f => f());
     tip.classList.toggle('pin', pinned);
     if (!mesh) { tip.hidden = true; return; }
     if (hl !== mesh) { mesh.userData.mat0 = mesh.material; mesh.material = HL; hl = mesh; }
@@ -142,5 +145,16 @@ window.Labels3D = function (o) {
   cvs.addEventListener('pointermove', e => { if (on && !pinned && e.pointerType === 'mouse' && !e.buttons) hilite(pieceAt(e), e.clientX, e.clientY); });
   cvs.addEventListener('pointerleave', () => { if (on && !pinned) hilite(null); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && pinned) hilite(null); });
-  return { refresh, set, get on() { return on; } };
+  // pin a piece by code and name (from a shared link): turns the labels on and points the tip at the piece
+  function pin(code, piece) {
+    let m = null;
+    scene.traverse(x => { if (!m && x.isMesh && x.userData.code === code && (x.userData.piece || '') === piece && !x.userData.sticker) m = x; });
+    if (!m) return false;
+    set(true);
+    const c = new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()).project(camera), r = cvs.getBoundingClientRect();
+    hilite(m, r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height, true);
+    return true;
+  }
+  const current = () => (pinned && hl ? { code: hl.userData.code, piece: hl.userData.piece || '' } : null);
+  return { refresh, set, pin, current, onChange: f => subs.push(f), get on() { return on; } };
 };

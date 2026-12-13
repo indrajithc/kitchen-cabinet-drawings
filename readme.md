@@ -31,6 +31,14 @@ Handy 3D links (add to the end of a 3D page link):
 | Kitchen without the sink bowl (sub-top and cut-out visible) | `?sink=hide` |
 | Kitchen without the base and island cabinets (skirting and base frame visible) | `?base=hide` |
 | Any 3D page with the piece labels on | `?labels=show` |
+
+**The link follows what you do.** On every 3D page the address bar keeps the current state, so a reload or a shared link opens the same view (`assets/urlstate3d.js`):
+
+- `ui=`: every toggle, colour and option changed from the page's start ("-t-stone" = Stone top off, "c-navy", "w-W2", "room=GF-S", "lift=30").
+- `cam=`: the camera position and target.
+- `piece=`: the pinned piece, e.g. `piece=IC1~Shelf, L-shaped (runs on behind CB3)`. The link opens with Labels on and that piece highlighted, with its tip and Parts finder link. To point a carpenter at one piece, pin it, then copy the address.
+
+The older start options above still work. Once you change anything, the link switches to `ui` / `cam` / `piece`.
 | A given bedroom | `?room=GF-M` · `FF-M` · `GF-S` · `FF-S` |
 | Bed lifted | `?lift=45` |
 | Bed hinge close-up | `?view=hinge` |
