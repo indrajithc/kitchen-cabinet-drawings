@@ -13,14 +13,14 @@ Last updated: 2026-12-12.
 
 | Item bought | HSN | Qty | Rate (before GST) | Line total (incl. GST) | Plan qty | Expected |
 |---|---|---|---|---|---|---|
-| K Board WPC 3-layer, grey, 17 mm, 8 × 4 | 39211200 | 15 | ₹4,203.39 | ₹74,400.01 | 13 + 1 spare | 14 × ₹5,000 = ₹70,000 |
+| K Board WPC 3-layer, grey, 17 mm, 8 × 4 | 39211200 | 15 | ₹4,203.39 | ₹74,400.01 | 12 + 1 spare (was 13 + 1 when bought) | 14 × ₹5,000 = ₹70,000 |
 | K Board WPC 8 mm, 8 × 4 | 39204300 | 1 | ₹1,610.17 | ₹1,900.01 | 3 sheets in all | 3 × ₹2,000 = ₹6,000 |
 | Thomson Woodplus WPC 8 mm, 8 × 4 | 39219029 | 2 | ₹1,889.83 | ₹4,460.00 | (in the 3 above) | (in the 3 above) |
 | Edge band Allure 0.8 × 22, HG | 39203090 | 60 m | ₹17.80 / m | ₹1,260.00 | about 60 m | 60 × ₹8 – ₹15 = ₹480 – ₹900 |
 | **Board bill total** | | | | **₹82,020.02** | | **₹76,480 – ₹76,900** |
 
 Notes:
-- **17 mm:** ₹4,960 a sheet with GST, against ₹5,000 expected. The 15 sheets cover the kitchen (13) and the TV unit (1), with 1 spare. One sheet's cost (₹4,960) belongs to the TV unit.
+- **17 mm:** ₹4,960 a sheet with GST, against ₹5,000 expected. The 15 sheets cover the kitchen (12 since the CU1 box was dropped on 2026-12-14; 13 when bought) and the TV unit (1), with 2 spare. One sheet's cost (₹4,960) belongs to the TV unit.
 - **8 mm:** ₹1,900 to ₹2,230 a sheet with GST, against ₹2,000 expected. The two brands should be checked for the same thickness before cutting.
 - **Edge band:** ₹21 a metre with GST. That is above the ₹8 – ₹15 estimate, but the band is 0.8 mm HG, not plain 1 mm PVC.
 
@@ -55,12 +55,12 @@ Notes:
 | Item | Qty | Expected each | Expected total |
 |---|---|---|---|
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | ₹200 – ₹400 | ₹200 – ₹400 |
-| Concealed adjustable upper cabinet hanger (pair) | 6 pairs | ₹250 – ₹500 | ₹1,500 – ₹3,000 |
-| Shelf support pin, 5 mm | 28 | ₹3 – ₹6 | ₹84 – ₹168 |
+| Concealed adjustable upper cabinet hanger (pair) | 5 pairs | ₹250 – ₹500 | ₹1,250 – ₹2,500 |
+| Shelf support pin, 5 mm | 20 | ₹3 – ₹6 | ₹60 – ₹120 |
 | Sanitary silicone, clear, neutral cure | 3 tubes | ₹250 – ₹450 | ₹750 – ₹1,350 |
 | Self-adhesive seal strip, about 3 mm | 5 m | ₹40 – ₹120 | ₹200 – ₹600 |
 | Full-thread WPC screws, 50 mm and 35 mm | 2 boxes | ₹150 – ₹300 | ₹300 – ₹600 |
-| **Total** | | | **₹3,034 – ₹6,118** |
+| **Total** | | | **₹2,760 – ₹5,570** |
 
 When something is bought, move its line into sections 1–3 with the actual price, and mark it as bought on the kitchen page (`bought` on its Buying list entry in `kitchen/index.html`, with no price).
 
@@ -69,7 +69,7 @@ When something is bought, move its line into sections 1–3 with the actual pric
 | | Expected | Actual |
 |---|---|---|
 | Items bought so far (sections 1–3) | ₹99,230 – ₹1,19,050 | ₹1,18,483.02 |
-| Still to buy: packers, upper hangers, shelf pins, silicone, seal strip, screws | ₹3,034 – ₹6,118 | not bought yet |
-| **Kitchen materials and hardware, whole** | **about ₹1,02,300 – ₹1,25,200** | **₹1,18,483 so far + ₹3,034 – ₹6,118 still to buy = about ₹1,21,500 – ₹1,24,600** |
+| Still to buy: packers, upper hangers, shelf pins, silicone, seal strip, screws | ₹2,760 – ₹5,570 | not bought yet |
+| **Kitchen materials and hardware, whole** | **about ₹1,02,300 – ₹1,25,200** | **₹1,18,483 so far + ₹2,760 – ₹5,570 still to buy = about ₹1,21,200 – ₹1,24,100** |
 
 The remaining items are small, and the carpenter will buy them. Carpentry labour is not included in any of these figures.

@@ -264,12 +264,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   }
 
   // One L-shaped board lying flat (bottom or shelf that runs on behind CB3 / CB0): outline in plan (x, z), bottom face at y
-  function lSlab(pts, y, code, piece, holes) {
+  function lSlab(pts, y, code, piece, holes, mat, parent) {
     const sh = new THREE.Shape(); sh.moveTo(...pts[0]); pts.slice(1).forEach(p => sh.lineTo(...p)); sh.closePath();
     (holes || []).forEach(hp => { const h = new THREE.Path(); h.moveTo(...hp[0]); hp.slice(1).forEach(p => h.lineTo(...p)); h.closePath(); sh.holes.push(h); });
     const g = new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false }); g.rotateX(Math.PI / 2);   // extruded down 1.7
-    const mesh = new THREE.Mesh(g, M.baseCarcass); mesh.position.y = y + T; mesh.castShadow = mesh.receiveShadow = true;
-    Object.assign(mesh.userData, { code, piece }); scene.add(mesh); return mesh;
+    const mesh = new THREE.Mesh(g, mat || M.baseCarcass); mesh.position.y = y + T; mesh.castShadow = mesh.receiveShadow = true;
+    Object.assign(mesh.userData, { code, piece }); (parent || scene).add(mesh); return mesh;
   }
   // ---- Movable shutters and drawers ----
   // orient: B faces −x (wall B), C faces −z (wall C), I faces +x (island). Hinge L/R as seen standing in front of it.
@@ -478,7 +478,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // Wall B
   CODE = 'UB1'; hollow(316, 356, 195.5, 264, 0, 100, '-x', M.upperCarcass, U, { top: true, shelves: [230] });            // UB1
   CODE = 'UB2'; hollow(316, 356, 166.5, 264, 100, B0 + 2 * BMOD, '-x', M.upperCarcass, U, { top: true, shelves: [205, 235] });   // UB2
-  CODE = 'UB3'; hollow(316, 356, 166.5, 264, B0 + 2 * BMOD, 282, '-x', M.upperCarcass, U, { top: true, shelves: [205, 235] });   // UB3
+  CODE = 'UB3'; hollow(316, 356, 166.5, 264, B0 + 2 * BMOD, 282, '-x', M.upperCarcass, U, { bottom: false, sideOut: 316 - 296, sideName: 'Side R, wall C end (runs on behind C1)' });   // UB3: wall C side runs on behind C1 to CU2
+  {   // UB3 top, bottom and both shelves: L-shaped, over the 40A part a 20 tab runs on behind C1 to the CU2 side (no CU1 box)
+    const z0 = B0 + 2 * BMOD + T, xb = 356 - BKT;
+    const Lp = (f, e) => [[316 + f, z0 + e], [xb, z0 + e], [xb, 282 - T - e], [296 + f, 282 - T - e], [296 + f, 242 + e], [316 + f, 242 + e]];   // f: 0.2 short at the front and tab end (shelves)
+    lSlab(Lp(0, 0), 166.5, 'UB3', 'Bottom, L-shaped (runs on behind C1)', null, M.upperCarcass, U);
+    lSlab(Lp(0, 0), 264 - T, 'UB3', 'Top, L-shaped (runs on behind C1)', null, M.upperCarcass, U);
+    [205, 235].forEach(h => lSlab(Lp(0.2, 0.1), h, 'UB3', 'Shelf, fixed, L-shaped (runs on behind C1)', null, M.upperCarcass, U));
+  }
   [[0, 50, 'L', 'B1'], [50, 100, 'R', 'B2']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('bottom', 'B', 314.3, a + G, b - G, 193, 264, M.upper, U), 'B', h, c));
   [[B0, B0 + BMOD, 'L', 'B3'], [B0 + BMOD, B0 + 2 * BMOD, 'R', 'B4'], [B0 + 2 * BMOD, 240.3, 'L', 'B5']].forEach(([a, b, h, c]) =>
     hingeDoor(bevelDoor('bottom', 'B', 314.3, a + G, b - G, 164, 264, M.upper, U), 'B', h, c));
@@ -489,12 +496,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   CODE = 'CU2'; hollow(202, 296, 164, 264, 242, 282, '-z', M.upperCarcass, U, { top: true, bottom: false });   // CU2 chimney box: sides down to 164 beside the hood, open bottom
   nm('Front bottom rail', box(203.7, 294.3, 179, 189, 242, 243.7, M.upperCarcass, U)); CODE = null;   // CU2 front bottom rail
   const duct = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 90, 20), M.steel); duct.position.set(249, 219, 262); U.add(duct);
-  CODE = 'CU1'; PIECE = ''; hollow(296, 314.3, 164, 264, 242, 282, '-z', M.upperCarcass, U, { top: true });   // CU1 closed box: C1 is its front
-  CODE = 'C1'; PIECE = 'Fixed panel'; box(296, 314.3, 164, 264, 240.3, 242, M.upper, U); CODE = null; PIECE = '';   // C1 fixed
+  CODE = 'C1'; PIECE = 'Fixed panel'; box(296, 316, 164, 264, 240.3, 242, M.upper, U); CODE = null; PIECE = '';   // C1 fixed, cut 20: 1.7 runs behind the B5 edge, closes the corner
   [[249, 296, 'L', 'C2'], [202, 249, 'R', 'C3']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('bottom', 'C', 240.3, a + G, b - G, 176.5, 264, M.upper, U), 'C', h, c));
   [[157.5, 202, 'L', 'C4'], [113, 157.5, 'R', 'C5']].forEach(([a, b, h, c]) => hingeDoor(bevelDoor('bottom', 'C', 240.3, a + G, b - G, 181, 264, M.upper, U), 'C', h, c));
   CODE = 'C6'; PIECE = 'Shelf front edge'; box(113, 202, 164, 165.7, 240.3, 242, M.upper, U);              // C6 shelf front edge
-  CODE = 'F-C'; PIECE = 'Top filler'; box(113, 314.3, 264, 268, 240.3, 242, M.upper, U); CODE = null; PIECE = '';   // top filler F-C
+  CODE = 'F-C'; PIECE = 'Top filler'; box(113, 316, 264, 268, 240.3, 242, M.upper, U);   // runs 1.7 behind the end of F-B: closes the corner CODE = null; PIECE = '';   // top filler F-C
   // Hood canopy
   box(204, 294, 164, 174, 241, 282, M.steel, U);
   box(206, 292, 163.9, 164, 243, 280, M.dark, U);
@@ -619,7 +625,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   // pointing at a piece (tap on a phone) paints it yellow and names it. Stickers ride on their piece, so they
   // open, hide and show with it.
   const FACE = { 'C1': [0, 0, -1], 'C6': [0, 0, -1], 'CB3': [0, 0, -1], 'CB0 Filler': [0, 0, -1], 'F-B': [-1, 0, 0], 'F-C': [0, 0, -1],
-    'SK-B': [-1, 0, 0], 'SK-C': [0, 0, -1], 'SK-I': [1, 0, 0], 'CU1': [0, -1, 0] };
+    'SK-B': [-1, 0, 0], 'SK-C': [0, 0, -1], 'SK-I': [1, 0, 0] };
   const CORNER = { BC2: { name: 'K1', z: [226, 282] }, IC1: { name: 'K2', z: [226, 282] }, UB3: { name: '40A', z: [240.3, 282] } };
   const pieces = [];
   scene.updateMatrixWorld(true);

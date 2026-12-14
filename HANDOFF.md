@@ -32,6 +32,7 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **Behind the fixed CB3 panel:**
   - CB3-G (grip back) and CB3-P (pocket floor) close the top gap.
   - The strips behind CB3 (14.7) and CB0 (5.7) belong to IC1 and BC2: their wall C side, bottom and shelf run on to the CC1 side as one piece each (L-shaped bottoms and shelves, fixed at 45). CB0-G / CB0-P and CB3-G / CB3-P close the grip gaps above them.
+- **No CU1 box (2026-12-14):** UB3's wall C side, top, bottom and both shelves run on 20 behind C1 to the CU2 side (one board each, L-shaped flat pieces, shelves fixed). C1 cut 20 and F-C +1.7 close the upper inside-corner hole. Hang UB3 before CU2. 5 hanger pairs.
 - **3D Labels on every 3D page:** stickers with code + piece name, hover highlight, click/tap to pin (tip with Parts finder link). TV, beds, wardrobes use `assets/labels3d.js`; new meshes need `userData.code` / `piece` (the pages' `tag()` helper), then `labels.refresh()` runs after each build.
 - **Sheet pieces and finder cards link to 3D:** `3d.html?piece=CODE~cut list name`; `findPiece()` (kitchen 3d.html) and `Labels3D.pin()` match by code and words and turn the camera to it. `kitchen/sheets.html` is the layout on its own page (cloned from index.html in a hidden frame).
 - **Verified 2026-12-13:** every kitchen cut-list piece (111) matches its 3D mesh size within 1.5 mm, every front matches the schedule, all 130 sheet links find their piece; TV, wardrobe and bed 3D boards match their cut lists (wardrobe ceiling filler is cut 4 and scribed to 2). The 3D page exposes `window.KITCHEN3D` / `window.PAGE3D` for these checks.
@@ -40,8 +41,8 @@ Static site: `kitchen/`, `tv/`, `beds/`, `wardrobes/`, each with `index.html` (d
 - **Parts finder (`kitchen/parts.html`):** search page for the carpenters, English / Malayalam. It reads `window.KITCHEN` from `index.html` in a hidden iframe, so any new data it needs must be added to that object (end of the index.html script). Joint texts are rule templates by piece name (`JOIN` in parts.html); a new piece name needs a rule there or it gets the generic text.
 - **3D page toggles:** Stone top, Cooktop, Sink, "Shutters & drawers", Upper cabinets, Base cabinets, Fridge, Labels (stickers with code + piece name on every piece's own face, plus hover/tap highlight; new meshes need `CODE` / `PIECE` set when they are built in `kitchen/3d.html`, or `nm('name', box(...))`).
 - **Boards:**
-  - 17 mm: 13 sheets, 142 pieces (15 bought: 13 kitchen + 1 TV unit + 1 spare). Every pocket floor, the sink grip back and CB3-G are 17 mm; only the CC1 hob grip back is 8 mm.
-  - 8 mm: 3 sheets, 12 pieces (3 bought).
+  - 17 mm: 12 sheets, 138 pieces (15 bought: 12 kitchen + 1 TV unit + 2 spare). Every pocket floor, the sink grip back and CB3-G are 17 mm; only the CC1 hob grip back is 8 mm.
+  - 8 mm: 3 sheets, 11 pieces (3 bought).
   - Materials and hardware: about ₹1,02,300 – ₹1,25,200.
 - **Hardware key H1–H8:**
   - H1: base frame

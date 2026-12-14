@@ -112,7 +112,7 @@ Every kitchen page has a header with **Drawings**, **3D view**, **Download PDF**
 | CB0–CB3 | Wall C base: CB0 filler, CB1/CB2 under the hob, CB3 fixed panel |
 | IB1–IB5 | Island fronts: IB1 shutter, IB2–IB4 drawers, IB5 oil pull-out |
 | BC1, BC2, CC1, IC1–IC3 | Base cabinet boxes (carcasses) |
-| UB1–UB3, CU1–CU3 | Upper cabinet boxes |
+| UB1–UB3, CU2, CU3 | Upper cabinet boxes (no CU1: UB3 runs on behind C1) |
 | 40A | Hidden upper corner (41.7 × 40), part of box UB3, reached through B5 |
 | K1 | Hidden base corner (56 × 56), part of box BC2, reached through BB3 |
 | K2 | Island corner (76 × 56) where the island meets the C run. Part of box IC1, reached through IB1 |
@@ -267,7 +267,7 @@ About **5 to 6 slabs** with the backsplash. The island back is 83.5 high but the
 | Wall B modules | B3, B4 and BB1, BB2 all **47.3**, sharing edges | 142 between the fridge space and the corner, split in three |
 | B5 | **45.6**, 1.7 narrower | Its edge must stop at the wall C shutter face (41.7), or it hits C1 |
 | Wall C lines | Upper and base edges share **60, 107, 154** | Chimney box 60–154, hob and hood centred at 107 |
-| C1 | **18.3** fixed panel | Fills 41.7 to 60 |
+| C1 | **18.3** fixed panel (cut 20) | Fills 41.7 to 60. The extra 1.7 sits behind the B5 edge. No CU1 box behind it: UB3 runs on to the CU2 side |
 | C2, C3 | 176.5 – 264 (87.5) | 2.5 finger gap above the hood canopy (174), same lip as others, no push latch |
 | C4, C5 | 44.5 each, 181 – 264 | Room for the C6 bottle shelf (15.3 open at the front) |
 | Fridge side | No side panel. Fridge stands free in its 100 space | Owner decision: panel not needed. BC1 and UB2 sides facing the fridge are prelam, edge banded |
@@ -307,6 +307,7 @@ In order, with the reason for each change:
 23. Sink bought: Ruhe 32 × 18 × 10 handmade, SS 304, 1.2 mm (bowl 76.2 × 40.7 × 25.4, outside 81.3 × 45.8, rim 2.55). Cutout moved to 11 from the slab front so the wider rim stays on the sub-top. Hardware bought: Onsys 0 crank hinges, KA channels, Cargo IQ 240 bottle pull-out; boards and edge band bought.
 24. Finger pockets in 17 mm: every pocket floor, the sink grip back and CB3-G changed from 8 mm to 17 mm (stronger, better screw hold, cut from 17 mm offcuts). Only the CC1 hob grip back stays 8 mm, so it keeps clear of the hob cut-out. Still 13 sheets of 17 mm.
 25. Inside corners closed: CB3 cut 14.7 (13 shows) and CB0 cut 5.7 (4 shows). The extra 1.7 sits behind the IB1 and BB3 edges and fills the 17 × 17 hole at each inside corner. Both shutters are hinged on the far side, so they swing clear. CC1 Side R stays: CB2 hangs on it. Instead the strips behind CB3 (14.7) and CB0 (5.7) become part of IC1 and BC2: their wall C side, bottom and shelf each run on into the strip as one piece (bottoms and shelves L-shaped, shelves fixed at 45, full depth), to the CC1 side. Nothing can fall into the strips, CB3-B and its rail CB3-R are gone, and CB0-G / CB0-P close the grip gap above CB0 like CB3-G / CB3-P.
+26. No CU1 box: the space behind the fixed C1 panel belongs to UB3 (the 40A corner, reached through B5). UB3's wall C side, top, bottom and both shelves run on 20 behind C1 to the CU2 side, one board each (top, bottom and shelves L-shaped, shelves fixed); the UB3 wall C side also replaces the CU1 back. CU1's sides, top, bottom and back are gone, so one less hanger pair (5) and 12 sheets of 17 mm instead of 13. C1 is cut 20 (18.3 shows) and F-C 1.7 longer, so the 17 × 17 hole at the upper inside corner is closed like CB0 below. Hang UB3 before CU2.
 
 ## Handle-free system
 
@@ -350,7 +351,7 @@ No handles anywhere.
 | B4 | B upper | Upper run | Shutter | 47.3 × 100 | 47 × 99.7 | Drops 2.5 below carcass | Right · 3 · 9, 50, 91 | 164 – 264 |
 | B5 | B upper | Upper run, box runs on into the corner (blind storage). 1.7 narrower so it clears the C run shutter plane | Shutter | 45.6 × 100 | 45.3 × 99.7 | Drops 2.5 below carcass | Left · 3 · 9, 50, 91 | 164 – 264 |
 | F-B | B upper | Top filler to false ceiling, wall A to inside corner | Filler | 240.3 × 4 | — | — | — | 264 – 268 |
-| C1 | C upper | Fixed panel (front of box CU1) | Fixed panel | 18.3 × 100 | — | — | — | 164 – 264 |
+| C1 | C upper | Fixed panel (in front of the UB3 run-on) | Fixed panel | 18.3 × 100 | — | — | — | 164 – 264 |
 | C2 | C upper | Chimney box, left | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Left · 2 · 9, 78.5 | 176.5 – 264 |
 | C3 | C upper | Chimney box, right | Shutter | 47 × 87.5 | 46.7 × 87.2 | Drops 2.5 below carcass | Right · 2 · 9, 78.5 | 176.5 – 264 |
 | C4 | C upper | Shutter right of chimney | Shutter | 44.5 × 83 | 44.2 × 82.7 | Drops 2.5 below carcass | Left · 2 · 9, 74 | 181 – 264 |
@@ -516,20 +517,12 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|
-| Side | 2 | 97.5 | 39.2 | 17 | Front |  |
-| Top | 1 | 83.9 | 39.2 | 17 | Front |  |
-| Bottom | 1 | 83.9 | 39.2 | 17 | Front |  |
-| Shelf, adjustable | 2 | 83.7 | 37.2 | 17 | Front | At 205 and 235 from tile |
+| Side | 1 | 97.5 | 39.2 | 17 | Front | UB2 end |
+| Side, wall C end (runs on behind C1) | 1 | 97.5 | 59.2 | 17 | — | Wall C end. Runs 20 past the box front, behind C1, to the CU2 side, so the space behind C1 is closed at the back (no CU1 box). 2 L-brackets to the CU2 side. Hidden: no edge band |
+| Top, L-shaped (runs on behind C1) | 1 | 83.9 | 59.2 | 17 | Front | Cut 83.9 × 59.2, then notch out 45.6 × 20 at the UB2-end front corner, so it is L-shaped: one board; over the 40A part a 20 tab runs on past the box front, behind C1, to the CU2 side. Screwed through both sides; L-brackets to the CU2 side. The hangers (H3) go in its back corners as usual |
+| Bottom, L-shaped (runs on behind C1) | 1 | 83.9 | 59.2 | 17 | Front | Cut 83.9 × 59.2, then notch out 45.6 × 20 at the UB2-end front corner, so it is L-shaped: one board; over the 40A part a 20 tab runs on past the box front, behind C1, to the CU2 side. Screwed through both sides; L-brackets to the CU2 side |
+| Shelf, fixed, L-shaped (runs on behind C1) | 2 | 83.7 | 59 | 17 | Front | Cut 83.7 × 59, then notch out 45.6 × 20 at the UB2-end front corner, so it is L-shaped: full depth to the box front (0.2 short) in front of B5, and over the 40A part a 20 tab runs on past the box front, behind C1, to the CU2 side. At 205 and 235 from tile, screwed through both sides; the tab end on a 3 × 3 batten on the CU2 side. Fit them while building the box, and hang UB3 before C1 |
 | Back panel | 1 | 87.3 | 97.5 | 8 | — |  |
-
-#### CU1 · C1 closed box · 18.3 W × 100 H × 40 D · Wall C, 41.7 – 60 from wall B, 164 – 264 · C1 fixed panel
-
-| Piece | Qty | Length | Width | Thk mm | Edge band | Note |
-|---|---|---|---|---|---|---|
-| Side | 2 | 100 | 39.2 | 17 | Front |  |
-| Top | 1 | 14.9 | 39.2 | 17 | Front |  |
-| Bottom | 1 | 14.9 | 39.2 | 17 | Front |  |
-| Back panel | 1 | 18.3 | 100 | 8 | — |  |
 
 #### CU2 · Chimney box · 94 W × 100 H × 40 D · Wall C, 60 – 154, 164 – 264 · C2 hinge L, C3 hinge R, 2.5 lip like the others
 
@@ -555,7 +548,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Code | Piece | Qty | Length | Width | Thk mm | Edge band | Note |
 |---|---|---|---|---|---|---|---|
-| C1 | Fixed front of CU1 | 1 | 100 | 18.3 | 17 | All |  |
+| C1 | Fixed panel, wall C upper corner | 1 | 100 | 20 | 17 | All | Fixed, does not open. 18.3 shows; the extra 1.7 runs behind the B5 edge and closes the 17 × 17 hole at the upper inside corner (as CB0 does below). Behind it the UB3 top, bottom, shelves and wall C side run on to the CU2 side (40A storage, reached through B5). 2 L-brackets to the CU2 side, and screwed into the front edges of the UB3 top and bottom tabs |
 | CB0 | Corner filler, base | 1 | 70 | 5.7 | 17 | Front | Fixed on a 3 × 70 batten to CC1 side. 4 shows; the extra 1.7 runs behind the BB3 edge and closes the 17 × 17 hole at the inside corner |
 | CB3 | Island corner panel, base | 1 | 70 | 14.7 | 17 | All | Fixed to the CC1 side and to the IC1 front (bottom and grip back) with 2 L-brackets each. 13 shows; the extra 1.7 runs behind the IB1 edge, out to the IC1 box front, and closes the 17 × 17 hole at the corner. The space behind it opens into the IC1 corner part |
 | CB0-G | Grip back behind CB0, on edge (set back 2) | 1 | 5.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB0, in line with the CC1 grip back. Closes the grip gap above CB0. L-brackets to the CC1 side and the BC2 wall C side |
@@ -563,7 +556,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 | CB3-G | Grip back behind CB3, on edge (set back 2) | 1 | 14.7 | 8 | 17 | Front | 75.5 – 83.5, up to the slab, 2 behind CB3, in line with the CC1 grip back. Closes the grip gap above CB3. L-brackets to the CC1 side and the IC1 grip back |
 | CB3-P | Grip pocket floor behind CB3 | 1 | 14.7 | 2 | 17 | Front | At 75.5, from the grip back to CB3. Seal strip on its front edge |
 | F-B | Top filler, wall B | 1 | 240.3 | 4 | 17 | Front | Scribe to false ceiling |
-| F-C | Top filler, wall C | 1 | 201.3 | 4 | 17 | Front | Scribe to false ceiling |
+| F-C | Top filler, wall C | 1 | 203 | 4 | 17 | Front | Scribe to false ceiling. 1.7 longer than it shows at the corner end: it runs behind the end of F-B and closes the corner hole above C1 |
 | SK-B | Skirting, wall B | 1 | 131 | 10 | 17 | Top | Base frame front rail. Set back 5 from shutter face. Runs from the fridge space into the corner, to the SK-C line |
 | SK-C | Skirting, wall C | 1 | 121 | 10 | 17 | Top | Base frame front rail. Set back 5. Butts against SK-B and SK-I faces, no gap at either corner |
 | SK-I | Skirting, island front | 1 | 127.5 | 10 | 17 | Top | Base frame front rail. Set back 5. Runs from the end cladding to the SK-C line |
@@ -572,17 +565,17 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 
 | Item | Qty | Note | Bought |
 |---|---|---|---|
-| 17 mm WPC, 8 × 4 ft sheets | 13 + 1 spare | 32.3 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 13 kitchen + 1 TV unit + 1 spare |
-| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.3 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
+| 17 mm WPC, 8 × 4 ft sheets | 12 + 1 spare | 32.3 m² incl. shutters and panels. Count from the sheet cutting layout | 15 (K Board, grey): 12 kitchen + 1 TV unit + 2 spare |
+| 8 mm WPC, 8 × 4 ft sheets | 3 | 6.1 m² backs and drawer bottoms. Count from the sheet cutting layout | 3 (1 K Board + 2 Thomson Woodplus) |
 | Concealed hinge 35 mm, soft-close, full overlay (Hettich Onsys 4447i) | 33 | 15 shutters | 35 (33 + 2 spare) |
 | Drawer channel 500 mm, soft-close, pair | 3 | IB2, IB3, IB4 | 4 pairs: KA 4732 soft-close 450 ×1 and 500 ×1, KA 5332 500 ×2 (not soft-close) |
 | Oil pull-out basket, 250 mm cabinet | 1 | IB5 | Cargo IQ 240 mm bottle pull-out, 2 tier, on KA runners (check its inside width against IC3) |
 | Levelling packers, plastic, 1–5 mm | 1 pack (about 50) | Under the base frame rails. See H2. The frame itself is in the cut list (H1) | — |
-| Upper cabinet hanger, concealed adjustable (pair) | 6 | One pair per upper cabinet | — |
-| Shelf supports | 28 | 7 adjustable shelves (the BC2 and IC1 shelves are fixed, screwed) | — |
+| Upper cabinet hanger, concealed adjustable (pair) | 5 | One pair per upper cabinet | — |
+| Shelf supports | 20 | 5 adjustable shelves | — |
 | Undermount sink, single bowl, SS 304: Ruhe 32 × 18 × 10 handmade, bowl 76.2 × 40.7 × 25.4 deep, outside 81.3 × 45.8 | 1 | BC1, rim sandwiched between the sub-top and the slab | Ruhe 32 × 18 × 10, 304, no tap hole (delivery expected 21 Dec 2026) |
-| Self-adhesive seal strip, about 3 mm (nylon brush or rubber D-profile) | 5 m | Front edge of every grip pocket floor, so the closed shutter seals the pocket | — |
-| Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim above and below, sub-top cut edges, base frame along the tile | — |
+| Self-adhesive seal strip, about 3 mm (brush or rubber) | 5 m | Front edge of every grip pocket floor | — |
+| Sanitary silicone, clear, neutral cure | 3 tubes | Sink rim, above and below, the sub-top cut edges, and the base frame along the tile | — |
 | PVC edge band 1 mm, laminate colour | about 60 m | Visible edges | 60 m Allure 0.8 × 22, HG |
 | WPC screws 50 mm and 35 mm | 2 boxes | Use full-thread WPC screws | — |
 
@@ -710,13 +703,13 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 - **Same size, same colour:** pieces of the same size share a colour on the sheet drawings and in the "#" column of each sheet table, so they can be cut together at one saw setting. One-off sizes stay plain. The wardrobes page does the same.
 - **Click a piece → 3D:** every piece on the kitchen and wardrobe sheet drawings is a link. It opens the 3D view in a new tab with that piece pinned (Labels on), the camera turned to it, and the shutters hidden first if the piece is inside a box. The 3D page matches the cut list name to its piece by code and shared words ("Side" → "Side L", "IB2 drawer box side" → IB2 "Drawer box side").
 - **Sheet layout page:** `kitchen/sheets.html` (header link "Sheet layout") is where the kitchen sheets live on screen. The drawings page shows a button to it, and prints the full sheets in the PDF. The page has a colour legend: one button per repeated size with its piece count. Tap one to pick out all pieces of that size on every sheet. It also has a filter: type a code, a name or "sheet 5". The link keeps the selection (`?size=`, `?q=`). It reads the drawings page in a hidden frame, so it always matches the drawings and the PDF.
-- **How good is the layout:** pieces are packed in full-length rip strips, then crosscut (easy on a panel saw). The page tries 8 strategies and keeps the fewest sheets. A check of about 107,000 shuffled orders found nothing better than 13 sheets of 17 mm (about 84 % of the board used; area alone would allow 11, but not with strip cutting and kerf) and 3 sheets of 8 mm (the minimum). Laid out together with the TV unit, kitchen + TV still fit 13 sheets.
+- **How good is the layout:** pieces are packed in full-length rip strips, then crosscut (easy on a panel saw). The page tries 8 strategies and keeps the fewest sheets. A check of about 75,000 shuffled orders found nothing better than 12 sheets of 17 mm (about 90 % of the board used; area alone would allow 11, but not with strip cutting and kerf) and 3 sheets of 8 mm (the minimum). With the TV unit added it takes 13, so the TV unit keeps its own sheet.
 - **L-shaped pieces** (the IC1 and BC2 bottoms and shelves, which run on behind CB3 and CB0) are nested as their full rectangle, marked "L", with the notch drawn dashed at one corner: cut the rectangle, then cut the notch out. The Parts finder mini sheet shows the notch too.
 
 - Sheet 244 × 122, 5 mm trimmed off every edge, 4 mm saw kerf.
 - Panel-saw order: rip strips along the full length, crosscut to length, then rip any crosscut piece that holds two or more parts.
 - Shutters and drawer fronts keep their height along the sheet length. Other pieces may turn.
-- Result: 13 sheets of 17 mm (the last one only about 30 % used) and 3 sheets of 8 mm. Buy one spare 17 mm sheet for mistakes and the scribe fillers.
+- Result: 12 sheets of 17 mm and 3 sheets of 8 mm. Buy one spare 17 mm sheet for mistakes and the scribe fillers (15 bought: 12 kitchen + 1 TV unit + 2 spare).
 
 ## Sink cabinet (ready for the undermount sink)
 
@@ -734,7 +727,7 @@ The drawings page (`kitchen/index.html`, section "Sheet cutting layout") draws e
 5. Fabricator templates the slab on the fixed carcasses: sink cutout 76.2 × 40.7 over the sub-top cutout (check against the real sink), hob cutout 73 × 43, drip groove.
 6. Set the sink in its recess on silicone, silicone on top of the rim, then place the slab and bond it to the sub-top with stone adhesive or silicone. Wait 24 hours before load.
 7. Mount the hood on its wall bracket with its bottom at 164. Run the duct up through CU2's top hole into the false ceiling, out through wall B.
-8. Hang the upper carcasses: UB1, UB2, UB3, then CU1, CU2 (around the hood), CU3.
+8. Hang the upper carcasses: UB1, UB2, UB3 (its top, bottom, shelves and wall C side run on behind C1), then CU2 (around the hood), CU3. Then fix C1 to the CU2 side and the UB3 tabs.
 9. Fit shutters, drawers and the oil pull-out. Set 3 mm gaps. All shutters close fully on soft-close hinges.
 10. Fit top fillers (scribed to the false ceiling), and silicone along slab and walls.
 

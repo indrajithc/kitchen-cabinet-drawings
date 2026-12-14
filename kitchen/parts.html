@@ -192,9 +192,9 @@ const ALIAS = { K1: 'BC2', K2: 'IC1', '40A': 'UB3' };
 const ALIAS_TXT = {
   K1: ['Hidden base corner, 56 × 56, at the B/C corner. Reached through BB3. The BC2 bottom, shelf and wall C side run on into the strip behind CB0.', 'B/C corner-ലെ മറഞ്ഞ base corner, 56 × 56. BB3 വഴി എത്താം.'],
   K2: ['Island corner, 76 × 56, where the island meets the C run. Reached through IB1. The strip behind the fixed CB3 panel is part of it: the IC1 bottom, shelf and wall C side run on into it.', 'Island C run-നോട് ചേരുന്ന corner, 76 × 56. IB1 വഴി എത്താം. Fixed CB3 panel-ന് പിന്നിലെ ഭാഗവും ഇതിൽ പെടും: IC1-ന്റെ bottom, shelf, wall C side അതിലേക്ക് നീളുന്നു.'],
-  '40A': ['Hidden upper corner, 41.7 × 40, at the B/C corner. Reached through B5.', 'B/C corner-ലെ മറഞ്ഞ upper corner, 41.7 × 40. B5 വഴി എത്താം.'],
+  '40A': ['Hidden upper corner, 41.7 × 40, at the B/C corner. Reached through B5. The UB3 top, bottom, shelves and wall C side run on behind the fixed C1 panel to the CU2 side (no CU1 box), so the space behind C1 is part of it.', 'B/C corner-ലെ മറഞ്ഞ upper corner, 41.7 × 40. B5 വഴി എത്താം. UB3-ന്റെ top, bottom, shelves, wall C side എന്നിവ fixed C1 panel-ന് പിന്നിലൂടെ CU2 side വരെ നീളുന്നു (CU1 box ഇല്ല), അതിനാൽ C1-ന് പിന്നിലെ ഭാഗവും ഇതിൽ പെടും.'],
 };
-const BOX_HW = { BC1: [1, 2, 4, 8], BC2: [1, 2, 8], CC1: [1, 2, 8], IC1: [1, 2, 8], IC2: [1, 2, 6], IC3: [1, 2, 7], UB1: [3, 8], UB2: [3, 8], UB3: [3, 8], CU1: [3], CU2: [3, 5, 8], CU3: [3, 8] };
+const BOX_HW = { BC1: [1, 2, 4, 8], BC2: [1, 2, 8], CC1: [1, 2, 8], IC1: [1, 2, 8], IC2: [1, 2, 6], IC3: [1, 2, 7], UB1: [3, 8], UB2: [3, 8], UB3: [3, 8], CU2: [3, 5, 8], CU3: [3, 8] };
 
 // ---------- State ----------
 let lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('parts:lang') || 'en') === 'ml' ? 'ml' : 'en';
