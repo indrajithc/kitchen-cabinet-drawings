@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House 3D View</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same 3D stage as the kitchen, bed, TV and wardrobe views. */
+:root { --paper: #f4f6f5; --sheet: #ffffff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #12191b; --sheet: #182124; --ink: #e2eaeb; --muted: #94a3a6; --line: #2e3b3e; --accent: #5cc2cc; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 12px; }
+.intro { display: grid; gap: 4px; }
+h1 { margin: 0; font-size: 1.5rem; font-weight: 600; text-wrap: balance; }
+.meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.label { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+button { font: inherit; font-size: .85rem; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#stage { position: relative; width: 100%; height: min(74vh, 720px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #cfdbe0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#stage.full { position: fixed; inset: 0; z-index: 30; height: 100%; border: none; border-radius: 0; }
+#err[hidden] { display: none; }
+#err { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #1d2a2e; }
+.fs { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); z-index: 2;
+  background: rgba(255,255,255,.85); color: #1d2a2e; border-color: rgba(29,42,46,.18); font-size: .8rem; }
+.note { font-size: .85rem; color: var(--muted); margin: 0; max-width: 85ch; line-height: 1.5; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.facts div { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: grid; gap: 2px; }
+.facts span { font-size: .75rem; color: var(--muted); font-family: var(--mono); }
+.facts b { font-size: .95rem; }
+details.assume { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+details.assume summary { cursor: pointer; font-weight: 600; }
+details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: .88rem; line-height: 1.45; }
+@media (max-width: 640px) { h1 { font-size: 1.25rem; } button { min-height: 38px; } #stage { height: max(400px, calc(100svh - 300px)); } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="House pages">
+      <span class="crumb">House</span>
+      <a href="3d.html" aria-current="page">3D view</a>
+      <a href="../kitchen/3d.html">Kitchen 3D</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Chandran residence, Aickadu · 3D model</h1>
+    <div class="meta"><span>Built from the permit drawing (1:100, 19/07/2024) · all sizes cm</span><span>GF 137.46 m² · FF 120.15 m²</span><span>Drag to rotate · scroll or pinch to zoom · W A S D to walk</span></div>
+  </div>
+  <div class="bar">
+    <div class="group" role="group" aria-label="Level">
+      <span class="label">Level</span>
+      <button id="lv-all" type="button" aria-pressed="true" title="The whole building">Whole house</button>
+      <button id="lv-ff" type="button" aria-pressed="false" title="Cut at 1.5 m above the first floor: see the first floor rooms">First floor</button>
+      <button id="lv-gf" type="button" aria-pressed="false" title="Cut at 1.5 m above the ground floor: see the ground floor rooms">Ground floor</button>
+    </div>
+    <div class="group" role="group" aria-label="Show">
+      <span class="label">Show</span>
+      <button id="t-roof" type="button" aria-pressed="true">Roof</button>
+      <button id="t-furn" type="button" aria-pressed="true">Furniture</button>
+      <button id="t-names" type="button" aria-pressed="true">Room names</button>
+      <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
+      <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
+    </div>
+    <div class="group" role="group" aria-label="Camera view">
+      <span class="label">View</span>
+      <button id="v-aerial" type="button" aria-pressed="true">Aerial</button>
+      <button id="v-front" type="button" aria-pressed="false" title="From the road (north)">Front</button>
+      <button id="v-west" type="button" aria-pressed="false" title="Side balcony side (west)">West</button>
+      <button id="v-back" type="button" aria-pressed="false">Back</button>
+      <button id="v-east" type="button" aria-pressed="false" title="Terrace and stair side (east)">East</button>
+      <button id="v-top" type="button" aria-pressed="false" title="Straight down, turned like the drawings (front at the bottom)">Plan</button>
+      <button id="v-inside" type="button" aria-pressed="false" title="Standing in the hall, looking at the double-height void">Inside</button>
+    </div>
+  </div>
+  <div id="stage">
+    <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
+    <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
+  </div>
+  <div class="facts">
+    <div><span>Footprint</span><b>1504 × 792</b><span>+ open verandah 200 front, 260 west · living extension 200</span></div>
+    <div><span>Levels</span><b>GF 0 · FF 310 · roof 620</b><span>plinth 50 above ground</span></div>
+    <div><span>Walls</span><b>24 thick</b><span>both floors</span></div>
+    <div><span>Stair</span><b>19 risers × 16.32</b><span>tread 25, dog-leg</span></div>
+    <div><span>Faces</span><b>North, to the 8 m road</b><span>plan right = west</span></div>
+  </div>
+  <details class="assume">
+    <summary>Read before using: what is from the drawing and what is assumed</summary>
+    <ul>
+      <li><b>From the drawing:</b> every room size, wall line, door and window position, the levels (0, −15, 310, 620), plinth 50, footing 120 below ground, stair 19 × 16.32 with 25 treads, roof overhang 150 (east) and over the side balcony, bay window 45, the brick-clad courtyard box rising above the roof, the site plan (plot, road, well, septic tank, soak pit, rain water tank, 3 m gate).</li>
+      <li><b>Scaled off the drawing (± 10 cm):</b> exact door and window ends, the stair glazing heights, the terrace and sunshade edges (90), the bay window height (53 – 270).</li>
+      <li><b>Open verandah:</b> the ground floor sit-out runs under the whole balcony footprint (front 1102 – 1764 and the west side under the side balcony), matching the 1764 × 992 outline on the site plan. No pillars on it: the balconies cantilever. The first floor balcony has one pillar on each outer corner, up to the roof.</li>
+      <li><b>Extension set back:</b> the old courtyard's brick front is 60 behind the balcony / beam line (front face at 932); the first floor band and the roof run out to 992 over it.</li>
+      <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, as in the kitchen drawing.</li>
+      <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
+      <li><b>Ground floor windows</b> (and the side stair glazing): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
+      <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the brick shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof.</li>
+      <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 270, the beam bottom. A flat gypsum false ceiling at 270 hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
+      <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
+      <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same −15 floor, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with the brick-clad walls kept.</li>
+      <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
+      <li><b>Assumed (not drawn):</b> slab 12 thick; window heads at 210; sills 65 (bedrooms), 100 (kitchen), 110 (work area); the roof does not cover the open terrace;  a 100 railing round the open terrace; furniture is only to show scale.</li>
+      <li>Check every size on site against the architect's drawing. This model is for seeing the house, not for setting out.</li>
+    </ul>
+  </details>
+  <p class="note">Level cuts the building at 1.5 m above that floor, so you look down into the rooms. Foundation makes the ground see-through to show the footings. Link options: <code>?view=aerial|front|west|back|east|top|inside</code>, <code>&amp;full-screen=true</code>; any change you make is kept in the link.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="../assets/nav3d.js"></script>
+<script src="../assets/urlstate3d.js?v=20261213b"></script>
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  if (!window.THREE || !THREE.OrbitControls) { document.getElementById('err').hidden = false; return; }
+
+  // ===== Plan axes (cm), as in house-3d-spec.md =====
+  // X: plan left → right (0 – 1504, east → west). Y: plan back → front (0 – 792, south → north, verandah 992). Z: up, 0 = GF floor.
+  // Three.js: x = X, y = Z, z = Y. North (the road) is +z.
+  const W = 24, GL = -50, FF = 310, SL = 12, RF = 620, LT = 210;   // wall, ground, first floor top, slab, roof top, lintel
+  const RISE = 16.32, TREAD = 25;
+
+  const scene = new THREE.Scene();
+  const lin = c => new THREE.Color(c).convertSRGBToLinear();
+  scene.background = lin(0xcfdbe0);
+  scene.fog = new THREE.Fog(lin(0xcfdbe0), 6000, 16000);
+  const camera = new THREE.PerspectiveCamera(42, 1, 5, 30000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const small = window.matchMedia('(max-width: 640px)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true;
+  stage.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.screenSpacePanning = true;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.6));
+  const sun = new THREE.DirectionalLight(0xfff6e8, 0.75);
+  sun.position.set(-900, 2600, 1800); sun.castShadow = true;   // high sun from the north-east (Kerala, morning)
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -1500, right: 1500, top: 1500, bottom: -1500, near: 100, far: 6000 });
+  sun.shadow.bias = -0.0004;
+  sun.target.position.set(800, 0, 500); scene.add(sun, sun.target);
+
+  // ===== Materials and textures =====
+  const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.85, metalness: 0 }, o, { color: lin(c) }));
+  function canvasTex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  // brick cladding: 4 bricks across, 5 courses (one tile = 100 × 40 cm)
+  const brickTex = canvasTex(256, 128, (x, w, h) => {
+    x.fillStyle = '#d8cfc2'; x.fillRect(0, 0, w, h);
+    const bw = w / 4, bh = h / 5;
+    for (let r = 0; r < 5; r++) for (let c = -1; c < 5; c++) {
+      const off = r % 2 ? bw / 2 : 0, v = 0.85 + Math.random() * 0.3;
+      x.fillStyle = `rgb(${Math.round(176 * v)},${Math.round(98 * v)},${Math.round(64 * v)})`;
+      x.fillRect(c * bw + off + 2, r * bh + 2, bw - 4, bh - 4);
+    }
+  });
+  // stone cladding for the plinth band: 60 × 20 blocks (one tile = 120 × 40 cm)
+  const stoneTex = canvasTex(256, 128, (x, w, h) => {
+    x.fillStyle = '#6f7275'; x.fillRect(0, 0, w, h);
+    for (let r = 0; r < 2; r++) for (let c = -1; c < 3; c++) {
+      const v = 0.8 + Math.random() * 0.35; x.fillStyle = `rgb(${Math.round(150 * v)},${Math.round(150 * v)},${Math.round(146 * v)})`;
+      x.fillRect(c * 128 + (r % 2 ? 64 : 0) + 3, r * 64 + 3, 122, 58);
+    }
+  });
+  // vitrified floor tiles 60 × 60 (one tile = 120 × 120 cm)
+  const tileTex = canvasTex(128, 128, (x, w, h) => {
+    x.fillStyle = '#e6e1d7'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c9c2b4'; x.lineWidth = 2;
+    x.strokeRect(1, 1, 63, 63); x.strokeRect(65, 1, 62, 63); x.strokeRect(1, 65, 63, 62); x.strokeRect(65, 65, 62, 62);
+  });
+  const grassTex = canvasTex(128, 128, (x, w, h) => {
+    x.fillStyle = '#7d9a5c'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { const v = Math.random(); x.fillStyle = v < .5 ? '#6f8c50' : '#8aa866'; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+  });
+  const texMat = (tex, tile, base, o = {}) => (w, h) => { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(w / tile[0], h / tile[1]); return mat(base, Object.assign({ map: t }, o)); };
+  const brickMat = texMat(brickTex, [100, 40], 0xffffff, { roughness: 0.95 });
+  const stoneMat = texMat(stoneTex, [120, 40], 0xffffff, { roughness: 0.95 });
+  const tileMat = texMat(tileTex, [120, 120], 0xffffff, { roughness: 0.55 });
+  const M = {
+    ext: mat(0xf2efe8), int: mat(0xf7f4ee), wallCut: mat(0xf2efe8, { side: THREE.DoubleSide }),
+    slab: mat(0xe9e6df), slabEdge: mat(0xf4f2ec), roof: mat(0xb9b9b2, { roughness: 0.95 }), fascia: mat(0xf6f4ef),
+    glass: mat(0x9cc4d2, { transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.1, depthWrite: false }),
+    rail: mat(0xb8dbe6, { transparent: true, opacity: 0.28, roughness: 0.05, depthWrite: false }),
+    frame: mat(0x2b2f31, { roughness: 0.5, metalness: 0.3 }), pravesh: mat(0x7b4f2c, { roughness: 0.45, metalness: 0.25 }),
+    mesh: mat(0x3a3f42, { transparent: true, opacity: 0.22, roughness: 1, depthWrite: false, side: THREE.DoubleSide }), steel: mat(0x9aa2a8, { roughness: 0.35, metalness: 0.6 }),
+    wood: mat(0x7a5233, { roughness: 0.6 }), woodLight: mat(0xb08a5e, { roughness: 0.6 }), granite: mat(0x3d3f42, { roughness: 0.35 }),
+    stairStone: mat(0x8d8f8c, { roughness: 0.5 }), floorFF: mat(0xe4ded2, { roughness: 0.6 }), sunk: mat(0xd6c8b0, { roughness: 0.6 }),
+    pebble: mat(0xbdb6a6, { roughness: 1 }), concrete: mat(0xa7a49c), soil: mat(0x8a7356, { roughness: 1 }),
+    road: mat(0x4d5053, { roughness: 0.95 }), pave: mat(0xb9b3a6, { roughness: 0.9 }), water: mat(0x3d6f7d, { roughness: 0.2 }),
+    sofa: mat(0x8a9aa3), bed: mat(0xd9d3c8), bedFrame: mat(0x6b4a32), counter: mat(0x30343a, { roughness: 0.3 }), cab: mat(0x8b8f91),
+    white: mat(0xf8f8f6, { roughness: 0.3 }), plant: mat(0x4f7a3a), trunk: mat(0x6b5136), lid: mat(0x8c8a84),
+  };
+  // slabs (ExtrudeGeometry) carry plan coordinates in cm as UVs, so their textures repeat every tile size
+  const slabTex = (tex, size) => { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(1 / size, 1 / size); return t; };
+  M.grass = mat(0xffffff, { map: slabTex(grassTex, 300) });
+  M.tileFloor = mat(0xffffff, { map: slabTex(tileTex, 120), roughness: 0.55 });
+  M.grassOut = mat(0xa6b892, { roughness: 1 });
+
+  const G = {};
+  ['site', 'found', 'gf', 'ff', 'roof', 'court', 'furn', 'names'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
+
+  // ===== Helpers: B(X1, X2, Y1, Y2, Z1, Z2) in plan coordinates =====
+  function B(X1, X2, Y1, Y2, Z1, Z2, m, g, shadow = true) {
+    const w = Math.abs(X2 - X1), d = Math.abs(Y2 - Y1), h = Math.abs(Z2 - Z1);
+    if (w < 0.01 || d < 0.01 || h < 0.01) return null;
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof m === 'function' ? m(Math.max(w, d), h) : m);
+    mesh.position.set((X1 + X2) / 2, (Z1 + Z2) / 2, (Y1 + Y2) / 2);
+    mesh.castShadow = shadow; mesh.receiveShadow = true;
+    (g || scene).add(mesh); return mesh;
+  }
+  // flat slab from a plan outline (Y down the page), with holes; top at Z
+  function slab(pts, holes, Z, th, m, g) {
+    const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => sh.lineTo(p[0], p[1])); sh.closePath();
+    (holes || []).forEach(hp => { const h = new THREE.Path(); h.moveTo(hp[0][0], hp[0][1]); hp.slice(1).forEach(p => h.lineTo(p[0], p[1])); h.closePath(); sh.holes.push(h); });
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: false });
+    geo.rotateX(Math.PI / 2);   // shape (X, Y) → three (x, z), extruded down
+    const mesh = new THREE.Mesh(geo, m); mesh.position.y = Z; mesh.castShadow = mesh.receiveShadow = true; (g || scene).add(mesh); return mesh;
+  }
+  const rect = (x1, y1, x2, y2) => [[x1, y1], [x2, y1], [x2, y2], [x1, y2]];
+
+  // ----- Openings filled with doors, windows, glazing -----
+  // axis 'X': the wall runs along X (thickness in Y); 'Y': runs along Y. s1–s2 along the wall, t1–t2 across it, z1–z2 up.
+  function along(axis, s1, s2, t1, t2, z1, z2, m, g) { return axis === 'X' ? B(s1, s2, t1, t2, z1, z2, m, g) : B(t1, t2, s1, s2, z1, z2, m, g); }
+  function fill(axis, o, t1, t2, g) {
+    const tm = (t1 + t2) / 2, f = 5;
+    const frame = (a, b, z1, z2) => { along(axis, a, a + f, tm - 4, tm + 4, z1, z2, M.frame, g); along(axis, b - f, b, tm - 4, tm + 4, z1, z2, M.frame, g);
+      along(axis, a, b, tm - 4, tm + 4, z2 - f, z2, M.frame, g); };
+    if (o.k === 'win' && o.wood && o.fixed) {
+      // fixed glass in a wood-finish steel frame, split into a grid of panes (cols × rows)
+      const P = M.pravesh, fr = 6, [cols, rows] = o.grid || [1, 1], tm2 = (t1 + t2) / 2;
+      along(axis, o.s1, o.s1 + fr, t1, t2, o.z1, o.z2, P, g); along(axis, o.s2 - fr, o.s2, t1, t2, o.z1, o.z2, P, g);
+      along(axis, o.s1, o.s2, t1, t2, o.z1, o.z1 + fr, P, g); along(axis, o.s1, o.s2, t1, t2, o.z2 - fr, o.z2, P, g);
+      for (let c = 1; c < cols; c++) { const x = o.s1 + (o.s2 - o.s1) * c / cols; along(axis, x - 3, x + 3, tm2 - 4, tm2 + 4, o.z1, o.z2, P, g); }
+      for (let r = 1; r < rows; r++) { const z = o.z1 + (o.z2 - o.z1) * r / rows; along(axis, o.s1, o.s2, tm2 - 4, tm2 + 4, z - 3, z + 3, P, g); }
+      along(axis, o.s1 + fr, o.s2 - fr, tm2 - 0.5, tm2 + 0.5, o.z1 + fr, o.z2 - fr, M.glass, g);
+    } else if (o.k === 'win' && o.wood) {
+      // Tata Pravesh steel window, wood finish, 3 layers (outside → inside): side-hung glass casements, mosquito mesh shutters, safety grill
+      const P = M.pravesh, fr = 6, sh = 4, w = o.s2 - o.s1;
+      const outside = t1 < 12, ext = outside ? t1 + 6 : t2 - 6, inn = outside ? t2 - 6 : t1 + 6;   // outer walls at 0 – 24 face out on t1, the others on t2
+      // outer frame through the wall
+      along(axis, o.s1, o.s1 + fr, t1, t2, o.z1, o.z2, P, g); along(axis, o.s2 - fr, o.s2, t1, t2, o.z1, o.z2, P, g);
+      along(axis, o.s1, o.s2, t1, t2, o.z1, o.z1 + fr, P, g); along(axis, o.s1, o.s2, t1, t2, o.z2 - fr, o.z2, P, g);
+      const rows = o.tall ? Math.max(2, Math.round((o.z2 - o.z1) / 77)) : 1;   // tall stair glazing: transoms
+      const cols = Math.max(2, Math.round(w / 55));
+      for (let r = 0; r < rows; r++) {
+        const za = o.z1 + fr + (o.z2 - o.z1 - 2 * fr) * r / rows, zb = o.z1 + fr + (o.z2 - o.z1 - 2 * fr) * (r + 1) / rows;
+        if (r) along(axis, o.s1, o.s2, t1 + 2, t2 - 2, za - 2, za + 2, P, g);
+        for (let c = 0; c < cols; c++) {
+          const sa = o.s1 + fr + (w - 2 * fr) * c / cols, sb = o.s1 + fr + (w - 2 * fr) * (c + 1) / cols;
+          // layer 1: glass casement shutter (side-hung), wood-finish steel sash
+          along(axis, sa, sa + sh, ext - 1.5, ext + 1.5, za, zb, P, g); along(axis, sb - sh, sb, ext - 1.5, ext + 1.5, za, zb, P, g);
+          along(axis, sa, sb, ext - 1.5, ext + 1.5, za, za + sh, P, g); along(axis, sa, sb, ext - 1.5, ext + 1.5, zb - sh, zb, P, g);
+          along(axis, sa + sh, sb - sh, ext - 0.4, ext + 0.4, za + sh, zb - sh, M.glass, g);
+          along(axis, sb - sh - 3, sb - sh - 1.5, ext + 1.5, ext + 3.5, (za + zb) / 2 - 6, (za + zb) / 2 + 6, M.steel, g);   // handle
+          // layer 2: mosquito mesh shutter
+          along(axis, sa + 1, sb - 1, (ext + inn) / 2 - 0.3, (ext + inn) / 2 + 0.3, za + 1, zb - 1, M.mesh, g);
+          along(axis, sa, sa + 2, (ext + inn) / 2 - 1, (ext + inn) / 2 + 1, za, zb, P, g);
+        }
+      }
+      // layer 3: safety grill, vertical bars every 12 with two flat ties, wood finish
+      for (let x = o.s1 + fr + 6; x < o.s2 - fr - 2; x += 12) along(axis, x - 0.6, x + 0.6, inn - 0.6, inn + 0.6, o.z1 + fr, o.z2 - fr, P, g);
+      [0.33, 0.66].forEach(f => { const z = o.z1 + (o.z2 - o.z1) * f; along(axis, o.s1 + fr, o.s2 - fr, inn - 0.8, inn + 0.8, z - 1.5, z + 1.5, P, g); });
+    } else if (o.k === 'win' || o.k === 'glass') {
+      frame(o.s1, o.s2, o.z1, o.z2); along(axis, o.s1, o.s2, tm - 4, tm + 4, o.z1, o.z1 + f, M.frame, g);
+      along(axis, o.s1 + f, o.s2 - f, tm - 0.6, tm + 0.6, o.z1 + f, o.z2 - f, M.glass, g);
+      const n = Math.max(1, Math.round((o.s2 - o.s1) / (o.k === 'glass' ? 120 : 60)));   // mullions
+      for (let i = 1; i < n; i++) { const s = o.s1 + (o.s2 - o.s1) * i / n; along(axis, s - 2, s + 2, tm - 3, tm + 3, o.z1, o.z2, M.frame, g); }
+      if (o.k === 'win' && o.z2 - o.z1 > 120 && o.s2 - o.s1 < 220) along(axis, o.s1, o.s2, tm - 3, tm + 3, o.z1 + (o.z2 - o.z1) * 0.62, o.z1 + (o.z2 - o.z1) * 0.62 + 4, M.frame, g);
+      if (o.k === 'win' && o.tall) for (let z = o.z1 + 77; z < o.z2 - 20; z += 77) along(axis, o.s1, o.s2, tm - 3, tm + 3, z, z + 4, M.frame, g);   // tall stair glazing: transoms
+    } else if (o.k === 'door' || o.k === 'md') {
+      frame(o.s1, o.s2, o.z1, o.z2);
+      if (o.k === 'md') {   // main door: wide teak leaf with a side glass strip
+        const lite = Math.min(50, (o.s2 - o.s1) * 0.25);
+        along(axis, o.s1 + f, o.s1 + lite, tm - 1, tm + 1, o.z1, o.z2 - f, M.glass, g);
+        along(axis, o.s1 + lite, o.s1 + lite + 4, tm - 4, tm + 4, o.z1, o.z2, M.frame, g);
+        along(axis, o.s1 + lite + 4, o.s2 - f, tm - 2.5, tm + 2.5, o.z1, o.z2 - f, M.wood, g);
+        for (let z = o.z1 + 20; z < o.z2 - 20; z += 12) along(axis, o.s1 + lite + 14, o.s2 - 15, tm - 3, tm + 3, z, z + 4, M.woodLight, g);   // grooves
+      } else {
+        along(axis, o.s1 + f, o.s2 - f, tm - 2, tm + 2, o.z1, o.z2 - f, o.wc ? M.white : M.wood, g);
+        const hx = o.s2 - f - 8; along(axis, hx - 1, hx + 1, tm - 5, tm + 5, o.z1 + 95, o.z1 + 110, M.steel, g);   // handle
+      }
+    } else if (o.k === 'sd') {   // sliding door: two glass leaves in dark frames
+      frame(o.s1, o.s2, o.z1, o.z2);
+      const mid = (o.s1 + o.s2) / 2;
+      [[o.s1 + f, mid + 3, -3], [mid - 3, o.s2 - f, 3]].forEach(([a, b, dt]) => {
+        along(axis, a, b, tm + dt - 1.5, tm + dt + 1.5, o.z1, o.z1 + 6, M.frame, g);
+        along(axis, a, a + 4, tm + dt - 1.5, tm + dt + 1.5, o.z1, o.z2 - f, M.frame, g); along(axis, b - 4, b, tm + dt - 1.5, tm + dt + 1.5, o.z1, o.z2 - f, M.frame, g);
+        along(axis, a + 4, b - 4, tm + dt - 0.6, tm + dt + 0.6, o.z1 + 6, o.z2 - f, M.glass, g);
+      });
+    } else if (o.k === 'ef') {   // exhaust fan: grille box
+      along(axis, o.s1, o.s2, t1 - 1, t2 + 1, o.z1, o.z1 + 2, M.frame, g); along(axis, o.s1, o.s2, t1 - 1, t2 + 1, o.z2 - 2, o.z2, M.frame, g);
+      for (let s = o.s1; s <= o.s2; s += 6) along(axis, s, s + 1.5, tm - 2, tm + 2, o.z1, o.z2, M.frame, g);
+    }
+  }
+  // wall with openings: ops = [{ s1, s2, z1, z2, k }]
+  function wall(axis, t1, t2, s1, s2, z1, z2, ops = [], g, m = M.wallCut) {
+    let cur = s1;
+    ops.slice().sort((a, b) => a.s1 - b.s1).forEach(o => {
+      if (o.s1 > cur) along(axis, cur, o.s1, t1, t2, z1, z2, m, g);
+      if (o.z1 > z1) along(axis, o.s1, o.s2, t1, t2, z1, o.z1, m, g);
+      if (o.z2 < z2) along(axis, o.s1, o.s2, t1, t2, o.z2, z2, m, g);
+      fill(axis, o, t1, t2, g);
+      cur = Math.max(cur, o.s2);
+    });
+    if (cur < s2) along(axis, cur, s2, t1, t2, z1, z2, m, g);
+  }
+  const win = (s1, s2, sill, head = LT, z0 = 0) => ({ s1, s2, z1: z0 + sill, z2: z0 + head, k: 'win' });
+  const pw = (s1, s2, sill, head = LT, z0 = 0) => ({ s1, s2, z1: z0 + sill, z2: z0 + head, k: 'win', wood: true });   // Tata Pravesh steel window, wood finish
+  const door = (s1, s2, z0 = 0, h = 210, wc) => ({ s1, s2, z1: z0, z2: z0 + h, k: 'door', wc });
+  const sd = (s1, s2, z0, h = 210) => ({ s1, s2, z1: z0, z2: z0 + h, k: 'sd' });
+  const CEIL = 270;   // first floor: full-height glass doors and the gypsum false ceiling at 270 (beam bottom)
+  const ef = (s1, z0 = 0) => ({ s1, s2: s1 + 30, z1: z0 + 180, z2: z0 + 210, k: 'ef' });
+
+  // ===== Site (site plan, 1:200): plot, road, well, septic tank, soak pit, rain water tank =====
+  // site plan x (east) = 1764 − X, y (north) = Y. Plot corners scaled off the site plan, checked against 1740 / 2710 / 3150 / 3410.
+  const PLOT = [[1828, 2325], [95, 2523], [-618, -818], [2102, -818]];
+  slab([[-3000, -3000], [5000, -3000], [5000, 5200], [-3000, 5200]], null, GL - 2, 4, M.grassOut, G.site).receiveShadow = true;
+  const ground = slab(PLOT, null, GL, 3, M.grass, G.site);
+  // plot boundary kerb (plot line)
+  PLOT.forEach((p, i) => {
+    const q = PLOT[(i + 1) % 4], len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const k = new THREE.Mesh(new THREE.BoxGeometry(len, 20, 15), M.concrete);
+    k.position.set((p[0] + q[0]) / 2, GL + 10, (p[1] + q[1]) / 2); k.rotation.y = -Math.atan2(q[1] - p[1], q[0] - p[0]); k.castShadow = true; G.site.add(k);
+  });
+  // road, 8 m, along the north edge
+  { const a = PLOT[0], b = PLOT[1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = dy / L, ny = -dx / L, ext = 1500;   // normal points away from the plot (north)
+    const ux = dx / L, uy = dy / L, o = 60;
+    const pts = [[a[0] - ux * ext + nx * o, a[1] - uy * ext + ny * o], [b[0] + ux * ext + nx * o, b[1] + uy * ext + ny * o], [b[0] + ux * ext + nx * (o + 800), b[1] + uy * ext + ny * (o + 800)], [a[0] - ux * ext + nx * (o + 800), a[1] - uy * ext + ny * (o + 800)]];
+    slab(pts, null, GL + 1, 3, M.road, G.site);
+    // centre line
+    const cl = new THREE.Mesh(new THREE.BoxGeometry(L + 2 * ext, 0.5, 10), mat(0xf2f2ea)); cl.position.set((a[0] + b[0]) / 2 + nx * (o + 400), GL + 1.3, (a[1] + b[1]) / 2 + ny * (o + 400)); cl.rotation.y = -Math.atan2(dy, dx); G.site.add(cl);
+    // electric post PT/PK-72 at the north-east plot corner
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(9, 12, 900, 10), M.concrete); pole.position.set(b[0] + 30, GL + 450, b[1] + 40); pole.castShadow = true; G.site.add(pole);
+  }
+  // 3 m gate opening in the road side, and a paved drive to the verandah steps
+  slab([[1260, 2385], [960, 2420], [1305, 992], [1455, 992]], null, GL + 1.5, 3, M.pave, G.site);
+  // existing well (keep): 1465 from the road, 700 from the east line
+  { const g = G.site, x = 677, y = 1693;
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(75, 75, 80, 28, 1, true), M.concrete); ring.position.set(x, GL + 40, y); ring.castShadow = true; ring.material.side = THREE.DoubleSide; g.add(ring);
+    const water = new THREE.Mesh(new THREE.CylinderGeometry(62, 62, 2, 28), M.water); water.position.set(x, GL + 20, y); g.add(water);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(70, 6, 8, 28), M.concrete); lip.rotation.x = Math.PI / 2; lip.position.set(x, GL + 80, y); g.add(lip);
+  }
+  // septic tank (2 chambers) and soak pit behind the house, with the 7.5 m no-well circle
+  [-147, -271, -395].forEach(y => { const l = new THREE.Mesh(new THREE.CylinderGeometry(57, 57, 8, 24), M.lid); l.position.set(1027, GL + 4, y); l.castShadow = true; G.site.add(l); });
+  { const c = new THREE.Mesh(new THREE.RingGeometry(745, 755, 64), mat(0xa35b3b, { side: THREE.DoubleSide })); c.rotation.x = -Math.PI / 2; c.position.set(1027, GL + 2, -271); G.site.add(c); }
+  // rain water storage tank (3500 l) with filter unit, front east
+  B(120, 246, 1020, 1140, GL, GL + 30, M.lid, G.site); B(160, 206, 1160, 1206, GL, GL + 60, M.concrete, G.site);
+  // a few coconut palms for scale
+  [[-350, 1800], [2000, 1500], [2300, -400], [-400, -300], [1500, 2100]].forEach(([x, y], i) => {
+    const h = 900 + i * 90;
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(12, 18, h, 8), M.trunk); tr.position.set(x, GL + h / 2, y); tr.rotation.z = (i % 2 ? 1 : -1) * 0.06; tr.castShadow = true; G.site.add(tr);
+    for (let k = 0; k < 7; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(28, 300, 4), M.plant); f.position.set(x + Math.cos(k) * 110, GL + h - 30, y + Math.sin(k) * 110); f.rotation.set(Math.sin(k) * 1.2, 0, Math.cos(k) * 1.2); f.castShadow = true; G.site.add(f); }
+  });
+  // north arrow on the ground by the road
+  { const n = new THREE.Mesh(new THREE.ConeGeometry(60, 180, 3), mat(0xa35b3b)); n.rotation.x = Math.PI / 2; n.position.set(-450, GL + 5, 2000); G.site.add(n); }
+
+  // ===== Foundation: footings 120 below ground, plinth 50 above =====
+  [12, 366, 720, 904, 1108, 1492].forEach(x => [12, 396, 556, 780].forEach(y => {
+    B(x - 45, x + 45, y - 45, y + 45, GL - 120, GL - 105, M.concrete, G.found);   // footing slab 15
+    B(x - 30, x + 30, y - 30, y + 30, GL - 105, GL - 70, M.concrete, G.found);   // step 35
+    B(x - 12, x + 12, y - 12, y + 12, GL - 70, GL, M.concrete, G.found);         // column stub
+  }));
+  [[1108, 980], [690, 980]].forEach(([x, y]) => B(x - 40, x + 40, y - 40, y + 40, GL - 120, GL - 70, M.concrete, G.found));
+  // plinth beams below the outer walls
+  B(0, 1504, 0, W, GL - 30, GL, M.concrete, G.found); B(0, 1504, 768, 792, GL - 30, GL, M.concrete, G.found);
+  B(0, W, 0, 792, GL - 30, GL, M.concrete, G.found); B(1480, 1504, 0, 792, GL - 30, GL, M.concrete, G.found);
+
+  // ===== Plinth (GL → 0) with stone-clad band, floors =====
+  const PL = G.gf;
+  B(0, 1504, 0, 792, GL, -0.5, stoneMat, PL);                    // main block
+  // open verandah on the full balcony footprint (site plan outline 1764 × 992): front 1102 – 1764, and along the west side under the side balcony
+  B(1102, 1764, 792, 902, GL, -0.5, stoneMat, PL);               // front verandah
+  B(1504, 1764, 0, 792, GL, -0.5, stoneMat, PL);                 // west side verandah
+  B(654, 1102, 792, 932, GL, -15.5, stoneMat, PL);               // extension base (its front is 60 behind the balcony / beam line, 992)
+  B(-6, 1510, -6, 798, GL, GL + 30, M.concrete, PL, false); B(648, 1770, -6, 998, GL, GL + 30, M.concrete, PL, false);   // plinth protection at ground
+  // verandah steps: 3 steps of 12.5 at X 1305 – 1457
+  [[902, 932, -12.5], [932, 962, -25], [962, 992, -37.5]].forEach(([y1, y2, z]) => B(1305, 1457, y1, y2, GL, z, M.stairStone, PL));
+  B(1102, 1305, 902, 992, GL, -0.5, stoneMat, PL); B(1457, 1764, 902, 992, GL, -0.5, stoneMat, PL);   // verandah floor either side of the steps
+  // GF finished floors (tiles), the sunken family living (−15) and its double-height extension (old courtyard)
+  const floorGF = [[0, 0], [1504, 0], [1504, 792], [0, 792]];
+  slab(floorGF, [rect(728, 558, 1078, 768)], 0, 0.5, M.tileFloor, G.gf);
+  B(728, 1078, 558, 768, -15.5, -15, M.sunk, G.gf);
+  B(1102, 1764, 792, 902, -0.5, 0, M.stairStone, G.gf); B(1504, 1764, 0, 792, -0.5, 0, M.stairStone, G.gf);   // verandah floor finish
+  B(1102, 1305, 902, 992, -0.5, 0, M.stairStone, G.gf); B(1457, 1764, 902, 992, -0.5, 0, M.stairStone, G.gf);
+  B(728, 1078, 768, 908, -15.5, -15, M.sunk, G.court);   // the old courtyard is now part of the family living: same sunken floor (−15)
+
+  // ===== Ground floor walls (Z 0 → 298, under the first floor slab) =====
+  const g1 = G.gf, Z1 = FF - SL;
+  // outer walls
+  wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ef(932)], g1);   // back (south)
+  wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 312, s2: 492, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }], g1);   // kitchen: 180 × 60 fixed glass, sill 104 (kitchen drawing)                                                          // east: work area, kitchen
+  wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1255, s2: 1455, z1: 0, z2: 260, k: 'md' }], g1);   // front (north)
+  wall('Y', 1480, 1504, 0, 792, 0, Z1, [{ s1: 54, s2: 354, z1: 53, z2: 270, k: 'none' }], g1);                         // west, with the bay window opening
+  // stair core: east wall and front wall run full height (0 → 608) with tall glazing
+  wall('Y', 0, W, 544, 792, 0, RF - SL, [{ s1: 592, s2: 741, z1: 173, z2: 516, k: 'win', tall: true, wood: true }], g1);
+  wall('X', 768, 792, 0, 354, 0, RF - SL, [{ s1: 205, s2: 354, z1: 100, z2: 500, k: 'win', wood: true, fixed: true, grid: [2, 2] }], g1);
+  wall('X', 544, 568, W, 378, 0, RF - SL, [], g1);                                                                 // kitchen / stair (and terrace / stair above)
+  // inner walls
+  wall('X', 234, 258, W, 265, 0, Z1, [], g1);                       // work area / kitchen
+  wall('Y', 354, 378, 0, 408, 0, Z1, [], g1);                       // kitchen / bedroom
+  wall('Y', 708, 732, 0, 384, 0, Z1, [door(293, 384)], g1);         // bedroom / wash
+  wall('X', 384, 408, 378, 732, 0, Z1, [], g1);                     // bedroom front
+  wall('Y', 892, 916, 0, 384, 0, Z1, [], g1);                       // toilet + wash / toilet 2 + dress
+  wall('X', 217, 229, 732, 892, 0, Z1, [door(815, 890, 0, 210, true)], g1);   // toilet 1 front (12 partition)
+  wall('X', 384, 408, 833, 1120, 0, Z1, [], g1);                    // wash + dress front (wash opens to the hall at 732 – 833)
+  wall('X', 244, 256, 916, 1096, 0, Z1, [door(1019, 1092, 0, 210, true)], g1);  // toilet 2 front
+  wall('Y', 1096, 1120, 0, 256, 0, Z1, [], g1);                     // toilet 2 / master bed (dress opens to the master bed)
+  wall('X', 384, 408, 1120, 1480, 0, Z1, [door(1120, 1208)], g1);   // master bed front
+  // bay window of the master bed: projects 45 on the west wall, 53 – 270
+  { const g = g1;
+    B(1504, 1549, 54, 354, 41, 53, M.slabEdge, g); B(1504, 1549, 54, 354, 270, 282, M.slabEdge, g);   // sill and top slab
+    B(1504, 1549, 54, 128, 53, 270, M.ext, g); B(1504, 1549, 279, 354, 53, 270, M.ext, g);
+    wall('Y', 1525, 1549, 128, 279, 53, 270, [pw(128, 279, 0, 217, 53)], g);
+    B(1480, 1504, 54, 354, 41, 53, M.slabEdge, g);   // inside sill (seat)
+  }
+
+  // ===== First floor slab (GF roof), top at 310 =====
+  // covers the main block, the open terrace and back ledge (90), the side balcony (260) and the front balcony (200)
+  const ffOutline = [[-90, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [0, 792], [0, 544], [-90, 544]];   // left overhang only beside the kitchen / work area
+  const stairHole = rect(24, 568, 326, 768), voidHole = rect(674, 555, 1334, 768);
+  slab(ffOutline, [stairHole, voidHole], FF, SL, M.slab, G.ff);
+  // FF floor finish inside the block and on the balconies
+  slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole], FF + 0.5, 0.5, M.floorFF, G.ff);
+  slab([[326, 568], [378, 568], [378, 792], [326, 792]], null, FF + 0.5, 0.5, M.floorFF, G.ff);
+  // slab edge bands (drop beams) on the balconies, as on the front elevation
+  B(1102, 1764, 978, 992, FF - 50, FF - SL, M.slabEdge, G.ff); B(1750, 1764, -90, 992, FF - 40, FF - SL, M.slabEdge, G.ff);
+  B(1078, 1102, 768, 992, FF - 50, FF - SL, M.slabEdge, G.ff);
+  // first floor level band across the front of the extension, running 60 further left (to 644), in line with the front balcony edge (front elevation)
+  B(644, 1102, 932, 992, FF - SL, FF, M.slab, G.ff); B(644, 1102, 968, 992, FF - 50, FF - SL, M.slabEdge, G.ff);   // 60 slab projection with its edge beam, in front of the set-back extension
+  // no pillars on the ground floor: the balconies cantilever over the open verandah.
+  // First floor: one pillar on each outer corner of the balcony, from the balcony up to the roof
+  [[968, 992], [0, 24]].forEach(([y1, y2]) => B(1740, 1764, y1, y2, FF, RF - SL, M.ext, G.ff));
+
+  // ===== First floor walls (Z 310 → 608) =====
+  const g2 = G.ff, Z2a = FF, Z2b = RF - SL;
+  wall('X', 0, W, 354, 1504, Z2a, Z2b, [win(444, 643, 65, LT, FF), ef(754, FF), ef(937, FF)], g2);                 // back
+  wall('Y', 354, 378, 0, 544, Z2a, Z2b, [door(407, 494, FF)], g2);                                                 // terrace side, door D1 to the terrace
+  wall('Y', 1480, 1504, 0, 792, Z2a, Z2b, [sd(133, 383, FF, CEIL), sd(462, 713, FF, CEIL)], g2);                                // west: sliding doors to the side balcony
+  wall('X', 768, 792, 354, 704, Z2a, Z2b, [], g2);                                                                 // front, over the dining
+  // (no first floor wall over 704 – 1078: the double-height extension opens into the void)
+  wall('X', 768, 792, 1078, 1504, Z2a, Z2b, [], g2);                                                               // front, over the drawing room
+  wall('X', 384, 408, 378, 708, Z2a, Z2b, [sd(458, 708, FF, CEIL)], g2);                                                 // bedroom 1 to the hall
+  wall('Y', 708, 732, 0, 229, Z2a, Z2b, [], g2);                                                                   // bedroom 1 / toilet 1 (dress opens to the bedroom)
+  wall('X', 217, 229, 732, 892, Z2a, Z2b, [door(733, 810, FF, 210, true)], g2);
+  wall('Y', 892, 916, 0, 384, Z2a, Z2b, [], g2);
+  wall('X', 384, 408, 708, 1120, Z2a, Z2b, [], g2);
+  wall('X', 244, 256, 916, 1096, Z2a, Z2b, [door(1018, 1095, FF, 210, true)], g2);
+  wall('Y', 1096, 1120, 0, 256, Z2a, Z2b, [], g2);
+  wall('X', 384, 408, 1120, 1480, Z2a, Z2b, [sd(1120, 1370, FF, CEIL)], g2);                                             // bedroom 2 to the hall
+
+  // ----- railings: glass, 100 high, on steel posts -----
+  function glassRail(x1, y1, x2, y2, z0, h = 100, g = G.ff) {
+    const len = Math.hypot(x2 - x1, y2 - y1); if (len < 1) return;
+    const p = new THREE.Mesh(new THREE.BoxGeometry(len, h, 1.2), M.rail); p.position.set((x1 + x2) / 2, z0 + h / 2, (y1 + y2) / 2); p.rotation.y = -Math.atan2(y2 - y1, x2 - x1); g.add(p);
+    const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((x1 + x2) / 2, z0 + h + 2, (y1 + y2) / 2); t.rotation.y = p.rotation.y; g.add(t);
+    const n = Math.max(1, Math.round(len / 120));
+    for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; B(x - 2.5, x + 2.5, y - 2.5, y + 2.5, z0, z0 + h, M.steel, g); }
+  }
+  // double-height void: glass on the hall sides
+  glassRail(674, 555, 1334, 555, FF); glassRail(674, 555, 674, 768, FF); glassRail(1334, 555, 1334, 768, FF);
+  // side balcony and front balcony
+  glassRail(1764, -90, 1764, 992, FF); glassRail(1102, 992, 1764, 992, FF); glassRail(1504, -90, 1764, -90, FF);
+  // open terrace (assumed railing) and stair hole edge
+  glassRail(-90, -90, -90, 544, FF); glassRail(-90, -90, 354, -90, FF); glassRail(-90, 544, 0, 544, FF);
+  glassRail(326, 668, 326, 768, FF);
+
+  // ===== Stair: dog-leg, 19 risers of 16.32, treads 25, flights 100 wide =====
+  { const g = G.gf, w = 35;   // waist
+    for (let k = 1; k <= 9; k++) { const z = k * RISE; B(350 - TREAD * k, 350 - TREAD * (k - 1), 668, 768, z - w, z, M.stairStone, g); }   // flight 1, up toward the east wall
+    B(350 - TREAD * 9 - 1, 350, 668, 768, 0, 6, M.stairStone, g);   // first riser plate
+    const zl = 10 * RISE; B(W, 125, 568, 768, zl - 15, zl, M.stairStone, g);                                                                 // landing
+    for (let k = 1; k <= 8; k++) { const z = zl + k * RISE; B(125 + TREAD * (k - 1), 125 + TREAD * k, 568, 668, z - w, z, M.stairStone, g); }  // flight 2, back toward the hall
+    B(325, 326, 568, 668, FF - SL, FF, M.stairStone, g);
+    // glass balustrade along the inner edge of each flight (sloped), as in section A-B
+    const slope = (xa, xb, za, zb, y) => { const len = Math.hypot(xb - xa, zb - za), a = Math.atan2(zb - za, xb - xa);
+      const p = new THREE.Mesh(new THREE.BoxGeometry(len, 95, 1.2), M.rail); p.position.set((xa + xb) / 2, (za + zb) / 2 + 47, y); p.rotation.z = a; g.add(p);
+      const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((xa + xb) / 2, (za + zb) / 2 + 97, y); t.rotation.z = a; g.add(t); };
+    slope(350, 125, RISE, zl, 668); slope(125, 325, zl + RISE, FF, 668);
+  }
+
+  // ===== Roof slab, top 620, and the fascia band =====
+  // overhang 150 on the east over the stair core (terrace open); front edge at 992 the full width, left of the extension too
+  const roofOutline = [[-150, 544], [354, 544], [354, 0], [1764, 0], [1764, 992], [-150, 992]];   // front edge at 992 all along: over the balconies, the extension and the stair / dining front
+  slab(roofOutline, null, RF, SL, M.roof, G.roof);
+  slab(roofOutline, null, RF - SL, 0.5, M.slab, G.roof);   // ceiling finish under the overhangs
+  // fascia / parapet band, about 55 high (605 → 660), on every roof edge
+  roofOutline.forEach((p, i) => {
+    const q = roofOutline[(i + 1) % roofOutline.length];
+    const x1 = Math.min(p[0], q[0]), x2 = Math.max(p[0], q[0]), y1 = Math.min(p[1], q[1]), y2 = Math.max(p[1], q[1]);
+    if (y1 === y2) B(x1 - 8, x2 + 8, y1 - 8, y1 + 8, RF - 15, RF + 40, M.fascia, G.roof);   // the front one runs across the extension as one full beam
+    else B(x1 - 8, x1 + 8, y1 - 8, y2 + 8, RF - 15, RF + 40, M.fascia, G.roof);
+  });
+  // ----- First floor: beams under the roof, hidden by a flat gypsum false ceiling at 270 -----
+  // beams on the balcony edges and over the main walls (bottom at 270, so the glass doors run up to them)
+  const zc = FF + CEIL;
+  [[1102, 1764, 968, 992], [1740, 1764, 0, 992], [1480, 1504, 0, 792], [1102, 1504, 768, 792]].forEach(([x1, x2, y1, y2]) => B(x1, x2, y1, y2, zc, RF - SL, M.slabEdge, G.roof));
+  [[378, 1480, 384, 408], [378, 1480, 0, W]].forEach(([x1, x2, y1, y2]) => B(x1, x2, y1, y2, zc, RF - SL, M.int, G.roof));
+  // gypsum boards (white), 1.2 thick, underside at 270: the rooms and hall (not over the double-height void and extension), and both balconies
+  const gyp = mat(0xfbfaf7, { roughness: 0.9 });
+  slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole], zc + 1.2, 1.2, gyp, G.roof);
+  slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, gyp, G.roof);
+  // roof drains and a water tank on the roof (typical; not drawn)
+  B(420, 620, 60, 260, RF, RF + 20, M.concrete, G.roof);
+  { const tk = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 140, 20), mat(0x26303a)); tk.position.set(520, RF + 90, 160); tk.castShadow = true; G.roof.add(tk); }
+
+  // ===== Living extension (old courtyard): brick-clad walls rising above the roof (to about 718); roofed, double height =====
+  { const g = G.court, top = 718;
+    B(704, 1102, 908, 932, -15, top, brickMat, g);   // front face, 60 behind the balcony / beam line (992)
+    B(704, 728, 792, 908, -15, top, brickMat, g); B(1078, 1102, 792, 908, -15, top, brickMat, g);
+    B(704, 1102, 908, 932, top, top + 6, M.fascia, g); B(704, 728, 792, 908, top, top + 6, M.fascia, g); B(1078, 1102, 792, 908, top, top + 6, M.fascia, g);
+    B(654, 704, 792, 932, -15, 45, brickMat, g);     // low planter on the outer edge (to X 654)
+    B(660, 698, 800, 924, 45, 47, M.soil, g);
+  }
+
+  // ===== Furniture (for scale) =====
+  const F = G.furn;
+  function bed(x1, y1, w = 180, l = 200, z0 = 0) { B(x1, x1 + w, y1, y1 + l, z0, z0 + 30, M.bedFrame, F); B(x1 + 4, x1 + w - 4, y1 + 4, y1 + l - 4, z0 + 30, z0 + 50, M.bed, F); B(x1, x1 + w, y1, y1 + 6, z0, z0 + 100, M.bedFrame, F);
+    B(x1 - 50, x1 - 5, y1 + 4, y1 + 44, z0, z0 + 50, M.wood, F); B(x1 + w + 5, x1 + w + 50, y1 + 4, y1 + 44, z0, z0 + 50, M.wood, F); }
+  function sofa(x1, y1, x2, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 42, M.sofa, F); }
+  function table(x1, y1, x2, y2, z0 = 0, h = 75) { B(x1, x2, y1, y2, z0 + h - 4, z0 + h, M.woodLight, F); [[x1, y1], [x2 - 5, y1], [x1, y2 - 5], [x2 - 5, y2 - 5]].forEach(([x, y]) => B(x, x + 5, y, y + 5, z0, z0 + h - 4, M.wood, F)); }
+  function wc(x, y, z0 = 0) { B(x, x + 38, y, y + 60, z0, z0 + 40, M.white, F); B(x - 2, x + 40, y, y + 18, z0 + 40, z0 + 80, M.white, F); }
+  function shower(x1, y1, x2, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 2, M.white, F); B(x1, x2, y2 - 1, y2, z0, z0 + 200, M.rail, F); }
+  // ground floor
+  B(W, 265, W, 84, 0, 85, M.cab, F); B(W, 84, 84, 234, 0, 85, M.cab, F); B(W, 265, W, 84, 85, 88, M.counter, F); B(W, 84, 84, 234, 85, 88, M.counter, F);   // work area L counter
+  B(W, 84, 258, 544, 0, 85, M.cab, F); B(84, 264, 258, 318, 0, 85, M.cab, F); B(W, 84, 258, 544, 85, 88, M.counter, F); B(84, 264, 258, 318, 85, 88, M.counter, F);   // kitchen L counter
+  B(145, 205, 377, 497, 0, 88, M.counter, F);                                         // kitchen island
+  B(W, 84, 258, 544, 145, 210, M.cab, F);                                             // kitchen wall cabinets
+  bed(453, 30); B(380, 440, 260, 380, 0, 210, M.wood, F);                             // bedroom: bed, wardrobe
+  bed(1210, 30); B(917, 962, 258, 382, 0, 210, M.wood, F);                            // master bed, dress wardrobe
+  wc(740, 120); shower(802, W, 892, 113); B(833, 892, 309, 382, 0, 85, M.counter, F); // toilet 1, wash basin counter
+  wc(1040, 30); shower(916, 153, 1016, 243);                                          // toilet 2
+  table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
+  sofa(760, 575, 1000, 640, -15); sofa(760, 640, 820, 740, -15); table(860, 660, 980, 720, -15, 40);   // family living (sunken)
+  sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
+  B(1180, 1260, 820, 880, 0, 45, M.woodLight, F); B(1380, 1460, 820, 880, 0, 45, M.woodLight, F);       // verandah chairs
+  // first floor
+  bed(453, 30, 180, 200, FF); bed(1210, 30, 180, 200, FF);
+  B(735, 780, 231, 382, FF, FF + 210, M.wood, F); B(917, 962, 258, 382, FF, FF + 210, M.wood, F);    // dress wardrobes
+  wc(740, 120, FF); shower(802, W, 892, 113, FF); wc(1040, 30, FF); shower(916, 153, 1016, 243, FF);
+  sofa(400, 600, 640, 665, FF); table(450, 690, 600, 740, FF, 40);                                    // FF family living
+  B(1550, 1600, 300, 360, FF, FF + 45, M.woodLight, F); B(1550, 1600, 420, 480, FF, FF + 45, M.woodLight, F);   // side balcony chairs
+
+  // ===== Room names =====
+  function label(text, x, y, z, size = 30) {
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 48;
+    ctx.font = `600 ${fs}px IBM Plex Sans, sans-serif`; cv.width = Math.ceil(ctx.measureText(text).width) + 28; cv.height = fs + 22;
+    ctx.font = `600 ${fs}px IBM Plex Sans, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#1f6f78'; ctx.textBaseline = 'middle'; ctx.fillText(text, 14, cv.height / 2 + 2);
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true })); sp.scale.set(size * cv.width / cv.height, size, 1);
+    sp.position.set(x, z, y); sp.renderOrder = 10; G.names.add(sp); return sp;
+  }
+  const NAMES = [
+    ['Work area', 190, 160, 0], ['Kitchen', 200, 420, 0], ['Stair', 190, 700, 0], ['Bedroom', 543, 300, 0], ['Toilet', 812, 160, 0], ['Wash', 790, 330, 0],
+    ['Toilet', 1006, 120, 0], ['Dress', 1018, 320, 0], ['Master bed', 1300, 300, 0], ['Dining', 553, 500, 0], ['Family living (−15)', 903, 520, 0],
+    ['Drawing', 1290, 700, 0], ['Living extension (double height)', 903, 840, -15], ['Verandah', 1250, 860, 0], ['Open verandah', 1634, 400, 0],
+    ['Open terrace', 150, 250, FF], ['Bedroom', 543, 300, FF], ['Toilet', 812, 160, FF], ['Dress', 812, 330, FF], ['Toilet', 1006, 120, FF], ['Dress', 1018, 320, FF],
+    ['Bedroom', 1300, 300, FF], ['Family living', 520, 520, FF], ['Void (double height)', 1004, 650, FF], ['Side balcony', 1634, 400, FF], ['Front balcony', 1430, 900, FF],
+  ];
+  NAMES.forEach(([t, x, y, z]) => label(t, x, y, z + 110));   // below the 150 level cut
+
+  // ===== Level cut (clipping) and toggles =====
+  const cut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
+  renderer.clippingPlanes = [cut];
+  const setPressed = (ids, on) => ids.forEach(id => document.getElementById(id).setAttribute('aria-pressed', String(id === on)));
+  const roofBtn = document.getElementById('t-roof');
+  function setLevel(k) {
+    cut.constant = k === 'gf' ? 150 : k === 'ff' ? FF + 150 : 1e5;
+    G.roof.visible = k === 'all' && roofBtn.getAttribute('aria-pressed') === 'true';
+    G.names.children.forEach(s => { s.visible = k === 'all' ? true : k === 'gf' ? s.position.y < FF : s.position.y > FF; });
+    setPressed(['lv-all', 'lv-ff', 'lv-gf'], 'lv-' + k); level = k;
+  }
+  let level = 'all';
+  ['all', 'ff', 'gf'].forEach(k => document.getElementById('lv-' + k).addEventListener('click', () => setLevel(k)));
+  const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on); }); };
+  toggle('t-roof', on => { G.roof.visible = on && level === 'all'; });
+  toggle('t-furn', on => { G.furn.visible = on; });
+  toggle('t-names', on => { G.names.visible = on; });
+  toggle('t-site', on => { G.site.visible = on; });
+  G.found.visible = false;
+  toggle('t-found', on => {
+    G.found.visible = on;
+    [ground.material, M.grassOut].forEach(m => { m.transparent = on; m.opacity = on ? 0.35 : 1; m.depthWrite = !on; m.needsUpdate = true; });
+  });
+
+  // ===== Views =====
+  const VIEWS = {
+    aerial: { pos: [2900, 1500, 2900], tgt: [760, 250, 450] },
+    front: { pos: [760, 250, 2700], tgt: [760, 300, 500] },
+    west: { pos: [3300, 400, 450], tgt: [900, 300, 450] },
+    back: { pos: [700, 600, -2100], tgt: [760, 300, 400] },
+    east: { pos: [-2200, 700, 500], tgt: [600, 300, 450] },
+    top: { pos: [800, 3600, 500.1], tgt: [800, 0, 500] },
+    inside: { pos: [1440, 160, 470], tgt: [860, 250, 700] },
+  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tween = null;
+  function setView(k, instant) {
+    const v = VIEWS[k], t1 = new THREE.Vector3(...v.tgt), p1 = new THREE.Vector3(...v.pos);
+    if (camera.aspect < 1 && k !== 'inside') p1.sub(t1).multiplyScalar(Math.min(1.8, 1 / camera.aspect)).add(t1);
+    if (instant || reduce) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); }
+    else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, start: performance.now(), dur: 900 };
+    setPressed(Object.keys(VIEWS).map(n => 'v-' + n), 'v-' + k);
+  }
+  Object.keys(VIEWS).forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
+  controls.addEventListener('start', () => { tween = null; });
+
+  // ===== Full screen, resize, start =====
+  const fsBtn = document.getElementById('t-full');
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  function setFull(on) { stage.classList.toggle('full', on); fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.textContent = on ? '✕ Exit' : '⤢ Full screen'; requestAnimationFrame(resize); }
+  fsBtn.addEventListener('click', () => { const on = !stage.classList.contains('full');
+    if (on && stage.requestFullscreen) stage.requestFullscreen().catch(() => {}); if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); setFull(on); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) setFull(false); });
+  window.addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+  const qs = new URLSearchParams(location.search);
+  const yes = v => ['true', 'ture', '1', 'yes', 'on'].includes(String(v || '').toLowerCase());
+  resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'aerial', true);
+  if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; }, step: 30, minY: -40 });
+  if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
+  if (window.UrlState3D) UrlState3D({ camera, controls, skip: ['t-full'] });
+  window.PAGE3D = { scene };   // for checks
+  (function loop(now) {
+    now = now || performance.now();
+    if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
+    controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
