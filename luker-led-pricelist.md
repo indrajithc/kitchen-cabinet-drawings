@@ -14,6 +14,17 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 |---|---|---|---|---|---|
 | 4 bedrooms (4 groups of 3 each) + 4 dress / wash areas (1 group of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 | **white** | 48 + 12 = 60 | 195 / 175 | 11,700 |
 | Main hall double-height ceiling (7 along the void railing + 3 over the FF family living) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
+| Staircase (1 over each flight, ceiling at 570) | LCOB10NI Corvus Neo round COB 10 W, Ø128, cut Ø99 | **white** | 2 | 880 / 740 | 1,760 |
+| Toilets, dry-area ceiling (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 4 | 320 | 1,280 |
+| Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
+| Kitchen ceiling (false ceiling 268) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 5 | 320 | 1,600 |
+| Work area ceiling | LEPR12DN Esso Neo 12 W | **white** | 1 | 320 | 320 |
+| Under-bed glow (GF master, GF bedroom) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
+| Bay window (B3), in the top slab underside | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 (same as the bedrooms) | **white** | 2 | 195 / 175 | 390 |
+| Cove strip round every floating ceiling (4 bedrooms 12.6 / 13.2 m each + FF hall 30.8 m ≈ 82 m), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **warm white** | — | 85 m (17 × 5 m) | 90 / 80 per m | 7,650 |
+| Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |
+| Work area, over the counter (K6) | LT510P Lumos Ecco T5 2 ft 10 W | white | 1 | 290 | 290 |
+| Kitchen under the wall B upper cabinets (182 long, near the front edge) | LS2835 warm white strip (2 m, from a 5 m roll) in LPL1807 aluminium surface profile with diffuser (2 m) + LSD02 Ampio 12 V 24 W driver inside the cabinet | — | 1 run | strip 90 / m · profile 170 / 140 per m · driver 750 / 540 | about 1,540 (with a full 5 m roll: 1,880) |
 | GF hall magnetic track (already installed, Luker Fuoco; 3 circuits M1 / M2 / M3) — any heads added later | Fuoco magnetic heads, concealed channel LMTCHRC…BK | **black** | — | — | — |
 
 ## Short-list for the house
