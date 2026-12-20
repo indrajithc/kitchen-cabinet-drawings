@@ -39,6 +39,16 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .facts b { font-size: .95rem; }
 details.assume { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
 details.assume summary { cursor: pointer; font-weight: 600; }
+#tagInfo { position: absolute; left: 10px; bottom: 10px; z-index: 3; max-width: min(460px, calc(100% - 20px)); background: rgba(255,255,255,.96); border: 2px solid #a5520b; border-radius: 8px; padding: 8px 12px; font-size: .88rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+#tagInfo b { font-family: var(--mono); color: #a5520b; }
+#tagInfo button { float: right; margin-left: 8px; border: 0; background: none; font-size: 1.1rem; cursor: pointer; min-width: 32px; min-height: 32px; }
+#tagRows { display: grid; gap: 12px; margin-top: 8px; }
+#tagRows h3 { font-size: .9rem; margin: 0 0 4px; }
+#tagRows table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+#tagRows td { border-top: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+#tagRows td:first-child { width: 4.5em; }
+#tagRows td button { font: 600 .84rem var(--mono); color: #a5520b; background: #fff4ea; border: 1px solid #e3b98f; border-radius: 5px; padding: 3px 7px; cursor: pointer; min-height: 30px; }
+#tagRows tr.sel td { background: #fff4ea; }
 details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: .88rem; line-height: 1.45; }
 @media (max-width: 640px) { h1 { font-size: 1.25rem; } button { min-height: 38px; } #stage { height: max(400px, calc(100svh - 300px)); } }
 </style>
@@ -72,6 +82,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-roof" type="button" aria-pressed="true">Roof</button>
       <button id="t-furn" type="button" aria-pressed="true">Furniture</button>
       <button id="t-names" type="button" aria-pressed="true">Room names</button>
+      <button id="t-tags" type="button" aria-pressed="false" title="A code on every wall, window, door, beam, slab, pillar, railing and stair part: tap a code to see what it is and its size">Part labels</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
       <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
     </div>
@@ -88,6 +99,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   </div>
   <div id="stage">
     <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
+    <div id="tagInfo" role="status" hidden></div>
     <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
   </div>
   <div class="facts">
@@ -97,6 +109,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <div><span>Stair</span><b>19 risers × 16.32</b><span>tread 25, dog-leg</span></div>
     <div><span>Faces</span><b>North, to the 8 m road</b><span>plan right = west</span></div>
   </div>
+  <details class="assume" id="tagList">
+    <summary>Part labels: every part with its code and size (<span id="tagCount">0</span> parts). Tap a code to fly to it.</summary>
+    <p class="note">Turn on <b>Part labels</b> above, then tell me the code: “WN3 is wrong, should be 120 wide”, “BM5 is correct”. All sizes cm; X runs plan left → right (east → west), Y back → front (south → north), Z up from the ground floor.</p>
+    <div id="tagRows"></div>
+  </details>
   <details class="assume">
     <summary>Read before using: what is from the drawing and what is assumed</summary>
     <ul>
@@ -108,6 +125,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
       <li><b>Ground floor windows</b> (and the side stair glazing): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
       <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the brick shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof.</li>
+      <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 580 – 620).</li>
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 270, the beam bottom. A flat gypsum false ceiling at 270 hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
       <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same −15 floor, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with the brick-clad walls kept.</li>
@@ -215,7 +233,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   M.grassOut = mat(0xa6b892, { roughness: 1 });
 
   const G = {};
-  ['site', 'found', 'gf', 'ff', 'roof', 'court', 'furn', 'names'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
+  ['site', 'found', 'gf', 'ff', 'roof', 'court', 'furn', 'names', 'tags'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
 
   // ===== Helpers: B(X1, X2, Y1, Y2, Z1, Z2) in plan coordinates =====
   function B(X1, X2, Y1, Y2, Z1, Z2, m, g, shadow = true) {
@@ -235,6 +253,43 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const mesh = new THREE.Mesh(geo, m); mesh.position.y = Z; mesh.castShadow = mesh.receiveShadow = true; (g || scene).add(mesh); return mesh;
   }
   const rect = (x1, y1, x2, y2) => [[x1, y1], [x2, y1], [x2, y2], [x1, y2]];
+
+  // ===== Part labels: a code on every part, so it can be called correct or wrong =====
+  // TAGS: { code, kind, desc, size, x, y, z (plan), grp (shown only with that group), sp (sprite) }
+  const TAGS = [], tagN = {};
+  const KIND = { WL: 'Walls', WN: 'Windows and glazing', DR: 'Doors', SD: 'Sliding glass doors', EF: 'Exhaust fans', BM: 'Beams and bands', SB: 'Slabs', GY: 'Gypsum ceilings', PL: 'Pillars',
+    RL: 'Railings', ST: 'Stair', PN: 'Plinth, floors and steps', FT: 'Foundation', EX: 'Living extension (old courtyard)', BW: 'Bay window', RF: 'Roof items', SI: 'Site' };
+  const r0 = v => Math.round(v * 10) / 10;
+  const span = (a, b) => `${r0(Math.min(a, b))} – ${r0(Math.max(a, b))}`;
+  const boxSize = (X1, X2, Y1, Y2, Z1, Z2) => `${r0(Math.abs(X2 - X1))} × ${r0(Math.abs(Y2 - Y1))} × ${r0(Math.abs(Z2 - Z1))} (X ${span(X1, X2)}, Y ${span(Y1, Y2)}, Z ${span(Z1, Z2)})`;
+  function tag(k, desc, size, x, y, z, grp) {
+    tagN[k] = (tagN[k] || 0) + 1; const code = k + tagN[k];
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 40;
+    ctx.font = `700 ${fs}px IBM Plex Mono, monospace`; cv.width = Math.ceil(ctx.measureText(code).width) + 22; cv.height = fs + 16;
+    ctx.font = `700 ${fs}px IBM Plex Mono, monospace`; ctx.fillStyle = '#a5520b'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(code, 11, cv.height / 2 + 2);
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true, sizeAttenuation: false })); const h = 0.026; sp.scale.set(h * cv.width / cv.height, h, 1);
+    sp.position.set(x, z, y); sp.renderOrder = 11;   // sizeAttenuation off: same size on screen at any distance
+    sp.userData.code = code; G.tags.add(sp);
+    TAGS.push({ code, kind: k, desc, size, x, y, z, grp, sp, h }); return code;
+  }
+  const tagBox = (k, desc, X1, X2, Y1, Y2, Z1, Z2, grp, at) => tag(k, desc, boxSize(X1, X2, Y1, Y2, Z1, Z2), at ? at[0] : (X1 + X2) / 2, at ? at[1] : (Y1 + Y2) / 2, at ? at[2] : Math.min(Z1, Z2) - 10, grp);
+  const floorName = (z1, z2) => z1 < FF - 1 ? (z2 > FF + 1 ? 'GF + FF, full height' : 'GF') : 'FF';
+  function wallName(axis, t1, z1, z2) {
+    const side = axis === 'X' ? (t1 === 0 ? 'back (south) outer wall' : t1 === 768 ? 'front (north) wall' : 'inner wall') : (t1 === 0 ? 'east outer wall' : t1 === 1480 ? 'west outer wall' : t1 === 1525 ? 'bay window front wall' : 'inner wall');
+    return `${floorName(z1, z2)} ${side}`;
+  }
+  function openingDesc(o) {
+    if (o.k === 'win' && o.wood && o.fixed) return `Fixed glass in a wood-finish steel frame${o.grid ? `, ${o.grid[0]} × ${o.grid[1]} panes` : ''}`;
+    if (o.k === 'win' && o.wood) return `Tata Pravesh steel window, wood finish, 3 layers (glass casements, mesh, grill)${o.tall ? ', tall with transoms' : ''}`;
+    if (o.k === 'win') return 'Window, glass in a dark frame';
+    if (o.k === 'md') return 'Main door MD, teak leaf with a glass side strip';
+    if (o.k === 'door') return o.wc ? 'Toilet door D2' : 'Door D1';
+    if (o.k === 'sd') return 'Sliding glass door, 2 leaves';
+    if (o.k === 'ef') return 'Exhaust fan opening EF';
+    return 'Opening';
+  }
 
   // ----- Openings filled with doors, windows, glazing -----
   // axis 'X': the wall runs along X (thickness in Y); 'Y': runs along Y. s1–s2 along the wall, t1–t2 across it, z1–z2 up.
@@ -312,6 +367,17 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   }
   // wall with openings: ops = [{ s1, s2, z1, z2, k }]
   function wall(axis, t1, t2, s1, s2, z1, z2, ops = [], g, m = M.wallCut) {
+    // part labels: the wall at the middle of its longest solid stretch, each opening on its outer (or + side) face
+    const out = t2 <= 30 ? t1 - 16 : t2 + 16, P = (s, t, z) => axis === 'X' ? [s, t, z] : [t, s, z];
+    { let best = [s1, s1], c = s1; ops.slice().sort((a, b) => a.s1 - b.s1).concat([{ s1: s2, s2 }]).forEach(o => { if (o.s1 - c > best[1] - best[0]) best = [c, o.s1]; c = Math.max(c, o.s2); });
+      const [x, y, z] = P((best[0] + best[1]) / 2, out, z1 + 45);
+      const wc = tag('WL', wallName(axis, t1, z1, z2), `${r0(s2 - s1)} long × ${r0(t2 - t1)} thick × ${r0(z2 - z1)} high (along ${axis} ${span(s1, s2)}, ${axis === 'X' ? 'Y' : 'X'} ${span(t1, t2)}, Z ${span(z1, z2)})`, x, y, z, g);
+      ops.filter(o => o.k !== 'none').forEach(o => {
+        const k = o.k === 'win' || o.k === 'glass' ? 'WN' : o.k === 'sd' ? 'SD' : o.k === 'ef' ? 'EF' : 'DR', mid = (o.z1 + o.z2) / 2;
+        const zt = mid > z1 + 140 && o.z1 < z1 + 140 ? z1 + 140 : mid, [ox, oy, oz] = P((o.s1 + o.s2) / 2, out, zt);
+        tag(k, `${openingDesc(o)}, in ${wc} (${wallName(axis, t1, z1, z2)})`, `${r0(o.s2 - o.s1)} wide × ${r0(o.z2 - o.z1)} high, sill ${r0(o.z1 - z1)} above the floor (along ${axis} ${span(o.s1, o.s2)}, Z ${span(o.z1, o.z2)})`, ox, oy, oz, g);
+      });
+    }
     let cur = s1;
     ops.slice().sort((a, b) => a.s1 - b.s1).forEach(o => {
       if (o.s1 > cur) along(axis, cur, o.s1, t1, t2, z1, z2, m, g);
@@ -352,6 +418,12 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   }
   // 3 m gate opening in the road side, and a paved drive to the verandah steps
   slab([[1260, 2385], [960, 2420], [1305, 992], [1455, 992]], null, GL + 1.5, 3, M.pave, G.site);
+  tag('SI', 'Plot boundary (site plan, scaled)', 'corners ' + PLOT.map(p => `(${p[0]}, ${p[1]})`).join(' '), 1828, 2325, GL + 40, G.site);
+  tag('SI', '8 m road on the north side', '800 wide', 900, 2900, GL + 30, G.site);
+  tag('SI', '3 m gate and paved drive to the verandah steps', 'gate X 960 – 1260 at the road', 1250, 1800, GL + 30, G.site);
+  tag('SI', 'Existing well (keep), 1465 from the road, 700 from the east line', 'Ø 150, ring 80 high', 677, 1693, GL + 110, G.site);
+  tag('SI', 'Septic tank (2 chambers) and soak pit, with the 7.5 m no-well circle', 'lids Ø 114 at X 1027, Y −147 / −271 / −395', 1027, -271, GL + 30, G.site);
+  tag('SI', 'Rain water storage tank (3500 l) with filter unit', '126 × 120 (X 120 – 246, Y 1020 – 1140)', 183, 1080, GL + 50, G.site);
   // existing well (keep): 1465 from the road, 700 from the east line
   { const g = G.site, x = 677, y = 1693;
     const ring = new THREE.Mesh(new THREE.CylinderGeometry(75, 75, 80, 28, 1, true), M.concrete); ring.position.set(x, GL + 40, y); ring.castShadow = true; ring.material.side = THREE.DoubleSide; g.add(ring);
@@ -379,6 +451,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     B(x - 12, x + 12, y - 12, y + 12, GL - 70, GL, M.concrete, G.found);         // column stub
   }));
   [[1108, 980], [690, 980]].forEach(([x, y]) => B(x - 40, x + 40, y - 40, y + 40, GL - 120, GL - 70, M.concrete, G.found));
+  tag('FT', 'Column footings, 24 on a grid (X 12, 366, 720, 904, 1108, 1492 × Y 12, 396, 556, 780): 90 × 90 × 15 base, 60 × 60 step, 24 × 24 column stub', '90 × 90, bottom 120 below ground (Z −170)', 12, 12, GL - 60, G.found);
+  tag('FT', 'Footings at the front of the extension (X 690 and 1108, Y 980)', '80 × 80 × 50, bottom Z −170', 690, 980, GL - 60, G.found);
+  tag('FT', 'Plinth beams under the 4 outer walls', '24 wide × 30 deep, Z −80 – −50', 750, 12, GL - 40, G.found);
   // plinth beams below the outer walls
   B(0, 1504, 0, W, GL - 30, GL, M.concrete, G.found); B(0, 1504, 768, 792, GL - 30, GL, M.concrete, G.found);
   B(0, W, 0, 792, GL - 30, GL, M.concrete, G.found); B(1480, 1504, 0, 792, GL - 30, GL, M.concrete, G.found);
@@ -390,17 +465,26 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   B(1102, 1764, 792, 902, GL, -0.5, stoneMat, PL);               // front verandah
   B(1504, 1764, 0, 792, GL, -0.5, stoneMat, PL);                 // west side verandah
   B(654, 1102, 792, 932, GL, -15.5, stoneMat, PL);               // extension base (its front is 60 behind the balcony / beam line, 992)
+  tagBox('PN', 'Plinth, main block, stone-clad band', 0, 1504, 0, 792, GL, 0, PL, [750, 792 + 12, -25]);
+  tagBox('PN', 'Plinth, front open verandah', 1102, 1764, 792, 902, GL, 0, PL, [1200, 902 + 10, -25]);
+  tagBox('PN', 'Plinth, west open verandah (under the side balcony)', 1504, 1764, 0, 792, GL, 0, PL, [1764 + 12, 400, -25]);
+  tagBox('PN', 'Plinth, living extension base (front 60 behind the balcony line)', 654, 1102, 792, 932, GL, -15, PL, [800, 932 + 12, -30]);
+  tag('PN', 'Plinth protection kerb round the house at ground', '30 high (Z −50 – −20), 6 out from the plinth', -6, 300, GL + 15, PL);
   B(-6, 1510, -6, 798, GL, GL + 30, M.concrete, PL, false); B(648, 1770, -6, 998, GL, GL + 30, M.concrete, PL, false);   // plinth protection at ground
   // verandah steps: 3 steps of 12.5 at X 1305 – 1457
   [[902, 932, -12.5], [932, 962, -25], [962, 992, -37.5]].forEach(([y1, y2, z]) => B(1305, 1457, y1, y2, GL, z, M.stairStone, PL));
+  tag('PN', 'Verandah entry steps, 3 steps (risers 12.5, treads 30)', '152 wide × 90 deep (X 1305 – 1457, Y 902 – 992)', 1381, 992 + 10, -20, PL);
   B(1102, 1305, 902, 992, GL, -0.5, stoneMat, PL); B(1457, 1764, 902, 992, GL, -0.5, stoneMat, PL);   // verandah floor either side of the steps
   // GF finished floors (tiles), the sunken family living (−15) and its double-height extension (old courtyard)
   const floorGF = [[0, 0], [1504, 0], [1504, 792], [0, 792]];
   slab(floorGF, [rect(728, 558, 1078, 768)], 0, 0.5, M.tileFloor, G.gf);
   B(728, 1078, 558, 768, -15.5, -15, M.sunk, G.gf);
-  B(1102, 1764, 792, 902, -0.5, 0, M.stairStone, G.gf); B(1504, 1764, 0, 792, -0.5, 0, M.stairStone, G.gf);   // verandah floor finish
+  tag('PN', 'Ground floor tile floor', 'Z 0, whole main block except the sunken living', 553, 600, 8, G.gf);
+  tag('PN', 'Sunken family living floor', '350 × 210, Z −15 (X 728 – 1078, Y 558 – 768)', 903, 600, -7, G.gf);
+  tag('PN', 'Verandah floor finish, stone', 'Z 0, front 1102 – 1764 × 792 – 992 and west 1504 – 1764 × 0 – 792', 1634, 600, 8, G.gf);  B(1102, 1764, 792, 902, -0.5, 0, M.stairStone, G.gf); B(1504, 1764, 0, 792, -0.5, 0, M.stairStone, G.gf);   // verandah floor finish
   B(1102, 1305, 902, 992, -0.5, 0, M.stairStone, G.gf); B(1457, 1764, 902, 992, -0.5, 0, M.stairStone, G.gf);
-  B(728, 1078, 768, 908, -15.5, -15, M.sunk, G.court);   // the old courtyard is now part of the family living: same sunken floor (−15)
+  B(728, 1078, 768, 908, -15.5, -15, M.sunk, G.court);
+  tag('PN', 'Living extension floor, sunken like the family living', '350 × 140, Z −15 (X 728 – 1078, Y 768 – 908)', 903, 880, -7, G.court);   // the old courtyard is now part of the family living: same sunken floor (−15)
 
   // ===== Ground floor walls (Z 0 → 298, under the first floor slab) =====
   const g1 = G.gf, Z1 = FF - SL;
@@ -430,6 +514,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     B(1504, 1549, 54, 128, 53, 270, M.ext, g); B(1504, 1549, 279, 354, 53, 270, M.ext, g);
     wall('Y', 1525, 1549, 128, 279, 53, 270, [pw(128, 279, 0, 217, 53)], g);
     B(1480, 1504, 54, 354, 41, 53, M.slabEdge, g);   // inside sill (seat)
+    tagBox('BW', 'Bay window sill slab (projects 45 from the west wall)', 1504, 1549, 54, 354, 41, 53, g, [1560, 200, 35]);
+    tagBox('BW', 'Bay window top slab', 1504, 1549, 54, 354, 270, 282, g, [1560, 200, 262]);
+    tagBox('BW', 'Bay window side cheek, back', 1504, 1549, 54, 128, 53, 270, g, [1560, 91, 120]);
+    tagBox('BW', 'Bay window side cheek, front', 1504, 1549, 279, 354, 53, 270, g, [1560, 316, 120]);
+    tagBox('BW', 'Bay window inside sill (seat)', 1480, 1504, 54, 354, 41, 53, g, [1470, 200, 60]);
   }
 
   // ===== First floor slab (GF roof), top at 310 =====
@@ -437,17 +526,39 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const ffOutline = [[-90, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [0, 792], [0, 544], [-90, 544]];   // left overhang only beside the kitchen / work area
   const stairHole = rect(24, 568, 326, 768), voidHole = rect(674, 555, 1334, 768);
   slab(ffOutline, [stairHole, voidHole], FF, SL, M.slab, G.ff);
-  // FF floor finish inside the block and on the balconies
+  tag('SB', 'First floor slab (ground floor roof), 12 thick, top 310: main block, open terrace + 90 back ledge, 90 east overhang beside the kitchen only, side and front balconies; holes for the stair and the void', 'outline X −90 – 1764, Y −90 – 992; top Z 310', 150, 300, FF + 8, G.ff);
+  tag('SB', 'Stair opening in the first floor slab', '302 × 200 (X 24 – 326, Y 568 – 768)', 175, 600, FF + 8, G.ff);
+  tag('SB', 'Double-height void opening in the first floor slab', '660 × 213 (X 674 – 1334, Y 555 – 768)', 1004, 560, FF + 8, G.ff);  // FF floor finish inside the block and on the balconies
   slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole], FF + 0.5, 0.5, M.floorFF, G.ff);
   slab([[326, 568], [378, 568], [378, 792], [326, 792]], null, FF + 0.5, 0.5, M.floorFF, G.ff);
   // slab edge bands (drop beams) on the balconies, as on the front elevation
-  B(1102, 1764, 978, 992, FF - 50, FF - SL, M.slabEdge, G.ff); B(1750, 1764, -90, 992, FF - 40, FF - SL, M.slabEdge, G.ff);
+  // Ground floor top over the open verandah: the 260 / 200 cantilever is carried by 3 beams each way inside a 50 deep top.
+  // Gypsum fills between the beams, flush with their bottoms (260), so from below it reads as one thick flat slab: no drop at the edge.
+  { const zb = FF - 50, g = G.ff;
+    B(1102, 1764, 968, 992, zb, FF - SL, M.slabEdge, g); B(1740, 1764, -90, 992, zb, FF - SL, M.slabEdge, g); B(1504, 1764, -90, -66, zb, FF - SL, M.slabEdge, g);   // edge beams
+    [100, 400, 700].forEach(y => B(1504, 1740, y - 12, y + 12, zb, FF - SL, M.slabEdge, g));   // side cantilever beams
+    [1200, 1400, 1620].forEach(x => B(x - 12, x + 12, 792, 968, zb, FF - SL, M.slabEdge, g));  // front cantilever beams
+    slab([[1504, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zb + 1.2, 1.2, M.slab, g);   // gypsum, flat
+    tagBox('BM', 'GF top: front edge beam of the front balcony (outer face of the 50 thick top)', 1102, 1764, 968, 992, zb, FF - SL, g, [1300, 992 + 14, zb + 25]);
+    tagBox('BM', 'GF top: outer edge beam of the side balcony', 1740, 1764, -90, 992, zb, FF - SL, g, [1764 + 14, 250, zb + 25]);
+    tagBox('BM', 'GF top: back end beam of the side balcony', 1504, 1764, -90, -66, zb, FF - SL, g, [1634, -90 - 14, zb + 25]);
+    [100, 400, 700].forEach(y => tagBox('BM', 'GF top: side balcony cantilever beam, hidden above the gypsum', 1504, 1740, y - 12, y + 12, zb, FF - SL, g, [1622, y, zb - 8]));
+    [1200, 1400, 1620].forEach(x => tagBox('BM', 'GF top: front balcony cantilever beam, hidden above the gypsum', x - 12, x + 12, 792, 968, zb, FF - SL, g, [x, 880, zb - 8]));
+    tag('GY', 'Gypsum ceiling of the open verandah (under the balconies), flush with the beam bottoms', 'underside Z 260 (50 below the 310 slab top); X 1102 – 1764 front, 1504 – 1764 west', 1634, 600, zb - 8, g);
+  }
   B(1078, 1102, 768, 992, FF - 50, FF - SL, M.slabEdge, G.ff);
+  tagBox('BM', 'GF top: beam on the east end of the front balcony (over the extension side wall line)', 1078, 1102, 768, 992, FF - 50, FF - SL, G.ff, [1090, 992 + 14, FF - 25]);
   // first floor level band across the front of the extension, running 60 further left (to 644), in line with the front balcony edge (front elevation)
-  B(644, 1102, 932, 992, FF - SL, FF, M.slab, G.ff); B(644, 1102, 968, 992, FF - 50, FF - SL, M.slabEdge, G.ff);   // 60 slab projection with its edge beam, in front of the set-back extension
-  // no pillars on the ground floor: the balconies cantilever over the open verandah.
+  B(644, 1102, 932, 992, FF - SL, FF, M.slab, G.ff); B(644, 1102, 968, 992, FF - 50, FF - SL, M.slabEdge, G.ff); B(644, 668, 932, 968, FF - 50, FF - SL, M.slabEdge, G.ff);   // 60 projection in front of the set-back extension, 50 thick like the balcony top
+  B(668, 1102, 932, 968, FF - 50, FF - 48.8, M.slab, G.ff);   // its flat gypsum underside
+  tagBox('SB', 'First floor band slab in front of the extension (60 projection, to X 644)', 644, 1102, 932, 992, FF - SL, FF, G.ff, [800, 960, FF + 8]);
+  tagBox('BM', 'First floor band: front beam across the extension front', 644, 1102, 968, 992, FF - 50, FF - SL, G.ff, [850, 992 + 14, FF - 25]);
+  tagBox('BM', 'First floor band: east end beam', 644, 668, 932, 968, FF - 50, FF - SL, G.ff, [644 - 14, 950, FF - 25]);
+  tagBox('GY', 'Gypsum underside of the first floor band', 668, 1102, 932, 968, FF - 50, FF - 48.8, G.ff, [900, 950, FF - 58]);  // no pillars on the ground floor: the balconies cantilever over the open verandah.
   // First floor: one pillar on each outer corner of the balcony, from the balcony up to the roof
   [[968, 992], [0, 24]].forEach(([y1, y2]) => B(1740, 1764, y1, y2, FF, RF - SL, M.ext, G.ff));
+  tagBox('PL', 'First floor balcony pillar, front-west corner (none below on the ground floor)', 1740, 1764, 968, 992, FF, RF - SL, G.ff, [1764 + 14, 992 + 14, FF + 140]);
+  tagBox('PL', 'First floor balcony pillar, back-west corner (none below on the ground floor)', 1740, 1764, 0, 24, FF, RF - SL, G.ff, [1764 + 14, -14, FF + 140]);
 
   // ===== First floor walls (Z 310 → 608) =====
   const g2 = G.ff, Z2a = FF, Z2b = RF - SL;
@@ -467,20 +578,21 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   wall('X', 384, 408, 1120, 1480, Z2a, Z2b, [sd(1120, 1370, FF, CEIL)], g2);                                             // bedroom 2 to the hall
 
   // ----- railings: glass, 100 high, on steel posts -----
-  function glassRail(x1, y1, x2, y2, z0, h = 100, g = G.ff) {
+  function glassRail(x1, y1, x2, y2, z0, h = 100, g = G.ff, note) {
     const len = Math.hypot(x2 - x1, y2 - y1); if (len < 1) return;
     const p = new THREE.Mesh(new THREE.BoxGeometry(len, h, 1.2), M.rail); p.position.set((x1 + x2) / 2, z0 + h / 2, (y1 + y2) / 2); p.rotation.y = -Math.atan2(y2 - y1, x2 - x1); g.add(p);
     const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((x1 + x2) / 2, z0 + h + 2, (y1 + y2) / 2); t.rotation.y = p.rotation.y; g.add(t);
     const n = Math.max(1, Math.round(len / 120));
     for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; B(x - 2.5, x + 2.5, y - 2.5, y + 2.5, z0, z0 + h, M.steel, g); }
+    tag('RL', `Glass railing on steel posts every ~120, ${note || ''}`.replace(/, $/, ''), `${r0(len)} long × ${h} high (from X ${r0(x1)}, Y ${r0(y1)} to X ${r0(x2)}, Y ${r0(y2)}, base Z ${z0})`, (x1 + x2) / 2, (y1 + y2) / 2, z0 + h + 14, g);
   }
   // double-height void: glass on the hall sides
-  glassRail(674, 555, 1334, 555, FF); glassRail(674, 555, 674, 768, FF); glassRail(1334, 555, 1334, 768, FF);
+  glassRail(674, 555, 1334, 555, FF, 100, G.ff, 'double-height void, hall side'); glassRail(674, 555, 674, 768, FF, 100, G.ff, 'double-height void, east side'); glassRail(1334, 555, 1334, 768, FF, 100, G.ff, 'double-height void, west side');
   // side balcony and front balcony
-  glassRail(1764, -90, 1764, 992, FF); glassRail(1102, 992, 1764, 992, FF); glassRail(1504, -90, 1764, -90, FF);
+  glassRail(1764, -90, 1764, 992, FF, 100, G.ff, 'side balcony, outer edge'); glassRail(1102, 992, 1764, 992, FF, 100, G.ff, 'front balcony, front edge'); glassRail(1504, -90, 1764, -90, FF, 100, G.ff, 'side balcony, back end');
   // open terrace (assumed railing) and stair hole edge
-  glassRail(-90, -90, -90, 544, FF); glassRail(-90, -90, 354, -90, FF); glassRail(-90, 544, 0, 544, FF);
-  glassRail(326, 668, 326, 768, FF);
+  glassRail(-90, -90, -90, 544, FF, 100, G.ff, 'open terrace, east edge (assumed)'); glassRail(-90, -90, 354, -90, FF, 100, G.ff, 'open terrace, back edge (assumed)'); glassRail(-90, 544, 0, 544, FF, 100, G.ff, 'open terrace, front end (assumed)');
+  glassRail(326, 668, 326, 768, FF, 100, G.ff, 'stair hole edge, first floor');
 
   // ===== Stair: dog-leg, 19 risers of 16.32, treads 25, flights 100 wide =====
   { const g = G.gf, w = 35;   // waist
@@ -494,6 +606,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       const p = new THREE.Mesh(new THREE.BoxGeometry(len, 95, 1.2), M.rail); p.position.set((xa + xb) / 2, (za + zb) / 2 + 47, y); p.rotation.z = a; g.add(p);
       const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((xa + xb) / 2, (za + zb) / 2 + 97, y); t.rotation.z = a; g.add(t); };
     slope(350, 125, RISE, zl, 668); slope(125, 325, zl + RISE, FF, 668);
+    tag('ST', 'Stair flight 1: 9 risers of 16.32, treads 25, up toward the east wall', `100 wide, X ${r0(350 - TREAD * 9)} – 350, Y 668 – 768, Z 0 – ${r0(9 * RISE)}`, 240, 718, 9 * RISE / 2 + 20, g);
+    tag('ST', 'Stair landing (10th riser)', `101 × 200 (X 24 – 125, Y 568 – 768), top Z ${r0(zl)}`, 74, 668, zl + 12, g);
+    tag('ST', 'Stair flight 2: 8 risers, back toward the hall, to the first floor', `100 wide, X 125 – 325, Y 568 – 668, Z ${r0(zl)} – 310`, 225, 618, zl + 4 * RISE + 20, g);
+    tag('RL', 'Stair glass balustrade, sloped, on the inner edge of both flights', '95 high, at Y 668', 240, 668, 9 * RISE / 2 + 110, g);
   }
 
   // ===== Roof slab, top 620, and the fascia band =====
@@ -501,25 +617,35 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const roofOutline = [[-150, 544], [354, 544], [354, 0], [1764, 0], [1764, 992], [-150, 992]];   // front edge at 992 all along: over the balconies, the extension and the stair / dining front
   slab(roofOutline, null, RF, SL, M.roof, G.roof);
   slab(roofOutline, null, RF - SL, 0.5, M.slab, G.roof);   // ceiling finish under the overhangs
-  // fascia / parapet band, about 55 high (605 → 660), on every roof edge
+  tag('SB', 'Roof slab, 12 thick, top 620: 150 overhang on the east over the stair, front edge at 992 the full width, out to 1764 over the side balcony; open terrace not covered', 'outline X −150 – 1764, Y 0 – 992 (stair core −150 – 354 × 544 – 992); top Z 620', 1000, 300, RF + 10, G.roof);  // fascia / parapet band, about 55 high (605 → 660), on every roof edge
   roofOutline.forEach((p, i) => {
     const q = roofOutline[(i + 1) % roofOutline.length];
     const x1 = Math.min(p[0], q[0]), x2 = Math.max(p[0], q[0]), y1 = Math.min(p[1], q[1]), y2 = Math.max(p[1], q[1]);
-    if (y1 === y2) B(x1 - 8, x2 + 8, y1 - 8, y1 + 8, RF - 15, RF + 40, M.fascia, G.roof);   // the front one runs across the extension as one full beam
-    else B(x1 - 8, x1 + 8, y1 - 8, y2 + 8, RF - 15, RF + 40, M.fascia, G.roof);
+    const nm = y1 === y2 ? (y1 >= 992 ? 'front edge, across the full width (one full beam over the extension)' : y1 === 0 ? 'back edge' : 'edge over the terrace end') : (x1 >= 1764 ? 'west edge, over the side balcony' : x1 <= -150 ? 'east edge, stair overhang' : 'edge over the terrace side');
+    if (y1 === y2) { B(x1 - 8, x2 + 8, y1 - 8, y1 + 8, RF - 15, RF + 40, M.fascia, G.roof); tagBox('BM', 'Roof fascia / parapet band, ' + nm, x1 - 8, x2 + 8, y1 - 8, y1 + 8, RF - 15, RF + 40, G.roof, [(x1 + x2) / 2 + 60, y1 + (y1 > 400 ? 20 : -20), RF + 12]); }   // the front one runs across the extension as one full beam
+    else { B(x1 - 8, x1 + 8, y1 - 8, y2 + 8, RF - 15, RF + 40, M.fascia, G.roof); tagBox('BM', 'Roof fascia / parapet band, ' + nm, x1 - 8, x1 + 8, y1 - 8, y2 + 8, RF - 15, RF + 40, G.roof, [x1 + (x1 > 700 ? 20 : -20), (y1 + y2) / 2, RF + 12]); }
   });
   // ----- First floor: beams under the roof, hidden by a flat gypsum false ceiling at 270 -----
   // beams on the balcony edges and over the main walls (bottom at 270, so the glass doors run up to them)
   const zc = FF + CEIL;
-  [[1102, 1764, 968, 992], [1740, 1764, 0, 992], [1480, 1504, 0, 792], [1102, 1504, 768, 792]].forEach(([x1, x2, y1, y2]) => B(x1, x2, y1, y2, zc, RF - SL, M.slabEdge, G.roof));
-  [[378, 1480, 384, 408], [378, 1480, 0, W]].forEach(([x1, x2, y1, y2]) => B(x1, x2, y1, y2, zc, RF - SL, M.int, G.roof));
+  [[1102, 1764, 968, 992, 'front balcony front edge beam'], [1740, 1764, 0, 992, 'side balcony outer edge beam'], [1504, 1764, 0, 24, 'side balcony back end beam'], [1480, 1504, 0, 792, 'beam over the west wall (sliding doors run up to it)'], [1102, 1504, 768, 792, 'beam over the front wall, drawing room']].forEach(([x1, x2, y1, y2, nm]) => {
+    B(x1, x2, y1, y2, zc, RF - SL, M.slabEdge, G.roof);   // edge and wall beams
+    tagBox('BM', 'FF top: ' + nm, x1, x2, y1, y2, zc, RF - SL, G.roof, [(x1 + x2) / 2 + (x2 - x1 > 100 ? 0 : 16), (y1 + y2) / 2 + (y2 - y1 > 100 ? 0 : 16), zc - 10]);
+  });
+  [100, 400, 700].forEach(y => { B(1504, 1740, y - 12, y + 12, zc, RF - SL, M.slabEdge, G.roof); tagBox('BM', 'FF top: side balcony cantilever beam, hidden above the gypsum', 1504, 1740, y - 12, y + 12, zc, RF - SL, G.roof, [1622, y, zc - 8]); });
+  [1200, 1400, 1620].forEach(x => { B(x - 12, x + 12, 792, 968, zc, RF - SL, M.slabEdge, G.roof); tagBox('BM', 'FF top: front balcony cantilever beam, hidden above the gypsum', x - 12, x + 12, 792, 968, zc, RF - SL, G.roof, [x, 880, zc - 8]); });   // 3 cantilever beams each way, hidden above the gypsum
+  [[378, 1480, 384, 408, 'beam over the bedroom front walls'], [378, 1480, 0, W, 'beam over the back wall']].forEach(([x1, x2, y1, y2, nm]) => { B(x1, x2, y1, y2, zc, RF - SL, M.int, G.roof); tagBox('BM', 'FF top: ' + nm + ', hidden above the gypsum', x1, x2, y1, y2, zc, RF - SL, G.roof, [600, (y1 + y2) / 2 + 20, zc - 8]); });
   // gypsum boards (white), 1.2 thick, underside at 270: the rooms and hall (not over the double-height void and extension), and both balconies
   const gyp = mat(0xfbfaf7, { roughness: 0.9 });
   slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole], zc + 1.2, 1.2, gyp, G.roof);
   slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, gyp, G.roof);
+  tag('GY', 'Gypsum false ceiling, first floor rooms and hall (not over the void)', 'underside Z 580 (270 above the first floor); X 378 – 1504, Y 0 – 792', 1300, 600, zc - 8, G.roof);
+  tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 580; side 1504 – 1764 × 0 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
   // roof drains and a water tank on the roof (typical; not drawn)
   B(420, 620, 60, 260, RF, RF + 20, M.concrete, G.roof);
   { const tk = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 140, 20), mat(0x26303a)); tk.position.set(520, RF + 90, 160); tk.castShadow = true; G.roof.add(tk); }
+  tagBox('RF', 'Water tank stand on the roof (typical, not drawn)', 420, 620, 60, 260, RF, RF + 20, G.roof, [520, 260 + 14, RF + 14]);
+  tag('RF', 'Overhead water tank (typical, not drawn)', 'Ø 130 × 140 high', 520, 160, RF + 175, G.roof);
 
   // ===== Living extension (old courtyard): brick-clad walls rising above the roof (to about 718); roofed, double height =====
   { const g = G.court, top = 718;
@@ -528,6 +654,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     B(704, 1102, 908, 932, top, top + 6, M.fascia, g); B(704, 728, 792, 908, top, top + 6, M.fascia, g); B(1078, 1102, 792, 908, top, top + 6, M.fascia, g);
     B(654, 704, 792, 932, -15, 45, brickMat, g);     // low planter on the outer edge (to X 654)
     B(660, 698, 800, 924, 45, 47, M.soil, g);
+    tagBox('EX', 'Living extension front wall, brick clad, rising above the roof (60 behind the balcony line)', 704, 1102, 908, 932, -15, top, g, [800, 932 + 14, 150]);
+    tagBox('EX', 'Living extension east side wall, brick clad', 704, 728, 792, 908, -15, top, g, [704 - 14, 850, 150]);
+    tagBox('EX', 'Living extension west side wall, brick clad', 1078, 1102, 792, 908, -15, top, g, [1102 + 14, 850, 150]);
+    tagBox('EX', 'Brick walls: top capping band', 704, 1102, 908, 932, top, top + 6, g, [903, 932 + 14, top + 14]);
+    tagBox('EX', 'Low planter on the outer edge', 654, 704, 792, 932, -15, 45, g, [654 - 14, 862, 30]);
   }
 
   // ===== Furniture (for scale) =====
@@ -586,7 +717,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     cut.constant = k === 'gf' ? 150 : k === 'ff' ? FF + 150 : 1e5;
     G.roof.visible = k === 'all' && roofBtn.getAttribute('aria-pressed') === 'true';
     G.names.children.forEach(s => { s.visible = k === 'all' ? true : k === 'gf' ? s.position.y < FF : s.position.y > FF; });
-    setPressed(['lv-all', 'lv-ff', 'lv-gf'], 'lv-' + k); level = k;
+    setPressed(['lv-all', 'lv-ff', 'lv-gf'], 'lv-' + k); level = k; refreshTags();
   }
   let level = 'all';
   ['all', 'ff', 'gf'].forEach(k => document.getElementById('lv-' + k).addEventListener('click', () => setLevel(k)));
@@ -594,7 +725,60 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-roof', on => { G.roof.visible = on && level === 'all'; });
   toggle('t-furn', on => { G.furn.visible = on; });
   toggle('t-names', on => { G.names.visible = on; });
-  toggle('t-site', on => { G.site.visible = on; });
+  toggle('t-site', on => { G.site.visible = on; refreshTags(); });
+  ['t-roof', 't-furn'].forEach(id => document.getElementById(id).addEventListener('click', () => refreshTags()));
+
+  // ----- Part labels: show / hide, level cut, tap a code for what it is, the list, fly to a part -----
+  G.tags.visible = false;
+  const tagOK = t => (!t.grp || t.grp.visible || (t.grp === G.roof && level === 'all' && roofBtn.getAttribute('aria-pressed') === 'true'))
+    && (level === 'all' || (level === 'gf' ? t.z < 150 : t.z > FF - 60 && t.z < FF + 150));
+  function refreshTags() { TAGS.forEach(t => { t.sp.visible = tagOK(t) || t === selTag; }); }
+  let selTag = null;
+  const info = document.getElementById('tagInfo');
+  function showTag(t) {
+    if (selTag) { selTag.sp.material.color.set(0xffffff); selTag.sp.scale.multiplyScalar(1 / 1.7); }
+    selTag = t || null;
+    document.querySelectorAll('#tagRows tr').forEach(r => r.classList.toggle('sel', !!t && r.dataset.code === t.code));
+    if (!t) { info.hidden = true; refreshTags(); return; }
+    t.sp.material.color.set(0xffe08a); t.sp.scale.multiplyScalar(1.7);
+    info.innerHTML = `<button type="button" aria-label="Close">✕</button><b>${t.code}</b> · ${KIND[t.kind]}<br>${t.desc}<br><span style="font-family:var(--mono);font-size:.82rem">${t.size}</span>`;
+    info.querySelector('button').onclick = () => showTag(null);
+    info.hidden = false; refreshTags(); urlPing();
+  }
+  const tagsBtn = document.getElementById('t-tags');
+  toggle('t-tags', on => { G.tags.visible = on; if (!on) showTag(null); refreshTags(); });
+  function flyTo(t) {
+    if (tagsBtn.getAttribute('aria-pressed') !== 'true') tagsBtn.click();
+    if (!tagOK(t)) setLevel('all');
+    const t1 = new THREE.Vector3(t.x, t.z, t.y);
+    let dx = t.x - 752, dy = t.y - 450; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;   // come in from outside the house, on the part's side
+    const p1 = new THREE.Vector3(t.x + dx * 520, t.z + 220, t.y + dy * 520);
+    if (p1.y < GL + 30) p1.y = GL + 30;
+    if (reduce) { camera.position.copy(p1); controls.target.copy(t1); controls.update(); } else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1, t1, start: performance.now(), dur: 900 };
+    showTag(t);
+  }
+  // tap a code in the 3D view (a tap, not a drag)
+  { const ray = new THREE.Raycaster(), v = new THREE.Vector2(); let down = null;
+    renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !G.tags.visible) return;
+      const r = renderer.domElement.getBoundingClientRect(); v.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(v, camera);
+      const hit = ray.intersectObjects(G.tags.children.filter(s => s.visible), false)[0];
+      showTag(hit ? TAGS.find(t => t.sp === hit.object) : null);
+    });
+  }
+  // the list under the view, grouped by kind
+  { const host = document.getElementById('tagRows'); document.getElementById('tagCount').textContent = TAGS.length;
+    Object.keys(KIND).forEach(k => {
+      const list = TAGS.filter(t => t.kind === k); if (!list.length) return;
+      const d = document.createElement('div');
+      d.innerHTML = `<h3>${KIND[k]} (${k}1 – ${k}${list.length})</h3><table><tbody>${list.map(t => `<tr data-code="${t.code}"><td><button type="button">${t.code}</button></td><td>${t.desc}</td><td>${t.size}</td></tr>`).join('')}</tbody></table>`;
+      host.appendChild(d);
+    });
+    host.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = TAGS.find(x => x.code === b.textContent); if (t) { flyTo(t); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); } });
+  }
+  let urlPing = () => {};
   G.found.visible = false;
   toggle('t-found', on => {
     G.found.visible = on;
@@ -638,8 +822,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   resize(); setView(VIEWS[String(qs.get('view'))] ? String(qs.get('view')) : 'aerial', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; }, step: 30, minY: -40 });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
-  if (window.UrlState3D) UrlState3D({ camera, controls, skip: ['t-full'] });
-  window.PAGE3D = { scene };   // for checks
+  // the link keeps the chosen part (?piece=WN3)
+  const tagLabels = { pin: (c, p, turn) => { const t = TAGS.find(x => x.code === c); if (t) turn ? flyTo(t) : (tagsBtn.getAttribute('aria-pressed') !== 'true' && tagsBtn.click(), showTag(t)); }, current: () => selTag ? { code: selTag.code } : null, onChange: fn => { urlPing = fn; } };
+  if (window.UrlState3D) UrlState3D({ camera, controls, labels: tagLabels, skip: ['t-full'] });
+  window.PAGE3D = { scene, TAGS };   // for checks
   (function loop(now) {
     now = now || performance.now();
     if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
