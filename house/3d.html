@@ -84,6 +84,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-names" type="button" aria-pressed="true">Room names</button>
       <button id="t-tags" type="button" aria-pressed="false" title="A code on every wall, window, door, beam, slab, pillar, railing and stair part: tap a code to see what it is and its size">Part labels</button>
       <button id="t-elec" type="button" aria-pressed="false" title="Lights, fans, switch boards, LED strips, CCTV, speakers, from the electrical drawings (Frame 29 and 30)">Electrical</button>
+      <button id="t-cctv" type="button" aria-pressed="false" title="CCTV cameras with their view cones, from the electrical drawings">CCTV</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
       <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
     </div>
@@ -119,15 +120,15 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <summary>Electrical: what the drawings (Frame 29 ground floor, Frame 30 first floor) show</summary>
     <p class="note">Turn on <b>Electrical</b> above (best with Level: Ground floor or First floor, View: Plan). Positions are scaled off the Figma drawings (about ±10) and set on this model's walls; switch board heights are assumed (120 centre, the two “new” boards 6" = 15). With Part labels on, every fitting has an EL code.</p>
     <ul>
-      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light (yellow-green), up / down wall light (two bulbs on a dark body), tube light (pale cyan bar), LED strip (mint), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame, code in blue), CCTV camera (red, with its view cone), doorbell camera (small red), Dolby speaker (green), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
+      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light (yellow-green), up / down wall light (two bulbs on a dark body), tube light (pale cyan bar), LED strip / cove (mint), LED track light (aluminium with a mint diffuser), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame, code in blue), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
       <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
       <li><b>Kitchen and work area:</b> K1: kitchen light, kitchen fan, kitchen exhaust fan · K2, K3, K4, K8: socket switch, socket · K5: electric chimney, socket switch, socket · K6, K7: light.</li>
       <li><b>Master bedroom side (B, T):</b> B1: 4 lights, ceiling fan, socket switch, socket · B2: 4 lights, fan, AC switch, socket switch, socket, under-bed ambient, bed-top ambient · B3: bay window lights · B4: wardrobe area lights · B5: socket switch, socket, wardrobe ambient light · B6: toilet light, exhaust fan · T1: socket switch, socket, toilet mirror light.</li>
       <li><b>Bedroom side (D):</b> D1: light, mirror light, socket switch, socket · D2: toilet light, exhaust fan · D3: 4 lights, ceiling fan, socket switch, socket · D4: 4 lights, fan, AC, socket switch, socket, under-bed ambient.</li>
-      <li><b>Bedrooms:</b> 4 LED ceiling lights 50 in from the walls and a fan in the middle (first floor bedroom 2: its 4 lights are crossed out, so only the fan and an LED strip above the bed head).</li>
-      <li><b>Hall:</b> a magnetic track round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Dolby speakers (2 by the TV, 2 on the extension sides, 2 behind the sofa, 2 on the hall back wall), Wi-Fi router.</li>
+      <li><b>Bedrooms:</b> 4 LED ceiling lights 50 in from the walls and a fan in the middle (first floor bedroom 2's lights are crossed out in the drawing but kept); LED strip above the bed head in the master and first floor bedroom 2; under-bed ambient strips in both ground floor bedrooms; LED cove strips round every floating false ceiling (all 4 bedrooms and the first floor hall).</li>
+      <li><b>Hall:</b> a magnetic track round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Wi-Fi router. The Dolby speakers in the drawing are hidden for now.</li>
       <li><b>Under the stair:</b> MDB and the CCTV console; every CCTV camera has its own ethernet run to the console. Main switch outside on the east wall.</li>
-      <li><b>Outside:</b> spot and up / down wall lights on every face; mint LED strip 60 in from the edge under the balconies (ground floor) and under the roof overhang (first floor); 10 CCTV cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
+      <li><b>Outside:</b> at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace; CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
       <li><b>Not drawn in 3D:</b> the wiring lines (2-way, 1-way, speaker and CCTV runs) and the green check marks.</li>
     </ul>
   </details>
@@ -146,7 +147,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Main door:</b> solid teak pivot door, one leaf 150 wide × 260 high (X 1305 – 1455, in line with the steps), no glass.</li>
       <li><b>Ground floor base:</b> under the verandah and in front of the extension the base is one smooth 50 slab band (−50 – 0), the mirror of the ground floor top (260 – 310), with the same outline (644 – 1764 to the 992 line, and the west side). The verandah floor has the same smooth finish, and the entry steps are cut into the band's front edge (Y 902 – 992) in that finish too. No planter.</li>
       <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 570 – 620). The roof edge beams (front, back, sides) are the same 50 (570 – 620), flush with the slab edge, with no lip, parapet or drop, like the ground floor top edge; the roof overhangs have a flat underside at 570 too.</li>
-      <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
+      <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. The gypsum false ceiling sits at 260 (Z 570), the beam bottom, so no beam shows. In both bedrooms and over the whole hall, the double-height void and the living extension it is a <b>floating</b> ceiling: it stops 15 short of the walls (gap assumed), the walls run on up to the slab in the gap, and an LED cove strip on the panel's top edge washes the walls. Toilets, dress, the stair top and the balconies have plain gypsum flush to the walls.</li>
+      <li><b>Ground floor bedrooms:</b> the same floating false ceiling at the beam level, 260, 15 short of the walls with a cove strip.</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
       <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same floor level (0) and tiles, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with its walls kept.</li>
       <li><b>Colours:</b> every beam and band, the roof, the balcony and verandah tops, the base band, the steps, the pillars and every underside outside are Asian Paints Mineshaft (8285, about #484a48). Outside walls are plain colour, the light grey of Asian Paints Archi Concrete Distressed (about #d1d3c8), with no texture. Inside walls and ceilings are full white. Colours are taken from the makers' swatches, so check them against real samples.</li>
@@ -323,6 +325,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   ['site', 'found', 'gf', 'ff', 'roof', 'court', 'furn', 'names', 'tags'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
   // electrical fittings: their own scene, drawn after the house with their own level cut (see the render loop)
   const elecScene = new THREE.Scene(); G.elec = new THREE.Group(); G.elec.visible = false; elecScene.add(G.elec);
+  G.cctv = new THREE.Group(); G.cctv.visible = false; elecScene.add(G.cctv);   // CCTV cameras: own toggle, hidden at start
   elecScene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.9)); { const d = new THREE.DirectionalLight(0xffffff, 0.5); d.position.set(500, 1500, 800); elecScene.add(d); }
   const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
 
@@ -486,6 +489,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const pw = (s1, s2, sill, head = LT, z0 = 0) => ({ s1, s2, z1: z0 + sill, z2: z0 + head, k: 'win', wood: true });   // Tata Pravesh steel window, wood finish
   const door = (s1, s2, z0 = 0, h = 210, wc) => ({ s1, s2, z1: z0, z2: z0 + h, k: 'door', wc });
   const sd = (s1, s2, z0, h = 210) => ({ s1, s2, z1: z0, z2: z0 + h, k: 'sd' });
+  // floating false ceilings (bedrooms on both floors, the first floor hall with the void and extension): panel inset FGAP from the walls, FTH thick
+  const FGAP = 15, FTH = 10, inset = (x1, y1, x2, y2) => rect(x1 + FGAP, y1 + FGAP, x2 - FGAP, y2 - FGAP);
+  const FLOAT = {
+    gf: [[inset(378, 24, 708, 384), 'ground floor bedroom'], [inset(1120, 24, 1480, 384), 'ground floor master bedroom']],
+    ff: [[inset(378, 24, 708, 384), 'first floor bedroom 1'], [inset(1120, 24, 1480, 384), 'first floor bedroom 2'],
+      [[[378 + 15, 408 + 15], [1480 - 15, 408 + 15], [1480 - 15, 768 - 15], [1078 - 15, 768 - 15], [1078 - 15, 908 - 15], [728 + 15, 908 - 15], [728 + 15, 768 - 15], [378 + 15, 768 - 15]], 'first floor hall, over the double-height void and the living extension']],
+  };
   const CEIL = 260;   // first floor: full-height glass doors and the gypsum false ceiling at 260 (beam bottom): the first floor top is 50 deep (570 – 620), like the ground floor top (260 – 310)
   const ef = (s1, z0 = 0) => ({ s1, s2: s1 + 30, z1: z0 + 180, z2: z0 + 210, k: 'ef' });
 
@@ -632,6 +642,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const stairHole = rect(24.5, 568, 326, 768), voidHole = rect(674, 555, 1334, 768);
   slab(ffOutline, [stairHole], FF, SL, M.slab, G.ff);
   slab([[0, 0], [1504, 0], [1504, 792], ...VOIDNOTCH, [0, 792]], [rect(24.5, 568.5, 325.5, 767.5)], FF - SL - 0.02, 0.3, M.int, G.ff);   // ground floor ceilings inside: white
+  FLOAT.gf.forEach(([pts, nm]) => { slab(pts, null, FF - 50 + FTH, FTH, mat(0xfbfaf7, { roughness: 0.9 }), G.ff); tag('GY', 'Floating gypsum false ceiling, ' + nm + `: at the beam level, stops ${FGAP} short of the walls, LED cove strip on its top edge washing the walls`, `underside Z 260, ${FTH} thick; gap ${FGAP} (assumed) up to the slab underside at 298`, pts[0][0] + 60, pts[0][1] + 60, 120, G.ff); });
   tface('X', 544, -1, 24, 354, FF, RF - SL, [], M.conc, G.ff);   // stair core wall facing the open terrace: concrete outside
   tag('SB', 'First floor slab (ground floor roof), 12 thick, top 310: main block, open terrace + 90 back ledge, 90 east overhang beside the kitchen only, side and front balconies; holes for the stair and the void', 'outline X −90 – 1764, Y −90 – 992; top Z 310', 150, 300, FF + 8, G.ff);
   tag('SB', 'Stair opening in the first floor slab', '302 × 200 (X 24 – 326, Y 568 – 768)', 175, 600, FF + 8, G.ff);
@@ -787,13 +798,20 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   });
   [100, 400, 700].forEach(y => { B(1504, 1740, y - 12, y + 12, zc, RF - SL, M.slabEdge, G.roof); tagBox('BM', 'FF top: side balcony cantilever beam, hidden above the gypsum', 1504, 1740, y - 12, y + 12, zc, RF - SL, G.roof, [1622, y, zc - 8]); });
   [1200, 1400, 1620].forEach(x => { B(x - 12, x + 12, 792, 968, zc, RF - SL, M.slabEdge, G.roof); tagBox('BM', 'FF top: front balcony cantilever beam, hidden above the gypsum', x - 12, x + 12, 792, 968, zc, RF - SL, G.roof, [x, 880, zc - 8]); });   // 3 cantilever beams each way, hidden above the gypsum
-  [[378, 1480, 384, 408, 'beam over the bedroom front walls'], [378, 1480, 0, W, 'beam over the back wall']].forEach(([x1, x2, y1, y2, nm]) => { B(x1, x2, y1, y2, zc, RF - SL, M.int, G.roof); tagBox('BM', 'FF top: ' + nm + ', hidden above the gypsum', x1, x2, y1, y2, zc, RF - SL, G.roof, [600, (y1 + y2) / 2 + 20, zc - 8]); });
+  [[378, 1480, 384.5, 407.5, 'beam over the bedroom front walls'], [378, 1480, 0.5, W - 0.5, 'beam over the back wall']].forEach(([x1, x2, y1, y2, nm]) => { B(x1, x2, y1, y2, zc, RF - SL, M.int, G.roof); tagBox('BM', 'FF top: ' + nm + ', hidden above the gypsum', x1, x2, y1, y2, zc, RF - SL, G.roof, [600, (y1 + y2) / 2 + 20, zc - 8]); });
   // gypsum boards (white), 1.2 thick, underside at 260 (Z 570): the rooms and hall (not over the double-height void and extension), and both balconies
   const gyp = mat(0xfbfaf7, { roughness: 0.9 });
-  slab([[378, 0], [1504, 0], [1504, 792], ...VOIDNOTCH, [378, 792]], null, zc + 1.2, 1.2, gyp, G.roof);
+  // plain gypsum (flush to the walls): toilets and dress (708 – 1120 × 0 – 408) and the stair top
+  slab(rect(708, 0, 1120, 408), null, zc + 1.2, 1.2, gyp, G.roof);
+  slab(rect(24, 568, 354, 768), null, zc + 1.2, 1.2, gyp, G.roof);
+  tag('GY', 'Plain gypsum false ceiling over the stair (no gap, no cove light), at the beam bottom', 'underside Z 570; X 24 – 354, Y 568 – 768', 190, 668, zc - 8, G.roof);
+  // floating false ceilings: the two bedrooms and the hall with the double-height void and the extension. The panel stops FGAP short of every wall;
+  // in the gap the wall runs on up to the slab (white), and an LED strip on the panel's top edge washes the wall (see the electrical layer)
+  slab(rect(378, 0, 1504, 792), null, RF - SL - 0.52, 0.3, M.int, G.roof);   // white slab underside above the floating panels, seen through the gap
+  B(1479.5, 1480, 24, 792, zc, RF - SL, M.int, G.roof); B(1102, 1480, 767.5, 768, zc, RF - SL, M.int, G.roof);   // inner faces of the west and front beams, white like the wall below
+  FLOAT.ff.forEach(([pts, nm]) => { slab(pts, null, zc + FTH, FTH, gyp, G.roof); tag('GY', 'Floating gypsum false ceiling, ' + nm + `: stops ${FGAP} short of the walls, LED cove strip on its top edge washing the walls`, `underside Z 570, ${FTH} thick; gap ${FGAP} (assumed) up to the slab underside at 608`, pts[0][0] + 60, pts[0][1] + 60, zc - 8, G.roof); });
   slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, M.slab, G.roof);   // balcony ceiling: outside, Mineshaft
-  tag('GY', 'Gypsum false ceiling, first floor rooms and hall (not over the void)', 'underside Z 570 (260 above the first floor); X 378 – 1504, Y 0 – 792', 1300, 600, zc - 8, G.roof);
-  // flat underside at 570 under the roof overhangs outside the rooms too (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams
+    // flat underside at 570 under the roof overhangs outside the rooms too (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams
   [rect(-150, 544, 0, 992), rect(0, 792, 704, 992), rect(704, 932, 1102, 992)].forEach(r => slab(r, null, zc + 1.2, 1.2, M.slab, G.roof));
   tag('GY', 'Flat underside of the roof overhangs (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams', 'underside Z 570; X −150 – 0 × Y 544 – 992, X 0 – 704 × Y 792 – 992, X 704 – 1102 × Y 932 – 992', 300, 900, zc - 8, G.roof);
   tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 570; side 1504 – 1764 × 0 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
@@ -867,13 +885,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // Positions are scaled off the drawings (±10) and snapped to this model's walls. Drawn in its own scene so a level cut
   // still shows the ceiling fittings of that floor (the GF cut keeps everything below the first floor slab).
   {
-    const ZG = FF - SL - 1, ZF = FF + CEIL - 1, ZB = FF - 51;   // GF ceiling, FF gypsum ceiling, under the balcony slabs (verandah)
+    const ZG = FF - SL - 1, ZF = FF + CEIL - 1, ZB = FF - 51, ZGB = FF - 51;   // GF ceiling, FF gypsum ceiling, under the balcony slabs (verandah), GF bedroom floating ceilings (260)
     const sm = (c, e, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, emissive: e || 0x000000, roughness: 0.5 }, o || {}));
     const E = {
       led: sm(0xffffff, 0xdff6ff), rim: sm(0x1aa7e6, 0x0a5a80), fan: sm(0x1d1d1d), spot: sm(0xd8f000, 0x9aac00), body: sm(0x3a3a3a),
       tube: sm(0xc8fbff, 0x6ff3ff), strip: sm(0x4dffc3, 0x2fcf95), track: sm(0x1a1a1a), brd: sm(0xfafafa), brdF: sm(0x2433d9, 0x0c1470),
       red: sm(0xe0201a, 0x700a08), cone: new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
-      spk: sm(0x2f8a4e), tv: sm(0x111111, 0x000000, { roughness: 0.2 }), mag: sm(0xe0066f, 0x60032f), mdb: sm(0xd8321e), cctvc: sm(0xa64dd8),
+      spk: sm(0x2f8a4e), alu: sm(0xb8bcc0, 0x000000, { metalness: 0.4 }), tv: sm(0x111111, 0x000000, { roughness: 0.2 }), mag: sm(0xe0066f, 0x60032f), mdb: sm(0xd8321e), cctvc: sm(0xa64dd8),
     };
     const g = G.elec;
     const box = (X1, X2, Y1, Y2, Z1, Z2, m) => B(X1, X2, Y1, Y2, Z1, Z2, m, g, false);
@@ -883,7 +901,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const out = (x, y, n, d) => n[1] === 'x' ? [x + (n[0] === '+' ? d : -d), y] : [x, y + (n[0] === '+' ? d : -d)];
     function plate(x, y, n, z1, z2, w, d, m) { const [x2, y2] = out(x, y, n, d); return n[1] === 'x' ? box(x, x2, y - w / 2, y + w / 2, z1, z2, m) : box(x - w / 2, x + w / 2, y, y2, z1, z2, m); }
     const fl = z => z < FF ? 'GF' : 'FF';
-    const el = (desc, size, x, y, z) => tag('EL', desc, size, x, y, z < FF ? Math.min(z, 140) : Math.min(z, FF + 140), g);
+    const el = (desc, size, x, y, z, grp) => tag('EL', desc, size, x, y, z < FF ? Math.min(z, 140) : Math.min(z, FF + 140), grp || g);
     // code labels for the switch boards (blue, like the drawing)
     function code(t, x, y, z) {
       const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 40;
@@ -914,6 +932,14 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       el(`Tube light, ${where}`, `${len} long, ${fl(z)}, Z ${z}`, a, b, z); }
     function strip(X1, Y1, X2, Y2, z, where) { box(Math.min(X1, X2) - 3, Math.max(X1, X2) + 3, Math.min(Y1, Y2) - 3, Math.max(Y1, Y2) + 3, z - 2, z, E.strip);
       el(`LED strip, ${where}`, `${Math.round(Math.hypot(X2 - X1, Y2 - Y1))} long, Z ${Math.round(z)}`, (X1 + X2) / 2, (Y1 + Y2) / 2, z); }
+    // LED track light (outside, in the balcony and roof soffits): aluminium channel with a mint diffuser
+    function ltrack(X1, Y1, X2, Y2, z, where) { const a = Math.min(X1, X2), b = Math.max(X1, X2), c = Math.min(Y1, Y2), d = Math.max(Y1, Y2);
+      box(a - 4, b + 4, c - 4, d + 4, z - 3, z, E.alu); box(a - 2.5, b + 2.5, c - 2.5, d + 2.5, z - 3.6, z - 3, E.strip);
+      el(`LED track light, ${where}`, `${Math.round(Math.hypot(X2 - X1, Y2 - Y1))} long, in the ceiling at Z ${Math.round(z)}`, (X1 + X2) / 2, (Y1 + Y2) / 2, z); }
+    // cove LED strip on the top edge of a floating false ceiling, facing the walls
+    function cove(pts, ztop, where) { pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; const a = Math.min(p[0], q[0]), b = Math.max(p[0], q[0]), c = Math.min(p[1], q[1]), d = Math.max(p[1], q[1]);
+        box(a - 1, b + 1, c - 1, d + 1, ztop, ztop + 2.5, E.strip); });
+      el(`LED cove strip on the floating false ceiling edge, facing the walls, ${where}`, `round the panel edge, top Z ${ztop}`, pts[0][0] + 20, pts[0][1] + 20, ztop); }
     function exhaust(x, y, n, z, where) { const [a, b] = out(x, y, n, 1); const d = cyl(a, b, z - 1, z + 1, 15, E.fan); d.rotation[n[1] === 'x' ? 'z' : 'x'] = Math.PI / 2; d.position.y = z;
       el(`Exhaust fan, ${where}`, `Ø 30, ${fl(z)}, on the wall at Z ${z}`, a, b, z); }
     // switch board / socket board: plate on a wall; n = which way it faces; k = 1 or 2 modules
@@ -925,12 +951,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     function cctv(x, y, z, dx, dy, where) {
       const L = Math.hypot(dx, dy); dx /= L; dy /= L;
       const v = new THREE.Vector3(dx, -0.3, dy).normalize();
-      const cam = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 9), E.red); cam.position.set(x, z, y); cam.rotation.y = -Math.atan2(dy, dx); g.add(cam);
+      const cam = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 9), E.red); cam.position.set(x, z, y); cam.rotation.y = -Math.atan2(dy, dx); G.cctv.add(cam);
       const cg = new THREE.ConeGeometry(90, 320, 24, 1, true); cg.translate(0, -160, 0);
-      const cone = new THREE.Mesh(cg, E.cone); cone.position.set(x, z, y); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), v); cone.renderOrder = 5; g.add(cone);
-      el(`CCTV camera, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${z}; ethernet to the CCTV console under the stair`, x, y, z);
+      const cone = new THREE.Mesh(cg, E.cone); cone.position.set(x, z, y); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), v); cone.renderOrder = 5; G.cctv.add(cone);
+      el(`CCTV camera, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${z}; ethernet to the CCTV console under the stair`, x, y, z, G.cctv);
     }
-    function speaker(x, y, n, z1, z2, where) { plate(x, y, n, z1, z2, 20, 14, E.spk); const [a, b] = out(x, y, n, 14); el(`Dolby speaker, ${where}`, `Z ${z1} – ${z2}`, a, b, (z1 + z2) / 2); }
+    const SPEAKERS = false;   // Dolby speaker setup: hidden for now (set true to show)
+    function speaker(x, y, n, z1, z2, where) { if (!SPEAKERS) return; plate(x, y, n, z1, z2, 20, 14, E.spk); const [a, b] = out(x, y, n, 14); el(`Dolby speaker, ${where}`, `Z ${z1} – ${z2}`, a, b, (z1 + z2) / 2); }
 
     // ---------- GROUND FLOOR ----------
     // kitchen
@@ -950,10 +977,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     board('K2', 24, 474, '+x', 120, 2, 'socket switch + socket', 'kitchen east wall');
     board('K1', 336, 544, '-y', 120, 1, 'kitchen light, kitchen fan, kitchen exhaust fan', 'kitchen front wall');
     // bedroom (left, D) and its toilet / wash
-    [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledLight(x, y, ZG, 'ground floor bedroom (50 from the walls)'));
-    fan(543, 204, ZG, 'ground floor bedroom');
+    [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledLight(x, y, ZGB, 'ground floor bedroom (50 from the walls), in the floating false ceiling'));
+    fan(543, 204, ZGB, 'ground floor bedroom');
     board('D4', 378, 132, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, by the bed');
-    board('D4', 378, 199, '+x', 40, 1, 'bed-head socket', 'bedroom, behind the bed head');
+    board('', 378, 199, '+x', 40, 1, 'bed-head socket (drawn in the D4 group)', 'bedroom, behind the bed head');
     board('D3', 708, 300, '-x', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'bedroom, by the door');
     board('4', 403, 408, '+y', 120, 1, 'ceiling fan (dining)', 'hall, back wall by the bedroom');
     tube(732, 185, '+x', 200, 60, 'bedroom toilet, mirror side (D2)');
@@ -961,10 +988,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     spot(797, 316, ZG, 'wash area (D1 light)'); wallSpot(916, 345, '-x', 200, 'wash area, mirror light (D1)');
     board('D1', 838, 384, '-y', 120, 2, 'light, mirror light, socket switch, socket', 'wash area front wall');
     // master bedroom (B), its toilet and dress
-    [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledLight(x, y, ZG, 'master bedroom (50 from the walls)'));
-    fan(1300, 204, ZG, 'master bedroom');
+    [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledLight(x, y, ZGB, 'master bedroom (50 from the walls), in the floating false ceiling'));
+    fan(1300, 204, ZGB, 'master bedroom');
     spot(1503, 150, 225, 'bay window (B3)'); spot(1503, 282, 225, 'bay window (B3)');
-    strip(1240, 26, 1400, 26, 150, 'master bed, bed-top ambient (B2): assumed above the bed head');
+    strip(1220, 26, 1380, 26, 130, 'master bed, bed-top ambient (B2): above the bed head');
+    [[453, 'ground floor bedroom (D4)'], [1210, 'master bedroom (B2)']].forEach(([x, nm]) => { const z = 3;
+      box(x - 1.5, x, 36, 230, z, z + 2, E.strip); box(x + 180, x + 181.5, 36, 230, z, z + 2, E.strip); box(x, x + 180, 230, 231.5, z, z + 2, E.strip);
+      el('Under-bed ambient LED strip, ' + nm, 'round the bed frame foot and sides, Z about 4', x + 90, 231, 4); });
     board('B2', 1182, 24, '+y', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient, bed-top ambient', 'master bedroom, by the bed');
     board('', 1283, 24, '+y', 40, 1, 'bed-side socket', 'master bed head');
     board('B1', 1230, 384, '-y', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'master bedroom, by the door');
@@ -995,8 +1025,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     board('6', 728, 812, '+x', 120, 1, 'socket switch + socket', 'extension east wall');
     speaker(806, 908, '-y', 70, 110, 'front left, beside the TV'); speaker(1028, 908, '-y', 70, 110, 'front right, beside the TV');
     speaker(728, 785, '+x', 180, 215, 'side left, extension east wall'); speaker(1078, 785, '-x', 180, 215, 'side right, extension west wall');
-    box(773, 793, 535, 549, 0, 100, E.spk); el('Dolby speaker, rear left (floor standing, behind the sofa)', 'Z 0 – 100', 783, 542, 50);
-    box(1056, 1076, 535, 549, 0, 100, E.spk); el('Dolby speaker, rear right (floor standing, behind the sofa)', 'Z 0 – 100', 1066, 542, 50);
+    if (SPEAKERS) box(773, 793, 535, 549, 0, 100, E.spk), el('Dolby speaker, rear left (floor standing, behind the sofa)', 'Z 0 – 100', 783, 542, 50);
+    if (SPEAKERS) box(1056, 1076, 535, 549, 0, 100, E.spk), el('Dolby speaker, rear right (floor standing, behind the sofa)', 'Z 0 – 100', 1066, 542, 50);
     speaker(784, 408, '+y', 190, 225, 'back wall, left'); speaker(1170, 408, '+y', 190, 225, 'back wall, right');
     box(930, 954, 540, 550, 78, 84, E.mag); el('Wi-Fi router (behind the sofa)', 'GF, Z about 80', 942, 545, 80);
     // stair and under-stair
@@ -1012,14 +1042,14 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // outside, ground floor
     [163, 519].forEach(y => wallSpot(0, y, '-x', 230, 'outside, east wall'));
     [230, 864, 1312].forEach(x => wallSpot(x, 0, '-y', 230, 'outside, back wall'));
-    [28, 416, 550, 680].forEach(y => wallSpot(1504, y, '+x', 230, 'open verandah (west), on the house wall'));
-    [116, 437, 589].forEach(x => wallSpot(x, 792, '+y', 230, 'outside, front wall of the stair and dining', true));
-    wallSpot(704, 850, '-x', 230, 'outside, extension east wall');
-    [845, 1080].forEach(x => wallSpot(x, 932, '+y', 230, 'outside, extension front wall', true));
+    [28, 416, 550, 680].forEach(y => spot(1534, y, ZB, 'open verandah (west), in the ceiling under the side balcony'));
+    [116, 437, 589].forEach(x => spot(x, 880, ZF, 'front of the stair and dining, in the roof overhang ceiling (ground floor drawing)'));
+    spot(674, 850, ZB, 'beside the extension (east), in the ceiling under the first floor band');
+    [845, 1080].forEach(x => spot(x, 962, ZB, 'in front of the extension, in the ceiling under the first floor band'));
     [[1193, 846], [1405, 810], [1578, 810]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony)'));
     plate(1290, 792, '+y', 135, 155, 9, 4, E.red); el('Doorbell camera, beside the main door', 'outside, Z about 145', 1290, 796, 145);
-    strip(1700, 0, 1700, 932, ZB, 'under the side balcony, 60 in from its edge (GF verandah ceiling)');
-    strip(1104, 932, 1700, 932, ZB, 'under the front balcony, 60 in from its edge (GF verandah ceiling)');
+    ltrack(1700, 0, 1700, 932, ZB, 'under the side balcony, 60 in from its edge (GF verandah ceiling)');
+    ltrack(1104, 932, 1700, 932, ZB, 'under the front balcony, 60 in from its edge (GF verandah ceiling)');
     cctv(15, -21, 255, 1, 0, 'back east corner, looking along the back'); cctv(-21, 4, 255, 0, 1, 'back east corner, looking along the east side');
     cctv(1764, -21, 255, -1, 0, 'back west corner, looking along the back'); cctv(1787, 17, 255, -0.3, 1, 'back west corner, looking along the west verandah');
     cctv(-23, 778, 255, 0, -1, 'front east corner, looking back along the east side'); cctv(4, 806, 255, 0.6, 1, 'front east corner, looking at the front yard');
@@ -1029,25 +1059,26 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // ---------- FIRST FLOOR ----------
     [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledLight(x, y, ZF, 'first floor bedroom 1 (left)'));
     fan(543, 204, ZF, 'first floor bedroom 1 (left)');
-    fan(1300, 204, ZF, 'first floor bedroom 2 (right); its 4 lights are crossed out in the drawing, so not drawn');
-    strip(1235, 26, 1395, 26, FF + 130, 'first floor bedroom 2, above the bed head');
+    [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledLight(x, y, ZF, 'first floor bedroom 2 (right); kept, though crossed out in the drawing'));
+    fan(1300, 204, ZF, 'first floor bedroom 2 (right)');
+    strip(1220, 26, 1380, 26, FF + 130, 'first floor bedroom 2, above the bed head');
     tube(732, 128, '+x', FF + 200, 55, 'first floor toilet 1, mirror side'); tube(1096, 183, '-x', FF + 200, 55, 'first floor master toilet, mirror side');
     spot(845, 216, ZF, 'first floor dress 1, basin'); wallSpot(1048, 24, '+y', FF + 200, 'first floor master toilet, basin mirror');
     spot(800, 318, ZF, 'first floor dress 1'); spot(1038, 326, ZF, 'first floor dress 2');
     wallSpot(108, 568, '+y', FF + 200, 'first floor stair'); wallSpot(244, 568, '+y', FF + 200, 'first floor stair'); wallSpot(24, 669, '+x', FF + 200, 'first floor stair');
     wallSpot(126, 768, '-y', FF + 200, 'first floor stair'); wallSpot(303, 768, '-y', FF + 200, 'first floor stair');
     wallSpot(354, 256, '-x', FF + 200, 'open terrace, on the bedroom wall'); wallSpot(69, 544, '-y', FF + 200, 'open terrace, on the stair wall');
-    [39, 167, 306, 443, 603, 734].forEach(y => wallSpot(1504, y, '+x', FF + 200, 'side balcony, on the house wall'));
+    [39, 167, 306, 443, 603, 734].forEach(y => spot(1534, y, ZF, 'side balcony, in the ceiling'));
     [39, 195, 343, 505, 647, 1175, 1310, 1428].forEach(x => spot(x, 810, ZF, 'under the roof, along the first floor front'));
-    [764, 1085].forEach(x => wallSpot(x, 932, '+y', FF + 150, 'outside, extension front wall, upper', true));
-    { const z = ZF - 1; [[380, 410, 380, 766], [380, 410, 1478, 410], [1478, 410, 1478, 766], [380, 766, 674, 766], [1334, 766, 1478, 766]].forEach(([a, b, c, d]) => strip(a, b, c, d, z, 'first floor hall, false ceiling ambient (cove) light: assumed round the hall edge')); }
-    strip(-90, 792, -90, 932, ZF - 1, 'under the roof overhang, 60 in from the edge'); strip(-90, 935, 1704, 935, ZF - 1, 'under the roof front overhang, 60 in from the edge'); strip(1704, 10, 1704, 935, ZF - 1, 'under the roof over the side balcony, 60 in from the edge');
+    [764, 1085].forEach(x => spot(x, 962, ZF, 'in front of the extension, in the roof overhang ceiling'));
+    FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
+    ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
     // first floor boards (the drawing gives them no codes)
     board('', 378, 205, '+x', 120, 2, 'bed-side', 'FF bedroom 1, bed head'); board('', 708, 210, '-x', 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', 120, 2, '', 'FF bedroom 1, east wall');
     board('', 745, 384, '-y', 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', 120, 2, '', 'FF hall, east wall');
     board('', 422, 768, '-y', 120, 2, '', 'FF hall, front wall'); board('', 1190, 24, '+y', 120, 2, '', 'FF bedroom 2, by the bed'); board('', 1309, 24, '+y', 120, 1, 'bed-head strip', 'FF bedroom 2, bed head');
     board('', 1120, 251, '+x', 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', 120, 2, '', 'FF bedroom 2, by the hall slider');
-    board('', 1096, 46, '-x', 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', 120, 2, '', 'FF hall, by the balcony slider');
+    board('', 1096, 46, '-x', 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', 120, 2, '', 'FF hall, by the balcony slider'); board('', 814, 408, '+y', 120, 1, '(the "?" in the drawing)', 'FF hall back wall, between the bedroom sliders');
     cctv(1687, -90, FF + 240, -1, 0.05, 'first floor, side balcony back corner, looking along the back'); cctv(-75, 495, FF + 240, 0.6, -1, 'first floor, over the terrace'); cctv(1644, 990, FF + 240, -1, 0.05, 'first floor, front balcony west corner, looking along the front');
   }
 
@@ -1070,6 +1101,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-names', on => { G.names.visible = on; });
   toggle('t-site', on => { G.site.visible = on; refreshTags(); });
   toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
+  toggle('t-cctv', on => { G.cctv.visible = on; refreshTags(); });
   ['t-roof', 't-furn'].forEach(id => document.getElementById(id).addEventListener('click', () => refreshTags()));
 
   // ----- Part labels: show / hide, level cut, tap a code for what it is, the list, fly to a part -----
@@ -1175,7 +1207,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
     controls.update(); renderer.render(scene, camera);
-    if (G.elec.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
+    if (G.elec.visible || G.cctv.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
       elecCut.constant = level === 'gf' ? FF - 2 : level === 'ff' ? RF - 45 : 1e5;
       const keep = renderer.clippingPlanes; renderer.clippingPlanes = [elecCut]; renderer.autoClear = false;
       renderer.render(elecScene, camera); renderer.clippingPlanes = keep; renderer.autoClear = true;
