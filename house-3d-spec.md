@@ -24,7 +24,7 @@ Units: **cm**. `~` = scaled off the drawing (no printed number, ±10 cm). Everyt
 | W/area 330×210 | 24–354 | 24–234 | L counter |
 | Kitchen 330×286 | 24–354 | 258–544 | open to dining on east side from Y ~408; island ~60×120 |
 | Stair | 24–354 | 568–768 | |
-| Bedroom 330×360 | 378–708 | 24–384 | door in east wall Y ~293–384 |
+| Bedroom 330×360 | 378–708 | 24–384 | door in east wall Y ~293–384; second door 90 from the W/area in the wall X 354–378, Y 24–114 (electrical drawing) |
 | Toilet 160×193 | 732–892 | 24–217 | shower ~90×90 back corner |
 | Wash 184×155 | 732–916 | ~229–384 | entry from hall X ~732–832 |
 | Toilet 180×220 | 916–1096 | 24–244 | |
