@@ -763,23 +763,28 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   });
 
   // ----- railings: glass, 100 high, on steel posts -----
-  function glassRail(x1, y1, x2, y2, z0, h = 100, g = G.ff, note) {
+  // frameless glass railing: glass in a floor channel, top edge free (no cap, no posts); round handrail fixed to the glass face on the walking side
+  // with small brackets, 90 above the floor. walk = +1 / −1: which side of the line you walk on (along the normal (−dy, dx))
+  function glassRail(x1, y1, x2, y2, z0, h = 100, g = G.ff, note, walk = 1) {
     const len = Math.hypot(x2 - x1, y2 - y1); if (len < 1) return;
-    const p = new THREE.Mesh(new THREE.BoxGeometry(len, h, 1.2), M.rail); p.position.set((x1 + x2) / 2, z0 + h / 2, (y1 + y2) / 2); p.rotation.y = -Math.atan2(y2 - y1, x2 - x1); g.add(p);
-    const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((x1 + x2) / 2, z0 + h + 2, (y1 + y2) / 2); t.rotation.y = p.rotation.y; g.add(t);
-    const n = Math.max(1, Math.round(len / 120));
-    for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; B(x - 2.5, x + 2.5, y - 2.5, y + 2.5, z0, z0 + h, M.steel, g); }
-    tag('RL', `Glass railing on steel posts every ~120, ${note || ''}`.replace(/, $/, ''), `${r0(len)} long × ${h} high (from X ${r0(x1)}, Y ${r0(y1)} to X ${r0(x2)}, Y ${r0(y2)}, base Z ${z0})`, (x1 + x2) / 2, (y1 + y2) / 2, z0 + h + 14, g);
+    const ry = -Math.atan2(y2 - y1, x2 - x1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, nx = -(y2 - y1) / len * walk, ny = (x2 - x1) / len * walk;
+    const p = new THREE.Mesh(new THREE.BoxGeometry(len, h, 1.2), M.rail); p.position.set(mx, z0 + h / 2, my); p.rotation.y = ry; g.add(p);
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(len, 8, 6), M.steel); ch.position.set(mx, z0 + 4, my); ch.rotation.y = ry; g.add(ch);   // floor channel
+    const hr = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, len, 16), M.steel); hr.rotation.set(0, ry, Math.PI / 2); hr.position.set(mx + nx * 6, z0 + 90, my + ny * 6); g.add(hr);
+    const n = Math.max(1, Math.round(len / 100));
+    for (let i = 0; i <= n; i++) { const t = i === 0 ? 0.03 : i === n ? 0.97 : i / n, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+      B(Math.min(x, x + nx * 6) - 1.5, Math.max(x, x + nx * 6) + 1.5, Math.min(y, y + ny * 6) - 1.5, Math.max(y, y + ny * 6) + 1.5, z0 + 88, z0 + 91, M.steel, g); }
+    tag('RL', `Frameless glass railing (top edge free), handrail fixed to the glass face on the walking side, ${note || ''}`.replace(/, $/, ''), `${r0(len)} long × ${h} high (from X ${r0(x1)}, Y ${r0(y1)} to X ${r0(x2)}, Y ${r0(y2)}, base Z ${z0})`, (x1 + x2) / 2, (y1 + y2) / 2, z0 + h + 14, g);
   }
   // double-height void: glass on the hall sides
-  glassRail(674, 555, 1334, 555, FF, 100, G.ff, 'double-height void, hall side'); glassRail(674, 555, 674, 768, FF, 100, G.ff, 'double-height void, east side'); glassRail(1334, 555, 1334, 768, FF, 100, G.ff, 'double-height void, west side');
+  glassRail(674, 555, 1334, 555, FF, 100, G.ff, 'double-height void, hall side', -1); glassRail(674, 555, 674, 768, FF, 100, G.ff, 'double-height void, east side', 1); glassRail(1334, 555, 1334, 768, FF, 100, G.ff, 'double-height void, west side', -1);
   // side balcony and front balcony
-  glassRail(1762, 50, 1762, 942, FF, 100, G.ff, 'side balcony, outer edge, between the two pillars (PL1, PL2)'); glassRail(1104, 990, 1714, 990, FF, 100, G.ff, 'front balcony, front edge, up to the pillar PL1'); glassRail(1104, 932, 1104, 990, FF, 100, G.ff, 'front balcony, east end: turns back to join the extension front wall'); glassRail(1762, -90, 1762, 0, FF, 100, G.ff, 'side balcony, outer edge, behind the pillar PL2'); glassRail(1504, -90, 1764, -90, FF, 100, G.ff, 'side balcony, back end');   // rails stop at the pillar faces, not round them
+  glassRail(1762, 50, 1762, 942, FF, 100, G.ff, 'side balcony, outer edge, between the two pillars (PL1, PL2)', 1); glassRail(1104, 990, 1714, 990, FF, 100, G.ff, 'front balcony, front edge, up to the pillar PL1', -1); glassRail(1104, 932, 1104, 990, FF, 100, G.ff, 'front balcony, east end: turns back to join the extension front wall', -1); glassRail(1762, -90, 1762, 0, FF, 100, G.ff, 'side balcony, outer edge, behind the pillar PL2', 1); glassRail(1504, -90, 1764, -90, FF, 100, G.ff, 'side balcony, back end', 1);   // rails stop at the pillar faces, not round them
   // open terrace (assumed railing) and stair hole edge
   // open terrace: solid concrete parapet walls, 15 thick, 100 high, on the slab edge (not glass)
   const parapet = (X1, X2, Y1, Y2, note) => { B(X1, X2, Y1, Y2, FF, FF + 100, M.ext, G.ff); tagBox('RL', 'Concrete parapet wall, 15 thick, ' + note, X1, X2, Y1, Y2, FF, FF + 100, G.ff, [(X1 + X2) / 2, (Y1 + Y2) / 2, FF + 114]); };
   parapet(-90, -75, -90, 544, 'open terrace, east edge'); parapet(-75, 354, -90, -75, 'open terrace, back edge'); parapet(-75, 0, 529, 544, 'open terrace, front end');
-  glassRail(326, 668, 326, 768, FF, 100, G.ff, 'stair hole edge, first floor');
+  glassRail(326, 668, 326, 768, FF, 100, G.ff, 'stair hole edge, first floor', -1);
 
   // ===== Stair: dog-leg, 19 risers of 16.32, flights 100 wide; floating treads on a central spine beam (each step separate, open risers) =====
   // flight 1 treads from the bottom: 120, 60, then 30; the bottom 3 share the same back edge (X 305), so step 1 sticks out 60 past step 2 and step 2 30 past step 3; flight 2 treads 25
@@ -800,14 +805,20 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     beam(125, zl, 325, FF - SL, 618);   // flight 2 spine: landing to the first floor slab edge
     B(325, 326, 568, 668, FF - SL, FF, M.stairStone, g);
     // glass balustrade along the inner edge of each flight (sloped), as in section A-B
-    const slope = (xa, xb, za, zb, y) => { const len = Math.hypot(xb - xa, zb - za), a = Math.atan2(zb - za, xb - xa);
-      const p = new THREE.Mesh(new THREE.BoxGeometry(len, 95, 1.2), M.rail); p.position.set((xa + xb) / 2, (za + zb) / 2 + 47, y); p.rotation.z = a; g.add(p);
-      const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((xa + xb) / 2, (za + zb) / 2 + 97, y); t.rotation.z = a; g.add(t); };
-    slope(335, 125, 3 * RISE, zl, 668); slope(125, 325, zl + RISE, FF, 668);
+    // glass stands ON the treads (clamped to their top, near the inner edge), its top edge free (no cap); the round handrail is fixed to the glass face
+    // on the walking side with small brackets, 90 above the treads
+    const slope = (xa, za, xb, zb, y, side) => { if (xa > xb) [xa, za, xb, zb] = [xb, zb, xa, za];
+      const len = Math.hypot(xb - xa, zb - za), a = Math.atan2(zb - za, xb - xa), mx = (xa + xb) / 2, mz = (za + zb) / 2, up = (h) => [-Math.sin(a) * h, Math.cos(a) * h];
+      const sh = new THREE.Shape([new THREE.Vector2(xa, za), new THREE.Vector2(xb, zb), new THREE.Vector2(xb, zb + 100), new THREE.Vector2(xa, za + 100)]);   // vertical ends: stops exactly at the landing / slab edge
+      const p = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 1.2, bevelEnabled: false }), M.rail); p.position.z = y - 0.6; g.add(p);
+      const hr = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, len, 16), M.steel); hr.rotation.z = a - Math.PI / 2; hr.position.set(mx + up(90)[0], mz + up(90)[1], y + side * 6); g.add(hr);
+      for (let t = 0.1; t < 0.95; t += 0.4) { const bx = xa + (xb - xa) * t, bz = za + (zb - za) * t; B(bx - 1.5, bx + 1.5, Math.min(y, y + side * 6), Math.max(y, y + side * 6), bz + 88, bz + 91, M.steel, g); } };
+    slope(125, 9 * RISE, 305, 3 * RISE, 671, 1);   // flight 1: bottom on the back edges of the 30 treads (X 125 – 305)
+    slope(125, zl, 325, 18 * RISE, 665, -1);   // flight 2: bottom on the tread backs, up to the first floor
     tag('ST', 'Stair flight 1: 9 floating treads (6 thick) on a central spine beam, open risers 16.32; treads from the bottom 120, 60, then 7 × 30; the bottom 3 share one back edge, so step 1 sticks out 60 past step 2 and step 2 30 past step 3', `100 wide, X 125 – ${X1}, Y 668 – 768, Z 0 – ${r0(9 * RISE)}`, 300, 718, 9 * RISE / 2 + 20, g);
     tag('ST', 'Stair landing (10th riser)', `101 × 200 (X 24 – 125, Y 568 – 768), top Z ${r0(zl)}`, 74, 668, zl + 12, g);
     tag('ST', 'Stair flight 2: 8 floating treads of 25 on a central spine beam, open risers, back toward the hall, to the first floor', `100 wide, X 125 – 325, Y 568 – 668, Z ${r0(zl)} – 310`, 225, 618, zl + 4 * RISE + 20, g);
-    tag('RL', 'Stair glass balustrade, sloped, on the inner edge of both flights', '95 high, at Y 668', 240, 668, 9 * RISE / 2 + 110, g);
+    tag('RL', 'Stair glass balustrade standing on the treads (clamped to their top, inner edge), top edge free; round handrail fixed to the glass face on the walking side with brackets, 90 above the treads', '100 high glass; flight 1 at Y 671, flight 2 at Y 665', 240, 668, 9 * RISE / 2 + 110, g);
   }
 
   // ===== Roof slab, top 620, and the fascia band =====
