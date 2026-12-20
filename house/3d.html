@@ -119,7 +119,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <ul>
       <li><b>From the drawing:</b> every room size, wall line, door and window position, the levels (0, −15, 310, 620), plinth 50, footing 120 below ground, stair 19 × 16.32 with 25 treads, roof overhang 150 (east) and over the side balcony, bay window 45, the brick-clad courtyard box rising above the roof, the site plan (plot, road, well, septic tank, soak pit, rain water tank, 3 m gate).</li>
       <li><b>Scaled off the drawing (± 10 cm):</b> exact door and window ends, the stair glazing heights, the terrace and sunshade edges (90), the bay window height (53 – 270).</li>
-      <li><b>Open verandah:</b> the ground floor sit-out runs under the whole balcony footprint (front 1102 – 1764 and the west side under the side balcony), matching the 1764 × 992 outline on the site plan. No pillars on it: the balconies cantilever. The first floor balcony has one pillar on each outer corner, up to the roof.</li>
+      <li><b>Open verandah:</b> the ground floor sit-out runs under the whole balcony footprint (front 1102 – 1764 and the west side under the side balcony), matching the 1764 × 992 outline on the site plan. No pillars on it: the balconies cantilever. The first floor balcony has one pillar on each outer corner, 50 × 50 (the same 50 as the tops and edge beams), up to the roof beam.</li>
       <li><b>Extension set back:</b> the old courtyard's brick front is 60 behind the balcony / beam line (front face at 932); the first floor band and the roof run out to 992 over it.</li>
       <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, as in the kitchen drawing.</li>
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
@@ -556,9 +556,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   tagBox('BM', 'First floor band: east end beam', 644, 668, 932, 968, FF - 50, FF - SL, G.ff, [644 - 14, 950, FF - 25]);
   tagBox('GY', 'Gypsum underside of the first floor band', 668, 1102, 932, 968, FF - 50, FF - 48.8, G.ff, [900, 950, FF - 58]);  // no pillars on the ground floor: the balconies cantilever over the open verandah.
   // First floor: one pillar on each outer corner of the balcony, from the balcony up to the roof
-  [[968, 992], [0, 24]].forEach(([y1, y2]) => B(1740, 1764, y1, y2, FF, RF - SL, M.ext, G.ff));
-  tagBox('PL', 'First floor balcony pillar, front-west corner (none below on the ground floor)', 1740, 1764, 968, 992, FF, RF - SL, G.ff, [1764 + 14, 992 + 14, FF + 140]);
-  tagBox('PL', 'First floor balcony pillar, back-west corner (none below on the ground floor)', 1740, 1764, 0, 24, FF, RF - SL, G.ff, [1764 + 14, -14, FF + 140]);
+  [[942, 992], [0, 50]].forEach(([y1, y2]) => B(1714, 1764, y1, y2, FF, RF - 50, M.ext, G.ff));   // 50 × 50, the same thickness as the 50 deep tops and edge beams, flush with the outer corner
+  tagBox('PL', 'First floor balcony pillar, front-west corner (none below on the ground floor)', 1714, 1764, 942, 992, FF, RF - 50, G.ff, [1764 + 14, 992 + 14, FF + 140]);
+  tagBox('PL', 'First floor balcony pillar, back-west corner (none below on the ground floor)', 1714, 1764, 0, 50, FF, RF - 50, G.ff, [1764 + 14, -14, FF + 140]);
 
   // ===== First floor walls (Z 310 → 608) =====
   const g2 = G.ff, Z2a = FF, Z2b = RF - SL;
