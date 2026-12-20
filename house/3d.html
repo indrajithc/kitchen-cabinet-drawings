@@ -83,6 +83,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-furn" type="button" aria-pressed="true">Furniture</button>
       <button id="t-names" type="button" aria-pressed="true">Room names</button>
       <button id="t-tags" type="button" aria-pressed="false" title="A code on every wall, window, door, beam, slab, pillar, railing and stair part: tap a code to see what it is and its size">Part labels</button>
+      <button id="t-elec" type="button" aria-pressed="false" title="Lights, fans, switch boards, LED strips, CCTV, speakers, from the electrical drawings (Frame 29 and 30)">Electrical</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
       <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
     </div>
@@ -113,6 +114,22 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <summary>Part labels: every part with its code and size (<span id="tagCount">0</span> parts). Tap a code to fly to it.</summary>
     <p class="note">Turn on <b>Part labels</b> above, then tell me the code: “WN3 is wrong, should be 120 wide”, “BM5 is correct”. All sizes cm; X runs plan left → right (east → west), Y back → front (south → north), Z up from the ground floor.</p>
     <div id="tagRows"></div>
+  </details>
+  <details class="assume" id="elecList">
+    <summary>Electrical: what the drawings (Frame 29 ground floor, Frame 30 first floor) show</summary>
+    <p class="note">Turn on <b>Electrical</b> above (best with Level: Ground floor or First floor, View: Plan). Positions are scaled off the Figma drawings (about ±10) and set on this model's walls; switch board heights are assumed (120 centre, the two “new” boards 6" = 15). With Part labels on, every fitting has an EL code.</p>
+    <ul>
+      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light (yellow-green), up / down wall light (two bulbs on a dark body), tube light (pale cyan bar), LED strip (mint), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame, code in blue), CCTV camera (red, with its view cone), doorbell camera (small red), Dolby speaker (green), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
+      <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
+      <li><b>Kitchen and work area:</b> K1: kitchen light, kitchen fan, kitchen exhaust fan · K2, K3, K4, K8: socket switch, socket · K5: electric chimney, socket switch, socket · K6, K7: light.</li>
+      <li><b>Master bedroom side (B, T):</b> B1: 4 lights, ceiling fan, socket switch, socket · B2: 4 lights, fan, AC switch, socket switch, socket, under-bed ambient, bed-top ambient · B3: bay window lights · B4: wardrobe area lights · B5: socket switch, socket, wardrobe ambient light · B6: toilet light, exhaust fan · T1: socket switch, socket, toilet mirror light.</li>
+      <li><b>Bedroom side (D):</b> D1: light, mirror light, socket switch, socket · D2: toilet light, exhaust fan · D3: 4 lights, ceiling fan, socket switch, socket · D4: 4 lights, fan, AC, socket switch, socket, under-bed ambient.</li>
+      <li><b>Bedrooms:</b> 4 LED ceiling lights 50 in from the walls and a fan in the middle (first floor bedroom 2: its 4 lights are crossed out, so only the fan and an LED strip above the bed head).</li>
+      <li><b>Hall:</b> a magnetic track round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Dolby speakers (2 by the TV, 2 on the extension sides, 2 behind the sofa, 2 on the hall back wall), Wi-Fi router.</li>
+      <li><b>Under the stair:</b> MDB and the CCTV console; every CCTV camera has its own ethernet run to the console. Main switch outside on the east wall.</li>
+      <li><b>Outside:</b> spot and up / down wall lights on every face; mint LED strip 60 in from the edge under the balconies (ground floor) and under the roof overhang (first floor); 10 CCTV cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
+      <li><b>Not drawn in 3D:</b> the wiring lines (2-way, 1-way, speaker and CCTV runs) and the green check marks.</li>
+    </ul>
   </details>
   <details class="assume">
     <summary>Read before using: what is from the drawing and what is assumed</summary>
@@ -304,6 +321,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
   const G = {};
   ['site', 'found', 'gf', 'ff', 'roof', 'court', 'furn', 'names', 'tags'].forEach(k => { G[k] = new THREE.Group(); scene.add(G[k]); });
+  // electrical fittings: their own scene, drawn after the house with their own level cut (see the render loop)
+  const elecScene = new THREE.Scene(); G.elec = new THREE.Group(); G.elec.visible = false; elecScene.add(G.elec);
+  elecScene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.9)); { const d = new THREE.DirectionalLight(0xffffff, 0.5); d.position.set(500, 1500, 800); elecScene.add(d); }
+  const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
 
   // ===== Helpers: B(X1, X2, Y1, Y2, Z1, Z2) in plan coordinates =====
   function B(X1, X2, Y1, Y2, Z1, Z2, m, g, shadow = true) {
@@ -328,7 +349,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // TAGS: { code, kind, desc, size, x, y, z (plan), grp (shown only with that group), sp (sprite) }
   const TAGS = [], tagN = {};
   const KIND = { WL: 'Walls', WN: 'Windows and glazing', DR: 'Doors', SD: 'Sliding glass doors', EF: 'Exhaust fans', BM: 'Beams and bands', SB: 'Slabs', GY: 'Gypsum ceilings', PL: 'Pillars',
-    RL: 'Railings', ST: 'Stair', PN: 'Plinth, floors and steps', FT: 'Foundation', EX: 'Living extension (old courtyard)', BW: 'Bay window', TL: 'Toilet wall tiles', RF: 'Roof items', SI: 'Site' };
+    RL: 'Railings', ST: 'Stair', PN: 'Plinth, floors and steps', FT: 'Foundation', EX: 'Living extension (old courtyard)', BW: 'Bay window', TL: 'Toilet wall tiles', RF: 'Roof items', SI: 'Site', EL: 'Electrical' };
   const r0 = v => Math.round(v * 10) / 10;
   const span = (a, b) => `${r0(Math.min(a, b))} – ${r0(Math.max(a, b))}`;
   const boxSize = (X1, X2, Y1, Y2, Z1, Z2) => `${r0(Math.abs(X2 - X1))} × ${r0(Math.abs(Y2 - Y1))} × ${r0(Math.abs(Z2 - Z1))} (X ${span(X1, X2)}, Y ${span(Y1, Y2)}, Z ${span(Z1, Z2)})`;
@@ -842,6 +863,194 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   ];
   NAMES.forEach(([t, x, y, z]) => label(t, x, y, z + 110));   // below the 150 level cut
 
+  // ===== Electrical layer (Frame 29 = ground floor, Frame 30 = first floor, Figma drawings) =====
+  // Positions are scaled off the drawings (±10) and snapped to this model's walls. Drawn in its own scene so a level cut
+  // still shows the ceiling fittings of that floor (the GF cut keeps everything below the first floor slab).
+  {
+    const ZG = FF - SL - 1, ZF = FF + CEIL - 1, ZB = FF - 51;   // GF ceiling, FF gypsum ceiling, under the balcony slabs (verandah)
+    const sm = (c, e, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, emissive: e || 0x000000, roughness: 0.5 }, o || {}));
+    const E = {
+      led: sm(0xffffff, 0xdff6ff), rim: sm(0x1aa7e6, 0x0a5a80), fan: sm(0x1d1d1d), spot: sm(0xd8f000, 0x9aac00), body: sm(0x3a3a3a),
+      tube: sm(0xc8fbff, 0x6ff3ff), strip: sm(0x4dffc3, 0x2fcf95), track: sm(0x1a1a1a), brd: sm(0xfafafa), brdF: sm(0x2433d9, 0x0c1470),
+      red: sm(0xe0201a, 0x700a08), cone: new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
+      spk: sm(0x2f8a4e), tv: sm(0x111111, 0x000000, { roughness: 0.2 }), mag: sm(0xe0066f, 0x60032f), mdb: sm(0xd8321e), cctvc: sm(0xa64dd8),
+    };
+    const g = G.elec;
+    const box = (X1, X2, Y1, Y2, Z1, Z2, m) => B(X1, X2, Y1, Y2, Z1, Z2, m, g, false);
+    function cyl(x, y, z1, z2, r, m, seg) { const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, z2 - z1, seg || 20), m); me.position.set(x, (z1 + z2) / 2, y); g.add(me); return me; }
+    function sph(x, y, z, r, m) { const me = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m); me.position.set(x, z, y); g.add(me); return me; }
+    // a point d out from a wall face: n = '+x' | '-x' | '+y' | '-y' (the way the face looks)
+    const out = (x, y, n, d) => n[1] === 'x' ? [x + (n[0] === '+' ? d : -d), y] : [x, y + (n[0] === '+' ? d : -d)];
+    function plate(x, y, n, z1, z2, w, d, m) { const [x2, y2] = out(x, y, n, d); return n[1] === 'x' ? box(x, x2, y - w / 2, y + w / 2, z1, z2, m) : box(x - w / 2, x + w / 2, y, y2, z1, z2, m); }
+    const fl = z => z < FF ? 'GF' : 'FF';
+    const el = (desc, size, x, y, z) => tag('EL', desc, size, x, y, z < FF ? Math.min(z, 140) : Math.min(z, FF + 140), g);
+    // code labels for the switch boards (blue, like the drawing)
+    function code(t, x, y, z) {
+      const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 40;
+      ctx.font = `700 ${fs}px IBM Plex Sans, sans-serif`; cv.width = Math.ceil(ctx.measureText(t).width) + 20; cv.height = fs + 12;
+      ctx.font = `700 ${fs}px IBM Plex Sans, sans-serif`; ctx.fillStyle = '#2b1d8f'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(t, 10, cv.height / 2 + 2);
+      const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true, sizeAttenuation: false })); const h = 0.015; sp.scale.set(h * cv.width / cv.height, h, 1);
+      sp.position.set(x, z, y); sp.renderOrder = 12; g.add(sp);
+    }
+
+    // ---- fittings ----
+    function ledLight(x, y, z, where) { cyl(x, y, z - 3, z, 13, E.rim); cyl(x, y, z - 3.6, z - 2.5, 11, E.led); el(`LED surface ceiling light, ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
+    function fan(x, y, z, where, sweep) {
+      sweep = sweep || 120; cyl(x, y, z - 30, z, 1.5, E.fan, 8); cyl(x, y, z - 40, z - 30, 9, E.fan);
+      for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(sweep / 2 - 9, 1.2, 11), E.fan); const a = i * Math.PI * 2 / 3;
+        b.position.set(x + Math.cos(a) * (sweep / 4 + 4), z - 36, y + Math.sin(a) * (sweep / 4 + 4)); b.rotation.y = -a; g.add(b); }
+      el(`Ceiling fan, ${where}`, `sweep ${sweep}, ${fl(z)} at X ${x}, Y ${y}`, x, y, z - 30);
+    }
+    function spot(x, y, z, where) { sph(x, y, z, 6, E.spot); el(`Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
+    function wallSpot(x, y, n, z, where, pair) {   // wall light on a wall face; pair = up / down washer
+      plate(x, y, n, z - 9, z + 9, 9, 9, E.body); const [a, b] = out(x, y, n, 5);
+      if (pair) { sph(a, b, z + 11, 4.5, E.spot); sph(a, b, z - 11, 4.5, E.spot); } else sph(...out(x, y, n, 10), z + 3, 5.5, E.spot);
+      el(`${pair ? 'Up / down wall light (pair)' : 'Wall spot light'}, ${where}`, `${fl(z)}, on the wall at X ${x}, Y ${y}, Z ${z}`, a, b, z);
+    }
+    function tube(x, y, n, z, len, where) { const along = n[1] === 'x' ? 'y' : 'x'; const [a, b] = out(x, y, n, 2);
+      if (along === 'y') box(a - 2, a + 2, y - len / 2, y + len / 2, z - 2, z + 2, E.tube); else box(x - len / 2, x + len / 2, b - 2, b + 2, z - 2, z + 2, E.tube);
+      el(`Tube light, ${where}`, `${len} long, ${fl(z)}, Z ${z}`, a, b, z); }
+    function strip(X1, Y1, X2, Y2, z, where) { box(Math.min(X1, X2) - 3, Math.max(X1, X2) + 3, Math.min(Y1, Y2) - 3, Math.max(Y1, Y2) + 3, z - 2, z, E.strip);
+      el(`LED strip, ${where}`, `${Math.round(Math.hypot(X2 - X1, Y2 - Y1))} long, Z ${Math.round(z)}`, (X1 + X2) / 2, (Y1 + Y2) / 2, z); }
+    function exhaust(x, y, n, z, where) { const [a, b] = out(x, y, n, 1); const d = cyl(a, b, z - 1, z + 1, 15, E.fan); d.rotation[n[1] === 'x' ? 'z' : 'x'] = Math.PI / 2; d.position.y = z;
+      el(`Exhaust fan, ${where}`, `Ø 30, ${fl(z)}, on the wall at Z ${z}`, a, b, z); }
+    // switch board / socket board: plate on a wall; n = which way it faces; k = 1 or 2 modules
+    function board(c, x, y, n, z, k, items, where) {
+      const w = k === 2 ? 30 : 15; plate(x, y, n, z - 7, z + 7, w + 2, 1.2, E.brdF); plate(...out(x, y, n, 1.2), n, z - 6, z + 6, w, 1, E.brd);
+      const [a, b] = out(x, y, n, 4); if (c) code(c, a, b, z + 20);
+      el(`${c ? 'Switch board ' + c : 'Switch / socket board'}${where ? ', ' + where : ''}${items ? ': ' + items : ''}`, `${k === 2 ? 'double' : 'single'}, ${fl(z)}, centre Z ${z} (assumed${z < 50 ? ', drawing says 6" high' : ''})`, a, b, z);
+    }
+    function cctv(x, y, z, dx, dy, where) {
+      const L = Math.hypot(dx, dy); dx /= L; dy /= L;
+      const v = new THREE.Vector3(dx, -0.3, dy).normalize();
+      const cam = new THREE.Mesh(new THREE.BoxGeometry(18, 9, 9), E.red); cam.position.set(x, z, y); cam.rotation.y = -Math.atan2(dy, dx); g.add(cam);
+      const cg = new THREE.ConeGeometry(90, 320, 24, 1, true); cg.translate(0, -160, 0);
+      const cone = new THREE.Mesh(cg, E.cone); cone.position.set(x, z, y); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), v); cone.renderOrder = 5; g.add(cone);
+      el(`CCTV camera, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${z}; ethernet to the CCTV console under the stair`, x, y, z);
+    }
+    function speaker(x, y, n, z1, z2, where) { plate(x, y, n, z1, z2, 20, 14, E.spk); const [a, b] = out(x, y, n, 14); el(`Dolby speaker, ${where}`, `Z ${z1} – ${z2}`, a, b, (z1 + z2) / 2); }
+
+    // ---------- GROUND FLOOR ----------
+    // kitchen
+    [[105, 329], [219, 329], [124, 499], [299, 499]].forEach(([x, y]) => ledLight(x, y, ZG, 'kitchen'));
+    ledLight(311, 351, ZG, 'kitchen, near the dining opening (drawn darker blue: check)');
+    fan(177, 437, ZG, 'kitchen');
+    exhaust(24, 398, '+x', 200, 'kitchen east wall (K1)');
+    wallSpot(24, 273, '+x', 210, 'kitchen, end of the east window'); wallSpot(24, 428, '+x', 210, 'kitchen, end of the east window');
+    tube(218, 234, '-y', 200, 65, 'work area, above the counter (K6)');
+    cctv(330, 535, 255, 0, -1, 'inside the kitchen, looking at the back door');
+    board('K8', 233, 24, '+y', 120, 2, 'socket switch + socket', 'work area back wall');
+    board('K7', 354, 127, '-x', 120, 1, 'light', 'work area west wall');
+    board('K6', 261, 234, '-y', 120, 1, 'light', 'work area front wall');
+    board('K3', 45, 258, '+y', 120, 2, 'socket switch + socket', 'kitchen back wall');
+    board('K4', 196, 258, '+y', 120, 2, 'socket switch + socket', 'kitchen back wall (hob)');
+    board('K5', 252, 258, '+y', 120, 2, 'electric chimney, socket switch, socket', 'kitchen back wall');
+    board('K2', 24, 474, '+x', 120, 2, 'socket switch + socket', 'kitchen east wall');
+    board('K1', 336, 544, '-y', 120, 1, 'kitchen light, kitchen fan, kitchen exhaust fan', 'kitchen front wall');
+    // bedroom (left, D) and its toilet / wash
+    [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledLight(x, y, ZG, 'ground floor bedroom (50 from the walls)'));
+    fan(543, 204, ZG, 'ground floor bedroom');
+    board('D4', 378, 132, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, by the bed');
+    board('D4', 378, 199, '+x', 40, 1, 'bed-head socket', 'bedroom, behind the bed head');
+    board('D3', 708, 300, '-x', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'bedroom, by the door');
+    board('4', 403, 408, '+y', 120, 1, 'ceiling fan (dining)', 'hall, back wall by the bedroom');
+    tube(732, 185, '+x', 200, 60, 'bedroom toilet, mirror side (D2)');
+    board('D2', 801, 229, '+y', 120, 1, 'toilet light, exhaust fan', 'wash area, outside the toilet door');
+    spot(797, 316, ZG, 'wash area (D1 light)'); wallSpot(916, 345, '-x', 200, 'wash area, mirror light (D1)');
+    board('D1', 838, 384, '-y', 120, 2, 'light, mirror light, socket switch, socket', 'wash area front wall');
+    // master bedroom (B), its toilet and dress
+    [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledLight(x, y, ZG, 'master bedroom (50 from the walls)'));
+    fan(1300, 204, ZG, 'master bedroom');
+    spot(1503, 150, 225, 'bay window (B3)'); spot(1503, 282, 225, 'bay window (B3)');
+    strip(1240, 26, 1400, 26, 150, 'master bed, bed-top ambient (B2): assumed above the bed head');
+    board('B2', 1182, 24, '+y', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient, bed-top ambient', 'master bedroom, by the bed');
+    board('', 1283, 24, '+y', 40, 1, 'bed-side socket', 'master bed head');
+    board('B1', 1230, 384, '-y', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'master bedroom, by the door');
+    board('B3', 1480, 58, '-x', 120, 1, 'bay window lights', 'master bedroom, by the bay window');
+    board('B4', 1120, 258, '+x', 120, 1, 'wardrobe area lights', 'master bedroom, by the dress opening');
+    board('B5', 1078, 384, '-y', 120, 2, 'socket switch, socket, wardrobe ambient light', 'dress front wall');
+    board('B6', 1015, 256, '+y', 120, 1, 'toilet light, exhaust fan', 'dress, by the toilet door');
+    spot(1029, 307, ZG, 'dress (B6 toilet light)');
+    tube(1096, 132, '-x', 200, 60, 'master toilet, mirror side'); wallSpot(1054, 24, '+y', 200, 'master toilet, mirror light (T1)');
+    board('T1', 1096, 55, '-x', 120, 2, 'socket switch, socket, toilet mirror light', 'master toilet, by the basin');
+    // open hall
+    fan(562, 601, ZG, 'dining (120 sweep marked)', 120);
+    { const z = ZG - 1, pts = [[630, 704], [419, 704], [419, 494], [1397, 494], [1397, 708]];
+      for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1];
+        box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 5, z, E.track);
+        const L = Math.hypot(c - a, d - b), n = Math.floor(L / 80); for (let j = 1; j < n; j++) { const t = j / n; cyl(a + (c - a) * t, b + (d - b) * t, z - 14, z - 5, 3.2, E.track, 10); sph(a + (c - a) * t, b + (d - b) * t, z - 15, 2.8, E.spot); } }
+      el('Magnetic track light round the dining, family living and drawing (stops before the double-height void)', 'path X 630 → 419 (Y 704), Y 704 → 494 (X 419), X 419 → 1397 (Y 494), Y 494 → 708 (X 1397); about 60 in from the walls, on the ceiling', 900, 494, z); }
+    { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3)', 'GF, Z about 230', a, b, 230); }
+    board('3', 945, 408, '+y', 120, 1, 'magnetic light, wall fan', 'family living back wall');
+    board('', 673, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'dining back wall');
+    board('', 1070, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'family living back wall');
+    board('2', 1480, 449, '-x', 120, 2, 'socket switch + socket', 'drawing room west wall');
+    board('1', 1270, 768, '-y', 120, 2, 'magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket', 'beside the main door');
+    // living extension: TV and Dolby
+    box(916 - 72.5, 916 + 72.5, 903, 907, 100, 183, E.tv); box(916 - 101, 916 + 101, 905.5, 908, 92, 94, E.cctvc);
+    el('TV 65" on the extension front wall (the purple 202 bar in the drawing)', '65" screen about 145 × 83; bar 202 wide; Z 100 – 183 (assumed)', 916, 903, 140);
+    board('5', 1058, 908, '-y', 120, 2, 'socket switch + socket (TV)', 'extension front wall, right of the TV');
+    board('6', 728, 812, '+x', 120, 1, 'socket switch + socket', 'extension east wall');
+    speaker(806, 908, '-y', 70, 110, 'front left, beside the TV'); speaker(1028, 908, '-y', 70, 110, 'front right, beside the TV');
+    speaker(728, 785, '+x', 180, 215, 'side left, extension east wall'); speaker(1078, 785, '-x', 180, 215, 'side right, extension west wall');
+    box(773, 793, 535, 549, 0, 100, E.spk); el('Dolby speaker, rear left (floor standing, behind the sofa)', 'Z 0 – 100', 783, 542, 50);
+    box(1056, 1076, 535, 549, 0, 100, E.spk); el('Dolby speaker, rear right (floor standing, behind the sofa)', 'Z 0 – 100', 1066, 542, 50);
+    speaker(784, 408, '+y', 190, 225, 'back wall, left'); speaker(1170, 408, '+y', 190, 225, 'back wall, right');
+    box(930, 954, 540, 550, 78, 84, E.mag); el('Wi-Fi router (behind the sofa)', 'GF, Z about 80', 942, 545, 80);
+    // stair and under-stair
+    wallSpot(24, 663, '+x', 220, 'stair east wall'); wallSpot(187, 768, '-y', 220, 'stair front wall'); wallSpot(354, 630, '-x', 220, 'stair west wall');
+    wallSpot(219, 768, '-y', 250, 'stair window, inside'); wallSpot(340, 768, '-y', 250, 'stair window, inside');
+    board('S1', 90, 768, '-y', 120, 2, 'socket switch + socket', 'stair front wall');
+    board('S2', 24, 693, '+x', 120, 2, 'socket switch + socket', 'stair east wall');
+    board('7', 378, 762, '+x', 120, 1, 'staircase lights', 'hall, at the stair foot');
+    board('8', 378, 580, '+x', 120, 1, 'staircase lights', 'hall, stair wall');
+    plate(220, 568, '+y', 120, 200, 80, 12, E.mdb); el('MDB (main distribution board), under the stair', '80 wide (scaled), on the kitchen front wall, Z 120 – 200 (assumed)', 220, 580, 140);
+    plate(104, 568, '+y', 140, 175, 50, 10, E.cctvc); el('CCTV console (recorder), under the stair, next to the MDB', 'about 50 wide, Z 140 – 175 (assumed)', 104, 578, 140);
+    plate(0, 481, '-x', 130, 170, 25, 10, E.red); el('Main switch, outside on the east wall', 'Z 130 – 170 (assumed)', -10, 481, 140);
+    // outside, ground floor
+    [163, 519].forEach(y => wallSpot(0, y, '-x', 230, 'outside, east wall'));
+    [230, 864, 1312].forEach(x => wallSpot(x, 0, '-y', 230, 'outside, back wall'));
+    [28, 416, 550, 680].forEach(y => wallSpot(1504, y, '+x', 230, 'open verandah (west), on the house wall'));
+    [116, 437, 589].forEach(x => wallSpot(x, 792, '+y', 230, 'outside, front wall of the stair and dining', true));
+    wallSpot(704, 850, '-x', 230, 'outside, extension east wall');
+    [845, 1080].forEach(x => wallSpot(x, 932, '+y', 230, 'outside, extension front wall', true));
+    [[1193, 846], [1405, 810], [1578, 810]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony)'));
+    plate(1290, 792, '+y', 135, 155, 9, 4, E.red); el('Doorbell camera, beside the main door', 'outside, Z about 145', 1290, 796, 145);
+    strip(1700, 0, 1700, 932, ZB, 'under the side balcony, 60 in from its edge (GF verandah ceiling)');
+    strip(1104, 932, 1700, 932, ZB, 'under the front balcony, 60 in from its edge (GF verandah ceiling)');
+    cctv(15, -21, 255, 1, 0, 'back east corner, looking along the back'); cctv(-21, 4, 255, 0, 1, 'back east corner, looking along the east side');
+    cctv(1764, -21, 255, -1, 0, 'back west corner, looking along the back'); cctv(1787, 17, 255, -0.3, 1, 'back west corner, looking along the west verandah');
+    cctv(-23, 778, 255, 0, -1, 'front east corner, looking back along the east side'); cctv(4, 806, 255, 0.6, 1, 'front east corner, looking at the front yard');
+    cctv(652, 990, 255, -1, -0.3, 'front of the stair / dining overhang'); cctv(1120, 975, 255, 1, -0.3, 'front of the extension, looking at the verandah and steps');
+    cctv(1760, 983, 255, -0.3, -1, 'front west corner, looking back along the west verandah'); cctv(1742, 1001, 255, -1, 0.05, 'front west corner, looking along the front');
+
+    // ---------- FIRST FLOOR ----------
+    [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledLight(x, y, ZF, 'first floor bedroom 1 (left)'));
+    fan(543, 204, ZF, 'first floor bedroom 1 (left)');
+    fan(1300, 204, ZF, 'first floor bedroom 2 (right); its 4 lights are crossed out in the drawing, so not drawn');
+    strip(1235, 26, 1395, 26, FF + 130, 'first floor bedroom 2, above the bed head');
+    tube(732, 128, '+x', FF + 200, 55, 'first floor toilet 1, mirror side'); tube(1096, 183, '-x', FF + 200, 55, 'first floor master toilet, mirror side');
+    spot(845, 216, ZF, 'first floor dress 1, basin'); wallSpot(1048, 24, '+y', FF + 200, 'first floor master toilet, basin mirror');
+    spot(800, 318, ZF, 'first floor dress 1'); spot(1038, 326, ZF, 'first floor dress 2');
+    wallSpot(108, 568, '+y', FF + 200, 'first floor stair'); wallSpot(244, 568, '+y', FF + 200, 'first floor stair'); wallSpot(24, 669, '+x', FF + 200, 'first floor stair');
+    wallSpot(126, 768, '-y', FF + 200, 'first floor stair'); wallSpot(303, 768, '-y', FF + 200, 'first floor stair');
+    wallSpot(354, 256, '-x', FF + 200, 'open terrace, on the bedroom wall'); wallSpot(69, 544, '-y', FF + 200, 'open terrace, on the stair wall');
+    [39, 167, 306, 443, 603, 734].forEach(y => wallSpot(1504, y, '+x', FF + 200, 'side balcony, on the house wall'));
+    [39, 195, 343, 505, 647, 1175, 1310, 1428].forEach(x => spot(x, 810, ZF, 'under the roof, along the first floor front'));
+    [764, 1085].forEach(x => wallSpot(x, 932, '+y', FF + 150, 'outside, extension front wall, upper', true));
+    { const z = ZF - 1; [[380, 410, 380, 766], [380, 410, 1478, 410], [1478, 410, 1478, 766], [380, 766, 674, 766], [1334, 766, 1478, 766]].forEach(([a, b, c, d]) => strip(a, b, c, d, z, 'first floor hall, false ceiling ambient (cove) light: assumed round the hall edge')); }
+    strip(-90, 792, -90, 932, ZF - 1, 'under the roof overhang, 60 in from the edge'); strip(-90, 935, 1704, 935, ZF - 1, 'under the roof front overhang, 60 in from the edge'); strip(1704, 10, 1704, 935, ZF - 1, 'under the roof over the side balcony, 60 in from the edge');
+    // first floor boards (the drawing gives them no codes)
+    board('', 378, 205, '+x', 120, 2, 'bed-side', 'FF bedroom 1, bed head'); board('', 708, 210, '-x', 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', 120, 2, '', 'FF bedroom 1, east wall');
+    board('', 745, 384, '-y', 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', 120, 2, '', 'FF hall, east wall');
+    board('', 422, 768, '-y', 120, 2, '', 'FF hall, front wall'); board('', 1190, 24, '+y', 120, 2, '', 'FF bedroom 2, by the bed'); board('', 1309, 24, '+y', 120, 1, 'bed-head strip', 'FF bedroom 2, bed head');
+    board('', 1120, 251, '+x', 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', 120, 2, '', 'FF bedroom 2, by the hall slider');
+    board('', 1096, 46, '-x', 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', 120, 2, '', 'FF hall, by the balcony slider');
+    cctv(1687, -90, FF + 240, -1, 0.05, 'first floor, side balcony back corner, looking along the back'); cctv(-75, 495, FF + 240, 0.6, -1, 'first floor, over the terrace'); cctv(1644, 990, FF + 240, -1, 0.05, 'first floor, front balcony west corner, looking along the front');
+  }
+
   // ===== Level cut (clipping) and toggles =====
   const cut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
   renderer.clippingPlanes = [cut];
@@ -860,6 +1069,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-furn', on => { G.furn.visible = on; });
   toggle('t-names', on => { G.names.visible = on; });
   toggle('t-site', on => { G.site.visible = on; refreshTags(); });
+  toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
   ['t-roof', 't-furn'].forEach(id => document.getElementById(id).addEventListener('click', () => refreshTags()));
 
   // ----- Part labels: show / hide, level cut, tap a code for what it is, the list, fly to a part -----
@@ -964,7 +1174,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     now = now || performance.now();
     if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
-    controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+    controls.update(); renderer.render(scene, camera);
+    if (G.elec.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
+      elecCut.constant = level === 'gf' ? FF - 2 : level === 'ff' ? RF - 45 : 1e5;
+      const keep = renderer.clippingPlanes; renderer.clippingPlanes = [elecCut]; renderer.autoClear = false;
+      renderer.render(elecScene, camera); renderer.clippingPlanes = keep; renderer.autoClear = true;
+    }
+    requestAnimationFrame(loop);
   })();
 })();
 </script>
