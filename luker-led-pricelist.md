@@ -20,6 +20,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Kitchen ceiling (false ceiling 268) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 5 | 320 | 1,600 |
 | Work area ceiling | LEPR12DN Esso Neo 12 W | **white** | 1 | 320 | 320 |
 | Under-bed glow (GF master, GF bedroom) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
+| Bed-head light bar (GF master, FF bedroom 2): hidden behind a WPC bar 130 × 5, 6 off the wall, bottom at 145 (drawing: misc/index.html) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
 | Bay window (B3), in the top slab underside | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 (same as the bedrooms) | **white** | 2 | 195 / 175 | 390 |
 | Cove strip round every floating ceiling (4 bedrooms 12.6 / 13.2 m each + FF hall 30.8 m ≈ 82 m), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **warm white** | — | 85 m (17 × 5 m) | 90 / 80 per m | 7,650 |
 | Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |

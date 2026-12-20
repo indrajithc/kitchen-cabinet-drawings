@@ -1094,6 +1094,12 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // toilet ceiling light: Luker Esso Neo LEPR12DN, 12 W round concealed downlight, Ø 14.5, cut-out Ø 11.5, white
     function neoDown(x, y, z, where) { cyl(x, y, z - 1.5, z, 7.25, E.rim); cyl(x, y, z - 2, z - 1.5, 6, E.led);
       el(`Round concealed LED downlight (Luker Esso Neo LEPR12DN, 12 W, white, Ø 14.5, cut-out Ø 11.5), ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
+    // bed-head light bar (misc/index.html): WPC bar 130 × 5 × 1.8, held 6 off the bed-head wall (Y 24) on two 4-wide end blocks, bottom at 145, centred on the bed (X 1300);
+    // a 4 ft T5 tube (LT520P, warm white) fixed to the wall behind it, hidden; the light leaves above and below the bar
+    function headBar(z0, where) { const wood = E.wpc || (E.wpc = sm(0xb98a5e)), z = z0 + 145;
+      box(1235, 1365, 30, 31.8, z, z + 5, wood); box(1235, 1239, 24, 30, z, z + 5, wood); box(1361, 1365, 24, 30, z, z + 5, wood);
+      box(1244, 1356, 24, 27.4, z + 1.35, z + 3.65, E.tube); box(1242, 1358, 24.5, 29.5, z + 5, z + 5.3, E.strip); box(1242, 1358, 24.5, 29.5, z - 0.3, z, E.strip);
+      el(`Bed-head light bar, ${where}: WPC bar 130 × 5 × 1.8, 6 off the wall, bottom at 145, level and centred on the bed; hidden LED T5 tube behind (Luker LT520P, 4 ft, 20 W, warm white); see misc/index.html`, `${fl(z)}, X 1235 – 1365, wall Y 24, Z ${z} – ${z + 5}`, 1300, 31, z); }
     function tube(x, y, n, z, len, where) { const along = n[1] === 'x' ? 'y' : 'x'; const [a, b] = out(x, y, n, 2);
       if (along === 'y') box(a - 2, a + 2, y - len / 2, y + len / 2, z - 2, z + 2, E.tube); else box(x - len / 2, x + len / 2, b - 2, b + 2, z - 2, z + 2, E.tube);
       el(`Tube light, ${where}`, `${len} long, ${fl(z)}, Z ${z}`, a, b, z); }
@@ -1164,7 +1170,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'master bedroom (50 from the walls), in the floating false ceiling'));
     fan(1300, 204, ZGB, 'master bedroom');
     spot(1527, 150, 269, 'bay window (B3), in the underside of the bay top slab (270)'); spot(1527, 258, 269, 'bay window (B3), in the underside of the bay top slab (270)');
-    strip(1210, 26, 1390, 26, 130, 'master bed, bed-top ambient (B2): on the wall just above the headboard (55 – 125)');
+    headBar(0, 'master bedroom, bed-top ambient (B2)');
     // under-bed ambient strips: on the underside of the floating frame (underside at 26), 15 in from its edges, so hidden from above; they light the floor
     // under-bed ambient: one small LED T5 batten (4 ft / 120, about 16 W, warm white) down the middle of the frame underside, instead of a strip all round:
     // cheaper, easy to buy and replace; it lights the floor on both sides and the foot. Hidden from above (frame underside at 26).
@@ -1261,7 +1267,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     fan(543, 204, ZF, 'first floor bedroom 1 (left)');
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZF, 'first floor bedroom 2 (right); kept, though crossed out in the drawing'));
     fan(1300, 204, ZF, 'first floor bedroom 2 (right)');
-    strip(1210, 26, 1390, 26, FF + 130, 'first floor bedroom 2, above the bed head');
+    headBar(FF, 'first floor bedroom 2, bed-top ambient');
     mirrorBar(770, 24, '+y', FF + 200, 'first floor toilet 1, over the mirror above the basin (back wall)');
     mirrorBar(1055, 24, '+y', FF + 200, 'first floor master toilet, over the mirror above the basin');
     ledPair(824, 318, FF + 267, 'first floor dress 1, same group of 3 small round panels as the bedrooms, in the false ceiling (268)'); ledPair(1048, 320, FF + 267, 'first floor dress 2, same group of 3 small round panels as the bedrooms, in the false ceiling (268)');
