@@ -132,6 +132,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
       <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same floor level (0) and tiles, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with its walls kept.</li>
+      <li><b>Colours:</b> every beam and band, the roof, the balcony and verandah tops, the base band, the steps, the pillars and every underside outside are Asian Paints Mineshaft (8285, about #484a48). Outside walls are plain colour, the light grey of Asian Paints Archi Concrete Distressed (about #d1d3c8), with no texture. Inside walls and ceilings are full white. Colours are taken from the makers' swatches, so check them against real samples.</li>
       <li><b>Floor tiles (Kajaria, full white body, all laid with the long side across the front like the verandah tiles):</b> the ground floor open hall (dining, family living, drawing) and the double-height living extension: Aesthetic Bianco 120 × 180 glossy (Swift Polish). All toilets, both floors: Statuario Luxe 60 × 120 matte. Every other room, the hall, kitchen, stair landing and both first floor balconies: Statuario Luxe 60 × 120 glossy (Super White). Toilet walls: Statuario Luxe 60 × 120 glossy floor to ceiling, except the two 90 wide walls of each shower corner in Onyx Terquoise 60 × 120 glossy. Patterns are drawn to show size and look, not the exact veining.</li>
       <li><b>Finishes:</b> the extension walls (front and both sides) are clad on the outside only (white plaster inside) in Kajaria timber oak wood-look tile, 20 × 120 planks laid horizontally (a gap line between rows, the plank ends butt tight), light oak. The verandah floor top is the same timber oak tile in 60 × 120; the edge of the 50 base band stays smooth.</li>
       <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
@@ -244,8 +245,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // oak floor on a box top: repeat by the box's own plan size
   const oakFloor = (X1, X2, Y1, Y2) => { const t = oakFloorTex.clone(); t.needsUpdate = true; t.repeat.set(Math.abs(X2 - X1) / 240, Math.abs(Y2 - Y1) / 120); return mat(0xffffff, { map: t, roughness: 0.6 }); };
   const M = {
-    ext: mat(0xf2efe8), int: mat(0xf7f4ee), wallCut: mat(0xf2efe8, { side: THREE.DoubleSide }),
-    slab: mat(0xe9e6df), slabEdge: mat(0xf4f2ec), roof: mat(0xb9b9b2, { roughness: 0.95 }), fascia: mat(0xf6f4ef),
+    ext: mat(0xf2efe8), int: mat(0xfafaf8), wallCut: mat(0xfafaf8, { side: THREE.DoubleSide }),   // inside: full white
+    // beams, bands, slabs, roof and every underside outside: Asian Paints Mineshaft (8285), #484a48 from its swatch
+    slab: mat(0x484a48, { roughness: 0.9 }), slabEdge: mat(0x484a48, { roughness: 0.9 }), roof: mat(0x484a48, { roughness: 0.95 }), fascia: mat(0x484a48, { roughness: 0.9 }),
     glass: mat(0x9cc4d2, { transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.1, depthWrite: false }),
     rail: mat(0xb8dbe6, { transparent: true, opacity: 0.28, roughness: 0.05, depthWrite: false }),
     frame: mat(0x2b2f31, { roughness: 0.5, metalness: 0.3 }), pravesh: mat(0x7b4f2c, { roughness: 0.45, metalness: 0.25 }),
@@ -293,6 +295,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   M.statMatte = mat(0xffffff, { map: onSlab(statFloorTex), roughness: 0.75 });
   // wall tiles on boxes: repeat by the face size, 60 wide × 120 high (standing)
   const statWall = texMat(statTex, [60, 120], 0xffffff, { roughness: 0.22 });
+  // outside walls: plain colour, the light grey of Asian Paints Archi Concrete Distressed (IDC1003CMB1001), #d1d3c8 from its swatch (no texture)
+  M.conc = mat(0xd1d3c8, { roughness: 0.95 });
+  M.ext = M.conc;
   // Onyx Terquoise 60 × 120, glossy: turquoise onyx with pale veins (the two shower walls)
   const onyxWall = texMat(marbleTex(60, 120, { base: '#2e9a96', cloud: 'rgba(130,215,205,0.16)', vein: 'rgba(235,246,240,0.55)', fine: 'rgba(205,238,230,0.30)', veins: 10, bold: 3, joint: '#277c78' }), [60, 120], 0xffffff, { roughness: 0.2 });
   M.grassOut = mat(0xa6b892, { roughness: 1 });
@@ -442,6 +447,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
         tag(k, `${openingDesc(o)}, in ${wc} (${wallName(axis, t1, z1, z2)})`, `${r0(o.s2 - o.s1)} wide × ${r0(o.z2 - o.z1)} high, sill ${r0(o.z1 - z1)} above the floor (along ${axis} ${span(o.s1, o.s2)}, Z ${span(o.z1, o.z2)})`, ox, oy, oz, g);
       });
     }
+    // outside face of an outer wall: concrete texture skin (1 thick), openings cut out; inside stays white
+    { const outer = axis === 'X' ? (t1 === 0 ? [0, -1] : t1 === 768 ? [792, 1] : null)
+        : (t1 === 0 ? [0, -1] : t1 === 1480 ? [1504, 1] : t1 === 1525 ? [1549, 1] : t1 === 354 && z1 >= FF ? [354, -1] : null);
+      if (outer && m === M.wallCut) tface(axis, outer[0], outer[1], s1, s2, z1, z2, ops, M.conc, g); }
     let cur = s1;
     ops.slice().sort((a, b) => a.s1 - b.s1).forEach(o => {
       if (o.s1 > cur) along(axis, cur, o.s1, t1, t2, z1, z2, m, g);
@@ -585,7 +594,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     B(1504, 1549, 54, 354, 41, 53, M.slabEdge, g); B(1504, 1549, 54, 354, 270, 282, M.slabEdge, g);   // sill and top slab
     B(1504, 1549, 54, 128, 53, 270, M.ext, g); B(1504, 1549, 279, 354, 53, 270, M.ext, g);
     wall('Y', 1525, 1549, 128, 279, 53, 270, [pw(128, 279, 0, 217, 53)], g);
-    B(1480, 1504, 54, 354, 41, 53, M.slabEdge, g);   // inside sill (seat)
+    B(1480, 1504, 54, 354, 41, 53, M.int, g);   // inside sill (seat)
     tagBox('BW', 'Bay window sill slab (projects 45 from the west wall)', 1504, 1549, 54, 354, 41, 53, g, [1560, 200, 35]);
     tagBox('BW', 'Bay window top slab', 1504, 1549, 54, 354, 270, 282, g, [1560, 200, 262]);
     tagBox('BW', 'Bay window side cheek, back', 1504, 1549, 54, 128, 53, 270, g, [1560, 91, 120]);
@@ -601,6 +610,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const ffOutline = [[-90, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], ...VOIDNOTCH, [24, 792], [24, 544], [-90, 544]];   // stops at the inner face of the full-height stair wall, so the slab does not cross the stair side window   // left overhang only beside the kitchen / work area
   const stairHole = rect(24.5, 568, 326, 768), voidHole = rect(674, 555, 1334, 768);
   slab(ffOutline, [stairHole], FF, SL, M.slab, G.ff);
+  slab([[0, 0], [1504, 0], [1504, 792], ...VOIDNOTCH, [0, 792]], [rect(24.5, 568.5, 325.5, 767.5)], FF - SL - 0.02, 0.3, M.int, G.ff);   // ground floor ceilings inside: white
+  tface('X', 544, -1, 24, 354, FF, RF - SL, [], M.conc, G.ff);   // stair core wall facing the open terrace: concrete outside
   tag('SB', 'First floor slab (ground floor roof), 12 thick, top 310: main block, open terrace + 90 back ledge, 90 east overhang beside the kitchen only, side and front balconies; holes for the stair and the void', 'outline X −90 – 1764, Y −90 – 992; top Z 310', 150, 300, FF + 8, G.ff);
   tag('SB', 'Stair opening in the first floor slab', '302 × 200 (X 24 – 326, Y 568 – 768)', 175, 600, FF + 8, G.ff);
   tag('SB', 'Double-height void opening in the first floor slab', '660 × 213 (X 674 – 1334, Y 555 – 768)', 1004, 560, FF + 8, G.ff);  // FF floor finish inside the block and on the balconies
@@ -638,7 +649,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   tagBox('SB', 'First floor band slab beside the extension (east side, back to the front wall)', 644, 704, 792, 932, FF - SL, FF, G.ff, [674, 860, FF + 8]);
   tagBox('GY', 'Gypsum underside of the first floor band', 668, 1102, 932, 968, FF - 50, FF - 48.8, G.ff, [900, 950, FF - 58]);  // no pillars on the ground floor: the balconies cantilever over the open verandah.
   // First floor: one pillar on each outer corner of the balcony, from the balcony up to the roof
-  [[942, 992], [0, 50]].forEach(([y1, y2]) => B(1714, 1764, y1, y2, FF, RF - 50, M.ext, G.ff));   // 50 × 50, the same thickness as the 50 deep tops and edge beams, flush with the outer corner
+  [[942, 992], [0, 50]].forEach(([y1, y2]) => B(1714, 1764, y1, y2, FF, RF - 50, M.slabEdge, G.ff));   // 50 × 50, the same thickness as the 50 deep tops and edge beams, flush with the outer corner
   tagBox('PL', 'First floor balcony pillar, front-west corner (none below on the ground floor)', 1714, 1764, 942, 992, FF, RF - 50, G.ff, [1764 + 14, 992 + 14, FF + 140]);
   tagBox('PL', 'First floor balcony pillar, back-west corner (none below on the ground floor)', 1714, 1764, 0, 50, FF, RF - 50, G.ff, [1764 + 14, -14, FF + 140]);
 
@@ -730,7 +741,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // overhang 150 on the east over the stair core (terrace open); front edge at 992 the full width, left of the extension too
   const roofOutline = [[-150, 544], [354, 544], [354, 0], [1764, 0], [1764, 992], [-150, 992]];   // front edge at 992 all along: over the balconies, the extension and the stair / dining front
   slab(roofOutline, null, RF, SL, M.roof, G.roof);
-  slab(roofOutline, null, RF - SL, 0.5, M.slab, G.roof);   // ceiling finish under the overhangs
+  slab(roofOutline, null, RF - SL, 0.5, M.slab, G.roof);   // ceiling finish under the overhangs (Mineshaft outside)
+  // inside, where the roof is the ceiling (stair core, the void and the living extension): white
+  slab(rect(24, 568, 354, 768), null, RF - SL - 0.52, 0.3, M.int, G.roof);
+  slab([[674, 555], [1334, 555], [1334, 768], [1078, 768], [1078, 908], [728, 908], [728, 768], [674, 768]], null, RF - SL - 0.52, 0.3, M.int, G.roof);
   tag('SB', 'Roof slab, 12 thick, top 620: 150 overhang on the east over the stair, front edge at 992 the full width, out to 1764 over the side balcony; open terrace not covered', 'outline X −150 – 1764, Y 0 – 992 (stair core −150 – 354 × 544 – 992); top Z 620', 1000, 300, RF + 10, G.roof);  // fascia / parapet band, about 55 high (605 → 660), on every roof edge
   roofOutline.forEach((p, i) => {
     const q = roofOutline[(i + 1) % roofOutline.length];
@@ -756,7 +770,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // gypsum boards (white), 1.2 thick, underside at 260 (Z 570): the rooms and hall (not over the double-height void and extension), and both balconies
   const gyp = mat(0xfbfaf7, { roughness: 0.9 });
   slab([[378, 0], [1504, 0], [1504, 792], ...VOIDNOTCH, [378, 792]], null, zc + 1.2, 1.2, gyp, G.roof);
-  slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, gyp, G.roof);
+  slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, M.slab, G.roof);   // balcony ceiling: outside, Mineshaft
   tag('GY', 'Gypsum false ceiling, first floor rooms and hall (not over the void)', 'underside Z 570 (260 above the first floor); X 378 – 1504, Y 0 – 792', 1300, 600, zc - 8, G.roof);
   // flat underside at 570 under the roof overhangs outside the rooms too (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams
   [rect(-150, 544, 0, 992), rect(0, 792, 704, 992), rect(704, 932, 1102, 992)].forEach(r => slab(r, null, zc + 1.2, 1.2, M.slab, G.roof));
