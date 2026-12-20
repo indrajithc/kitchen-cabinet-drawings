@@ -142,7 +142,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Scaled off the drawing (± 10 cm):</b> exact door and window ends, the stair glazing heights, the terrace and sunshade edges (90), the bay window height (53 – 270).</li>
       <li><b>Open verandah:</b> the ground floor sit-out runs under the whole balcony footprint (front 1102 – 1764 and the west side under the side balcony), matching the 1764 × 992 outline on the site plan. No pillars on it: the balconies cantilever. The first floor balcony has one pillar on each outer corner, 50 × 50 (the same 50 as the tops and edge beams), up to the roof beam.</li>
       <li><b>Extension set back:</b> the old courtyard's front wall is 60 behind the balcony / beam line (front face at 932); the first floor band and the roof run out to 992 over it.</li>
-      <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, as in the kitchen drawing.</li>
+      <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, Y 258 – 438 from the wall C corner, as in the kitchen drawing; the kitchen exhaust fan sits in its glass (the upper cabinets fill the rest of wall B).</li>
+      <li><b>Kitchen ceiling:</b> plain gypsum false ceiling at 268, level with the top of the upper cabinets; the kitchen lights and fan hang from it.</li>
+      <li><b>Furniture:</b> the kitchen, beds, wardrobes and TV unit are the same models as on their own pages, loaded in the background; simple boxes show until then.</li>
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
       <li><b>Ground floor windows</b> (and the side stair window): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
       <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the wood-tile wall shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof. On the east side of the extension the band turns and runs back to the front wall (792).</li>
@@ -159,7 +161,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Floor tiles (Kajaria, full white body, all laid with the long side across the front like the verandah tiles):</b> the ground floor open hall (dining, family living, drawing) and the double-height living extension: Aesthetic Bianco 120 × 180 glossy (Swift Polish). All toilets, both floors: Statuario Luxe 60 × 120 matte. Every other room, the hall, kitchen, stair landing and both first floor balconies: Statuario Luxe 60 × 120 glossy (Super White). Toilet walls: Statuario Luxe 60 × 120 glossy floor to ceiling, except the two 90 wide walls of each shower corner in Onyx Terquoise 60 × 120 glossy. Patterns are drawn to show size and look, not the exact veining.</li>
       <li><b>Finishes:</b> the extension walls (front and both sides) are clad on the outside only (white plaster inside) in Kajaria timber oak wood-look tile, 20 × 120 planks laid horizontally (a gap line between rows, the plank ends butt tight), light oak. The verandah floor top is the same timber oak tile in 60 × 120; the edge of the 50 base band stays smooth.</li>
       <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
-      <li><b>Assumed (not drawn):</b> slab 12 thick; window heads at 210; sills 65 (bedrooms), 100 (kitchen), 110 (work area); the roof does not cover the open terrace;  a 100 high, 15 thick concrete parapet round the open terrace; furniture is only to show scale.</li>
+      <li><b>Assumed (not drawn):</b> slab 12 thick; window heads at 210; sills 65 (bedrooms), 100 (kitchen), 110 (work area); the roof does not cover the open terrace;  a 100 high, 15 thick concrete parapet round the open terrace; other furniture (sofas, dining) is only to show scale.</li>
       <li>Check every size on site against the architect's drawing. This model is for seeing the house, not for setting out.</li>
     </ul>
   </details>
@@ -611,7 +613,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     wall = mk(wall, 8); tface = mk(tface, 9); }
   // outer walls
   wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ef(932)], g1);   // back (south)
-  wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 312, s2: 492, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }], g1);   // kitchen: 180 × 60 fixed glass, sill 104 (kitchen drawing)                                                          // east: work area, kitchen
+  wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 258, s2: 438, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }], g1);   // kitchen: 180 × 60 fixed glass, sill 104, its edge at the wall C (work area wall) corner, as in the kitchen drawing                                                          // east: work area, kitchen
   wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1305, s2: 1455, z1: 0, z2: 260, k: 'md' }], g1);   // front (north)
   wall('Y', 1480, 1504, 0, 792, 0, Z1, [{ s1: 54, s2: 354, z1: 53, z2: 270, k: 'none' }], g1);                         // west, with the bay window opening
   // stair core: east wall and front wall run full height (0 → 608) with tall glazing
@@ -651,6 +653,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const stairHole = rect(24.5, 568, 326, 768), voidHole = rect(674, 555, 1334, 768);
   slab(ffOutline, [stairHole], FF, SL, M.slab, G.ff);
   slab([[0, 0], [1504, 0], [1504, 792], ...VOIDNOTCH, [0, 792]], [rect(24.5, 568.5, 325.5, 767.5)], FF - SL - 0.02, 0.3, M.int, G.ff);   // ground floor ceilings inside: white
+  slab(rect(24, 258, 380, 544), null, 268 + 1.2, 1.2, mat(0xfbfaf7, { roughness: 0.9 }), G.ff);   // kitchen: plain gypsum false ceiling at 268, the upper cabinets' top line (kitchen drawing)
+  tag('GY', 'Kitchen false ceiling, plain gypsum flush to the walls, at the top of the upper cabinets', 'underside Z 268; X 24 – 380 (to the dining side), Y 258 – 544', 200, 400, 120, G.ff);
   FLOAT.gf.forEach(([pts, nm]) => { slab(pts, null, FF - 50 + FTH, FTH, mat(0xfbfaf7, { roughness: 0.9 }), G.ff); tag('GY', 'Floating gypsum false ceiling, ' + nm + `: at the beam level, stops ${FGAP} short of the walls, LED cove strip on its top edge washing the walls`, `underside Z 260, ${FTH} thick; gap ${FGAP} (assumed) up to the slab underside at 298`, pts[0][0] + 60, pts[0][1] + 60, 120, G.ff); });
   tface('X', 544, -1, 24, 354, FF, RF - SL, [], M.conc, G.ff);   // stair core wall facing the open terrace: concrete outside
   tag('SB', 'First floor slab (ground floor roof), 12 thick, top 310: main block, open terrace + 90 back ledge, 90 east overhang beside the kitchen only, side and front balconies; holes for the stair and the void', 'outline X −90 – 1764, Y −90 – 992; top Z 310', 150, 300, FF + 8, G.ff);
@@ -850,31 +854,99 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // bed with its head on an east wall (X = x0), running along +X: 200 long, 180 wide
   function bedX(x0, y1, z0 = 0, w = 180, l = 200, top = true) { x0 += 6; B(x0, x0 + l, y1, y1 + w, z0, z0 + 30, M.bedFrame, F); B(x0 + 4, x0 + l - 4, y1 + 4, y1 + w - 4, z0 + 30, z0 + 50, M.bed, F); B(x0 - 6, x0, y1, y1 + w, z0, z0 + 100, M.bedFrame, F);
     B(x0 + 8, x0 + 40, y1 + 15, y1 + 80, z0 + 50, z0 + 62, M.white, F); B(x0 + 8, x0 + 40, y1 + 100, y1 + 165, z0 + 50, z0 + 62, M.white, F);
-    if (top) B(x0, x0 + 40, y1 - 50, y1 - 5, z0, z0 + 50, M.wood, F); B(x0, x0 + 40, y1 + w + 5, y1 + w + 50, z0, z0 + 50, M.wood, F); }   // bedside tables
+  }
   function bed(x1, y1, w = 180, l = 200, z0 = 0) { B(x1, x1 + w, y1, y1 + l, z0, z0 + 30, M.bedFrame, F); B(x1 + 4, x1 + w - 4, y1 + 4, y1 + l - 4, z0 + 30, z0 + 50, M.bed, F); B(x1, x1 + w, y1, y1 + 6, z0, z0 + 100, M.bedFrame, F);
-    B(x1 - 50, x1 - 5, y1 + 4, y1 + 44, z0, z0 + 50, M.wood, F); B(x1 + w + 5, x1 + w + 50, y1 + 4, y1 + 44, z0, z0 + 50, M.wood, F); }
+  }
   function sofa(x1, y1, x2, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 42, M.sofa, F); }
   function table(x1, y1, x2, y2, z0 = 0, h = 75) { B(x1, x2, y1, y2, z0 + h - 4, z0 + h, M.woodLight, F); [[x1, y1], [x2 - 5, y1], [x1, y2 - 5], [x2 - 5, y2 - 5]].forEach(([x, y]) => B(x, x + 5, y, y + 5, z0, z0 + h - 4, M.wood, F)); }
   function wc(x, y, z0 = 0) { B(x, x + 38, y, y + 60, z0, z0 + 40, M.white, F); B(x - 2, x + 40, y, y + 18, z0 + 40, z0 + 80, M.white, F); }
   function shower(x1, y1, x2, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 2, M.white, F); B(x1, x2, y2 - 1, y2, z0, z0 + 200, M.rail, F); }
+  // stand-ins, hidden once the real model from its own project page is loaded (see "Furniture from the project pages" below)
+  const PH = {}; function ph(k, fn) { const n = F.children.length; fn(); (PH[k] = PH[k] || []).push(...F.children.slice(n)); }
+  function sideTable(x1, x2, y1, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 50, M.wood, F); }
   // ground floor
   B(W, 265, W, 84, 0, 85, M.cab, F); B(W, 84, 84, 234, 0, 85, M.cab, F); B(W, 265, W, 84, 85, 88, M.counter, F); B(W, 84, 84, 234, 85, 88, M.counter, F);   // work area L counter
-  B(W, 84, 258, 544, 0, 85, M.cab, F); B(84, 264, 258, 318, 0, 85, M.cab, F); B(W, 84, 258, 544, 85, 88, M.counter, F); B(84, 264, 258, 318, 85, 88, M.counter, F);   // kitchen L counter
-  B(145, 205, 377, 497, 0, 88, M.counter, F);                                         // kitchen island
-  B(W, 84, 258, 544, 145, 210, M.cab, F);                                             // kitchen wall cabinets
-  bedX(378, 117, 0, 180, 200, false); B(648, 708, 110, 290, 0, 210, M.wood, F);   // no bedside table on the back side: the door from the work area swings there                           // bedroom: bed head on the east wall (switch board side, not the window), wardrobe on the west wall clear of the corner lights
-  bed(1210, 30); B(917, 962, 258, 382, 0, 210, M.wood, F);                            // master bed, dress wardrobe
+  ph('kitchen', () => { B(W, 84, 258, 544, 0, 85, M.cab, F); B(84, 264, 258, 318, 0, 85, M.cab, F); B(W, 84, 258, 544, 85, 88, M.counter, F); B(84, 264, 258, 318, 85, 88, M.counter, F); B(145, 205, 377, 497, 0, 88, M.counter, F); B(W, 84, 258, 544, 145, 210, M.cab, F); });   // kitchen
+  ph('bed-GF-S', () => bedX(378, 117, 0, 180, 200)); sideTable(381, 421, 293, 338); B(648, 708, 110, 290, 0, 210, M.wood, F);   // bedroom: bed head on the east wall (switch board side, not the window); bedside table on the front side only (the work area door swings on the back side); wardrobe
+  ph('bed-GF-M', () => bed(1210, 30)); sideTable(1160, 1203, 34, 74); sideTable(1397, 1440, 34, 74); ph('ward-GF-W1', () => B(917, 962, 258, 382, 0, 210, M.wood, F));   // master bed, dress wardrobe
   wc(740, 120); shower(802, W, 892, 114); B(833, 892, 309, 382, 0, 85, M.counter, F); // toilet 1, wash basin counter
   wc(1040, 30); shower(916, 154, 1006, 244);                                          // toilet 2
   table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
   sofa(760, 575, 1000, 640); sofa(760, 640, 820, 740); table(860, 660, 980, 720, 0, 40);   // family living
   sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
   // first floor
-  bedX(378, 110, FF); bed(1210, 30, 180, 200, FF);   // first floor bedroom 1: bed head on the east wall (switch board side), as in Frame 30
-  B(735, 780, 231, 382, FF, FF + 210, M.wood, F); B(917, 962, 258, 382, FF, FF + 210, M.wood, F);    // dress wardrobes
+  ph('bed-FF-S', () => bedX(378, 117, FF)); sideTable(381, 421, 70, 115, FF); sideTable(381, 421, 293, 338, FF); ph('bed-FF-M', () => bed(1210, 30, 180, 200, FF)); sideTable(1160, 1203, 34, 74, FF); sideTable(1397, 1440, 34, 74, FF);   // first floor bedroom 1: bed head on the east wall (switch board side), as in Frame 30
+  ph('ward-FF-W2', () => B(871, 916, 231, 382, FF, FF + 210, M.wood, F)); ph('ward-FF-W1', () => B(917, 962, 258, 382, FF, FF + 210, M.wood, F));    // dress wardrobes
   wc(740, 120, FF); shower(802, W, 892, 114, FF); wc(1040, 30, FF); shower(916, 154, 1006, 244, FF);
   sofa(400, 600, 640, 665, FF); table(450, 690, 600, 740, FF, 40);                                    // FF family living
   B(1550, 1600, 300, 360, FF, FF + 45, M.woodLight, F); B(1550, 1600, 420, 480, FF, FF + 45, M.woodLight, F);   // side balcony chairs
+
+  // ===== Furniture from the project pages: the same 3D models as kitchen/, beds/, wardrobes/ and tv/ =====
+  // Each page is opened in turn in a hidden frame; its model meshes (not its room, dimensions or labels) are copied into this scene,
+  // turned and moved into place. The stand-ins above show until then (and stay if the pages cannot be opened, e.g. from file://).
+  const SRC = [
+    // kitchen: x from side D (X 380) to wall B (the window wall, X 24); z from wall A (Y 540) to wall C (Y 258, the hob wall with the 113 opening)
+    { k: 'kitchen', url: '../kitchen/3d.html', rot: Math.PI, at: [380, 0, 540] },
+    // floating beds: head wall at z = 0, x across the 360 wall
+    { k: 'bed-GF-M', url: '../beds/3d.html?room=GF-M', rot: 0, at: [1120, 0, 24] },
+    { k: 'bed-FF-M', url: '../beds/3d.html?room=FF-M', rot: 0, at: [1120, FF, 24] },
+    { k: 'bed-GF-S', url: '../beds/3d.html?room=GF-S', rot: Math.PI / 2, at: [378, 0, 384] },
+    { k: 'bed-FF-S', url: '../beds/3d.html?room=FF-S', rot: Math.PI / 2, at: [378, FF, 384] },
+    // pocket wardrobes: back wall at z = 0, x across the pocket (left → right facing the back wall); only the unit, not the room or the toilet door
+    { k: 'ward-GF-W1', url: '../wardrobes/3d.html?w=W1', rot: Math.PI / 2, at: [916, 0, 384], unit: true },
+    { k: 'ward-FF-W1', url: '../wardrobes/3d.html?w=W1', rot: Math.PI / 2, at: [916, FF, 384], unit: true },
+    { k: 'ward-FF-W2', url: '../wardrobes/3d.html?w=W2', rot: -Math.PI / 2, at: [916, FF, 229], unit: true },
+    // TV unit and 65" TV on the living extension's front wall (inside face Y 908, X 728 – 1078)
+    { k: 'tv', url: '../tv/3d.html?tv=65', rot: Math.PI, at: [1078, 0, 908] },
+  ];
+  const LOADED = {};
+  async function importModels() {
+    window.PAGE3D.furniture = LOADED; LOADED.errors = [];
+    const matCache = new Map();
+    const copyMat = sm => {
+      if (matCache.has(sm)) return matCache.get(sm);
+      const o = { color: new THREE.Color(sm.color.r, sm.color.g, sm.color.b), transparent: !!sm.transparent, opacity: sm.opacity, side: sm.side };
+      let m;
+      if (sm.type === 'MeshBasicMaterial') m = new THREE.MeshBasicMaterial(o);
+      else m = new THREE.MeshStandardMaterial(Object.assign(o, { roughness: sm.roughness ?? 0.7, metalness: sm.metalness ?? 0, emissive: sm.emissive ? new THREE.Color(sm.emissive.r, sm.emissive.g, sm.emissive.b) : 0 }));
+      if (sm.map && sm.map.image) { const tx = new THREE.Texture(sm.map.image); ['wrapS', 'wrapT', 'encoding', 'rotation'].forEach(p => { tx[p] = sm.map[p]; }); tx.repeat.set(sm.map.repeat.x, sm.map.repeat.y); tx.offset.set(sm.map.offset.x, sm.map.offset.y); tx.needsUpdate = true; m.map = tx; }
+      matCache.set(sm, m); return m;
+    };
+    const copyGeo = sg => { const g = new THREE.BufferGeometry();
+      Object.keys(sg.attributes).forEach(n => { const a = sg.attributes[n]; if (!a.isInterleavedBufferAttribute) g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(a.array), a.itemSize)); });
+      if (sg.index) g.setIndex(new THREE.BufferAttribute(new Uint32Array(sg.index.array), 1)); sg.groups.forEach(x => g.addGroup(x.start, x.count, x.materialIndex)); return g; };
+    const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    const open = url => new Promise((res, rej) => { const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.style.cssText = 'position:absolute;left:-9999px;top:0;width:900px;height:600px;border:0;visibility:hidden';
+      f.onload = () => { let n = 0; const tick = () => { let w; try { w = f.contentWindow; } catch (e) { f.remove(); rej(e); return; }
+        const sc = w && ((w.KITCHEN3D && w.KITCHEN3D.scene) || (w.PAGE3D && w.PAGE3D.scene));
+        if (sc && sc.children.length) setTimeout(() => res({ f, w, sc }), 150); else if (n++ < 60) setTimeout(tick, 100); else { f.remove(); rej(new Error('no scene: ' + url)); } }; tick(); };
+      f.onerror = rej; f.src = url + (url.includes('?') ? '&' : '?') + 'ui=-t-dims,-t-cable,-t-labels'; document.body.appendChild(f); });
+    const one = async s => {
+      try {
+        const { f, sc } = await open(s.url);
+        sc.updateMatrixWorld(true);
+        let roots = [sc];
+        if (s.unit) {   // the wardrobe unit: the biggest group in the page's world group
+          const count = o => { let n = 0; o.traverse(c => { if (c.isMesh) n++; }); return n; };
+          const world = sc.children.filter(c => c.isGroup).sort((a, b) => count(b) - count(a))[0];
+          roots = [world.children.filter(c => c.isGroup).sort((a, b) => count(b) - count(a))[0]];
+        }
+        const X = new THREE.Matrix4().makeRotationY(s.rot).setPosition(...s.at), grp = new THREE.Group(); grp.name = s.k;
+        roots.forEach(r => r.traverse(o => {
+          if (!o.isMesh || !shown(o) || o.userData.sticker || o.geometry.type === 'PlaneGeometry') return;
+          const mesh = new THREE.Mesh(copyGeo(o.geometry), Array.isArray(o.material) ? o.material.map(copyMat) : copyMat(o.material));
+          mesh.matrixAutoUpdate = false; mesh.matrix.copy(X).multiply(new THREE.Matrix4().fromArray(o.matrixWorld.elements));
+          mesh.castShadow = true; mesh.receiveShadow = true; Object.assign(mesh.userData, { code: o.userData.code, piece: o.userData.piece, from: s.k }); grp.add(mesh);
+        }));
+        f.remove();
+        if (grp.children.length) { F.add(grp); (PH[s.k] || []).forEach(m => { m.visible = false; }); LOADED[s.k] = grp.children.length; }
+      } catch (e) { LOADED.errors.push(s.k + ': ' + (e && e.message)); console.warn('furniture model not loaded:', s.k, e && e.message); }
+    };
+    const queue = SRC.slice(); await Promise.all([0, 1, 2].map(async () => { while (queue.length) await one(queue.shift()); }));   // 3 pages at a time
+    LOADED.done = true;
+  }
+  setTimeout(importModels, 300);   // after the house has drawn
 
   // ===== Room names =====
   function label(text, x, y, z, size = 30) {
@@ -899,7 +971,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // Positions are scaled off the drawings (±10) and snapped to this model's walls. Drawn in its own scene so a level cut
   // still shows the ceiling fittings of that floor (the GF cut keeps everything below the first floor slab).
   {
-    const ZG = FF - SL - 1, ZF = FF + CEIL - 1, ZB = FF - 51, ZGB = FF - 51;   // GF ceiling, FF gypsum ceiling, under the balcony slabs (verandah), GF bedroom floating ceilings (260)
+    const ZK = 267, ZG = FF - SL - 1, ZF = FF + CEIL - 1, ZB = FF - 51, ZGB = FF - 51;   // GF ceiling, FF gypsum ceiling, under the balcony slabs (verandah), GF bedroom floating ceilings (260)
     const sm = (c, e, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, emissive: e || 0x000000, roughness: 0.5 }, o || {}));
     const E = {
       led: sm(0xffffff, 0xdff6ff), rim: sm(0x1aa7e6, 0x0a5a80), fan: sm(0x1d1d1d), spot: sm(0xd8f000, 0x9aac00), body: sm(0x3a3a3a),
@@ -981,11 +1053,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
     // ---------- GROUND FLOOR ----------
     // kitchen
-    [[105, 329], [219, 329], [124, 499], [299, 499]].forEach(([x, y]) => ledLight(x, y, ZG, 'kitchen'));
-    ledLight(311, 351, ZG, 'kitchen, near the dining opening (drawn darker blue: check)');
-    fan(177, 437, ZG, 'kitchen');
-    exhaust(24, 398, '+x', 200, 'kitchen east wall (K1)');
-    wallSpot(24, 273, '+x', 210, 'kitchen, end of the east window'); wallSpot(24, 428, '+x', 210, 'kitchen, end of the east window');
+    [[105, 329], [219, 329], [124, 499], [299, 499]].forEach(([x, y]) => ledLight(x, y, ZK, 'kitchen, in the false ceiling (268)'));
+    ledLight(311, 351, ZK, 'kitchen, near the dining opening (drawn darker blue: check)');
+    fan(177, 437, ZK, 'kitchen, from the false ceiling (268)');
+    exhaust(24, 398, '+x', 134, 'kitchen, in the fixed window glass on wall B (the wall above is upper cabinets to the false ceiling) (K1)');
+    spot(52, 273, 162, 'kitchen, under the wall B upper cabinets, over the sink counter (at the window end)'); spot(52, 428, 162, 'kitchen, under the wall B upper cabinets, over the counter (at the window end)');
     tube(218, 234, '-y', 200, 65, 'work area, above the counter (K6)');
     cctv(330, 535, 255, 0, -1, 'inside the kitchen, looking at the back door');
     board('K8', 233, 24, '+y', 120, 2, 'socket switch + socket', 'work area back wall');
@@ -994,13 +1066,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     board('K3', 45, 258, '+y', 120, 2, 'socket switch + socket', 'kitchen back wall');
     board('K4', 196, 258, '+y', 120, 2, 'socket switch + socket', 'kitchen back wall (hob)');
     board('K5', 252, 258, '+y', 120, 2, 'electric chimney, socket switch, socket', 'kitchen back wall');
-    board('K2', 24, 474, '+x', 120, 2, 'socket switch + socket', 'kitchen east wall');
+    board('K2', 24, 474, '+x', 60, 2, 'socket switch + socket (fridge point, behind the fridge)', 'kitchen east wall');
     board('K1', 336, 544, '-y', 120, 1, 'kitchen light, kitchen fan, kitchen exhaust fan', 'kitchen front wall');
     // bedroom (left, D) and its toilet / wash
     [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'ground floor bedroom (50 from the walls), in the floating false ceiling'));
     fan(543, 204, ZGB, 'ground floor bedroom');
-    board('D4', 378, 132, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, by the bed');
-    board('', 378, 199, '+x', 40, 1, 'bed-head socket (drawn in the D4 group)', 'bedroom, behind the bed head');
+    board('D4', 378, 316, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, beside the bed (front side, clear of the headboard)');
+    board('', 378, 316, '+x', 65, 1, 'bed-side socket (drawn in the D4 group)', 'bedroom, above the bedside table');
     board('D3', 708, 300, '-x', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'bedroom, by the door');
     board('4', 403, 408, '+y', 120, 1, 'ceiling fan (dining)', 'hall, back wall by the bedroom');
     tube(732, 185, '+x', 200, 60, 'bedroom toilet, mirror side (D2)');
@@ -1011,14 +1083,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'master bedroom (50 from the walls), in the floating false ceiling'));
     fan(1300, 204, ZGB, 'master bedroom');
     spot(1503, 150, 225, 'bay window (B3)'); spot(1503, 282, 225, 'bay window (B3)');
-    strip(1220, 26, 1380, 26, 130, 'master bed, bed-top ambient (B2): above the bed head');
-    { const z = 3, x = 1210;   // master bed: head on the back wall
-      box(x - 1.5, x, 36, 230, z, z + 2, E.strip); box(x + 180, x + 181.5, 36, 230, z, z + 2, E.strip); box(x, x + 180, 230, 231.5, z, z + 2, E.strip);
-      el('Under-bed ambient LED strip, master bedroom (B2)', 'round the bed frame foot and sides, Z about 4', x + 90, 231, 4);
-      box(384, 584, 115.5, 117, z, z + 2, E.strip); box(384, 584, 297, 298.5, z, z + 2, E.strip); box(584, 585.5, 117, 297, z, z + 2, E.strip);   // bedroom bed: head on the east wall
-      el('Under-bed ambient LED strip, ground floor bedroom (D4)', 'round the bed frame foot and sides, Z about 4', 585, 200, 4); }
+    strip(1210, 26, 1390, 26, 130, 'master bed, bed-top ambient (B2): on the wall just above the headboard (55 – 125)');
+    // under-bed ambient strips: on the underside of the floating frame (underside at 26), 15 in from its edges, so hidden from above; they light the floor
+    [[1208, 1392, 27, 228, 'master bedroom (B2)'], [381, 582, 120, 288, 'ground floor bedroom (D4)']].forEach(([x1, x2, y1, y2, nm]) => { const z = 24, i = 15;
+      [[x1 + i, x2 - i, y1 + i, y1 + i + 1.5], [x1 + i, x2 - i, y2 - i - 1.5, y2 - i], [x1 + i, x1 + i + 1.5, y1 + i, y2 - i], [x2 - i - 1.5, x2 - i, y1 + i, y2 - i]].forEach(([a, b, c, d]) => box(a, b, c, d, z, z + 1.5, E.strip));
+      el('Under-bed ambient LED strip, ' + nm + ': under the floating bed frame, 15 in from its edges (hidden, lights the floor)', 'frame underside Z 26, strip at Z 24 – 25.5', (x1 + x2) / 2, y2 - i, 25); });
     board('B2', 1182, 24, '+y', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient, bed-top ambient', 'master bedroom, by the bed');
-    board('', 1283, 24, '+y', 40, 1, 'bed-side socket', 'master bed head');
+    board('', 1418, 24, '+y', 65, 1, 'bed-side socket', 'master bedroom, above the right bedside table');
     board('B1', 1230, 384, '-y', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'master bedroom, by the door');
     board('B3', 1480, 58, '-x', 120, 1, 'bay window lights', 'master bedroom, by the bay window');
     board('B4', 1120, 258, '+x', 120, 1, 'wardrobe area lights', 'master bedroom, by the dress opening');
@@ -1041,8 +1112,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     board('2', 1480, 449, '-x', 120, 2, 'socket switch + socket', 'drawing room west wall');
     board('1', 1270, 768, '-y', 120, 2, 'magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket', 'beside the main door');
     // living extension: TV and Dolby
-    box(916 - 72.5, 916 + 72.5, 903, 907, 100, 183, E.tv); box(916 - 101, 916 + 101, 905.5, 908, 92, 94, E.cctvc);
-    el('TV 65" on the extension front wall (the purple 202 bar in the drawing)', '65" screen about 145 × 83; bar 202 wide; Z 100 – 183 (assumed)', 916, 903, 140);
+    el('TV 65" point on the extension front wall (the purple 202 bar in the drawing); the TV and unit are the TV unit project model', 'TV unit 240 wide, top at 55; TV bottom at 70', 916, 903, 110);
     board('5', 1058, 908, '-y', 120, 2, 'socket switch + socket (TV)', 'extension front wall, right of the TV');
     board('6', 728, 812, '+x', 120, 1, 'socket switch + socket', 'extension east wall');
     speaker(806, 908, '-y', 70, 110, 'front left, beside the TV'); speaker(1028, 908, '-y', 70, 110, 'front right, beside the TV');
@@ -1083,7 +1153,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     fan(543, 204, ZF, 'first floor bedroom 1 (left)');
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZF, 'first floor bedroom 2 (right); kept, though crossed out in the drawing'));
     fan(1300, 204, ZF, 'first floor bedroom 2 (right)');
-    strip(1220, 26, 1380, 26, FF + 130, 'first floor bedroom 2, above the bed head');
+    strip(1210, 26, 1390, 26, FF + 130, 'first floor bedroom 2, above the bed head');
     tube(732, 128, '+x', FF + 200, 55, 'first floor toilet 1, mirror side'); tube(1096, 183, '-x', FF + 200, 55, 'first floor master toilet, mirror side');
     spot(845, 216, ZF, 'first floor dress 1, basin'); wallSpot(1048, 24, '+y', FF + 200, 'first floor master toilet, basin mirror');
     spot(800, 318, ZF, 'first floor dress 1'); spot(1038, 326, ZF, 'first floor dress 2');
@@ -1096,9 +1166,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
     ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
     // first floor boards (the drawing gives them no codes)
-    board('', 378, 205, '+x', 120, 2, 'bed-side', 'FF bedroom 1, bed head'); board('', 708, 210, '-x', 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', 120, 2, '', 'FF bedroom 1, east wall');
+    board('', 378, 92, '+x', 75, 2, 'bed-side', 'FF bedroom 1, above the back bedside table (clear of the headboard)'); board('', 708, 210, '-x', 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', 120, 2, '', 'FF bedroom 1, east wall');
     board('', 745, 384, '-y', 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', 120, 2, '', 'FF hall, east wall');
-    board('', 422, 768, '-y', 120, 2, '', 'FF hall, front wall'); board('', 1190, 24, '+y', 120, 2, '', 'FF bedroom 2, by the bed'); board('', 1309, 24, '+y', 120, 1, 'bed-head strip', 'FF bedroom 2, bed head');
+    board('', 422, 768, '-y', 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', 120, 2, '', 'FF bedroom 2, by the bed (clear of the headboard)'); board('', 1418, 24, '+y', 75, 1, 'bed-head strip', 'FF bedroom 2, above the right bedside table');
     board('', 1120, 251, '+x', 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', 120, 2, '', 'FF bedroom 2, by the hall slider');
     board('', 1096, 46, '-x', 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', 120, 2, '', 'FF hall, by the balcony slider'); board('', 814, 408, '+y', 120, 1, '(the "?" in the drawing)', 'FF hall back wall, between the bedroom sliders');
     cctv(1687, -90, FF + 240, -1, 0.05, 'first floor, side balcony back corner, looking along the back'); cctv(-75, 495, FF + 240, 0.6, -1, 'first floor, over the terrace'); cctv(1644, 990, FF + 240, -1, 0.05, 'first floor, front balcony west corner, looking along the front');
