@@ -133,7 +133,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Toilets and work area:</b> one damp-proof (IP65) ceiling light in each toilet, and a ceiling light in the work area (added: there were only mirror / counter lights).</li>
       <li><b>Hall:</b> a concealed magnetic track (looks like one continuous track, wired as 3 circuits: M1 dining and M2 family living on board 3, M3 drawing on board 1, joints marked blue; heads are movable: spot, linear or pendant), recessed in the plain hall false ceiling, round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Wi-Fi router. The Dolby speakers in the drawing are hidden for now.</li>
       <li><b>Under the stair:</b> MDB and the CCTV console; every CCTV camera has its own ethernet run to the console. Main switch outside on the east wall.</li>
-      <li><b>Outside (reduced):</b> side balcony 3 spots (was 6), verandah under it 3 (was 4), front of the stair window and dining one row of 3 (was two rows, 8), front balcony 3, none at roof level in front of the extension (the LED track lights cover the edges).  at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace; CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
+      <li><b>Outside (reduced):</b> every spot under a ceiling sits 26 – 30 from the wall so it washes the wall (premium look); the LED track lights light the outer edge.  side balcony 3 spots (was 6), verandah under it 3 (was 4), front of the stair window and dining one row of 3 (was two rows, 8), front balcony 3, none at roof level in front of the extension (the LED track lights cover the edges).  at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace; CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
       <li><b>Not drawn in 3D:</b> the wiring lines (2-way, 1-way, speaker and CCTV runs) and the green check marks.</li>
     </ul>
   </details>
@@ -147,7 +147,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Extension east side glass:</b> fixed glass 60 wide × 180 high in the east side wall (EX2), Y 820 – 880, sill 30, top 210 (position and sill assumed: confirm).</li>
       <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, Y 258 – 438 from the wall C corner, as in the kitchen drawing; the upper cabinets fill the rest of wall B.</li>
       <li><b>Kitchen ceiling:</b> plain gypsum false ceiling at 268, level with the top of the upper cabinets; the kitchen lights, fan and the ceiling exhaust fan are in it.</li>
-      <li><b>Staircase and dressing:</b> no wall lights inside the staircase: 4 LED ceiling lights in the plain false ceiling over the stair (570). All 4 dressing areas (including the ground floor wash area) use the same slim square panel pair as the bedrooms.</li>
+      <li><b>Staircase and dressing:</b> no wall lights inside the staircase: 2 LED ceiling lights (one over each flight) in the plain false ceiling over the stair (570). All 4 dressing areas (including the ground floor wash area) use the same slim square panel pair as the bedrooms.</li>
       <li><b>Exhaust fans:</b> all ceiling exhaust fans (kitchen and every toilet), in the false ceiling, ducted out through the wall above it; the wall EF openings are now the duct outlets, high above the false ceiling (Z 265 – 295 above each floor). All toilets have a plain gypsum false ceiling at 260 with the exhaust fan in it; toilet wall tiles run floor to false ceiling. All 4 dressing areas (ground floor wash / dress and both first floor dress areas) have a plain false ceiling at 268, the same as the kitchen and the wardrobe pages, with the wardrobes running up to it.</li>
       <li><b>Furniture:</b> the kitchen, beds, wardrobes and TV unit are the same models as on their own pages, loaded in the background; simple boxes show until then.</li>
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
@@ -1177,7 +1177,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     box(930, 954, 540, 550, 78, 84, E.mag); el('Wi-Fi router (behind the sofa)', 'GF, Z about 80', 942, 545, 80);
     // stair and under-stair
     // staircase: no wall lights inside, only ceiling lights, in the plain gypsum over the stair top (570), lighting both flights (boards 7, 8)
-    [[74, 618], [74, 718], [225, 618], [225, 718]].forEach(([x, y]) => ledLight(x, y, ZF, 'staircase, in the plain false ceiling over the stair (570)'));
+    [[190, 618], [190, 718]].forEach(([x, y]) => ledLight(x, y, ZF, 'staircase, one over each flight, in the plain false ceiling over the stair (570); 15 W COB downlight (2 are enough)'));
     board('S1', 90, 768, '-y', 120, 2, 'socket switch + socket', 'stair front wall');
     board('S2', 24, 693, '+x', 120, 2, 'socket switch + socket', 'stair east wall');
     board('7', 378, 762, '+x', 120, 1, 'staircase lights', 'hall, at the stair foot');
@@ -1190,10 +1190,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     [163, 519].forEach(y => wallSpot(0, y, '-x', 230, 'outside, east wall'));
     [230, 864, 1312].forEach(x => wallSpot(x, 0, '-y', 230, 'outside, back wall'));
     [130, 396, 662].forEach(y => spot(1534, y, ZB, 'open verandah (west), in the ceiling under the side balcony (reduced 4 → 3, with the LED track)'));
-    [116, 350, 589].forEach(x => spot(x, 860, ZF, 'front of the stair window and dining, in the roof overhang ceiling: one row (was two rows, 8 lights)'));
+    [116, 350, 589].forEach(x => spot(x, 818, ZF, 'front of the stair window and dining, in the roof overhang ceiling, 26 from the wall to wash it (one row)'));
     spot(674, 850, ZB, 'beside the extension (east), in the ceiling under the first floor band');
     [845, 1080].forEach(x => spot(x, 962, ZB, 'in front of the extension, in the ceiling under the first floor band'));
-    [[1193, 846], [1405, 810], [1578, 810]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony)'));
+    [[1193, 818], [1405, 818], [1578, 818]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony), 26 from the wall to wash it'));
     OUTL = false;
     plate(1290, 792, '+y', 135, 155, 9, 4, E.red); el('Doorbell camera, beside the main door', 'outside, Z about 145', 1290, 796, 145);
     ltrack(1700, 0, 1700, 932, ZB, 'under the side balcony, 60 in from its edge (GF verandah ceiling)');
@@ -1216,7 +1216,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     OUTL = true;
     wallSpot(354, 256, '-x', FF + 200, 'open terrace, on the bedroom wall'); wallSpot(69, 544, '-y', FF + 200, 'open terrace, on the stair wall');
     [130, 396, 662].forEach(y => spot(1534, y, ZF, 'side balcony, in the ceiling (reduced 6 → 3, with the LED track)'));
-    [1175, 1310, 1428].forEach(x => spot(x, 810, ZF, 'front balcony, in the ceiling'));   // the stair / dining part of this row is dropped: one row there now
+    [1175, 1310, 1428].forEach(x => spot(x, 818, ZF, 'front balcony, in the ceiling, 26 from the wall to wash it'));   // the stair / dining part of this row is dropped: one row there now
     // in front of the extension at roof level: no spots, the LED track along the roof edge is enough there
     OUTL = false;
     // linear COB lights: black aluminium profile with 5 COB LEDs in a row, 60 long; in a line in the floating ceiling (570) straight above the
