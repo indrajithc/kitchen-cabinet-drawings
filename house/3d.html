@@ -124,7 +124,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, as in the kitchen drawing.</li>
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
       <li><b>Ground floor windows</b> (and the side stair glazing): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
-      <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the brick shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof. On the east side of the extension the band turns and runs back to the front wall (792), over the planter.</li>
+      <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the brick shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof. On the east side of the extension the band turns and runs back to the front wall (792).</li>
+      <li><b>Ground floor base:</b> under the verandah and in front of the extension the base is one smooth 50 slab band (−50 – 0), the mirror of the ground floor top (260 – 310), with the same outline (644 – 1764 to the 992 line, and the west side). The entry steps stand in front of it (Y 992 – 1082), so the band runs unbroken. No planter.</li>
       <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 570 – 620). The roof edge beams (front, back, sides) are the same 50 (570 – 620), flush with the slab edge, with no lip, parapet or drop, like the ground floor top edge; the roof overhangs have a flat underside at 570 too.</li>
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
@@ -417,7 +418,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(9, 12, 900, 10), M.concrete); pole.position.set(b[0] + 30, GL + 450, b[1] + 40); pole.castShadow = true; G.site.add(pole);
   }
   // 3 m gate opening in the road side, and a paved drive to the verandah steps
-  slab([[1260, 2385], [960, 2420], [1305, 992], [1455, 992]], null, GL + 1.5, 3, M.pave, G.site);
+  slab([[1260, 2385], [960, 2420], [1305, 1082], [1455, 1082]], null, GL + 1.5, 3, M.pave, G.site);
   tag('SI', 'Plot boundary (site plan, scaled)', 'corners ' + PLOT.map(p => `(${p[0]}, ${p[1]})`).join(' '), 1828, 2325, GL + 40, G.site);
   tag('SI', '8 m road on the north side', '800 wide', 900, 2900, GL + 30, G.site);
   tag('SI', '3 m gate and paved drive to the verandah steps', 'gate X 960 – 1260 at the road', 1250, 1800, GL + 30, G.site);
@@ -461,28 +462,32 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // ===== Plinth (GL → 0) with stone-clad band, floors =====
   const PL = G.gf;
   B(0, 1504, 0, 792, GL, -0.5, stoneMat, PL);                    // main block
-  // open verandah on the full balcony footprint (site plan outline 1764 × 992): front 1102 – 1764, and along the west side under the side balcony
-  B(1102, 1764, 792, 902, GL, -0.5, stoneMat, PL);               // front verandah
-  B(1504, 1764, 0, 792, GL, -0.5, stoneMat, PL);                 // west side verandah
-  B(654, 1102, 792, 932, GL, -15.5, stoneMat, PL);               // extension base (its front is 60 behind the balcony / beam line, 992)
+  // ground floor base: one smooth 50 slab band (−50 – 0), the mirror of the ground floor top (260 – 310), under the same outline:
+  // front 644 – 1764 to the 992 line, and the west side under the side balcony. Steps stand outside it, so the band runs unbroken.
+  const BASE = M.slabEdge;
+  B(1102, 1764, 792, 992, GL, -0.5, BASE, PL);                   // front verandah
+  B(1504, 1764, 0, 792, GL, -0.5, BASE, PL);                     // west side verandah
+  B(644, 1102, 932, 992, GL, -0.5, BASE, PL);                    // in front of the extension (its brick front is 60 behind the 992 line)
+  B(644, 704, 792, 932, GL, -0.5, BASE, PL);                     // east of the extension, back to the front wall
+  B(704, 1102, 792, 932, GL, -15.5, BASE, PL);                   // under the extension (floor −15)
   tagBox('PN', 'Plinth, main block, stone-clad band', 0, 1504, 0, 792, GL, 0, PL, [750, 792 + 12, -25]);
-  tagBox('PN', 'Plinth, front open verandah', 1102, 1764, 792, 902, GL, 0, PL, [1200, 902 + 10, -25]);
-  tagBox('PN', 'Plinth, west open verandah (under the side balcony)', 1504, 1764, 0, 792, GL, 0, PL, [1764 + 12, 400, -25]);
-  tagBox('PN', 'Plinth, living extension base (front 60 behind the balcony line)', 654, 1102, 792, 932, GL, -15, PL, [800, 932 + 12, -30]);
+  tagBox('PN', 'Ground floor base band, front: one smooth 50 slab like the ground floor top, X 644 – 1764 to the 992 line', 644, 1764, 792, 992, GL, 0, PL, [1200, 992 + 12, -25]);
+  tagBox('PN', 'Ground floor base band, west (under the side balcony), same 50 slab', 1504, 1764, 0, 792, GL, 0, PL, [1764 + 12, 400, -25]);
+  tagBox('PN', 'Base under the living extension (top −15)', 704, 1102, 792, 932, GL, -15, PL, [903, 850, -30]);
   tag('PN', 'Plinth protection kerb round the house at ground', '30 high (Z −50 – −20), 6 out from the plinth', -6, 300, GL + 15, PL);
-  B(-6, 1510, -6, 798, GL, GL + 30, M.concrete, PL, false); B(648, 1770, -6, 998, GL, GL + 30, M.concrete, PL, false);   // plinth protection at ground
-  // verandah steps: 3 steps of 12.5 at X 1305 – 1457
-  [[902, 932, -12.5], [932, 962, -25], [962, 992, -37.5]].forEach(([y1, y2, z]) => B(1305, 1457, y1, y2, GL, z, M.stairStone, PL));
-  tag('PN', 'Verandah entry steps, 3 steps (risers 12.5, treads 30)', '152 wide × 90 deep (X 1305 – 1457, Y 902 – 992)', 1381, 992 + 10, -20, PL);
-  B(1102, 1305, 902, 992, GL, -0.5, stoneMat, PL); B(1457, 1764, 902, 992, GL, -0.5, stoneMat, PL);   // verandah floor either side of the steps
+  B(-6, 1510, -6, 798, GL, GL + 30, M.concrete, PL, false); B(638, 1770, -6, 998, GL, GL + 30, M.concrete, PL, false);   // plinth protection at ground
+  // verandah steps: 4 risers of 12.5, 3 treads of 30, at X 1305 – 1457, standing in front of the base band (Y 992 – 1082)
+  [[992, 1022, -12.5], [1022, 1052, -25], [1052, 1082, -37.5]].forEach(([y1, y2, z]) => B(1305, 1457, y1, y2, GL, z, M.stairStone, PL));
+  tag('PN', 'Verandah entry steps, 3 treads of 30, risers 12.5, in front of the base band', '152 wide × 90 deep (X 1305 – 1457, Y 992 – 1082)', 1381, 1082 + 10, -20, PL);
   // GF finished floors (tiles), the sunken family living (−15) and its double-height extension (old courtyard)
   const floorGF = [[0, 0], [1504, 0], [1504, 792], [0, 792]];
   slab(floorGF, [rect(728, 558, 1078, 768)], 0, 0.5, M.tileFloor, G.gf);
   B(728, 1078, 558, 768, -15.5, -15, M.sunk, G.gf);
   tag('PN', 'Ground floor tile floor', 'Z 0, whole main block except the sunken living', 553, 600, 8, G.gf);
   tag('PN', 'Sunken family living floor', '350 × 210, Z −15 (X 728 – 1078, Y 558 – 768)', 903, 600, -7, G.gf);
-  tag('PN', 'Verandah floor finish, stone', 'Z 0, front 1102 – 1764 × 792 – 992 and west 1504 – 1764 × 0 – 792', 1634, 600, 8, G.gf);  B(1102, 1764, 792, 902, -0.5, 0, M.stairStone, G.gf); B(1504, 1764, 0, 792, -0.5, 0, M.stairStone, G.gf);   // verandah floor finish
-  B(1102, 1305, 902, 992, -0.5, 0, M.stairStone, G.gf); B(1457, 1764, 902, 992, -0.5, 0, M.stairStone, G.gf);
+  tag('PN', 'Verandah floor finish, stone', 'Z 0, front 644 – 1764 × 792 – 992 (outside the extension) and west 1504 – 1764 × 0 – 792', 1634, 600, 8, G.gf);
+  B(1102, 1764, 792, 992, -0.5, 0, M.stairStone, G.gf); B(1504, 1764, 0, 792, -0.5, 0, M.stairStone, G.gf);   // verandah floor finish
+  B(644, 1102, 932, 992, -0.5, 0, M.stairStone, G.gf); B(644, 704, 792, 932, -0.5, 0, M.stairStone, G.gf);
   B(728, 1078, 768, 908, -15.5, -15, M.sunk, G.court);
   tag('PN', 'Living extension floor, sunken like the family living', '350 × 140, Z −15 (X 728 – 1078, Y 768 – 908)', 903, 880, -7, G.court);   // the old courtyard is now part of the family living: same sunken floor (−15)
 
@@ -660,13 +665,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     B(704, 1102, 908, 932, -15, top, brickMat, g);   // front face, 60 behind the balcony / beam line (992)
     B(704, 728, 792, 908, -15, top, brickMat, g); B(1078, 1102, 792, 908, -15, top, brickMat, g);
     B(704, 1102, 908, 932, top, top + 6, M.fascia, g); B(704, 728, 792, 908, top, top + 6, M.fascia, g); B(1078, 1102, 792, 908, top, top + 6, M.fascia, g);
-    B(654, 704, 792, 932, -15, 45, brickMat, g);     // low planter on the outer edge (to X 654)
-    B(660, 698, 800, 924, 45, 47, M.soil, g);
     tagBox('EX', 'Living extension front wall, brick clad, rising above the roof (60 behind the balcony line)', 704, 1102, 908, 932, -15, top, g, [800, 932 + 14, 150]);
     tagBox('EX', 'Living extension east side wall, brick clad', 704, 728, 792, 908, -15, top, g, [704 - 14, 850, 150]);
     tagBox('EX', 'Living extension west side wall, brick clad', 1078, 1102, 792, 908, -15, top, g, [1102 + 14, 850, 150]);
     tagBox('EX', 'Brick walls: top capping band', 704, 1102, 908, 932, top, top + 6, g, [903, 932 + 14, top + 14]);
-    tagBox('EX', 'Low planter on the outer edge', 654, 704, 792, 932, -15, 45, g, [654 - 14, 862, 30]);
   }
 
   // ===== Furniture (for scale) =====
