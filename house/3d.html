@@ -125,6 +125,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
       <li><b>Ground floor windows</b> (and the side stair glazing): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
       <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the brick shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof. On the east side of the extension the band turns and runs back to the front wall (792).</li>
+      <li><b>Main door:</b> solid teak pivot door, one leaf 150 wide × 260 high (X 1305 – 1455, in line with the steps), no glass.</li>
       <li><b>Ground floor base:</b> under the verandah and in front of the extension the base is one smooth 50 slab band (−50 – 0), the mirror of the ground floor top (260 – 310), with the same outline (644 – 1764 to the 992 line, and the west side). The verandah floor has the same smooth finish, and the entry steps are cut into the band's front edge (Y 902 – 992) in that finish too. No planter.</li>
       <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 570 – 620). The roof edge beams (front, back, sides) are the same 50 (570 – 620), flush with the slab edge, with no lip, parapet or drop, like the ground floor top edge; the roof overhangs have a flat underside at 570 too.</li>
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
@@ -285,7 +286,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     if (o.k === 'win' && o.wood && o.fixed) return `Fixed glass in a wood-finish steel frame${o.grid ? `, ${o.grid[0]} × ${o.grid[1]} panes` : ''}`;
     if (o.k === 'win' && o.wood) return `Tata Pravesh steel window, wood finish, 3 layers (glass casements, mesh, grill)${o.tall ? ', tall with transoms' : ''}`;
     if (o.k === 'win') return 'Window, glass in a dark frame';
-    if (o.k === 'md') return 'Main door MD, teak leaf with a glass side strip';
+    if (o.k === 'md') return 'Main door: solid teak pivot door, one leaf, no glass';
     if (o.k === 'door') return o.wc ? 'Toilet door D2' : 'Door D1';
     if (o.k === 'sd') return 'Sliding glass door, 2 leaves';
     if (o.k === 'ef') return 'Exhaust fan opening EF';
@@ -343,12 +344,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       if (o.k === 'win' && o.tall) for (let z = o.z1 + 77; z < o.z2 - 20; z += 77) along(axis, o.s1, o.s2, tm - 3, tm + 3, z, z + 4, M.frame, g);   // tall stair glazing: transoms
     } else if (o.k === 'door' || o.k === 'md') {
       frame(o.s1, o.s2, o.z1, o.z2);
-      if (o.k === 'md') {   // main door: wide teak leaf with a side glass strip
-        const lite = Math.min(50, (o.s2 - o.s1) * 0.25);
-        along(axis, o.s1 + f, o.s1 + lite, tm - 1, tm + 1, o.z1, o.z2 - f, M.glass, g);
-        along(axis, o.s1 + lite, o.s1 + lite + 4, tm - 4, tm + 4, o.z1, o.z2, M.frame, g);
-        along(axis, o.s1 + lite + 4, o.s2 - f, tm - 2.5, tm + 2.5, o.z1, o.z2 - f, M.wood, g);
-        for (let z = o.z1 + 20; z < o.z2 - 20; z += 12) along(axis, o.s1 + lite + 14, o.s2 - 15, tm - 3, tm + 3, z, z + 4, M.woodLight, g);   // grooves
+      if (o.k === 'md') {   // main door: one solid teak pivot leaf, full width and height, no glass; pivot pins top and bottom, long pull handle
+        along(axis, o.s1 + f, o.s2 - f, tm - 3, tm + 3, o.z1, o.z2 - f, M.wood, g);
+        for (let z = o.z1 + 20; z < o.z2 - 20; z += 12) along(axis, o.s1 + 15, o.s2 - 15, tm - 3.6, tm + 3.6, z, z + 4, M.woodLight, g);   // grooves
+        const pv = o.s1 + (o.s2 - o.s1) * 0.25; [o.z1, o.z2 - f - 2].forEach(z => along(axis, pv - 2, pv + 2, tm - 2, tm + 2, z - 1, z + 3, M.steel, g));   // pivot pins, a quarter in from one side
+        const hx = o.s2 - f - 18; along(axis, hx - 2, hx + 2, tm - 9, tm + 9, o.z1 + 60, o.z1 + 180, M.steel, g);   // pull handle, both faces
       } else {
         along(axis, o.s1 + f, o.s2 - f, tm - 2, tm + 2, o.z1, o.z2 - f, o.wc ? M.white : M.wood, g);
         const hx = o.s2 - f - 8; along(axis, hx - 1, hx + 1, tm - 5, tm + 5, o.z1 + 95, o.z1 + 110, M.steel, g);   // handle
@@ -496,7 +496,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // outer walls
   wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ef(932)], g1);   // back (south)
   wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 312, s2: 492, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }], g1);   // kitchen: 180 × 60 fixed glass, sill 104 (kitchen drawing)                                                          // east: work area, kitchen
-  wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1255, s2: 1455, z1: 0, z2: 260, k: 'md' }], g1);   // front (north)
+  wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1305, s2: 1455, z1: 0, z2: 260, k: 'md' }], g1);   // front (north)
   wall('Y', 1480, 1504, 0, 792, 0, Z1, [{ s1: 54, s2: 354, z1: 53, z2: 270, k: 'none' }], g1);                         // west, with the bay window opening
   // stair core: east wall and front wall run full height (0 → 608) with tall glazing
   wall('Y', 0, W, 544, 792, 0, RF - SL, [{ s1: 592, s2: 741, z1: 173, z2: 516, k: 'win', tall: true, wood: true }], g1);
@@ -691,7 +691,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
   sofa(760, 575, 1000, 640, -15); sofa(760, 640, 820, 740, -15); table(860, 660, 980, 720, -15, 40);   // family living (sunken)
   sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
-  B(1180, 1260, 820, 880, 0, 45, M.woodLight, F); B(1380, 1460, 820, 880, 0, 45, M.woodLight, F);       // verandah chairs
   // first floor
   bed(453, 30, 180, 200, FF); bed(1210, 30, 180, 200, FF);
   B(735, 780, 231, 382, FF, FF + 210, M.wood, F); B(917, 962, 258, 382, FF, FF + 210, M.wood, F);    // dress wardrobes
