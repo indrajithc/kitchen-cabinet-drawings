@@ -132,6 +132,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
       <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same floor level (0) and tiles, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with its walls kept.</li>
+      <li><b>Floor tiles (Kajaria, full white body, all laid with the long side across the front like the verandah tiles):</b> the ground floor open hall (dining, family living, drawing) and the double-height living extension: Aesthetic Bianco 120 × 180 glossy (Swift Polish). All toilets, both floors: Statuario Luxe 60 × 120 matte. Every other room, the hall, kitchen, stair landing and both first floor balconies: Statuario Luxe 60 × 120 glossy (Super White). Toilet walls: Statuario Luxe 60 × 120 glossy floor to ceiling, except the two 90 wide walls of each shower corner in Onyx Terquoise 60 × 120 glossy. Patterns are drawn to show size and look, not the exact veining.</li>
       <li><b>Finishes:</b> the extension walls (front and both sides, inside and out) are clad in Kajaria timber oak wood-look tile, 20 × 120 planks laid horizontally (a gap line between rows, the plank ends butt tight), light oak. The verandah floor top is the same timber oak tile in 60 × 120; the edge of the 50 base band stays smooth.</li>
       <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
       <li><b>Assumed (not drawn):</b> slab 12 thick; window heads at 210; sills 65 (bedrooms), 100 (kitchen), 110 (work area); the roof does not cover the open terrace;  a 100 high, 15 thick concrete parapet round the open terrace; furniture is only to show scale.</li>
@@ -260,6 +261,40 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const slabTex = (tex, size) => { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(1 / size, 1 / size); return t; };
   M.grass = mat(0xffffff, { map: slabTex(grassTex, 300) });
   M.tileFloor = mat(0xffffff, { map: slabTex(tileTex, 120), roughness: 0.55 });
+  // ----- Kajaria marble-look floor tiles (slab UVs are plan cm, so one texture repeat = one tile) -----
+  // marble: white body, soft grey veins, thin joints round the tile edge. tw × th = tile size in cm.
+  function marbleTex(tw, th, o) {
+    const ppc = 2.2, w = Math.round(tw * ppc), h = Math.round(th * ppc);
+    const t = canvasTex(w, h, (x) => {
+      x.fillStyle = o.base; x.fillRect(0, 0, w, h);
+      // faint clouding
+      for (let i = 0; i < 40; i++) { const g = x.createRadialGradient(Math.random() * w, Math.random() * h, 0, Math.random() * w, Math.random() * h, 40 + Math.random() * 120);
+        g.addColorStop(0, o.cloud); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }
+      // veins: long diagonal strokes, a few bold, many fine
+      for (let i = 0; i < o.veins; i++) {
+        const bold = i < o.bold; x.strokeStyle = bold ? o.vein : o.fine; x.lineWidth = bold ? 1.6 + Math.random() * 2.2 : 0.6 + Math.random() * 0.8;
+        x.beginPath(); let px = Math.random() * w * 1.4 - w * 0.2, py = -10; x.moveTo(px, py);
+        while (py < h + 10) { const nx = px + (Math.random() - 0.35) * 60, ny = py + 25 + Math.random() * 45; x.quadraticCurveTo(px + (Math.random() - 0.5) * 50, (py + ny) / 2, nx, ny); px = nx; py = ny; }
+        x.stroke();
+      }
+      x.strokeStyle = o.joint; x.lineWidth = 1.5; x.strokeRect(0.75, 0.75, w - 1.5, h - 1.5);   // tile joint
+    });
+    t._tile = [tw, th]; return t;
+  }
+  const onSlab = t => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(1 / t._tile[0], 1 / t._tile[1]); return c; };
+  // Aesthetic Bianco 120 × 180, glossy (Swift Polish): soft white with light grey wisps
+  // floor tiles all laid the same way as the verandah tiles: long side along the plan X (across the front)
+  M.bianco = mat(0xffffff, { map: onSlab(marbleTex(180, 120, { base: '#f6f5f1', cloud: 'rgba(214,212,206,0.05)', vein: 'rgba(160,160,158,0.22)', fine: 'rgba(180,180,178,0.13)', veins: 10, bold: 2, joint: '#e2e0da' })), roughness: 0.22 });
+  // Statuario Luxe 60 × 120, glossy (Super White): bright white with bolder grey veins
+  const statOpts = { base: '#fcfcfa', cloud: 'rgba(225,225,222,0.05)', vein: 'rgba(125,127,129,0.34)', fine: 'rgba(160,162,164,0.18)', veins: 7, bold: 2, joint: '#e0e0dc' };
+  const statTex = marbleTex(60, 120, statOpts), statFloorTex = marbleTex(120, 60, statOpts);
+  M.statGloss = mat(0xffffff, { map: onSlab(statFloorTex), roughness: 0.22 });
+  // Statuario Luxe 60 × 120, matte: same look, no shine (toilet floors)
+  M.statMatte = mat(0xffffff, { map: onSlab(statFloorTex), roughness: 0.75 });
+  // wall tiles on boxes: repeat by the face size, 60 wide × 120 high (standing)
+  const statWall = texMat(statTex, [60, 120], 0xffffff, { roughness: 0.22 });
+  // Onyx Terquoise 60 × 120, glossy: turquoise onyx with pale veins (the two shower walls)
+  const onyxWall = texMat(marbleTex(60, 120, { base: '#2e9a96', cloud: 'rgba(130,215,205,0.16)', vein: 'rgba(235,246,240,0.55)', fine: 'rgba(205,238,230,0.30)', veins: 10, bold: 3, joint: '#277c78' }), [60, 120], 0xffffff, { roughness: 0.2 });
   M.grassOut = mat(0xa6b892, { roughness: 1 });
 
   const G = {};
@@ -288,7 +323,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // TAGS: { code, kind, desc, size, x, y, z (plan), grp (shown only with that group), sp (sprite) }
   const TAGS = [], tagN = {};
   const KIND = { WL: 'Walls', WN: 'Windows and glazing', DR: 'Doors', SD: 'Sliding glass doors', EF: 'Exhaust fans', BM: 'Beams and bands', SB: 'Slabs', GY: 'Gypsum ceilings', PL: 'Pillars',
-    RL: 'Railings', ST: 'Stair', PN: 'Plinth, floors and steps', FT: 'Foundation', EX: 'Living extension (old courtyard)', BW: 'Bay window', RF: 'Roof items', SI: 'Site' };
+    RL: 'Railings', ST: 'Stair', PN: 'Plinth, floors and steps', FT: 'Foundation', EX: 'Living extension (old courtyard)', BW: 'Bay window', TL: 'Toilet wall tiles', RF: 'Roof items', SI: 'Site' };
   const r0 = v => Math.round(v * 10) / 10;
   const span = (a, b) => `${r0(Math.min(a, b))} – ${r0(Math.max(a, b))}`;
   const boxSize = (X1, X2, Y1, Y2, Z1, Z2) => `${r0(Math.abs(X2 - X1))} × ${r0(Math.abs(Y2 - Y1))} × ${r0(Math.abs(Z2 - Z1))} (X ${span(X1, X2)}, Y ${span(Y1, Y2)}, Z ${span(Z1, Z2)})`;
@@ -507,15 +542,21 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // verandah steps: 4 risers of 12.5, 3 treads of 30, at X 1305 – 1457, cut into the base band (Y 902 – 992), same finish as the band
   [[902, 932, -12.5], [932, 962, -25], [962, 992, -37.5]].forEach(([y1, y2, z]) => B(1305, 1457, y1, y2, GL, z, BASE, PL));
   tag('PN', 'Verandah entry steps, 3 treads of 30, risers 12.5, cut into the base band, same finish', '152 wide × 90 deep (X 1305 – 1457, Y 902 – 992)', 1381, 992 + 10, -20, PL);
-  // GF finished floors: one level (0) and the same tiles everywhere inside, the family living and its double-height extension (old courtyard) included (no sunken floor)
+  // GF finished floors, all at one level (0):
+  //   open hall (dining, family living, drawing) + the double-height living extension: Kajaria Aesthetic Bianco 120 × 180 glossy
+  //   toilets: Kajaria Statuario Luxe 60 × 120 matte;  everything else inside: Statuario Luxe 60 × 120 glossy (Super White)
+  //   all full white body tiles, long side along the plan X like the verandah tiles
   const floorGF = [[0, 0], [1504, 0], [1504, 792], [0, 792]];
-  slab(floorGF, null, 0, 0.5, M.tileFloor, G.gf);
-  tag('PN', 'Ground floor tile floor, one level throughout (family living included)', 'Z 0, whole main block', 553, 600, 8, G.gf);
+  const famZone = [[378, 408], [1480, 408], [1480, 768], [1078, 768], [1078, 908], [728, 908], [728, 768], [378, 768]], toiletsGF = [rect(732, 24, 892, 217), rect(916, 24, 1096, 244)];
+  slab(floorGF, [[[378.5, 408.5], [1479.5, 408.5], [1479.5, 768], [1078, 768], [1078, 791.5], [728, 791.5], [728, 768], [378.5, 768]], ...toiletsGF], 0, 0.5, M.statGloss, G.gf);
+  slab(famZone, null, 0.05, 0.55, M.bianco, G.gf);
+  toiletsGF.forEach(r => slab(r, null, 0, 0.5, M.statMatte, G.gf));
+  tag('PN', 'Ground floor bedrooms, kitchen, work area, wash, dress, stair foot: Kajaria Statuario Luxe 60 × 120, glossy (Super White), full white body, long side along X', 'Z 0, main block except the hall and the toilets', 543, 250, 8, G.gf);
+  tag('PN', 'Open hall (dining, family living, drawing) + living extension: Kajaria Aesthetic Bianco 120 × 180, glossy (Swift Polish), full white body, long side along X', 'X 378 – 1480 × Y 408 – 768, plus X 728 – 1078 × Y 768 – 908; Z 0', 903, 660, 8, G.gf);
+  tag('PN', 'Ground floor toilets: Kajaria Statuario Luxe 60 × 120, matte, full white body', 'X 732 – 892 × Y 24 – 217 and X 916 – 1096 × Y 24 – 244, Z 0', 1006, 130, 8, G.gf);
   tag('PN', 'Verandah floor top: Kajaria timber oak wood-look tile 60 × 120 (base band edge stays smooth)', 'Z 0, front 644 – 1764 × 792 – 992 (outside the extension) and west 1504 – 1764 × 0 – 792', 1634, 600, 8, G.gf);
   // verandah floor top: Kajaria timber oak wood-look tile 60 × 120 (the band's edge stays smooth)
   [[1102, 1764, 792, 902], [1102, 1305, 902, 992], [1457, 1764, 902, 992], [1504, 1764, 0, 792], [644, 1102, 932, 992], [644, 704, 792, 932]].forEach(([a, b, c, d]) => B(a, b, c, d, -0.5, 0, oakFloor(a, b, c, d), G.gf));
-  slab(rect(728, 792, 1078, 908), null, 0, 0.5, M.tileFloor, G.court);
-  tag('PN', 'Living extension floor, same level and tiles as the house', '350 × 116, Z 0 (X 728 – 1078, Y 792 – 908)', 903, 880, 8, G.court);   // the old courtyard is now part of the family living: same floor
 
   // ===== Ground floor walls (Z 0 → 298, under the first floor slab) =====
   const g1 = G.gf, Z1 = FF - SL;
@@ -560,8 +601,14 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   tag('SB', 'First floor slab (ground floor roof), 12 thick, top 310: main block, open terrace + 90 back ledge, 90 east overhang beside the kitchen only, side and front balconies; holes for the stair and the void', 'outline X −90 – 1764, Y −90 – 992; top Z 310', 150, 300, FF + 8, G.ff);
   tag('SB', 'Stair opening in the first floor slab', '302 × 200 (X 24 – 326, Y 568 – 768)', 175, 600, FF + 8, G.ff);
   tag('SB', 'Double-height void opening in the first floor slab', '660 × 213 (X 674 – 1334, Y 555 – 768)', 1004, 560, FF + 8, G.ff);  // FF floor finish inside the block and on the balconies
-  slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole], FF + 0.5, 0.5, M.floorFF, G.ff);
-  slab([[326, 568], [378, 568], [378, 792], [326, 792]], null, FF + 0.5, 0.5, M.floorFF, G.ff);
+  // first floor: rooms, hall and both balconies in Statuario Luxe 60 × 120 glossy; toilets in the matte one
+  const toiletsFF = [rect(732, 24, 892, 217), rect(916, 24, 1096, 244)];
+  slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole, ...toiletsFF], FF + 0.5, 0.5, M.statGloss, G.ff);
+  toiletsFF.forEach(r => slab(r, null, FF + 0.5, 0.5, M.statMatte, G.ff));
+  slab([[326, 568], [378, 568], [378, 792], [326, 792]], null, FF + 0.5, 0.5, M.statGloss, G.ff);
+  slab([[1504, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, FF + 0.5, 0.5, M.statGloss, G.ff);   // balconies
+  tag('PN', 'First floor rooms, hall and both balconies: Kajaria Statuario Luxe 60 × 120, glossy (Super White), full white body, long side along X', 'Z 310', 1300, 600, FF + 8, G.ff);
+  tag('PN', 'First floor toilets: Kajaria Statuario Luxe 60 × 120, matte, full white body', 'X 732 – 892 × Y 24 – 217 and X 916 – 1096 × Y 24 – 244, Z 310', 1006, 130, FF + 8, G.ff);
   // slab edge bands (drop beams) on the balconies, as on the front elevation
   // Ground floor top over the open verandah: the 260 / 200 cantilever is carried by 3 beams each way inside a 50 deep top.
   // Gypsum fills between the beams, flush with their bottoms (260), so from below it reads as one thick flat slab: no drop at the edge.
@@ -608,6 +655,36 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   wall('X', 244, 256, 916, 1096, Z2a, Z2b, [door(1018, 1095, FF, 210, true)], g2);
   wall('Y', 1096, 1120, 0, 256, Z2a, Z2b, [], g2);
   wall('X', 384, 408, 1120, 1480, Z2a, Z2b, [sd(1120, 1370, FF, CEIL)], g2);                                             // bedroom 2 to the hall
+
+  // ----- Toilet walls: tiled floor to ceiling. Statuario Luxe 60 × 120 glossy; the two 90 wide walls of each shower corner in Onyx Terquoise 60 × 120 glossy -----
+  // tface(axis, t, dir, s1, s2, z1, z2, holes, m): a 1 thick tile skin on the wall face at t (dir +1 / −1 = into the room), with openings cut out
+  function tface(axis, t, dir, s1, s2, z1, z2, holes, m, g) {
+    const t1 = dir > 0 ? t : t - 1, t2 = dir > 0 ? t + 1 : t; let cur = s1;
+    holes.filter(o => o.s2 > s1 && o.s1 < s2).sort((a, b) => a.s1 - b.s1).forEach(o => {
+      const a = Math.max(s1, o.s1), b = Math.min(s2, o.s2);
+      if (a > cur) along(axis, cur, a, t1, t2, z1, z2, m, g);
+      if (o.z1 > z1) along(axis, a, b, t1, t2, z1, o.z1, m, g);
+      if (o.z2 < z2) along(axis, a, b, t1, t2, o.z2, z2, m, g);
+      cur = Math.max(cur, b);
+    });
+    if (cur < s2) along(axis, cur, s2, t1, t2, z1, z2, m, g);
+  }
+  [[0, Z1, G.gf, 'GF', { ef1: 749, ef2: 932, d1: [815, 890], d2: [1019, 1092] }], [FF, FF + CEIL, G.ff, 'FF', { ef1: 754, ef2: 937, d1: [733, 810], d2: [1018, 1095] }]].forEach(([z0, zt, g, fl, o]) => {
+    const ef = x => ({ s1: x, s2: x + 30, z1: z0 + 180, z2: z0 + 210 }), dr = ([a, b]) => ({ s1: a, s2: b, z1: z0, z2: z0 + 210 });
+    // toilet 1 (X 732 – 892, Y 24 – 217); shower in the back-west corner X 802 – 892, Y 24 – 114
+    tface('X', 24, 1, 732, 802, z0, zt, [ef(o.ef1)], statWall, g); tface('X', 24, 1, 802, 892, z0, zt, [], onyxWall, g);
+    tface('Y', 892, -1, 24, 114, z0, zt, [], onyxWall, g); tface('Y', 892, -1, 114, 217, z0, zt, [], statWall, g);
+    tface('Y', 732, 1, 24, 217, z0, zt, [], statWall, g); tface('X', 217, -1, 732, 892, z0, zt, [dr(o.d1)], statWall, g);
+    // toilet 2 (X 916 – 1096, Y 24 – 244); shower in the front-east corner X 916 – 1006, Y 154 – 244
+    tface('X', 24, 1, 916, 1096, z0, zt, [ef(o.ef2)], statWall, g); tface('Y', 1096, -1, 24, 244, z0, zt, [], statWall, g);
+    tface('Y', 916, 1, 24, 154, z0, zt, [], statWall, g); tface('Y', 916, 1, 154, 244, z0, zt, [], onyxWall, g);
+    tface('X', 244, -1, 916, 1006, z0, zt, [], onyxWall, g); tface('X', 244, -1, 1006, 1096, z0, zt, [dr(o.d2)], statWall, g);
+    const h = `${r0(zt - z0)} high, floor to ceiling (Z ${r0(z0)} – ${r0(zt)})`;
+    tag('TL', `${fl} toilet 1 walls: Kajaria Statuario Luxe 60 × 120 glossy, floor to ceiling`, h + ', X 732 – 892 × Y 24 – 217', 760, 190, z0 + 120, g);
+    tag('TL', `${fl} toilet 1 shower corner: Kajaria Onyx Terquoise 60 × 120 glossy on the two 90 wide walls (back and west)`, '90 + 90 wide, ' + h + ', shower X 802 – 892 × Y 24 – 114', 870, 60, z0 + 140, g);
+    tag('TL', `${fl} toilet 2 walls: Kajaria Statuario Luxe 60 × 120 glossy, floor to ceiling`, h + ', X 916 – 1096 × Y 24 – 244', 1060, 60, z0 + 120, g);
+    tag('TL', `${fl} toilet 2 shower corner: Kajaria Onyx Terquoise 60 × 120 glossy on the two 90 wide walls (east and front)`, '90 + 90 wide, ' + h + ', shower X 916 – 1006 × Y 154 – 244', 940, 220, z0 + 140, g);
+  });
 
   // ----- railings: glass, 100 high, on steel posts -----
   function glassRail(x1, y1, x2, y2, z0, h = 100, g = G.ff, note) {
@@ -714,15 +791,15 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   B(W, 84, 258, 544, 145, 210, M.cab, F);                                             // kitchen wall cabinets
   bed(453, 30); B(380, 440, 260, 380, 0, 210, M.wood, F);                             // bedroom: bed, wardrobe
   bed(1210, 30); B(917, 962, 258, 382, 0, 210, M.wood, F);                            // master bed, dress wardrobe
-  wc(740, 120); shower(802, W, 892, 113); B(833, 892, 309, 382, 0, 85, M.counter, F); // toilet 1, wash basin counter
-  wc(1040, 30); shower(916, 153, 1016, 243);                                          // toilet 2
+  wc(740, 120); shower(802, W, 892, 114); B(833, 892, 309, 382, 0, 85, M.counter, F); // toilet 1, wash basin counter
+  wc(1040, 30); shower(916, 154, 1006, 244);                                          // toilet 2
   table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
   sofa(760, 575, 1000, 640); sofa(760, 640, 820, 740); table(860, 660, 980, 720, 0, 40);   // family living
   sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
   // first floor
   bed(453, 30, 180, 200, FF); bed(1210, 30, 180, 200, FF);
   B(735, 780, 231, 382, FF, FF + 210, M.wood, F); B(917, 962, 258, 382, FF, FF + 210, M.wood, F);    // dress wardrobes
-  wc(740, 120, FF); shower(802, W, 892, 113, FF); wc(1040, 30, FF); shower(916, 153, 1016, 243, FF);
+  wc(740, 120, FF); shower(802, W, 892, 114, FF); wc(1040, 30, FF); shower(916, 154, 1006, 244, FF);
   sofa(400, 600, 640, 665, FF); table(450, 690, 600, 740, FF, 40);                                    // FF family living
   B(1550, 1600, 300, 360, FF, FF + 45, M.woodLight, F); B(1550, 1600, 420, 480, FF, FF + 45, M.woodLight, F);   // side balcony chairs
 
