@@ -125,8 +125,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
       <li><b>Ground floor windows</b> (and the side stair glazing): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
       <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the brick shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof.</li>
-      <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 580 – 620).</li>
-      <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 270, the beam bottom. A flat gypsum false ceiling at 270 hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
+      <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 570 – 620). The roof edge beams (front, back, sides) are the same 50 (570 – 620), flush with the slab edge, with no lip, parapet or drop, like the ground floor top edge; the roof overhangs have a flat underside at 570 too.</li>
+      <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
       <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same −15 floor, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with the brick-clad walls kept.</li>
       <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
@@ -392,7 +392,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const pw = (s1, s2, sill, head = LT, z0 = 0) => ({ s1, s2, z1: z0 + sill, z2: z0 + head, k: 'win', wood: true });   // Tata Pravesh steel window, wood finish
   const door = (s1, s2, z0 = 0, h = 210, wc) => ({ s1, s2, z1: z0, z2: z0 + h, k: 'door', wc });
   const sd = (s1, s2, z0, h = 210) => ({ s1, s2, z1: z0, z2: z0 + h, k: 'sd' });
-  const CEIL = 270;   // first floor: full-height glass doors and the gypsum false ceiling at 270 (beam bottom)
+  const CEIL = 260;   // first floor: full-height glass doors and the gypsum false ceiling at 260 (beam bottom): the first floor top is 50 deep (570 – 620), like the ground floor top (260 – 310)
   const ef = (s1, z0 = 0) => ({ s1, s2: s1 + 30, z1: z0 + 180, z2: z0 + 210, k: 'ef' });
 
   // ===== Site (site plan, 1:200): plot, road, well, septic tank, soak pit, rain water tank =====
@@ -622,25 +622,32 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const q = roofOutline[(i + 1) % roofOutline.length];
     const x1 = Math.min(p[0], q[0]), x2 = Math.max(p[0], q[0]), y1 = Math.min(p[1], q[1]), y2 = Math.max(p[1], q[1]);
     const nm = y1 === y2 ? (y1 >= 992 ? 'front edge, across the full width (one full beam over the extension)' : y1 === 0 ? 'back edge' : 'edge over the terrace end') : (x1 >= 1764 ? 'west edge, over the side balcony' : x1 <= -150 ? 'east edge, stair overhang' : 'edge over the terrace side');
-    if (y1 === y2) { B(x1 - 8, x2 + 8, y1 - 8, y1 + 8, RF - 15, RF + 40, M.fascia, G.roof); tagBox('BM', 'Roof fascia / parapet band, ' + nm, x1 - 8, x2 + 8, y1 - 8, y1 + 8, RF - 15, RF + 40, G.roof, [(x1 + x2) / 2 + 60, y1 + (y1 > 400 ? 20 : -20), RF + 12]); }   // the front one runs across the extension as one full beam
-    else { B(x1 - 8, x1 + 8, y1 - 8, y2 + 8, RF - 15, RF + 40, M.fascia, G.roof); tagBox('BM', 'Roof fascia / parapet band, ' + nm, x1 - 8, x1 + 8, y1 - 8, y2 + 8, RF - 15, RF + 40, G.roof, [x1 + (x1 > 700 ? 20 : -20), (y1 + y2) / 2, RF + 12]); }
+    // roof edge beam: flush with the slab edge (no lip, nothing above or below), 50 deep (570 – 620) like the ground floor top edge (BM1)
+    const zb = RF - 50, e = 0.3;   // e: a hair proud of the walls below, so faces do not flicker
+    if (y1 === y2) { const inw = y1 >= 992 ? -1 : 1, ya = inw > 0 ? y1 - e : y1 - W, yb = inw > 0 ? y1 + W : y1 + e;
+      B(x1, x2, ya, yb, zb, RF, M.slabEdge, G.roof); tagBox('BM', 'Roof edge beam, ' + nm, x1, x2, ya, yb, zb, RF, G.roof, [(x1 + x2) / 2 + 60, y1 - inw * 16, RF - 25]); }   // the front one runs across the extension as one full beam
+    else { const inw = x1 >= 1764 ? -1 : 1, xa = inw > 0 ? x1 - e : x1 - W, xb = inw > 0 ? x1 + W : x1 + e;
+      B(xa, xb, y1, y2, zb, RF, M.slabEdge, G.roof); tagBox('BM', 'Roof edge beam, ' + nm, xa, xb, y1, y2, zb, RF, G.roof, [x1 - inw * 16, (y1 + y2) / 2, RF - 25]); }
   });
-  // ----- First floor: beams under the roof, hidden by a flat gypsum false ceiling at 270 -----
-  // beams on the balcony edges and over the main walls (bottom at 270, so the glass doors run up to them)
+  // ----- First floor: beams under the roof, hidden by a flat gypsum false ceiling at 260 (Z 570) -----
+  // beams on the balcony edges and over the main walls (bottom at 260, so the glass doors run up to them)
   const zc = FF + CEIL;
-  [[1102, 1764, 968, 992, 'front balcony front edge beam'], [1740, 1764, 0, 992, 'side balcony outer edge beam'], [1504, 1764, 0, 24, 'side balcony back end beam'], [1480, 1504, 0, 792, 'beam over the west wall (sliding doors run up to it)'], [1102, 1504, 768, 792, 'beam over the front wall, drawing room']].forEach(([x1, x2, y1, y2, nm]) => {
+  [[1480, 1504, 0, 792, 'beam over the west wall (sliding doors run up to it)'], [1102, 1504, 768, 792, 'beam over the front wall, drawing room']].forEach(([x1, x2, y1, y2, nm]) => {
     B(x1, x2, y1, y2, zc, RF - SL, M.slabEdge, G.roof);   // edge and wall beams
     tagBox('BM', 'FF top: ' + nm, x1, x2, y1, y2, zc, RF - SL, G.roof, [(x1 + x2) / 2 + (x2 - x1 > 100 ? 0 : 16), (y1 + y2) / 2 + (y2 - y1 > 100 ? 0 : 16), zc - 10]);
   });
   [100, 400, 700].forEach(y => { B(1504, 1740, y - 12, y + 12, zc, RF - SL, M.slabEdge, G.roof); tagBox('BM', 'FF top: side balcony cantilever beam, hidden above the gypsum', 1504, 1740, y - 12, y + 12, zc, RF - SL, G.roof, [1622, y, zc - 8]); });
   [1200, 1400, 1620].forEach(x => { B(x - 12, x + 12, 792, 968, zc, RF - SL, M.slabEdge, G.roof); tagBox('BM', 'FF top: front balcony cantilever beam, hidden above the gypsum', x - 12, x + 12, 792, 968, zc, RF - SL, G.roof, [x, 880, zc - 8]); });   // 3 cantilever beams each way, hidden above the gypsum
   [[378, 1480, 384, 408, 'beam over the bedroom front walls'], [378, 1480, 0, W, 'beam over the back wall']].forEach(([x1, x2, y1, y2, nm]) => { B(x1, x2, y1, y2, zc, RF - SL, M.int, G.roof); tagBox('BM', 'FF top: ' + nm + ', hidden above the gypsum', x1, x2, y1, y2, zc, RF - SL, G.roof, [600, (y1 + y2) / 2 + 20, zc - 8]); });
-  // gypsum boards (white), 1.2 thick, underside at 270: the rooms and hall (not over the double-height void and extension), and both balconies
+  // gypsum boards (white), 1.2 thick, underside at 260 (Z 570): the rooms and hall (not over the double-height void and extension), and both balconies
   const gyp = mat(0xfbfaf7, { roughness: 0.9 });
   slab([[378, 0], [1504, 0], [1504, 792], [378, 792]], [voidHole], zc + 1.2, 1.2, gyp, G.roof);
   slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, gyp, G.roof);
-  tag('GY', 'Gypsum false ceiling, first floor rooms and hall (not over the void)', 'underside Z 580 (270 above the first floor); X 378 – 1504, Y 0 – 792', 1300, 600, zc - 8, G.roof);
-  tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 580; side 1504 – 1764 × 0 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
+  tag('GY', 'Gypsum false ceiling, first floor rooms and hall (not over the void)', 'underside Z 570 (260 above the first floor); X 378 – 1504, Y 0 – 792', 1300, 600, zc - 8, G.roof);
+  // flat underside at 570 under the roof overhangs outside the rooms too (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams
+  [rect(-150, 544, 0, 992), rect(0, 792, 704, 992), rect(704, 932, 1102, 992)].forEach(r => slab(r, null, zc + 1.2, 1.2, M.slab, G.roof));
+  tag('GY', 'Flat underside of the roof overhangs (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams', 'underside Z 570; X −150 – 0 × Y 544 – 992, X 0 – 704 × Y 792 – 992, X 704 – 1102 × Y 932 – 992', 300, 900, zc - 8, G.roof);
+  tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 570; side 1504 – 1764 × 0 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
   // roof drains and a water tank on the roof (typical; not drawn)
   B(420, 620, 60, 260, RF, RF + 20, M.concrete, G.roof);
   { const tk = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 140, 20), mat(0x26303a)); tk.position.set(520, RF + 90, 160); tk.castShadow = true; G.roof.add(tk); }
