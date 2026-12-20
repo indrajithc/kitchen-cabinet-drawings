@@ -26,7 +26,13 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |
 | Work area, over the counter (K6) | LT510P Lumos Ecco T5 2 ft 10 W | white | 1 | 290 | 290 |
 | Kitchen under the wall B upper cabinets (182 long, near the front edge) | LS2835 warm white strip (2 m, from a 5 m roll) in LPL1807 aluminium surface profile with diffuser (2 m) + LSD02 Ampio 12 V 24 W driver inside the cabinet | — | 1 run | strip 90 / m · profile 170 / 140 per m · driver 750 / 540 | about 1,540 (with a full 5 m roll: 1,880) |
-| GF hall magnetic track (already installed, Luker Fuoco; 3 circuits M1 / M2 / M3) — any heads added later | Fuoco magnetic heads, concealed channel LMTCHRC…BK | **black** | — | — | — |
+| GF hall magnetic track (installed: Luker Fuoco LMTCHRC2MBK, one track wired as 3 circuits M1 dining 6.8 m / M2 family living 5.9 m / M3 drawing 3.5 m) — lens heads, dining 2 + drawing 2 | LMTLN18 Fuoco magnetic lens linear head 18 W, 32.2 long | **black** | 4 | 2270 / 1980 | 9,080 |
+| GF hall magnetic track — family living 2 (soft, no glare over the seating) | LMTLN20 Fuoco magnetic diffuser linear head 20 W, 60 long | **black** | 2 | 2190 / 1980 | 4,380 |
+| GF hall magnetic track — drawing, 1 accent spot near the M3 corner (aim at a picture / feature wall) | LMTSP10 Fuoco magnetic spot 10 W | **black** | 1 | 2870 / 2540 | 2,870 |
+| Magnetic track drivers (48 V), one per circuit so each switches on its own; in the false ceiling behind an access panel | LMTDR100 Fuoco magnetic driver 100 W | black | 3 | 3180 / 2860 | 9,540 |
+| Magnetic track feed connectors, one per circuit (the track's power line is broken at the 2 split points) | LMTHCNC wire connector, start | black | 3 | 530 / 460 | 1,590 |
+| Magnetic track straight joints (2 m pieces), to carry power across each joint inside a circuit; **none at the 2 split points** — site count: dining 1, family living 1, drawing 0 | LMTICNC wire connector, straight | black | 2 | 640 / 570 | 1,280 |
+| Magnetic track corner joints (3 corners: dining 2, drawing 1) | LMTH4CNC wire connector, corner | black | 3 | 830 / 730 | 2,490 |
 
 ## Short-list for the house
 

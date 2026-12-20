@@ -1195,26 +1195,26 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     ledLight(189, 129, ZG, 'work area, ceiling (only the counter tube light before)');
     // open hall
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
-    { // concealed magnetic track: reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
-      // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Heads are magnetic and can be moved or swapped
-      // (spot, linear grille, pendant), so the mix drawn here is only a suggestion.
+    { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
+      // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Each circuit: its own 48 V driver (LMTDR100) and feed connector (LMTHCNC);
+      // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 2 / 2: LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living. Plus 1 LMTSP10 spot (10 W) on M3 near the corner, for an accent.
       const z = FF - 50, CIRC = [
-        ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]]],
-        ['M2', 'family living', [[674, 494], [1260, 494]]],
-        ['M3', 'drawing', [[1260, 494], [1397, 494], [1397, 708]]]];   // split moved to X 1260: the drawing L takes one more head from the middle run
-      let k = 0;
-      CIRC.forEach(([code, zone, pts]) => {
-        for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], ax = a !== c;
-          box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 0.4, z + 4, E.track);   // recessed channel, only its black slot shows
-          const L = Math.hypot(c - a, d - b), n = Math.max(1, Math.round(L / 70));
-          for (let j = 1; j < n; j++) { const t = j / n, x = a + (c - a) * t, y = b + (d - b) * t;
-            if (k++ % 2) { cyl(x, y, z - 9, z - 0.4, 3.2, E.track, 10); sph(x, y, z - 10, 2.8, E.spot); }   // spot head
-            else { box(ax ? x - 15 : x - 1.6, ax ? x + 15 : x + 1.6, ax ? y - 1.6 : y - 15, ax ? y + 1.6 : y + 15, z - 3, z - 0.4, E.track); box(ax ? x - 14 : x - 1, ax ? x + 14 : x + 1, ax ? y - 1 : y - 14, ax ? y + 1 : y + 14, z - 3.4, z - 3, E.led); }   // linear grille head
-          } }
+        ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]], 2],
+        ['M2', 'family living', [[674, 494], [1260, 494]], 2, 'LMTLN20'],
+        ['M3', 'drawing', [[1260, 494], [1397, 494], [1397, 708]], 2]];   // split at X 1260
+      CIRC.forEach(([code, zone, pts, heads, type = 'LMTLN18']) => {
+        const seg = []; let tot = 0;
+        for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], L = Math.hypot(c - a, d - b); seg.push([a, b, c, d, tot, L]); tot += L;
+          box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 0.4, z + 4, E.track); }   // recessed channel, only its black slot shows
+        for (let h = 0; h < heads; h++) { const t = (h + 0.5) / heads * tot, [a, b, c, d, s0, L] = seg.find(q => t <= q[4] + q[5]) || seg[seg.length - 1], f = Math.min(1, Math.max(0, (t - s0) / L)),
+            x = a + (c - a) * f, y = b + (d - b) * f, ax = a !== c, hl = type === 'LMTLN20' ? 30 : 16.1;
+          box(ax ? x - hl : x - 1.1, ax ? x + hl : x + 1.1, ax ? y - 1.1 : y - hl, ax ? y + 1.1 : y + hl, z - 2.5, z - 0.4, E.track); box(ax ? x - hl + 1 : x - 0.7, ax ? x + hl - 1 : x + 0.7, ax ? y - 0.7 : y - hl + 1, ax ? y + 0.7 : y + hl - 1, z - 2.9, z - 2.5, E.led); }   // LMTLN18 lens / LMTLN20 diffuser head
         const [ex, ey] = pts[pts.length - 1];
-        if (code !== 'M3') { box(ex - 3, ex + 3, ey - 3.2, ey + 3.2, z - 0.8, z - 0.4, E.rim); }   // circuit joint: the track runs on, the feed splits here (blue mark)
+        if (code !== 'M3') { box(ex - 3, ex + 3, ey - 3.2, ey + 3.2, z - 0.8, z - 0.4, E.rim); }   // circuit split: the track runs on, its power line is broken here (blue mark)
         const [mx, my] = pts[Math.floor(pts.length / 2)];
-        el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track, switched on its own`, `path ${pts.map(p => p.join(',')).join(' → ')}; heads movable (spot / linear / pendant), recessed in the hall false ceiling at 260`, mx, my, z);
+        if (code === 'M3') { const sx = 1397, sy = 545; cyl(sx, sy, z - 8, z - 0.4, 2.6, E.track); cyl(sx, sy, z - 8.4, z - 8, 2, E.led);   // LMTSP10 accent spot near the corner
+          el('Magnetic track spot, drawing (circuit M3): Luker LMTSP10, 10 W, black, aimable; aim it at a picture / feature on the drawing room wall', 'on the M3 track near the corner, at 260', sx, sy, z - 8); }
+        el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track (Luker LMTCHRC2MBK), switched on its own; ${heads} × ${type === 'LMTLN20' ? 'LMTLN20 linear diffuser head (20 W each, 60 long)' : 'LMTLN18 linear lens head (18 W each)'}, own LMTDR100 driver and LMTHCNC feed`, `path ${pts.map(p => p.join(',')).join(' → ')} (${Math.round(tot)} long); recessed in the hall false ceiling at 260`, mx, my, z);
       });
     }
     { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3)', 'GF, Z about 230', a, b, 230); }
