@@ -129,9 +129,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Master bedroom side (B, T):</b> B1: 4 lights, ceiling fan, socket switch, socket · B2: 4 lights, fan, AC switch, socket switch, socket, under-bed ambient, bed-top ambient · B3: bay window lights · B4: wardrobe area lights · B5: socket switch, socket, wardrobe ambient light · B6: toilet light, exhaust fan · T1: socket switch, socket, toilet mirror light.</li>
       <li><b>Bedroom side (D):</b> D1: light, mirror light, socket switch, socket · D2: toilet light, exhaust fan · D3: 4 lights, ceiling fan, socket switch, socket · D4: 4 lights, fan, AC, socket switch, socket, under-bed ambient.</li>
       <li><b>Bedrooms:</b> in each of the 4 corners, 50 in from the walls, a pair of small square slim LED panel lights (15 × 15 each, 5 apart) instead of one big light, for a neater look and a fan in the middle (first floor bedroom 2's lights are crossed out in the drawing but kept); LED strip above the bed head in the master and first floor bedroom 2; under-bed ambient strips in both ground floor bedrooms; LED cove strips round every floating false ceiling (all 4 bedrooms and the first floor hall over the void and extension; none in the ground floor hall).</li>
-      <li><b>Hall:</b> a concealed magnetic track, recessed in the plain hall false ceiling, round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Wi-Fi router. The Dolby speakers in the drawing are hidden for now.</li>
+      <li><b>First floor hall:</b> linear COB lights (black profile, 60 long, 5 COB LEDs each) in a line in the floating ceiling straight above the glass railing round the double-height void, on the corridor side so they can be reached from the first floor (8 on the long edge, 2 on each side edge); 2 linear lights of 2 bars over the first floor family living. Nothing over the middle of the void.</li>
+      <li><b>Toilets and work area:</b> one damp-proof (IP65) ceiling light in each toilet, and a ceiling light in the work area (added: there were only mirror / counter lights).</li>
+      <li><b>Hall:</b> a concealed magnetic track (looks like one continuous track, wired as 3 circuits: M1 dining and M2 family living on board 3, M3 drawing on board 1, joints marked blue; heads are movable: spot, linear or pendant), recessed in the plain hall false ceiling, round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Wi-Fi router. The Dolby speakers in the drawing are hidden for now.</li>
       <li><b>Under the stair:</b> MDB and the CCTV console; every CCTV camera has its own ethernet run to the console. Main switch outside on the east wall.</li>
-      <li><b>Outside:</b> at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace; CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
+      <li><b>Outside (reduced):</b> side balcony 3 spots (was 6), verandah under it 3 (was 4), front of the stair window and dining one row of 3 (was two rows, 8), front balcony 3, none at roof level in front of the extension (the LED track lights cover the edges).  at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace; CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
       <li><b>Not drawn in 3D:</b> the wiring lines (2-way, 1-way, speaker and CCTV runs) and the green check marks.</li>
     </ul>
   </details>
@@ -1128,15 +1130,35 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     ledPair(1048, 320, ZK, 'ground floor dress (B6), same slim panel pair as the bedrooms, in the false ceiling (268)');
     tube(1096, 132, '-x', 200, 60, 'master toilet, mirror side'); wallSpot(1054, 24, '+y', 200, 'master toilet, mirror light (T1)');
     board('T1', 1096, 55, '-x', 120, 2, 'socket switch, socket, toilet mirror light', 'master toilet, by the basin');
+    // toilets: one damp-proof ceiling light each, in the false ceiling (only mirror lights before)
+    [[0, ZGB, 'ground floor'], [FF, ZF, 'first floor']].forEach(([z0, z, f]) => { ledLight(812, 150, z, f + ' toilet 1, ceiling (IP65), in the false ceiling'); ledLight(1040, 110, z, f + ' toilet 2, ceiling (IP65), in the false ceiling'); });
+    ledLight(189, 129, ZG, 'work area, ceiling (only the counter tube light before)');
     // open hall
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
-    { const z = FF - 50, pts = [[630, 704], [419, 704], [419, 494], [1397, 494], [1397, 708]];
-      for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1];
-        box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 0.4, z + 4, E.track);   // concealed: channel recessed in the false ceiling, only its black slot shows
-        const L = Math.hypot(c - a, d - b), n = Math.floor(L / 80); for (let j = 1; j < n; j++) { const t = j / n; cyl(a + (c - a) * t, b + (d - b) * t, z - 9, z - 0.4, 3.2, E.track, 10); sph(a + (c - a) * t, b + (d - b) * t, z - 10, 2.8, E.spot); } }
-      el('Concealed magnetic track light round the dining, family living and drawing, recessed in the hall false ceiling (stops before the double-height void)', 'path X 630 → 419 (Y 704), Y 704 → 494 (X 419), X 419 → 1397 (Y 494), Y 494 → 708 (X 1397); about 60 in from the walls, recessed flush in the plain false ceiling at 260 (no LED cove in the ground floor hall)', 900, 494, z); }
+    { // concealed magnetic track: reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
+      // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Heads are magnetic and can be moved or swapped
+      // (spot, linear grille, pendant), so the mix drawn here is only a suggestion.
+      const z = FF - 50, CIRC = [
+        ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]]],
+        ['M2', 'family living', [[674, 494], [1334, 494]]],
+        ['M3', 'drawing', [[1334, 494], [1397, 494], [1397, 708]]]];
+      let k = 0;
+      CIRC.forEach(([code, zone, pts]) => {
+        for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], ax = a !== c;
+          box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 0.4, z + 4, E.track);   // recessed channel, only its black slot shows
+          const L = Math.hypot(c - a, d - b), n = Math.max(1, Math.round(L / 70));
+          for (let j = 1; j < n; j++) { const t = j / n, x = a + (c - a) * t, y = b + (d - b) * t;
+            if (k++ % 2) { cyl(x, y, z - 9, z - 0.4, 3.2, E.track, 10); sph(x, y, z - 10, 2.8, E.spot); }   // spot head
+            else { box(ax ? x - 15 : x - 1.6, ax ? x + 15 : x + 1.6, ax ? y - 1.6 : y - 15, ax ? y + 1.6 : y + 15, z - 3, z - 0.4, E.track); box(ax ? x - 14 : x - 1, ax ? x + 14 : x + 1, ax ? y - 1 : y - 14, ax ? y + 1 : y + 14, z - 3.4, z - 3, E.led); }   // linear grille head
+          } }
+        const [ex, ey] = pts[pts.length - 1];
+        if (code !== 'M3') { box(ex - 3, ex + 3, ey - 3.2, ey + 3.2, z - 0.8, z - 0.4, E.rim); }   // circuit joint: the track runs on, the feed splits here (blue mark)
+        const [mx, my] = pts[Math.floor(pts.length / 2)];
+        el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track, switched on its own`, `path ${pts.map(p => p.join(',')).join(' → ')}; heads movable (spot / linear / pendant), recessed in the hall false ceiling at 260`, mx, my, z);
+      });
+    }
     { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3)', 'GF, Z about 230', a, b, 230); }
-    board('3', 945, 408, '+y', 120, 1, 'magnetic light, wall fan', 'family living back wall');
+    board('3', 945, 408, '+y', 120, 1, 'magnetic light M1 (dining), magnetic light M2 (family living), wall fan', 'family living back wall');
     board('', 673, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'dining back wall');
     board('', 1070, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'family living back wall');
     board('2', 1480, 449, '-x', 120, 2, 'socket switch + socket', 'drawing room west wall');
@@ -1165,8 +1187,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     OUTL = true;
     [163, 519].forEach(y => wallSpot(0, y, '-x', 230, 'outside, east wall'));
     [230, 864, 1312].forEach(x => wallSpot(x, 0, '-y', 230, 'outside, back wall'));
-    [28, 416, 550, 680].forEach(y => spot(1534, y, ZB, 'open verandah (west), in the ceiling under the side balcony'));
-    [116, 437, 589].forEach(x => spot(x, 880, ZF, 'front of the stair and dining, in the roof overhang ceiling (ground floor drawing)'));
+    [130, 396, 662].forEach(y => spot(1534, y, ZB, 'open verandah (west), in the ceiling under the side balcony (reduced 4 → 3, with the LED track)'));
+    [116, 350, 589].forEach(x => spot(x, 860, ZF, 'front of the stair window and dining, in the roof overhang ceiling: one row (was two rows, 8 lights)'));
     spot(674, 850, ZB, 'beside the extension (east), in the ceiling under the first floor band');
     [845, 1080].forEach(x => spot(x, 962, ZB, 'in front of the extension, in the ceiling under the first floor band'));
     [[1193, 846], [1405, 810], [1578, 810]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony)'));
@@ -1191,10 +1213,24 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     ledPair(824, 318, FF + 267, 'first floor dress 1, same slim panel pair as the bedrooms, in the false ceiling (268)'); ledPair(1048, 320, FF + 267, 'first floor dress 2, same slim panel pair as the bedrooms, in the false ceiling (268)');
     OUTL = true;
     wallSpot(354, 256, '-x', FF + 200, 'open terrace, on the bedroom wall'); wallSpot(69, 544, '-y', FF + 200, 'open terrace, on the stair wall');
-    [39, 167, 306, 443, 603, 734].forEach(y => spot(1534, y, ZF, 'side balcony, in the ceiling'));
-    [39, 195, 343, 505, 647, 1175, 1310, 1428].forEach(x => spot(x, 810, ZF, 'under the roof, along the first floor front'));
-    [764, 1085].forEach(x => spot(x, 962, ZF, 'in front of the extension, in the roof overhang ceiling'));
+    [130, 396, 662].forEach(y => spot(1534, y, ZF, 'side balcony, in the ceiling (reduced 6 → 3, with the LED track)'));
+    [1175, 1310, 1428].forEach(x => spot(x, 810, ZF, 'front balcony, in the ceiling'));   // the stair / dining part of this row is dropped: one row there now
+    // in front of the extension at roof level: no spots, the LED track along the roof edge is enough there
     OUTL = false;
+    // linear COB lights: black aluminium profile with 5 COB LEDs in a row, 60 long; in a line in the floating ceiling (570) straight above the
+    // glass railing round the double-height void, on the corridor side, so they can be reached from the first floor (not over the middle of the void)
+    function cob(x1, y1, x2, y2, z, where, bars) {
+      const ax = y1 === y2, L = ax ? x2 - x1 : y2 - y1, len = 60, gap = (L - bars * len) / Math.max(1, bars - 1);
+      for (let i = 0; i < bars; i++) { const s0 = (ax ? x1 : y1) + i * (len + gap), s1 = s0 + len;
+        if (ax) { box(s0, s1, y1 - 2.5, y1 + 2.5, z - 1.5, z, E.track); for (let j = 0; j < 5; j++) box(s0 + 6 + j * 12 - 3, s0 + 6 + j * 12 + 3, y1 - 1.6, y1 + 1.6, z - 2.1, z - 1.5, E.led); }
+        else { box(x1 - 2.5, x1 + 2.5, s0, s1, z - 1.5, z, E.track); for (let j = 0; j < 5; j++) box(x1 - 1.6, x1 + 1.6, s0 + 6 + j * 12 - 3, s0 + 6 + j * 12 + 3, z - 2.1, z - 1.5, E.led); } }
+      el(`Linear COB light (${bars} × 60 long, 5 COB LEDs each, in a line), ${where}`, `${fl(z)}, in the floating false ceiling; line X ${x1}${x1 !== x2 ? ' – ' + x2 : ''}, Y ${y1}${y1 !== y2 ? ' – ' + y2 : ''}`, (x1 + x2) / 2, (y1 + y2) / 2, z);
+    }
+    cob(684, 547, 1324, 547, ZF, 'over the railing on the long (back) edge of the double-height void, reachable from the first floor corridor', 8);
+    cob(666, 575, 666, 748, ZF, 'over the railing on the east edge of the double-height void', 2);
+    cob(1342, 575, 1342, 748, ZF, 'over the railing on the west edge of the double-height void', 2);
+    cob(466, 540, 586, 540, ZF, 'first floor family living (sitting zone), back line', 2);
+    cob(466, 660, 586, 660, ZF, 'first floor family living (sitting zone), front line', 2);
     FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
     ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
     // first floor boards (the drawing gives them no codes)
