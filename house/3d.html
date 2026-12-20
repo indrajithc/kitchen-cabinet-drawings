@@ -117,7 +117,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   <details class="assume">
     <summary>Read before using: what is from the drawing and what is assumed</summary>
     <ul>
-      <li><b>From the drawing:</b> every room size, wall line, door and window position, the levels (0, −15, 310, 620), plinth 50, footing 120 below ground, stair 19 × 16.32 with 25 treads, roof overhang 150 (east) and over the side balcony, bay window 45, the clad courtyard box rising above the roof, the site plan (plot, road, well, septic tank, soak pit, rain water tank, 3 m gate).</li>
+      <li><b>From the drawing:</b> every room size, wall line, door and window position, the levels (0, 310, 620), plinth 50, footing 120 below ground, stair 19 × 16.32 with 25 treads, roof overhang 150 (east) and over the side balcony, bay window 45, the clad courtyard box rising above the roof, the site plan (plot, road, well, septic tank, soak pit, rain water tank, 3 m gate).</li>
       <li><b>Scaled off the drawing (± 10 cm):</b> exact door and window ends, the stair glazing heights, the terrace and sunshade edges (90), the bay window height (53 – 270).</li>
       <li><b>Open verandah:</b> the ground floor sit-out runs under the whole balcony footprint (front 1102 – 1764 and the west side under the side balcony), matching the 1764 × 992 outline on the site plan. No pillars on it: the balconies cantilever. The first floor balcony has one pillar on each outer corner, 50 × 50 (the same 50 as the tops and edge beams), up to the roof beam.</li>
       <li><b>Extension set back:</b> the old courtyard's front wall is 60 behind the balcony / beam line (front face at 932); the first floor band and the roof run out to 992 over it.</li>
@@ -131,7 +131,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 570 – 620). The roof edge beams (front, back, sides) are the same 50 (570 – 620), flush with the slab edge, with no lip, parapet or drop, like the ground floor top edge; the roof overhangs have a flat underside at 570 too.</li>
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. A flat gypsum false ceiling at 260 (Z 570) hides the beams in the rooms, the hall and on both balconies (not over the double-height void).</li>
       <li><b>Roof front:</b> the roof runs out to 992 across the whole front, so it also covers the front of the stair and dining (left of the extension), not only the extension and the balconies.</li>
-      <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same −15 floor, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with its walls kept.</li>
+      <li><b>Courtyard changed:</b> the courtyard is now part of the family living: same floor level (0) and tiles, no front wall or glass between them, double height (no first floor slab over it), roofed at 620, with its walls kept.</li>
       <li><b>Finishes:</b> the extension walls (front and both sides, inside and out) are clad in Kajaria timber oak wood-look tile, 20 × 120 planks laid horizontally (a gap line between rows, the plank ends butt tight), light oak. The verandah floor top is the same timber oak tile in 60 × 120; the edge of the 50 base band stays smooth.</li>
       <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
       <li><b>Assumed (not drawn):</b> slab 12 thick; window heads at 210; sills 65 (bedrooms), 100 (kitchen), 110 (work area); the roof does not cover the open terrace;  a 100 high, 15 thick concrete parapet round the open terrace; furniture is only to show scale.</li>
@@ -375,8 +375,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       if (o.k === 'md') {   // main door: one solid teak pivot leaf, full width and height, no glass; pivot pins top and bottom, long pull handle
         along(axis, o.s1 + f, o.s2 - f, tm - 3, tm + 3, o.z1, o.z2 - f, M.wood, g);
         for (let z = o.z1 + 20; z < o.z2 - 20; z += 12) along(axis, o.s1 + 15, o.s2 - 15, tm - 3.6, tm + 3.6, z, z + 4, M.woodLight, g);   // grooves
-        const pv = o.s1 + (o.s2 - o.s1) * 0.25; [o.z1, o.z2 - f - 2].forEach(z => along(axis, pv - 2, pv + 2, tm - 2, tm + 2, z - 1, z + 3, M.steel, g));   // pivot pins, a quarter in from one side
-        const hx = o.s2 - f - 18; along(axis, hx - 2, hx + 2, tm - 9, tm + 9, o.z1 + 60, o.z1 + 180, M.steel, g);   // pull handle, both faces
+        const pv = o.s2 - (o.s2 - o.s1) * 0.25; [o.z1, o.z2 - f - 2].forEach(z => along(axis, pv - 2, pv + 2, tm - 2, tm + 2, z - 1, z + 3, M.steel, g));   // pivot pins, a quarter in from the west side
+        const hx = o.s1 + f + 18; along(axis, hx - 2, hx + 2, tm - 9, tm + 9, o.z1 + 60, o.z1 + 180, M.steel, g);   // pull handle, both faces, on the east side (opening side)
       } else {
         along(axis, o.s1 + f, o.s2 - f, tm - 2, tm + 2, o.z1, o.z2 - f, o.wc ? M.white : M.wood, g);
         const hx = o.s2 - f - 8; along(axis, hx - 1, hx + 1, tm - 5, tm + 5, o.z1 + 95, o.z1 + 110, M.steel, g);   // handle
@@ -497,27 +497,25 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   B(1504, 1764, 0, 792, GL, -0.5, BASE, PL);                     // west side verandah
   B(644, 1102, 932, 992, GL, -0.5, BASE, PL);                    // in front of the extension (its front wall is 60 behind the 992 line)
   B(644, 704, 792, 932, GL, -0.5, BASE, PL);                     // east of the extension, back to the front wall
-  B(704, 1102, 792, 932, GL, -15.5, BASE, PL);                   // under the extension (floor −15)
+  B(704, 1102, 792, 932, GL, -0.5, BASE, PL);                    // under the extension (floor 0, same as the house)
   tagBox('PN', 'Plinth, main block, stone-clad band', 0, 1504, 0, 792, GL, 0, PL, [750, 792 + 12, -25]);
   tagBox('PN', 'Ground floor base band, front: one smooth 50 slab like the ground floor top, X 644 – 1764 to the 992 line', 644, 1764, 792, 992, GL, 0, PL, [1200, 992 + 12, -25]);
   tagBox('PN', 'Ground floor base band, west (under the side balcony), same 50 slab', 1504, 1764, 0, 792, GL, 0, PL, [1764 + 12, 400, -25]);
-  tagBox('PN', 'Base under the living extension (top −15)', 704, 1102, 792, 932, GL, -15, PL, [903, 850, -30]);
+  tagBox('PN', 'Base under the living extension', 704, 1102, 792, 932, GL, 0, PL, [903, 850, -30]);
   tag('PN', 'Plinth protection kerb round the house at ground', '30 high (Z −50 – −20), 6 out from the plinth', -6, 300, GL + 15, PL);
   B(-6, 1510, -6, 798, GL, GL + 30, M.concrete, PL, false);   // plinth protection at ground, main block only: none round the verandah base, so its 50 band reads clean to the ground
   // verandah steps: 4 risers of 12.5, 3 treads of 30, at X 1305 – 1457, cut into the base band (Y 902 – 992), same finish as the band
   [[902, 932, -12.5], [932, 962, -25], [962, 992, -37.5]].forEach(([y1, y2, z]) => B(1305, 1457, y1, y2, GL, z, BASE, PL));
   tag('PN', 'Verandah entry steps, 3 treads of 30, risers 12.5, cut into the base band, same finish', '152 wide × 90 deep (X 1305 – 1457, Y 902 – 992)', 1381, 992 + 10, -20, PL);
-  // GF finished floors (tiles), the sunken family living (−15) and its double-height extension (old courtyard)
+  // GF finished floors: one level (0) and the same tiles everywhere inside, the family living and its double-height extension (old courtyard) included (no sunken floor)
   const floorGF = [[0, 0], [1504, 0], [1504, 792], [0, 792]];
-  slab(floorGF, [rect(728, 558, 1078, 768)], 0, 0.5, M.tileFloor, G.gf);
-  B(728, 1078, 558, 768, -15.5, -15, M.sunk, G.gf);
-  tag('PN', 'Ground floor tile floor', 'Z 0, whole main block except the sunken living', 553, 600, 8, G.gf);
-  tag('PN', 'Sunken family living floor', '350 × 210, Z −15 (X 728 – 1078, Y 558 – 768)', 903, 600, -7, G.gf);
+  slab(floorGF, null, 0, 0.5, M.tileFloor, G.gf);
+  tag('PN', 'Ground floor tile floor, one level throughout (family living included)', 'Z 0, whole main block', 553, 600, 8, G.gf);
   tag('PN', 'Verandah floor top: Kajaria timber oak wood-look tile 60 × 120 (base band edge stays smooth)', 'Z 0, front 644 – 1764 × 792 – 992 (outside the extension) and west 1504 – 1764 × 0 – 792', 1634, 600, 8, G.gf);
   // verandah floor top: Kajaria timber oak wood-look tile 60 × 120 (the band's edge stays smooth)
   [[1102, 1764, 792, 902], [1102, 1305, 902, 992], [1457, 1764, 902, 992], [1504, 1764, 0, 792], [644, 1102, 932, 992], [644, 704, 792, 932]].forEach(([a, b, c, d]) => B(a, b, c, d, -0.5, 0, oakFloor(a, b, c, d), G.gf));
-  B(728, 1078, 768, 908, -15.5, -15, M.sunk, G.court);
-  tag('PN', 'Living extension floor, sunken like the family living', '350 × 140, Z −15 (X 728 – 1078, Y 768 – 908)', 903, 880, -7, G.court);   // the old courtyard is now part of the family living: same sunken floor (−15)
+  slab(rect(728, 792, 1078, 908), null, 0, 0.5, M.tileFloor, G.court);
+  tag('PN', 'Living extension floor, same level and tiles as the house', '350 × 116, Z 0 (X 728 – 1078, Y 792 – 908)', 903, 880, 8, G.court);   // the old courtyard is now part of the family living: same floor
 
   // ===== Ground floor walls (Z 0 → 298, under the first floor slab) =====
   const g1 = G.gf, Z1 = FF - SL;
@@ -692,12 +690,12 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
   // ===== Living extension (old courtyard): wood-tile clad walls rising above the roof (to about 718); roofed, double height =====
   { const g = G.court, top = 718;
-    B(704, 1102, 908, 932, -15, top, oakWallMat, g);   // front face, 60 behind the balcony / beam line (992): Kajaria timber oak wood-look tile, 20 × 120, standing up
-    B(704, 728, 792, 908, -15, top, oakWallMat, g); B(1078, 1102, 792, 908, -15, top, oakWallMat, g);
+    B(704, 1102, 908, 932, 0, top, oakWallMat, g);   // front face, 60 behind the balcony / beam line (992): Kajaria timber oak wood-look tile, 20 × 120, standing up
+    B(704, 728, 792, 908, 0, top, oakWallMat, g); B(1078, 1102, 792, 908, 0, top, oakWallMat, g);
     B(704, 1102, 908, 932, top, top + 6, M.fascia, g); B(704, 728, 792, 908, top, top + 6, M.fascia, g); B(1078, 1102, 792, 908, top, top + 6, M.fascia, g);
-    tagBox('EX', 'Living extension front wall, clad in Kajaria light timber oak wood-look tile 20 × 120 (horizontal rows), rising above the roof (60 behind the balcony line)', 704, 1102, 908, 932, -15, top, g, [800, 932 + 14, 150]);
-    tagBox('EX', 'Living extension east side wall, timber oak wood-look tile 20 × 120', 704, 728, 792, 908, -15, top, g, [704 - 14, 850, 150]);
-    tagBox('EX', 'Living extension west side wall, timber oak wood-look tile 20 × 120', 1078, 1102, 792, 908, -15, top, g, [1102 + 14, 850, 150]);
+    tagBox('EX', 'Living extension front wall, clad in Kajaria light timber oak wood-look tile 20 × 120 (horizontal rows), rising above the roof (60 behind the balcony line)', 704, 1102, 908, 932, 0, top, g, [800, 932 + 14, 150]);
+    tagBox('EX', 'Living extension east side wall, timber oak wood-look tile 20 × 120', 704, 728, 792, 908, 0, top, g, [704 - 14, 850, 150]);
+    tagBox('EX', 'Living extension west side wall, timber oak wood-look tile 20 × 120', 1078, 1102, 792, 908, 0, top, g, [1102 + 14, 850, 150]);
     tagBox('EX', 'Extension walls: top capping band', 704, 1102, 908, 932, top, top + 6, g, [903, 932 + 14, top + 14]);
   }
 
@@ -719,7 +717,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   wc(740, 120); shower(802, W, 892, 113); B(833, 892, 309, 382, 0, 85, M.counter, F); // toilet 1, wash basin counter
   wc(1040, 30); shower(916, 153, 1016, 243);                                          // toilet 2
   table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
-  sofa(760, 575, 1000, 640, -15); sofa(760, 640, 820, 740, -15); table(860, 660, 980, 720, -15, 40);   // family living (sunken)
+  sofa(760, 575, 1000, 640); sofa(760, 640, 820, 740); table(860, 660, 980, 720, 0, 40);   // family living
   sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
   // first floor
   bed(453, 30, 180, 200, FF); bed(1210, 30, 180, 200, FF);
@@ -740,8 +738,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   }
   const NAMES = [
     ['Work area', 190, 160, 0], ['Kitchen', 200, 420, 0], ['Stair', 190, 700, 0], ['Bedroom', 543, 300, 0], ['Toilet', 812, 160, 0], ['Wash', 790, 330, 0],
-    ['Toilet', 1006, 120, 0], ['Dress', 1018, 320, 0], ['Master bed', 1300, 300, 0], ['Dining', 553, 500, 0], ['Family living (−15)', 903, 520, 0],
-    ['Drawing', 1290, 700, 0], ['Living extension (double height)', 903, 840, -15], ['Verandah', 1250, 860, 0], ['Open verandah', 1634, 400, 0],
+    ['Toilet', 1006, 120, 0], ['Dress', 1018, 320, 0], ['Master bed', 1300, 300, 0], ['Dining', 553, 500, 0], ['Family living', 903, 520, 0],
+    ['Drawing', 1290, 700, 0], ['Living extension (double height)', 903, 840, 0], ['Verandah', 1250, 860, 0], ['Open verandah', 1634, 400, 0],
     ['Open terrace', 150, 250, FF], ['Bedroom', 543, 300, FF], ['Toilet', 812, 160, FF], ['Dress', 812, 330, FF], ['Toilet', 1006, 120, FF], ['Dress', 1018, 320, FF],
     ['Bedroom', 1300, 300, FF], ['Family living', 520, 520, FF], ['Void (double height)', 1004, 650, FF], ['Side balcony', 1634, 400, FF], ['Front balcony', 1430, 900, FF],
   ];
