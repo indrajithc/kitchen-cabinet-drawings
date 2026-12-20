@@ -1185,8 +1185,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       // (spot, linear grille, pendant), so the mix drawn here is only a suggestion.
       const z = FF - 50, CIRC = [
         ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]]],
-        ['M2', 'family living', [[674, 494], [1334, 494]]],
-        ['M3', 'drawing', [[1334, 494], [1397, 494], [1397, 708]]]];
+        ['M2', 'family living', [[674, 494], [1260, 494]]],
+        ['M3', 'drawing', [[1260, 494], [1397, 494], [1397, 708]]]];   // split moved to X 1260: the drawing L takes one more head from the middle run
       let k = 0;
       CIRC.forEach(([code, zone, pts]) => {
         for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], ax = a !== c;
