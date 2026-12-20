@@ -130,7 +130,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Bedroom side (D):</b> D1: light, mirror light, socket switch, socket · D2: toilet light, exhaust fan · D3: 4 lights, ceiling fan, socket switch, socket · D4: 4 lights, fan, AC, socket switch, socket, under-bed ambient.</li>
       <li><b>Bedrooms:</b> in each of the 4 corners, 50 in from the walls, a pair of small square slim LED panel lights (15 × 15 each, 5 apart) instead of one big light, for a neater look and a fan in the middle (first floor bedroom 2's lights are crossed out in the drawing but kept); LED strip above the bed head in the master and first floor bedroom 2; under-bed ambient light in both ground floor bedrooms (one small LED T5 tube batten under the frame, not a strip); LED cove strips round every floating false ceiling (all 4 bedrooms and the first floor hall over the void and extension; none in the ground floor hall).</li>
       <li><b>First floor hall:</b> linear COB lights (black profile, 60 long, 5 COB LEDs each) in a line in the floating ceiling straight above the glass railing round the double-height void, on the corridor side so they can be reached from the first floor (4, spread evenly from the family living (X 424) to the far end of the railing (X 1324), for light, not a line look); 2 more over the first floor family living, about 85 in from the front wall (a TV may go on that wall: little glare on the screen). Nothing over the middle of the void.</li>
-      <li><b>Toilets (toilet drawing Frame 84, Jaquar items):</b> the two master toilets are the same (wall-hung WC back-left, 60.5 × 41 under-counter basin back-right, shower front-left with an L of glass and a bench); toilet 1 differs: ground floor wet area across the back with glass on its front, WC on the left wall, basin outside in the wash area; first floor basin back-left, shower back-right with glass, WC on the right wall. Lights: mirror light over each basin, one dry-zone ceiling light, one IP65 wet-zone ceiling light clear of the 30 × 30 overhead shower (20 arm from the ceiling), exhaust at the back away from the door.</li>
+      <li><b>Toilets (toilet drawing Frame 84, Jaquar items):</b> the two master toilets are the same (wall-hung WC back-left, 60.5 × 41 under-counter basin back-right on a floating vanity box, floor clear below, shower front-left with an L of glass and a bench); toilet 1 differs: ground floor wet area across the back with glass on its front, WC on the left wall, basin outside in the wash area; first floor basin back-left, shower back-right with glass, WC on the right wall. Lights: mirror light over each basin, one dry-zone ceiling light, one IP65 wet-zone ceiling light clear of the 30 × 30 overhead shower (20 arm from the ceiling), exhaust at the back away from the door.</li>
       <li><b>Toilets and work area:</b> one damp-proof (IP65) ceiling light in each toilet, and a ceiling light in the work area (added: there were only mirror / counter lights).</li>
       <li><b>Hall:</b> a concealed magnetic track (looks like one continuous track, wired as 3 circuits: M1 dining and M2 family living on board 3, M3 drawing on board 1, joints marked blue; heads are movable: spot, linear or pendant), recessed in the plain hall false ceiling, round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Wi-Fi router. The Dolby speakers in the drawing are hidden for now.</li>
       <li><b>Under the stair:</b> MDB and the CCTV console; every CCTV camera has its own ethernet run to the console. Main switch outside on the east wall.</li>
@@ -881,20 +881,25 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const F = G.furn;
   {   // toilet fittings from the toilet drawing (Frame 84): wall-hung WC, basin on a stone counter, shower glass. The two master toilets are the same; toilet 1 differs per floor
     const cer = mat(0xf6f6f3, { roughness: 0.3 }), ctr = mat(0x9a6a66, { roughness: 0.5 }), gl = M.glass;
-    const wc = (x1, x2, y1, y2, z0) => B(x1, x2, y1, y2, z0 + 25, z0 + 40, cer, F);
+    // wall-hung WC (Jaquar Aria 36 × 58): flush plate on the wall it hangs from, bowl rounded at the front; dir = which way it faces
+    const wc = (x1, x2, y1, y2, z0, dir) => { const ax = dir[1] === 'x', s = dir[0] === '+' ? 1 : -1, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const wall = ax ? (s > 0 ? x1 : x2) : (s > 0 ? y1 : y2), cx = ax ? wall + s * 40 : mx, cy = ax ? my : wall + s * 40;
+      if (ax) B(Math.min(wall, wall + s * 40), Math.max(wall, wall + s * 40), y1, y2, z0 + 25, z0 + 40, cer, F); else B(x1, x2, Math.min(wall, wall + s * 40), Math.max(wall, wall + s * 40), z0 + 25, z0 + 40, cer, F);
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 15, 24), cer); c.position.set(cx, z0 + 32.5, cy); F.add(c);
+      if (ax) B(wall - 0.6 * s, wall + 0.6 * s, my - 11, my + 11, z0 + 95, z0 + 110, M.frame, F); else B(mx - 11, mx + 11, wall - 0.6 * s, wall + 0.6 * s, z0 + 95, z0 + 110, M.frame, F); };
     // Jaquar under-counter basins: Fonte 60.5 × 41 (master toilets), Continental 48.5 × 37 (toilet 1 / wash); bw along X, bd along Y
     const basin = (x1, x2, y1, y2, z0, bw, bd) => { B(x1, x2, y1, y2, z0 + 75, z0 + 85, ctr, F); const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; B(mx - bw / 2, mx + bw / 2, my - bd / 2, my + bd / 2, z0 + 65, z0 + 85.3, cer, F); };
     // Jaquar Maze overhead shower 30 × 30 on a 20 ceiling arm, from the false ceiling at 260
     const shower = (x, y, z0) => { B(x - 1.2, x + 1.2, y - 1.2, y + 1.2, z0 + 240, z0 + 260, M.frame, F); B(x - 15, x + 15, y - 15, y + 15, z0 + 238.5, z0 + 240, M.frame, F); };
     const glass = (x1, x2, y1, y2, z0) => B(x1, x2, y1, y2, z0, z0 + 200, gl, F);
     [0, FF].forEach(z0 => {   // master toilet (X 916 – 1096, Y 24 – 244): WC back-left, basin back-right, shower front-left with an L of glass and a bench
-      wc(934, 970, 24, 82, z0); basin(1015, 1096, 24, 84, z0, 60.5, 41); shower(975, 195, z0);
+      wc(934, 970, 24, 82, z0, '+y'); basin(1015, 1096, 24, 84, z0, 60.5, 41); B(1017, 1094, 24, 82, z0 + 55, z0 + 75, ctr, F);   // floating vanity: a small box fixed to the wall under the basin, nothing below it (floor clear) shower(975, 195, z0);
       glass(916, 978, 130.5, 131.5, z0); glass(1014.5, 1015.5, 166, 244, z0); B(918, 946, 135, 185, z0, z0 + 45, ctr, F);
     });
     // ground floor toilet 1: wet area across the back (glass on its front, open at the right), WC on the left wall, basin outside in the wash area
-    glass(733, 824, 114.5, 115.5, 0); wc(737, 795, 157, 193, 0); basin(845, 892, 304, 384, 0, 37, 48.5); shower(774, 68, 0);
+    glass(733, 824, 114.5, 115.5, 0); wc(737, 795, 157, 193, 0, '+x'); basin(845, 892, 304, 384, 0, 37, 48.5); shower(774, 68, 0);
     // first floor toilet 1: basin back-left, shower back-right (glass on its left and part of its front), WC on the right wall
-    basin(735, 805, 24, 86, FF, 48.5, 37); glass(807.5, 808.5, 24, 107, FF); glass(843, 892, 132.5, 133.5, FF); wc(834, 892, 158, 194, FF); shower(850, 88, FF);
+    basin(735, 805, 24, 86, FF, 48.5, 37); glass(807.5, 808.5, 24, 107, FF); glass(843, 892, 132.5, 133.5, FF); wc(834, 892, 158, 194, FF, '-x'); shower(850, 88, FF);
   }
   // bed with its head on an east wall (X = x0), running along +X: 200 long, 180 wide
   function bedX(x0, y1, z0 = 0, w = 180, l = 200, top = true) { x0 += 6; B(x0, x0 + l, y1, y1 + w, z0, z0 + 30, M.bedFrame, F); B(x0 + 4, x0 + l - 4, y1 + 4, y1 + w - 4, z0 + 30, z0 + 50, M.bed, F); B(x0 - 6, x0, y1, y1 + w, z0, z0 + 100, M.bedFrame, F);
