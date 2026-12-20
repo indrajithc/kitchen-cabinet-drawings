@@ -111,7 +111,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <div><span>Footprint</span><b>1504 × 792</b><span>+ open verandah 200 front, 260 west · living extension 200</span></div>
     <div><span>Levels</span><b>GF 0 · FF 310 · roof 620</b><span>plinth 50 above ground</span></div>
     <div><span>Walls</span><b>24 thick</b><span>both floors</span></div>
-    <div><span>Stair</span><b>19 risers × 16.32</b><span>tread 25, dog-leg</span></div>
+    <div><span>Stair</span><b>19 risers × 16.32</b><span>floating treads, 120 / 60 / 30, dog-leg</span></div>
     <div><span>Faces</span><b>North, to the 8 m road</b><span>plan right = west</span></div>
   </div>
   <details class="assume" id="tagList">
@@ -640,7 +640,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // bay window of the master bed: projects 45 on the west wall, 53 – 270
   { const g = g1;
     B(1504, 1549, 54, 354, 41, 53, M.slabEdge, g); B(1504, 1549, 54, 354, 270, 282, M.slabEdge, g);   // sill and top slab
-    B(1504, 1549, 54, 128, 53, 270, M.ext, g); B(1504, 1549, 279, 354, 53, 270, M.ext, g);
+    { const n0 = g.children.length; B(1504, 1549, 54, 128, 53, 270, M.ext, g); B(1504, 1549, 279, 354, 53, 270, M.ext, g); g.children.slice(n0).forEach(o => { if (o.isMesh) WALLS.add(o); }); }   // side cheeks are wall: hide with the Walls button
     wall('Y', 1525, 1549, 128, 279, 53, 270, [pw(128, 279, 0, 217, 53)], g);
     B(1480, 1504, 54, 354, 41, 53, M.int, g);   // inside sill (seat)
     tagBox('BW', 'Bay window sill slab (projects 45 from the west wall)', 1504, 1549, 54, 354, 41, 53, g, [1560, 200, 35]);
@@ -781,21 +781,32 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   parapet(-90, -75, -90, 544, 'open terrace, east edge'); parapet(-75, 354, -90, -75, 'open terrace, back edge'); parapet(-75, 0, 529, 544, 'open terrace, front end');
   glassRail(326, 668, 326, 768, FF, 100, G.ff, 'stair hole edge, first floor');
 
-  // ===== Stair: dog-leg, 19 risers of 16.32, treads 25, flights 100 wide =====
-  { const g = G.gf, w = 35;   // waist
-    for (let k = 1; k <= 9; k++) { const z = k * RISE; B(350 - TREAD * k, 350 - TREAD * (k - 1), 668, 768, z - w, z, M.stairStone, g); }   // flight 1, up toward the east wall
-    B(350 - TREAD * 9 - 1, 350, 668, 768, 0, 6, M.stairStone, g);   // first riser plate
-    const zl = 10 * RISE; B(W, 125, 568, 768, zl - 15, zl, M.stairStone, g);                                                                 // landing
-    for (let k = 1; k <= 8; k++) { const z = zl + k * RISE; B(125 + TREAD * (k - 1), 125 + TREAD * k, 568, 668, z - w, z, M.stairStone, g); }  // flight 2, back toward the hall
+  // ===== Stair: dog-leg, 19 risers of 16.32, flights 100 wide; floating treads on a central spine beam (each step separate, open risers) =====
+  // flight 1 treads from the bottom: 120, 60, then 30; the bottom 3 share the same back edge (X 305), so step 1 sticks out 60 past step 2 and step 2 30 past step 3; flight 2 treads 25
+  { const g = G.gf, th = 6, sbw = 20, D1 = [120, 60, 30, 30, 30, 30, 30, 30, 30], X1 = 305 + D1[0];   // foot of flight 1 at X 425
+    const beam = (xa, za, xb, zb, y) => {   // sloped spine beam, its top on the line (xa, za) → (xb, zb); give xa < xb so it hangs below the line
+      const len = Math.hypot(xb - xa, zb - za), a = Math.atan2(zb - za, xb - xa), m = new THREE.Mesh(new THREE.BoxGeometry(len, 22, sbw), M.slabEdge);
+      m.position.set((xa + xb) / 2 + Math.sin(a) * 11, (za + zb) / 2 - Math.cos(a) * 11, y); m.rotation.z = a; m.castShadow = true; g.add(m); };
+    const zl = 10 * RISE, sl1 = RISE / 30;   // flight 1 spine slope follows the 30 treads
+    const top1 = X => (9 * RISE - th) - (X - 140) * sl1;   // spine top line: touches the underside of the 30 treads (step 3 – 9), meets the floor near X 400
+    D1.forEach((d, i) => { const k = i + 1, z = k * RISE, x1 = k <= 3 ? 305 : 125 + (9 - k) * 30, x2 = x1 + d;
+      B(x1, x2, 668, 768, z - th, z, M.stairStone, g);   // floating tread
+      const xm = (x1 + x2) / 2, zb = Math.max(0, Math.min(z - th, top1(xm)));
+      if (z - th - zb > 0.5) B(xm - 8, xm + 8, 708, 728, zb, z - th, M.slabEdge, g);   // short post from the spine (or the floor) to the tread
+    });
+    beam(125, top1(125), 320, top1(320), 718); B(312, 328, 710, 726, 0, top1(320), M.slabEdge, g);   // flight 1 spine: landing down to under step 3, then a post to the floor that steps 1 and 2 are fixed to
+    B(W, 125, 568, 768, zl - 15, zl, M.stairStone, g);   // landing
+    for (let k = 1; k <= 8; k++) { const z = zl + k * RISE; B(125 + TREAD * (k - 1), 125 + TREAD * k, 568, 668, z - th, z, M.stairStone, g); }   // flight 2: floating treads 25
+    beam(125, zl, 325, FF - SL, 618);   // flight 2 spine: landing to the first floor slab edge
     B(325, 326, 568, 668, FF - SL, FF, M.stairStone, g);
     // glass balustrade along the inner edge of each flight (sloped), as in section A-B
     const slope = (xa, xb, za, zb, y) => { const len = Math.hypot(xb - xa, zb - za), a = Math.atan2(zb - za, xb - xa);
       const p = new THREE.Mesh(new THREE.BoxGeometry(len, 95, 1.2), M.rail); p.position.set((xa + xb) / 2, (za + zb) / 2 + 47, y); p.rotation.z = a; g.add(p);
       const t = new THREE.Mesh(new THREE.BoxGeometry(len, 4, 5), M.steel); t.position.set((xa + xb) / 2, (za + zb) / 2 + 97, y); t.rotation.z = a; g.add(t); };
-    slope(350, 125, RISE, zl, 668); slope(125, 325, zl + RISE, FF, 668);
-    tag('ST', 'Stair flight 1: 9 risers of 16.32, treads 25, up toward the east wall', `100 wide, X ${r0(350 - TREAD * 9)} – 350, Y 668 – 768, Z 0 – ${r0(9 * RISE)}`, 240, 718, 9 * RISE / 2 + 20, g);
+    slope(335, 125, 3 * RISE, zl, 668); slope(125, 325, zl + RISE, FF, 668);
+    tag('ST', 'Stair flight 1: 9 floating treads (6 thick) on a central spine beam, open risers 16.32; treads from the bottom 120, 60, then 7 × 30; the bottom 3 share one back edge, so step 1 sticks out 60 past step 2 and step 2 30 past step 3', `100 wide, X 125 – ${X1}, Y 668 – 768, Z 0 – ${r0(9 * RISE)}`, 300, 718, 9 * RISE / 2 + 20, g);
     tag('ST', 'Stair landing (10th riser)', `101 × 200 (X 24 – 125, Y 568 – 768), top Z ${r0(zl)}`, 74, 668, zl + 12, g);
-    tag('ST', 'Stair flight 2: 8 risers, back toward the hall, to the first floor', `100 wide, X 125 – 325, Y 568 – 668, Z ${r0(zl)} – 310`, 225, 618, zl + 4 * RISE + 20, g);
+    tag('ST', 'Stair flight 2: 8 floating treads of 25 on a central spine beam, open risers, back toward the hall, to the first floor', `100 wide, X 125 – 325, Y 568 – 668, Z ${r0(zl)} – 310`, 225, 618, zl + 4 * RISE + 20, g);
     tag('RL', 'Stair glass balustrade, sloped, on the inner edge of both flights', '95 high, at Y 668', 240, 668, 9 * RISE / 2 + 110, g);
   }
 
@@ -893,7 +904,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const shower = (x, y, z0) => { B(x - 1.2, x + 1.2, y - 1.2, y + 1.2, z0 + 240, z0 + 260, M.frame, F); B(x - 15, x + 15, y - 15, y + 15, z0 + 238.5, z0 + 240, M.frame, F); };
     const glass = (x1, x2, y1, y2, z0) => B(x1, x2, y1, y2, z0, z0 + 200, gl, F);
     [0, FF].forEach(z0 => {   // master toilet (X 916 – 1096, Y 24 – 244): WC back-left, basin back-right, shower front-left with an L of glass and a bench
-      wc(934, 970, 24, 82, z0, '+y'); basin(1015, 1096, 24, 84, z0, 60.5, 41); B(1017, 1094, 24, 82, z0 + 55, z0 + 75, ctr, F);   // floating vanity: a small box fixed to the wall under the basin, nothing below it (floor clear) shower(975, 195, z0);
+      wc(934, 970, 24, 82, z0, '+y'); basin(1015, 1096, 24, 84, z0, 60.5, 41); B(1017, 1094, 24, 82, z0 + 55, z0 + 75, ctr, F); shower(975, 195, z0);   // floating vanity: a small box fixed to the wall under the basin, nothing below it (floor clear)
       glass(916, 978, 130.5, 131.5, z0); glass(1014.5, 1015.5, 166, 244, z0); B(918, 946, 135, 185, z0, z0 + 45, ctr, F);
     });
     // ground floor toilet 1: wet area across the back (glass on its front, open at the right), WC on the left wall, basin outside in the wash area
@@ -909,8 +920,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   }
   function sofa(x1, y1, x2, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 42, M.sofa, F); }
   function table(x1, y1, x2, y2, z0 = 0, h = 75) { B(x1, x2, y1, y2, z0 + h - 4, z0 + h, M.woodLight, F); [[x1, y1], [x2 - 5, y1], [x1, y2 - 5], [x2 - 5, y2 - 5]].forEach(([x, y]) => B(x, x + 5, y, y + 5, z0, z0 + h - 4, M.wood, F)); }
-  function wc(x, y, z0 = 0) { B(x, x + 38, y, y + 60, z0, z0 + 40, M.white, F); B(x - 2, x + 40, y, y + 18, z0 + 40, z0 + 80, M.white, F); }
-  function shower(x1, y1, x2, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 2, M.white, F); B(x1, x2, y2 - 1, y2, z0, z0 + 200, M.rail, F); }
   // stand-ins, hidden once the real model from its own project page is loaded (see "Furniture from the project pages" below)
   const PH = {}; function ph(k, fn) { const n = F.children.length; fn(); (PH[k] = PH[k] || []).push(...F.children.slice(n)); }
   function sideTable(x1, x2, y1, y2, z0 = 0) { B(x1, x2, y1, y2, z0, z0 + 50, M.wood, F); }
@@ -919,15 +928,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   ph('kitchen', () => { B(W, 84, 258, 544, 0, 85, M.cab, F); B(84, 264, 258, 318, 0, 85, M.cab, F); B(W, 84, 258, 544, 85, 88, M.counter, F); B(84, 264, 258, 318, 85, 88, M.counter, F); B(145, 205, 377, 497, 0, 88, M.counter, F); B(W, 84, 258, 544, 145, 210, M.cab, F); });   // kitchen
   ph('bed-GF-S', () => bedX(378, 117, 0, 180, 200)); sideTable(381, 421, 293, 338); B(648, 708, 110, 290, 0, 210, M.wood, F);   // bedroom: bed head on the east wall (switch board side, not the window); bedside table on the front side only (the work area door swings on the back side); wardrobe
   ph('bed-GF-M', () => bed(1210, 30)); sideTable(1160, 1203, 34, 74); sideTable(1397, 1440, 34, 74); ph('ward-GF-W1', () => B(917, 962, 258, 382, 0, 210, M.wood, F));   // master bed, dress wardrobe
-  wc(740, 120); shower(802, W, 892, 114); B(833, 892, 309, 382, 0, 85, M.counter, F); // toilet 1, wash basin counter
-  wc(1040, 30); shower(916, 154, 1006, 244);                                          // toilet 2
+  // toilet fittings: see the toilet drawing block above (Frame 84)
   table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
   sofa(760, 575, 1000, 640); sofa(760, 640, 820, 740); table(860, 660, 980, 720, 0, 40);   // family living
   sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
   // first floor
   ph('bed-FF-S', () => bedX(378, 117, FF)); sideTable(381, 421, 70, 115, FF); sideTable(381, 421, 293, 338, FF); ph('bed-FF-M', () => bed(1210, 30, 180, 200, FF)); sideTable(1160, 1203, 34, 74, FF); sideTable(1397, 1440, 34, 74, FF);   // first floor bedroom 1: bed head on the east wall (switch board side), as in Frame 30
   ph('ward-FF-W2', () => B(871, 916, 231, 382, FF, FF + 210, M.wood, F)); ph('ward-FF-W1', () => B(917, 962, 258, 382, FF, FF + 210, M.wood, F));    // dress wardrobes
-  wc(740, 120, FF); shower(802, W, 892, 114, FF); wc(1040, 30, FF); shower(916, 154, 1006, 244, FF);
   sofa(400, 600, 640, 665, FF); table(450, 690, 600, 740, FF, 40);                                    // FF family living
   B(1550, 1600, 300, 360, FF, FF + 45, M.woodLight, F); B(1550, 1600, 420, 480, FF, FF + 45, M.woodLight, F);   // side balcony chairs
 

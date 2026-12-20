@@ -66,6 +66,7 @@ Units: **cm**. `~` = scaled off the drawing (no printed number, ±10 cm). Everyt
 
 ## Stair
 - Dog-leg, 19 risers × 16.32, tread 25. Two flights 100 wide each (Y 568–668 and 668–768), landing X 24–124.
+- As built (owner): floating treads on a central spine beam, open risers. Flight 1 treads from the bottom 120, 60, then 30, the bottom 3 sharing one back edge (step 1 sticks out 60 past step 2, step 2 30 past step 3; foot at X 425); flight 2 treads 25.
 
 ## Areas (permit)
 - GF built-up 137.46 m², FF 120.15 m², total 257.61 m².
