@@ -5,7 +5,7 @@ const PROD = [
   { code: 'LEPR05D', img: 'lepr05d', name: 'Esso energy panel, round, concealed', pg: 41, w: '5 W', size: 'Ø 80 × 36 mm', cut: 'Ø 60 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 30 },
   { code: 'LEPR08DN', img: 'lepr08dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '8 W', size: 'Ø 120 × 25 mm', cut: 'Ø 93 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 20 },
   { code: 'LEPR12DN', img: 'lepr12dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '12 W', size: 'Ø 145 × 30 mm', cut: 'Ø 115 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 20 },
-  { code: 'LCOB602SQ', img: 'lcob602sq', name: 'Corvus mini linear COB, 4 heads, concealed', pg: 9, w: '12 W', size: 'about 125 × 36 mm', cut: '120 × 25 mm', avail: 'ask the dealer', body: 'White (black is LCOBB602SQ; the photo shows black)', unit: 'pc' },
+  { code: 'LCOB602SQ', img: 'lcob602sq', name: 'Corvus mini linear COB, 4 heads, concealed', pg: 9, w: '12 W', size: 'about 125 × 36 mm', cut: '120 × 25 mm', avail: 'ask the dealer', body: 'White (photo shows the black one, LCOBB602SQ)', unit: 'pc' },
   { code: 'LCOB10NI', img: 'lcob10ni', name: 'Corvus Neo round COB downlight, concealed', pg: 9, w: '10 W', size: 'Ø 128 × 47 mm', cut: 'Ø 99 mm', avail: 'ask the dealer', body: 'White', unit: 'pc' },
   { code: 'LMR14', img: 'lmr14', name: 'Lita T10 mirror light bar, 3-in-1', pg: 18, w: '14 W', size: 'about 40 long (check at the shop)', cut: 'surface, on the wall', avail: '3 IN 1 (switch WH / NW / WW)', body: 'White', unit: 'pc' },
   { code: 'LT520P', img: 'lt520p', name: 'Lumos Ecco T5 tube set, 4 ft', pg: 3, w: '20 W', size: '4 ft', cut: 'surface (clips)', avail: 'WH, WW only (no NW)', body: 'White', unit: 'pc', pkg: 30 },
