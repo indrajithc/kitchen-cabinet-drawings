@@ -87,6 +87,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-xray" type="button" aria-pressed="false" title="Walls see-through, so rooms, lights and fittings show inside">See-through walls</button>
       <button id="t-elec" type="button" aria-pressed="false" title="Lights, fans, switch boards, LED strips, CCTV, speakers, from the electrical drawings (Frame 29 and 30)">Electrical</button>
       <button id="t-elabel" type="button" aria-pressed="false" title="Switch board codes (K1 – K8, D1 – D4, B1 – B6, T1, S1, S2, 1 – 8) on the electrical layer">Electrical labels</button>
+      <button id="t-eltags" type="button" aria-pressed="false" title="A code (EL1, EL2 …) on every electrical fitting only: tap a code to see what it is, or name the code to ask about it">Electrical codes</button>
       <button id="t-cctv" type="button" aria-pressed="false" title="CCTV cameras with their view cones, from the electrical drawings">CCTV</button>
       <button id="t-beam" type="button" aria-pressed="false" title="Beam angle of the outside lights: spots as cones, LED channel lights as wedges, down to the floor below">Light beams</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
@@ -1349,9 +1350,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
   // ----- Part labels: show / hide, level cut, tap a code for what it is, the list, fly to a part -----
   G.tags.visible = false;
+  const tagsBtn = document.getElementById('t-tags'), elTagsBtn = document.getElementById('t-eltags');
   const tagOK = t => (!t.grp || t.grp.visible || (t.grp === G.roof && level === 'all' && roofBtn.getAttribute('aria-pressed') === 'true'))
     && (level === 'all' || (level === 'gf' ? t.z < 150 : t.z > FF - 60 && t.z < FF + 150));
-  function refreshTags() { TAGS.forEach(t => { t.sp.visible = tagOK(t) || t === selTag; }); }
+  function refreshTags() { const all = tagsBtn.getAttribute('aria-pressed') === 'true', elOnly = elTagsBtn.getAttribute('aria-pressed') === 'true';
+    G.tags.visible = all || elOnly; TAGS.forEach(t => { t.sp.visible = (tagOK(t) && (all || t.kind === 'EL')) || t === selTag; }); }
   let selTag = null;
   const info = document.getElementById('tagInfo');
   function showTag(t) {
@@ -1364,8 +1367,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     info.querySelector('button').onclick = () => showTag(null);
     info.hidden = false; refreshTags(); urlPing();
   }
-  const tagsBtn = document.getElementById('t-tags');
-  toggle('t-tags', on => { G.tags.visible = on; if (!on) showTag(null); refreshTags(); });
+  toggle('t-tags', on => { if (!on) showTag(null); refreshTags(); });
+  toggle('t-eltags', on => { if (on && !G.elec.visible) document.getElementById('t-elec').click(); if (!on) showTag(null); refreshTags(); });   // electrical codes only (turns Electrical on)
   function flyTo(t) {
     if (tagsBtn.getAttribute('aria-pressed') !== 'true') tagsBtn.click();
     if (!tagOK(t)) setLevel('all');
