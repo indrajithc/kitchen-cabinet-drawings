@@ -14,7 +14,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 |---|---|---|---|---|---|
 | 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60, **warm white 3000 K** | **white** | 48 | 195 / 175 | 9,360 |
 | 4 dress / wash areas, one light each | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 4 | 250 / 240 | 1,000 |
-| Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 2 over the FF family living) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 8 | 1090 / 980 | 8,720 |
+| Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 2 over the FF family living, + 1 spare for the family living middle if it feels dim) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 9 | 1090 / 980 | 9,810 |
 | Staircase (1 over each flight, ceiling at 570) | LCOB10NI Corvus Neo round COB 10 W, Ø128, cut Ø99 | **white** | 2 | 880 / 740 | 1,760 |
 | Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 8 | 250 / 240 | 2,000 |
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |

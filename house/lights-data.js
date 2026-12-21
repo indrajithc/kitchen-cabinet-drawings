@@ -59,14 +59,14 @@ const ROOMS = [
   ['First floor · outside', 'Roof overhang', [['LSO2835N', '17.9 m', 'NW', 'front, 60 in from the edge'], ['LSO2835N', '9.3 m', 'NW', 'over the side balcony'], ['LSO2835N', '1.4 m', 'NW', 'east end']]],
   ['First floor · outside', 'Open terrace', [['LBKOVD12', 2, 'WH', 'on the bedroom wall and the stair wall, at 200']]],
   ['All outdoor channel runs', 'Channel parts (5 runs)', [['LPL2414E BK', '46 m', '', 'black profile with white diffuser, 2 m lengths'], ['LSOC2835 ECN 220V', 5, '', 'one power connector per run'], ['LSO2835N end cap', 5, '', 'one on the unpowered end of each run'], ['LPL2414E BK end cap', 10, '', 'two per run']]],
-  ['Spares', 'Spares from the same batch (so the colour matches later)', [['LEPR05D', 2, 'WW', 'spare'], ['LEPR08DN', 1, 'NW', 'spare'], ['LEPR12DN', 1, 'NW', 'spare']]],
+  ['Spares', 'Spares from the same batch (so the colour matches later)', [['LEPR05D', 2, 'WW', 'spare'], ['LEPR08DN', 1, 'NW', 'spare'], ['LEPR12DN', 1, 'NW', 'spare'], ['LCOB602SQ', 1, 'NW', 'spare: for the middle of FF family living if it feels dim (wire left ready there)']]],
 ];
 // totals to buy (strip rounded up to 5 m rolls)
-const QTY = { 'LEPR05D': 52, 'LEPR08DN': 13, 'LEPR12DN': 7, 'LCOB602SQ': 8, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LSO2835N end cap': 5, 'LPL2414E BK end cap': 10, 'LBKOVD12': 7 };
+const QTY = { 'LEPR05D': 52, 'LEPR08DN': 13, 'LEPR12DN': 7, 'LCOB602SQ': 9, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LSO2835N end cap': 5, 'LPL2414E BK end cap': 10, 'LBKOVD12': 7 };
 const CHOSEN = { 'LEPR05D': 'WW', 'LEPR08DN': 'NW', 'LEPR12DN': 'NW', 'LCOB602SQ': 'NW', 'LCOB10NI': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW', 'LT5-24P': 'NW', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
 // quotation lines: one per code and colour (never merge different codes)
 const QUOTE = [
-  ['LEPR05D', 'WW', 52, 'pc', 'includes 2 spare'], ['LEPR08DN', 'NW', 13, 'pc', 'includes 1 spare'], ['LEPR12DN', 'NW', 7, 'pc', 'includes 1 spare'], ['LCOB602SQ', 'NW', 8, 'pc'], ['LCOB10NI', 'NW', 2, 'pc'],
+  ['LEPR05D', 'WW', 52, 'pc', 'includes 2 spare'], ['LEPR08DN', 'NW', 13, 'pc', 'includes 1 spare'], ['LEPR12DN', 'NW', 7, 'pc', 'includes 1 spare'], ['LCOB602SQ', 'NW', 9, 'pc', 'includes 1 spare: family living middle, if it feels dim'], ['LCOB10NI', 'NW', 2, 'pc'],
   ['LMR14', '3-in-1', 4, 'pc'], ['LT520P', 'WW', 4, 'pc'], ['LT5-24P', 'NW', 1, 'pc'], ['LT510P', 'NW', 1, 'pc'],
   ['LS2835', 'WW', 55, 'm', '11 rolls of 5 m'], ['LS2835', 'NW', 40, 'm', '8 rolls of 5 m'], ['LSD12', '', 6, 'pc'], ['LSD02', '', 1, 'pc'], ['LPL1807', '', 2, 'm'],
   ['LMTLN18', 'NW', 4, 'pc'], ['LMTLN20', 'NW', 2, 'pc'], ['LMTDR100', '', 3, 'pc'], ['LMTHCNC', '', 3, 'pc'], ['LMTICNC', '', 2, 'pc'], ['LMTH4CNC', '', 3, 'pc'],
