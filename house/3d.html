@@ -93,7 +93,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-walls" type="button" aria-pressed="true" title="Turn off to hide every wall (with its doors and windows) and see into the rooms">Walls</button>
       <button id="t-xray" type="button" aria-pressed="false" title="Walls see-through, so rooms, lights and fittings show inside">See-through walls</button>
       <button id="t-elec" type="button" aria-pressed="false" title="Lights, fans, switch boards, LED strips, CCTV, speakers, from the electrical drawings (Frame 29 and 30)">Electrical</button>
-      <button id="t-elabel" type="button" aria-pressed="false" title="Switch board codes (K1 – K8, D1 – D4, B1 – B6, T1, S1, S2, 1 – 8) on the electrical layer">Electrical labels</button>
       <button id="t-eltags" type="button" aria-pressed="false" title="A code (EL1, EL2 …) on every electrical fitting only: tap a code to see what it is, or name the code to ask about it">Electrical codes</button>
       <button id="t-cctv" type="button" aria-pressed="false" title="CCTV cameras with their view cones, from the electrical drawings">CCTV</button>
       <button id="t-beam" type="button" aria-pressed="false" title="Beam and light colour of every light: cones for spots and downlights, wedges for linear lights, cove and bed-head glow; cream = neutral white 4000 K, orange = warm white 3000 K">Light beams</button>
@@ -134,7 +133,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <summary>Electrical: what the drawings (Frame 29 ground floor, Frame 30 first floor) show</summary>
     <p class="note">Turn on <b>Electrical</b> above (best with Level: Ground floor or First floor, View: Plan). Positions are scaled off the Figma drawings (about ±10) and set on this model's walls; switch board heights are assumed (120 centre, the two “new” boards 6" = 15). With Part labels on, every fitting has an EL code.</p>
     <ul>
-      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light inside (yellow-green), outside light (amber), group of 3 small round panels (bedrooms), single round downlight (dressing areas, toilets), outside wall light (oval bulkhead, dark body with an amber face), tube light (pale cyan bar), LED strip / cove (mint), LED channel light outside (black profile, white diffuser; Luker LSO2835N 220 V strip in LPL2414E BK), light beams (amber cones / wedges, <b>Light beams</b> button, off at start), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame; its code in blue with the <b>Electrical labels</b> button, off at start), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
+      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light inside (yellow-green), outside light (amber), group of 3 small round panels (bedrooms), single round downlight (dressing areas, toilets), outside wall light (oval bulkhead, dark body with an amber face), tube light (pale cyan bar), LED strip / cove (mint), LED channel light outside (black profile, white diffuser; Luker LSO2835N 220 V strip in LPL2414E BK), light beams (amber cones / wedges, <b>Light beams</b> button, off at start), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame; its drawing code, e.g. K1, in its Electrical code), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
       <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
       <li><b>Kitchen and work area:</b> K1: kitchen light, kitchen fan, kitchen exhaust fan · K2, K3, K4, K8: socket switch, socket · K5: electric chimney, socket switch, socket · K6, K7: light.</li>
       <li><b>Master bedroom side (B, T):</b> B1: 4 lights, ceiling fan, socket switch, socket · B2: 4 lights, fan, AC switch, socket switch, socket, under-bed ambient, bed-top ambient · B3: bay window lights · B4: wardrobe area lights · B5: socket switch, socket, wardrobe ambient light · B6: toilet light, exhaust fan · T1: socket switch, socket, toilet mirror light.</li>
@@ -350,7 +349,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const elecScene = new THREE.Scene(); G.elec = new THREE.Group(); G.elec.visible = false; elecScene.add(G.elec);
   G.cctv = new THREE.Group(); G.cctv.visible = false; elecScene.add(G.cctv);
   G.beam = new THREE.Group(); G.beam.visible = false; elecScene.add(G.beam);   // light beam cones / wedges: own toggle, hidden at start
-  G.elecLbl = new THREE.Group(); G.elecLbl.visible = false; G.elec.add(G.elecLbl);   // switch board codes (K1, D3 …): own toggle, hidden at start   // CCTV cameras: own toggle, hidden at start
   elecScene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.9)); { const d = new THREE.DirectionalLight(0xffffff, 0.5); d.position.set(500, 1500, 800); elecScene.add(d); }
   const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
 
@@ -1083,16 +1081,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     { const lg = document.getElementById('elLegend'); lg.innerHTML = ELCOL.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join(''); }
     const el = (desc, size, x, y, z, grp) => { const c = tag('EL', desc, size, x, y, z - 4, grp || g), t = TAGS[TAGS.length - 1]; t.sp.center.set(0.5, 1);
       t.baseMap = t.sp.material.map; t.colMap = tagTex(c, elCol(desc)).tex; return c; };   // type colour only while Electrical codes is on   // the code hangs just under its fitting
-    // code labels for the switch boards (blue, like the drawing)
-    function code(t, x, y, z) {
-      const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 40;
-      ctx.font = `700 ${fs}px IBM Plex Sans, sans-serif`; cv.width = Math.ceil(ctx.measureText(t).width) + 20; cv.height = fs + 12;
-      ctx.font = `700 ${fs}px IBM Plex Sans, sans-serif`; ctx.fillStyle = '#2b1d8f'; ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(t, 10, cv.height / 2 + 2);
-      const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true, sizeAttenuation: false })); const h = 0.015; sp.scale.set(h * cv.width / cv.height, h, 1);
-      sp.position.set(x, z, y); sp.renderOrder = 12; G.elecLbl.add(sp);
-    }
 
     // ---- fittings ----
     function ledLight(x, y, z, where) { beamCone(x, y, z - 3.6, flo(z), 110, 'N'); cyl(x, y, z - 3, z, 13, E.rim); cyl(x, y, z - 3.6, z - 2.5, 11, E.led); el(`LED surface ceiling light, ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
@@ -1168,7 +1156,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // switch board / socket board: plate on a wall; n = which way it faces; k = 1 or 2 modules
     function board(c, x, y, n, z, k, items, where) {
       const w = k === 2 ? 30 : 15; plate(x, y, n, z - 7, z + 7, w + 2, 1.2, E.brdF); plate(...out(x, y, n, 1.2), n, z - 6, z + 6, w, 1, E.brd);
-      const [a, b] = out(x, y, n, 4); if (c) code(c, a, b, z + 20);
+      const [a, b] = out(x, y, n, 4);
       el(`${c ? 'Switch board ' + c : 'Switch / socket board'}${where ? ', ' + where : ''}${items ? ': ' + items : ''}`, `${k === 2 ? 'double' : 'single'}, ${fl(z)}, centre Z ${z} (assumed${z < 50 ? ', drawing says 6" high' : ''})`, a, b, z);
     }
     function cctv(x, y, z, dx, dy, where) {
@@ -1328,9 +1316,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       const ax = y1 === y2, L = ax ? x2 - x1 : y2 - y1, len = 12.5, gap = (L - bars * len) / Math.max(1, bars - 1);
       for (let i = 0; i < bars; i++) { const s0 = (ax ? x1 : y1) + i * (len + gap), s1 = s0 + len;
         beamCone(ax ? (s0 + s1) / 2 : x1, ax ? y1 : (s0 + s1) / 2, z - 2.1, flo(z), 60, 'N');
+        el(`Mini linear COB light ${i + 1} of ${bars}, Luker LCOB602SQ white body, 12 W (12.5 long, 4 COB heads, cut-out 12 × 2.5), ${where}`, `${fl(z)}, in the floating false ceiling at X ${Math.round(ax ? (s0 + s1) / 2 : x1)}, Y ${Math.round(ax ? y1 : (s0 + s1) / 2)}`, ax ? (s0 + s1) / 2 : x1, ax ? y1 : (s0 + s1) / 2, z);
         if (ax) { box(s0, s1, y1 - 1.8, y1 + 1.8, z - 1.5, z, E.rim); for (let j = 0; j < 4; j++) box(s0 + 1.8 + j * 3 - 1, s0 + 1.8 + j * 3 + 1, y1 - 1, y1 + 1, z - 2.1, z - 1.5, E.led); }
         else { box(x1 - 1.8, x1 + 1.8, s0, s1, z - 1.5, z, E.rim); for (let j = 0; j < 4; j++) box(x1 - 1, x1 + 1, s0 + 1.8 + j * 3 - 1, s0 + 1.8 + j * 3 + 1, z - 2.1, z - 1.5, E.led); } }
-      el(`Mini linear COB light, Luker LCOB602SQ white body, 12 W (${bars} × 12.5 long, 4 COB heads each, cut-out 12 × 2.5), ${where}`, `${fl(z)}, in the floating false ceiling; line X ${x1}${x1 !== x2 ? ' – ' + x2 : ''}, Y ${y1}${y1 !== y2 ? ' – ' + y2 : ''}`, (x1 + x2) / 2, (y1 + y2) / 2, z);
     }
     cob(424, 547, 1324, 547, ZF, 'spread evenly from the first floor family living along the railing on the long edge of the double-height void, reachable from the first floor (7, about 84 W; not meant to read as a line)', 7);
     cob(436, 683, 616, 683, ZF, 'first floor family living (sitting zone), about 85 in from the front wall: clear of a TV there, close enough to light the wall side (3)', 3);
@@ -1367,7 +1355,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-names', on => { G.names.visible = on; });
   toggle('t-site', on => { G.site.visible = on; refreshTags(); });
   toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
-  toggle('t-elabel', on => { G.elecLbl.visible = on; });
   toggle('t-cctv', on => { G.cctv.visible = on; refreshTags(); });
   toggle('t-beam', on => { G.beam.visible = on; document.getElementById('beamLegend').hidden = !on; });
   // walls: hide them, or make them see-through (a faint copy of each material)
