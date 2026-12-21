@@ -295,14 +295,17 @@ svg .lbl { fill: var(--muted); }
   });
   document.getElementById('rooms').innerHTML = h;
   const inr = n => n.toLocaleString('en-IN');
-  document.getElementById('prods').innerHTML = PROD.map(p => `<article class="card">
+  // prices are kept apart in house/lights-prices.json (the house Lights list is shared without them)
+  const drawProds = () => { document.getElementById('prods').innerHTML = PROD.map(p => `<article class="card">
     <div class="ph"><img src="img/luker/${p.img}.jpg" alt="${esc(p.code)} catalogue photo" loading="lazy"></div>
     <div><h4><span class="code">${esc(p.code)}</span></h4><div>${esc(p.name)}</div></div>
     <dl><dt>Power</dt><dd>${esc(p.w)}</dd><dt>Size</dt><dd>${esc(p.size)}</dd><dt>Cut-out / fixing</dt><dd>${esc(p.cut)}</dd>
       <dt>Colours made</dt><dd>${esc(p.avail)}</dd>${CHOSEN[p.code] ? `<dt>Colour chosen</dt><dd>${esc(CHOSEN[p.code])}</dd>` : ''}<dt>Body</dt><dd>${esc(p.body)}</dd>
-      <dt>Price</dt><dd>MRP ₹${inr(p.mrp)} / DLP ₹${inr(p.dlp)} per ${p.unit}${p.pkg ? ` · box of ${p.pkg}` : ''}</dd>
+      <dt>Price</dt><dd>${p.mrp ? `MRP ₹${inr(p.mrp)} / DLP ₹${inr(p.dlp)}` : 'see Price list'} per ${p.unit}${p.pkg ? ` · box of ${p.pkg}` : ''}</dd>
       <dt>Qty (house)</dt><dd><b>${esc(QTY[p.code])}</b></dd><dt>Catalogue</dt><dd>page ${p.pg}</dd></dl>
-    ${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</article>`).join('');
+    ${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</article>`).join(''); };
+  drawProds();
+  fetch('../house/lights-prices.json').then(r => r.json()).then(j => { PROD.forEach(p => Object.assign(p, j[p.code])); drawProds(); }).catch(() => {});
   // tabs (arrow keys move between them)
   const tabs = [...document.querySelectorAll('#lights [role=tab]')];
   const pick = t => { tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; }); };

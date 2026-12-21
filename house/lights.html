@@ -52,6 +52,11 @@ tr.places td { padding: 4px 12px 10px 136px; font-size: .84rem; color: var(--ink
 tr.places ul { columns: 2 260px; margin: 4px 0 0; }
 td.use details ul { display: none; }
 td.blank { border-left: 1px dashed var(--line); }
+td.r { text-align: right; font-family: var(--mono); white-space: nowrap; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+/* Rate and Amount only with ?price (MRP) or ?price=dlp: prices load from lights-prices.json */
+body:not(.priced) .pc { display: none; }
+.pmode { font-size: .85rem; color: var(--muted); }
 .cc { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; }
 .cc.ww { background: #ffe2b8; color: #6b3a00; }
 .cc.nw { background: #f3f1e4; color: #3d3a20; border-color: #d7d2b0; }
@@ -103,7 +108,7 @@ tr.hide { display: none; }
 </div>
 <main class="wrap">
   <h1>House lights: quotation list</h1>
-  <p class="lead">Every Luker light for the house, one line per product code and colour. Give this list to the shop and ask them to fill in the rate. Order the exact code and colour shown. If a code is not in stock, ask before taking a different one.</p>
+  <p class="lead">Every Luker light for the house, one line per product code and colour. Order the exact code and colour shown. If a code is not in stock, ask before taking a different one.</p>
   <div class="bar">
     <button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button>
     <input id="q" type="search" placeholder="Find a code, e.g. LEPR05D" aria-label="Find a code" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -117,9 +122,10 @@ tr.hide { display: none; }
   </div>
   <div class="tbl">
     <table>
-      <colgroup><col class="c-n"><col class="c-ph"><col><col class="c-col"><col class="c-q"><col class="c-use"><col class="c-b"><col class="c-b"></colgroup>
-      <thead><tr><th>#</th><th>Photo</th><th>Code and item</th><th>Colour</th><th style="text-align:right">Qty</th><th>Where it goes</th><th>Rate</th><th>Amount</th></tr></thead>
+      <colgroup><col class="c-n"><col class="c-ph"><col><col class="c-col"><col class="c-q"><col class="c-use"><col class="c-b pc"><col class="c-b pc"></colgroup>
+      <thead><tr><th>#</th><th>Photo</th><th>Code and item</th><th>Colour</th><th style="text-align:right">Qty</th><th>Where it goes</th><th class="pc">Rate</th><th class="pc">Amount</th></tr></thead>
       <tbody id="rows"></tbody>
+      <tfoot class="pc" id="tot"></tfoot>
     </table>
   </div>
   <div class="sign"><span>Prepared by</span><span>Shop: name, signature and date</span></div>
@@ -139,6 +145,7 @@ tr.hide { display: none; }
   // a room line belongs to a quotation line when code and colour match ('WW?' = colour still to confirm)
   const same = (rc, qc) => { rc = rc === '3in1' ? '3-in-1' : rc; return rc.endsWith('?') ? /confirm/.test(qc) : rc === qc || (!rc && !qc); };
   const seen = {};
+  const qp = new URLSearchParams(location.search), PRICED = qp.has('price'), KIND = (qp.get('price') || 'mrp').toLowerCase() === 'dlp' ? 'dlp' : 'mrp';
   document.getElementById('rows').innerHTML = QUOTE.map(([code, col, qty, unit, note], i) => {
     const p = P[code] || {}; const first = !seen[code]; seen[code] = 1;
     const use = []; ROOMS.forEach(([f, room, items]) => items.forEach(([c, q, rc, w]) => { if (c === code && (QUOTE.filter(x => x[0] === code).length === 1 || same(rc, col))) use.push(`${f.replace(' · outside', ', outside')} · ${room}: ${q}`); }));
@@ -147,8 +154,14 @@ tr.hide { display: none; }
       <td class="ph"><div><img src="../misc/img/luker/${p.img}.jpg" alt="${esc(code)} photo" loading="lazy"></div></td>
       <td><div class="code">${esc(code)}</div><div class="nm">${esc(p.name || '')}</div><div class="sp">${spec.map(s => `<span>${esc(s)}</span>`).join(' · ')}</div>${note ? `<div class="warn">${esc(note)}</div>` : ''}${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</td>
       <td>${cc(col)}</td><td class="q">${qty}<small>${unit === 'm' ? 'metre' : 'pc'}</small></td>
-      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details></td><td class="blank"></td><td class="blank"></td></tr>`;
+      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
   }).join('');
+  if (PRICED) fetch('lights-prices.json').then(r => r.json()).then(J => {
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN'); let sum = 0;
+    document.querySelectorAll('#rows tr[data-code]').forEach((tr, i) => { const pr = J[tr.dataset.code]; if (!pr) return; const q = QUOTE[i][2], r = pr[KIND];
+      tr.querySelector('[data-rate]').textContent = inr(r) + (QUOTE[i][3] === 'm' ? '/m' : ''); tr.querySelector('[data-amt]').textContent = inr(q * r); sum += q * r; });
+    document.getElementById('tot').innerHTML = `<tr><td colspan="6" style="text-align:right">Total (${KIND.toUpperCase()}, Luker May 2026)</td><td></td><td class="r">${inr(sum)}</td></tr>`;
+    document.body.classList.add('priced'); }).catch(() => alert('Could not load lights-prices.json'));
   document.getElementById('nLines').textContent = `${QUOTE.length} lines, ${new Set(QUOTE.map(q => q[0])).size} codes`;
   // find box and #L-CODE links (from the 3D view) mark the lines of that code
   const rows = [...document.querySelectorAll('#rows tr')];
@@ -158,7 +171,7 @@ tr.hide { display: none; }
   // the place list opens in a full-width line under its row, so the row itself stays short
   document.getElementById('rows').addEventListener('toggle', e => { const d = e.target, tr = d.closest('tr'); tr.classList.toggle('open', d.open);
     const nx = tr.nextElementSibling; if (nx && nx.classList.contains('places')) nx.remove();
-    if (d.open) { const r = document.createElement('tr'); r.className = 'places open'; r.innerHTML = `<td colspan="8"><b>${tr.dataset.code}</b> goes in:${d.querySelector('ul').outerHTML}</td>`; tr.after(r); } }, true);
+    if (d.open) { const r = document.createElement('tr'); r.className = 'places open'; r.innerHTML = `<td colspan="${PRICED ? 8 : 6}"><b>${tr.dataset.code}</b> goes in:${d.querySelector('ul').outerHTML}</td>`; tr.after(r); } }, true);
   document.getElementById('q').addEventListener('input', e => { const v = e.target.value.trim().toUpperCase().replace(/\s+/g, ' ');
     rows.forEach(r => r.classList.toggle('hide', !!v && !r.dataset.code.includes(v) && !r.textContent.toUpperCase().includes(v))); });
 })();
