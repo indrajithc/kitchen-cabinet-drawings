@@ -1105,7 +1105,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
         q(...A, z); q(...B, z); q(...B2, zf); q(...A, z); q(...B2, zf); q(...A2, zf); };
       side(1); side(-1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
       const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; m.userData.ff = Math.min(z, zf) >= FF - 8 || z >= FF - 8; m.userData.src = [(X1 + X2) / 2, (Y1 + Y2) / 2, zf > z ? z + 10 : z - 15]; G.beam.add(m); }
-    function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90); else beamCone(x, y, z - 6, flo(z), 60, 'N');   // Louis: wide, about 90° (assumed; the price list gives no angle)
+    function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90, 'N'); else beamCone(x, y, z - 6, flo(z), 60, 'N');   // Louis: wide, about 90° (assumed; the price list gives no angle)
        if (OUTL) { cyl(x, y, z - 1.5, z, 5.35, E.body); cyl(x, y, z - 2, z - 1.5, 3.2, E.outL); } else sph(x, y, z, 6, E.spot);   // outside: Louis LECOBB07 RG concealed COB (Ø10.7)
       el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
     // outside wall light: Luker Boxy LBKOVD12 oval bulkhead, 12 W, LED sealed in its own waterproof cover (about 26 × 13 × 7, size assumed)
@@ -1138,7 +1138,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // aluminium profile (24 × 14) with a white diffuser; one LSOC2835 ECN 220V power connector per run; beam about 120°
     function ltrack(X1, Y1, X2, Y2, z, where) { const a = Math.min(X1, X2), b = Math.max(X1, X2), c = Math.min(Y1, Y2), d = Math.max(Y1, Y2);
       box(a - 1.2, b + 1.2, c - 1.2, d + 1.2, z - 1.4, z, E.track); box(a - 0.9, b + 0.9, c - 0.9, d + 0.9, z - 1.6, z - 1.4, E.strip);
-      beamWedge(X1, Y1, X2, Y2, z - 1.6, z > FF ? FF : 0, 120);
+      beamWedge(X1, Y1, X2, Y2, z - 1.6, z > FF ? FF : 0, 120, 'N');
       el(`LED channel light (Luker Capo LSO2835N outdoor 220 V strip, 10 W/m, in LPL2414E BK black concealed profile with white diffuser; LSOC2835 ECN 220V power connector), ${where}`, `${Math.round(Math.hypot(X2 - X1, Y2 - Y1))} long, in the ceiling at Z ${Math.round(z)}`, (X1 + X2) / 2, (Y1 + Y2) / 2, z); }
     // cove LED strip on the top edge of a floating false ceiling, facing the walls
     function cove(pts, ztop, where) {   // the strip sits on the panel top along its edge (inside the outline), hidden from below
@@ -1146,8 +1146,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; const a = Math.min(p[0], q[0]), b = Math.max(p[0], q[0]), c = Math.min(p[1], q[1]), d = Math.max(p[1], q[1]);
         if (c === d) { const s = inside((a + b) / 2, c + 3) ? 1 : -1; box(a, b, c + s * 0.5, c + s * 3, ztop, ztop + 2.5, E.strip); }
         else { const s = inside(a + 3, (c + d) / 2) ? 1 : -1; box(a + s * 0.5, a + s * 3, c, d, ztop, ztop + 2.5, E.strip); }
-        beamWedge(p[0], p[1], q[0], q[1], ztop + 2.5, ztop + 40, 80, 'W'); });   // warm wash up onto the ceiling
-      el(`LED cove strip on the floating false ceiling edge, facing the walls, ${where}`, `round the panel edge, top Z ${ztop}`, pts[0][0] + 20, pts[0][1] + 20, ztop); }
+        beamWedge(p[0], p[1], q[0], q[1], ztop + 2.5, ztop + 40, 80, 'N'); });   // neutral wash up onto the ceiling
+      el(`LED cove strip (Luker LS2835, neutral white 4000 K) on the floating false ceiling edge, facing the walls, ${where}`, `round the panel edge, top Z ${ztop}`, pts[0][0] + 20, pts[0][1] + 20, ztop); }
     function ceilExhaust(x, y, z, where) {   // ceiling exhaust fan: square grille flush under the false ceiling, ducted out through the wall above
       box(x - 13, x + 13, y - 13, y + 13, z - 1.5, z + 0.5, E.brd); for (let i = -9; i <= 9; i += 4.5) box(x - 10, x + 10, y + i - 0.8, y + i + 0.8, z - 2.2, z - 1.5, E.fan);
       el(`Ceiling exhaust fan, ${where}`, `grille 26 × 26 in the false ceiling, ${fl(z)} at X ${x}, Y ${y}; ducted to the outlet in the wall above the false ceiling`, x, y, z - 2); }
@@ -1280,7 +1280,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     [163, 519].forEach(y => bulkhead(0, y, '-x', 230, 'outside, east wall'));
     [230, 864, 1312].forEach(x => bulkhead(x, 0, '-y', 230, 'outside, back wall'));
     [130, 396, 662].forEach(y => spot(1534, y, ZB, 'open verandah (west), in the ceiling under the side balcony (reduced 4 → 3, with the LED track)'));
-    [116, 350, 589].forEach(x => { cyl(x, 818, ZF - 1.5, ZF, 3, E.body); cyl(x, 818, ZF - 2, ZF - 1.5, 1.8, E.outL); beamCone(x, 818, ZF - 2, 0, 38);   // narrow 38° COB for the 5.7 m height
+    [116, 350, 589].forEach(x => { cyl(x, 818, ZF - 1.5, ZF, 3, E.body); cyl(x, 818, ZF - 2, ZF - 1.5, 1.8, E.outL); beamCone(x, 818, ZF - 2, 0, 38, 'N');   // narrow 38° COB for the 5.7 m height
       el('Concealed narrow-beam COB downlight (Luker Corvus LAGBCOB07 BK, 7 W, 38°, black, Ø 5.9, cut-out Ø 4.8), front of the stair window and dining (over the 400-high window), in the roof overhang ceiling, 26 from the wall to wash it (one row); normal type, for price', `${fl(ZF)}, X ${x}, Y 818, Z ${Math.round(ZF)}`, x, 818, ZF); });
     spot(674, 850, ZB, 'beside the extension (east), in the ceiling under the first floor band');
     [845, 1080].forEach(x => spot(x, 962, ZB, 'in front of the extension, in the ceiling under the first floor band'));
