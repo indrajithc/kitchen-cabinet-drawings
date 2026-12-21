@@ -14,7 +14,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 |---|---|---|---|---|---|
 | 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60, **warm white 3000 K** | **white** | 48 | 195 / 175 | 9,360 |
 | 4 dress / wash areas, one light each | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 4 | 250 / 240 | 1,000 |
-| Main hall double-height ceiling (7 along the void railing + 2 over the FF family living) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 9 | 1090 / 980 | 9,810 |
+| Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 2 over the FF family living) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 8 | 1090 / 980 | 8,720 |
 | Staircase (1 over each flight, ceiling at 570) | LCOB10NI Corvus Neo round COB 10 W, Ø128, cut Ø99 | **white** | 2 | 880 / 740 | 1,760 |
 | Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 8 | 250 / 240 | 2,000 |
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
@@ -41,6 +41,9 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Magnetic track feed connectors, one per circuit (the track's power line is broken at the 2 split points) | LMTHCNC wire connector, start | black | 3 | 530 / 460 | 1,590 |
 | Magnetic track straight joints (2 m pieces), to carry power across each joint inside a circuit; **none at the 2 split points** — site count: dining 1, family living 1, drawing 0 | LMTICNC wire connector, straight | black | 2 | 640 / 570 | 1,280 |
 | Magnetic track corner joints (3 corners: dining 2, drawing 1) | LMTH4CNC wire connector, corner | black | 3 | 830 / 730 | 2,490 |
+| Outdoor strip end caps, one on the unpowered end of each run, sealed | the cap that fits LSO2835N (shop to give the code) | — | 5 | ask | — |
+| Profile end caps, 2 per run (and mounting clips if not supplied) | for LPL2414E BK | black | 10 | ask | — |
+| Spares from the same batch, so the colour matches later | LEPR05D WW × 2, LEPR08DN NW × 1, LEPR12DN NW × 1 | white | 4 | 195 / 250 / 320 | 960 |
 
 **Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LEPR05D panels (bay window included), the bedroom cove strip (55 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: dress / toilet LEPR08DN, kitchen / work area LEPR12DN, hall LCOB602SQ, stair LCOB10NI, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
 

@@ -105,6 +105,7 @@ tr.hide { display: none; }
       <span class="crumb">House</span>
       <a href="3d.html">3D view</a>
       <a href="lights.html" aria-current="page">Lights list</a>
+      <a href="electrician.html">Electrician notes</a>
       <a class="btn-dl" href="lights-quotation.pdf" download="House-Lights-Quotation.pdf">Download PDF</a>
     </nav>
   </div>
@@ -159,7 +160,7 @@ tr.hide { display: none; }
     const use = []; ROOMS.forEach(([f, room, items]) => items.forEach(([c, q, rc, w]) => { if (c === code && (QUOTE.filter(x => x[0] === code).length === 1 || same(rc, col))) use.push(`${f.replace(' · outside', ', outside')} · ${room}: ${q}`); }));
     const spec = [p.w && p.w !== '—' && `${p.w}`, p.size && p.size !== '—' && `size ${p.size}`, p.cut && `fixing ${p.cut}`, p.pg && `catalogue p. ${p.pg}`].filter(Boolean);
     return `<tr data-code="${esc(code)}"${first ? ` id="${lightId(code)}"` : ''}><td class="n">${i + 1}</td>
-      <td class="ph"><div><img src="../misc/img/luker/${p.img}.jpg" alt="${esc(code)} photo" loading="lazy"></div></td>
+      <td class="ph"><div>${p.img ? `<img src="../misc/img/luker/${p.img}.jpg" alt="${esc(code)} photo" loading="lazy">` : '<span style="color:#aaa;font-size:.72rem">no photo</span>'}</div></td>
       <td><div class="code">${esc(code)}</div><div class="nm">${esc(p.name || '')}</div><div class="sp">${spec.map(s => `<span>${esc(s)}</span>`).join(' · ')}</div>${note ? `<div class="warn">${esc(note)}</div>` : ''}${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</td>
       <td>${cc(col)}</td><td class="bd">${bodyCell(p.body)}</td><td class="q">${qty}<small>${unit === 'm' ? 'metre' : 'pc'}</small></td>
       <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;

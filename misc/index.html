@@ -246,7 +246,7 @@ svg .lbl { fill: var(--muted); }
           <tr><td>4 bedrooms (4 groups of 3)</td><td><code>LEPR05D</code> Esso 5 W round, Ø 8, cut Ø 6</td><td>white</td><td class="num">48</td><td class="num">195 / 175</td><td class="num">9,360</td></tr>
           <tr><td>4 dress / wash areas, one light each</td><td><code>LEPR08DN</code> Esso Neo 8 W round, Ø 12, cut Ø 9.3</td><td>white</td><td class="num">4</td><td class="num">250 / 240</td><td class="num">1,000</td></tr>
           <tr><td>Bay window, in the top slab underside</td><td><code>LEPR05D</code> Esso 5 W</td><td>white</td><td class="num">2</td><td class="num">195 / 175</td><td class="num">390</td></tr>
-          <tr><td>Main hall double-height ceiling (7 along the void railing + 2 over the FF family living)</td><td><code>LCOB602SQ</code> Corvus mini linear COB 12 W, 4 heads, cut 12 × 2.5</td><td>white</td><td class="num">9</td><td class="num">1,090 / 980</td><td class="num">9,810</td></tr>
+          <tr><td>Main hall double-height ceiling (6 along the void railing + 2 over the FF family living)</td><td><code>LCOB602SQ</code> Corvus mini linear COB 12 W, 4 heads, cut 12 × 2.5</td><td>white</td><td class="num">8</td><td class="num">1,090 / 980</td><td class="num">8,720</td></tr>
           <tr><td>Staircase (1 over each flight)</td><td><code>LCOB10NI</code> Corvus Neo round COB 10 W, Ø 12.8, cut Ø 9.9</td><td>white</td><td class="num">2</td><td class="num">880 / 740</td><td class="num">1,760</td></tr>
           <tr><td>Toilets, dry-area ceiling, 2 per toilet (4 toilets)</td><td><code>LEPR08DN</code> Esso Neo 8 W round, Ø 12, cut Ø 9.3</td><td>white</td><td class="num">8</td><td class="num">250 / 240</td><td class="num">2,000</td></tr>
           <tr><td>Mirror light over the basin (3 toilets + GF wash area)</td><td><code>LMR14 3 IN 1</code> Lita T10, 14 W bar</td><td>white</td><td class="num">4</td><td class="num">970 / 780</td><td class="num">3,880</td></tr>
@@ -272,8 +272,11 @@ svg .lbl { fill: var(--muted); }
           <tr><td>Magnetic track feed connectors, 1 per circuit (power line broken at the 2 split points)</td><td><code>LMTHCNC</code> wire connector, start</td><td>black</td><td class="num">3</td><td class="num">530 / 460</td><td class="num">1,590</td></tr>
           <tr><td>Magnetic track straight joints between the 2 m pieces, inside a circuit (site count: dining 1, family living 1; none at the 2 split points)</td><td><code>LMTICNC</code> wire connector, straight</td><td>black</td><td class="num">2</td><td class="num">640 / 570</td><td class="num">1,280</td></tr>
           <tr><td>Magnetic track corner joints (dining 2, drawing 1)</td><td><code>LMTH4CNC</code> wire connector, corner</td><td>black</td><td class="num">3</td><td class="num">830 / 730</td><td class="num">2,490</td></tr>
+          <tr><td>Outdoor strip end caps, one on the unpowered end of each run (sealed)</td><td>the cap that fits <code>LSO2835N</code> (shop to give the code)</td><td>—</td><td class="num">5</td><td class="num">ask</td><td class="num">—</td></tr>
+          <tr><td>Profile end caps, 2 per run (and mounting clips if not supplied)</td><td>for <code>LPL2414E BK</code></td><td>black</td><td class="num">10</td><td class="num">ask</td><td class="num">—</td></tr>
+          <tr><td>Spares from the same batch, so the colour matches later</td><td><code>LEPR05D</code> WW × 2, <code>LEPR08DN</code> NW × 1, <code>LEPR12DN</code> NW × 1</td><td>white</td><td class="num">4</td><td class="num">195 / 250 / 320</td><td class="num">960</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="5">Total so far (MRP)</td><td class="num">about 112,090</td></tr></tfoot>
+        <tfoot><tr><td colspan="5">Total so far (MRP; end caps not priced)</td><td class="num">about 111,960</td></tr></tfoot>
       </table>
     </div>
     <p class="note"><b>Light colour:</b> warm white 3000 K for everything in the 4 bedrooms (panels, bay window, cove, bed-head and under-bed tubes); neutral white 4000 K for everything else, inside and out (mirror bars are 3-in-1, set to neutral).</p>
@@ -297,11 +300,11 @@ svg .lbl { fill: var(--muted); }
   const inr = n => n.toLocaleString('en-IN');
   // prices are kept apart in house/lights-prices.json (the house Lights list is shared without them)
   const drawProds = () => { document.getElementById('prods').innerHTML = PROD.map(p => `<article class="card">
-    <div class="ph"><img src="img/luker/${p.img}.jpg" alt="${esc(p.code)} catalogue photo" loading="lazy"></div>
+    <div class="ph">${p.img ? `<img src="img/luker/${p.img}.jpg" alt="${esc(p.code)} catalogue photo" loading="lazy">` : '<span style="color:#aaa;font-size:.8rem">no photo</span>'}</div>
     <div><h4><span class="code">${esc(p.code)}</span></h4><div>${esc(p.name)}</div></div>
     <dl><dt>Power</dt><dd>${esc(p.w)}</dd><dt>Size</dt><dd>${esc(p.size)}</dd><dt>Cut-out / fixing</dt><dd>${esc(p.cut)}</dd>
       <dt>Colours made</dt><dd>${esc(p.avail)}</dd>${CHOSEN[p.code] ? `<dt>Colour chosen</dt><dd>${esc(CHOSEN[p.code])}</dd>` : ''}<dt>Body</dt><dd>${esc(p.body)}</dd>
-      <dt>Price</dt><dd>${p.mrp ? `MRP ₹${inr(p.mrp)} / DLP ₹${inr(p.dlp)}` : 'see Price list'} per ${p.unit}${p.pkg ? ` · box of ${p.pkg}` : ''}</dd>
+      <dt>Price</dt><dd>${p.mrp ? `MRP ₹${inr(p.mrp)} / DLP ₹${inr(p.dlp)}` : 'ask the shop'} per ${p.unit}${p.pkg ? ` · box of ${p.pkg}` : ''}</dd>
       <dt>Qty (house)</dt><dd><b>${esc(QTY[p.code])}</b></dd><dt>Catalogue</dt><dd>page ${p.pg}</dd></dl>
     ${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</article>`).join(''); };
   drawProds();
