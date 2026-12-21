@@ -51,6 +51,29 @@ svg text { font-family: var(--mono); fill: var(--ink); font-size: 11px; }
 svg .dim { stroke: var(--dim); stroke-width: 1; fill: none; }
 svg .dimt { fill: var(--dim); }
 svg .lbl { fill: var(--muted); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tabs button { font: 600 .92rem var(--sans); color: var(--muted); background: none; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 8px 14px; min-height: 40px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--ink); background: var(--sheet); border-color: var(--line); border-bottom: 1px solid var(--sheet); }
+.tabs button:focus-visible { outline: 2px solid var(--dim); outline-offset: 2px; }
+.pan { display: grid; gap: 12px; }
+.pan[hidden] { display: none; }
+.ptitle { display: none; }
+.room { display: grid; gap: 6px; }
+.room h4 { margin: 10px 0 0; font-size: .95rem; }
+.room table { min-width: 640px; table-layout: fixed; }
+.room th:nth-child(1) { width: 17%; } .room th:nth-child(2) { width: 33%; } .room th:nth-child(3) { width: 11%; } .room th:nth-child(4) { width: 10%; }
+.floor { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin-top: 14px; }
+.cc { font-family: var(--mono); font-size: .75rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; }
+.cc.ww { background: #ffe2bf; color: #6b3a00; border-color: #e9b679; } .cc.nw { background: #fff7e0; color: #4a4330; border-color: #ddd0a4; } .cc.wh { background: #e6f0ff; color: #1d3a66; border-color: #a9c1e6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: 110px 1fr; gap: 10px 12px; align-content: start; }
+.card .ph { width: 110px; height: 86px; background: #0d0d0d; border-radius: 4px; display: grid; place-items: center; overflow: hidden; }
+.card .ph img { max-width: 104px; max-height: 80px; object-fit: contain; }
+.card h4 { margin: 0; font-size: .95rem; } .card .code { font-family: var(--mono); font-weight: 600; color: var(--dim); }
+.card dl { grid-column: 1 / -1; display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; margin: 0; font-size: .86rem; }
+.card dt { color: var(--muted); } .card dd { margin: 0; }
+.card .warn { grid-column: 1 / -1; font-size: .84rem; color: #8a4b00; background: #fff3e0; border-radius: 4px; padding: 5px 8px; }
+@media print { .tabs { display: none; } .pan[hidden] { display: grid !important; } .ptitle { display: block; margin-top: 10px; } .card { break-inside: avoid; } .card .ph { background: #222; } }
 @media print { .site-header { display: none; } body { background: #fff; } .sheet { break-inside: avoid; border-color: #999; } }
 </style>
 </head>
@@ -61,7 +84,7 @@ svg .lbl { fill: var(--muted); }
     <nav class="site-nav" aria-label="Miscellaneous pages">
       <span class="crumb">Miscellaneous</span>
       <a href="#bar">Bed-head light bar</a>
-      <a href="#lights">Lights list</a>
+      <a href="#lights">Lights</a>
       <a href="../house/3d.html">House 3D</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save as PDF</button>
     </nav>
@@ -192,10 +215,30 @@ svg .lbl { fill: var(--muted); }
     <p class="note">Cost per bedroom: tube ₹380, plus the WPC offcut and paint. 2 bedrooms: ₹760 for the tubes. The tube can be swapped later without taking the bar off (unclip it from below).</p>
   </section>
 
-  <!-- ===== Lights list ===== -->
+  <!-- ===== Lights: by room, products, price list (tabs) ===== -->
   <section class="sheet" id="lights">
-    <div class="sheet-head"><h2>Lights list (decided so far)</h2><span class="tag">Luker · MRP / dealer price (DLP) in ₹</span></div>
-    <p>From <code>luker-led-pricelist.md</code> (the full Luker list, May 2026). Prices are MRP including GST; dealers usually sell near the DLP. Fans and exhaust fans are not in this list yet.</p>
+    <div class="sheet-head"><h2>Lights</h2><span class="tag">Luker · price list w.e.f. 07.05.2026 · prices in ₹</span></div>
+    <div class="tabs" role="tablist" aria-label="Lights views">
+      <button role="tab" id="tab-room" aria-controls="pan-room" aria-selected="true">By room</button>
+      <button role="tab" id="tab-prod" aria-controls="pan-prod" aria-selected="false" tabindex="-1">Products</button>
+      <button role="tab" id="tab-price" aria-controls="pan-price" aria-selected="false" tabindex="-1">Price list</button>
+    </div>
+
+    <div class="pan" role="tabpanel" id="pan-room" aria-labelledby="tab-room">
+      <h3 class="ptitle">By room: what goes where</h3>
+      <p class="note">For the electrician. Codes match the Products tab. <b>WW</b> = warm white 3000 K, <b>NW</b> = neutral white 4000 K. The house 3D (Electrical, Electrical codes, Light beams) shows each one in place.</p>
+      <div id="rooms"></div>
+    </div>
+
+    <div class="pan" role="tabpanel" id="pan-prod" aria-labelledby="tab-prod" hidden>
+      <h3 class="ptitle">Products: what to buy</h3>
+      <p class="note">One card per code, with the catalogue photo and specs (Luker price list, May 2026; page numbers are that PDF's). Qty is the total for the house.</p>
+      <div id="prods" class="cards"></div>
+    </div>
+
+    <div class="pan" role="tabpanel" id="pan-price" aria-labelledby="tab-price" hidden>
+      <h3 class="ptitle">Price list</h3>
+      <p class="note">From <code>luker-led-pricelist.md</code>. Prices are MRP including GST; dealers usually sell near the DLP. Fans and exhaust fans are not in this list yet.</p>
     <div class="tbl">
       <table>
         <thead><tr><th>Where</th><th>Light</th><th>Body</th><th class="num">Qty</th><th class="num">Each (MRP / DLP)</th><th class="num">Total MRP</th></tr></thead>
@@ -235,7 +278,96 @@ svg .lbl { fill: var(--muted); }
     </div>
     <p class="note"><b>Light colour:</b> warm white 3000 K for everything in the 4 bedrooms (panels, bay window, cove, bed-head and under-bed tubes); neutral white 4000 K for everything else, inside and out (mirror bars are 3-in-1, set to neutral).</p>
     <p class="note">Still to choose: fans (6 ceiling, 1 wall) and exhaust fans (5).</p>
+    </div>
   </section>
 </main>
+<script>
+// ===== Lights data: products (catalogue specs) and where each goes (by room) =====
+// cc: colour codes chosen, 'WW' warm 3000 K, 'NW' neutral 4000 K, 'WH' cool 6500 K, '3in1' switchable
+const PROD = [
+  { code: 'LEPR05D', img: 'lepr05d', name: 'Esso energy panel, round, concealed', pg: 41, w: '5 W', size: 'Ø 80 × 36 mm', cut: 'Ø 60 mm', avail: 'WH, WW, NW', body: 'White', mrp: 195, dlp: 175, unit: 'pc', pkg: 30 },
+  { code: 'LEPR08DN', img: 'lepr08dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '8 W', size: 'Ø 120 × 25 mm', cut: 'Ø 93 mm', avail: 'WH, WW, NW', body: 'White', mrp: 250, dlp: 240, unit: 'pc', pkg: 20 },
+  { code: 'LEPR12DN', img: 'lepr12dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '12 W', size: 'Ø 145 × 30 mm', cut: 'Ø 115 mm', avail: 'WH, WW, NW', body: 'White', mrp: 320, dlp: 320, unit: 'pc', pkg: 20 },
+  { code: 'LCOB602SQ', img: 'lcob602sq', name: 'Corvus mini linear COB, 4 heads, concealed', pg: 9, w: '12 W', size: 'about 125 × 36 mm', cut: '120 × 25 mm', avail: 'ask the dealer', body: 'White (black is LCOBB602SQ; the photo shows black)', mrp: 1090, dlp: 980, unit: 'pc' },
+  { code: 'LCOB10NI', img: 'lcob10ni', name: 'Corvus Neo round COB downlight, concealed', pg: 9, w: '10 W', size: 'Ø 128 × 47 mm', cut: 'Ø 99 mm', avail: 'ask the dealer', body: 'White', mrp: 880, dlp: 740, unit: 'pc' },
+  { code: 'LMR14', img: 'lmr14', name: 'Lita T10 mirror light bar, 3-in-1', pg: 18, w: '14 W', size: 'about 40 long (check at the shop)', cut: 'surface, on the wall', avail: '3 IN 1 (switch WH / NW / WW)', body: 'White', mrp: 970, dlp: 780, unit: 'pc' },
+  { code: 'LT520P', img: 'lt520p', name: 'Lumos Ecco T5 tube set, 4 ft', pg: 3, w: '20 W', size: '4 ft', cut: 'surface (clips)', avail: 'WH, WW only (no NW)', body: 'White', mrp: 380, dlp: 380, unit: 'pc', pkg: 30 },
+  { code: 'LT510P', img: 'lt510p', name: 'Lumos Ecco T5 tube set, 2 ft', pg: 3, w: '10 W', size: '560 mm', cut: 'surface (clips)', avail: 'WH, WW, NW', body: 'White', mrp: 290, dlp: 290, unit: 'pc', pkg: 30 },
+  { code: 'LS2835', img: 'ls2835', name: 'Vero LED strip, indoor, 12 V, 60 LED/m', pg: 13, w: '6 W/m', size: '5 m roll', cut: 'in a channel / clips', avail: 'ask the dealer (WW and NW needed)', body: '—', mrp: 90, dlp: 80, unit: 'm' },
+  { code: 'LSD12', img: 'lsd12', name: 'Ampio strip driver 12 V, 12.5 A (150 W)', pg: 12, w: '150 W', size: '217 × 52 × 30 mm', cut: 'above the false ceiling, reachable', avail: '—', body: '—', mrp: 1890, dlp: 1650, unit: 'pc' },
+  { code: 'LSD02', img: 'lsd02', name: 'Ampio strip driver 12 V, 2 A (24 W)', pg: 12, w: '24 W', size: '97 × 37 × 26 mm', cut: 'inside the cabinet', avail: '—', body: '—', mrp: 750, dlp: 540, unit: 'pc' },
+  { code: 'LPL1807', img: 'lpl1807', name: 'Aluminium surface profile 18 × 7, with diffuser', pg: 34, w: '—', size: '2 m lengths', cut: 'surface', avail: '—', body: 'Aluminium', mrp: 170, dlp: 140, unit: 'm' },
+  { code: 'LMTLN18', img: 'lmtln18', name: 'Fuoco magnetic linear head, lens', pg: 11, w: '18 W', size: '322 mm', cut: 'on the magnetic track (48 V)', avail: 'ask the dealer', body: 'Black', mrp: 2270, dlp: 1980, unit: 'pc' },
+  { code: 'LMTLN20', img: 'lmtln20', name: 'Fuoco magnetic linear head, diffuser', pg: 11, w: '20 W', size: '600 mm', cut: 'on the magnetic track (48 V)', avail: 'ask the dealer', body: 'Black', mrp: 2190, dlp: 1980, unit: 'pc' },
+  { code: 'LMTDR100', img: 'lmtdr100', name: 'Fuoco magnetic track driver 48 V', pg: 11, w: '100 W', size: '—', cut: 'above the false ceiling, behind an access panel', avail: '—', body: 'Black', mrp: 3180, dlp: 2860, unit: 'pc' },
+  { code: 'LMTHCNC', img: 'lmthcnc', name: 'Magnetic track wire connector, start (feed)', pg: 11, w: '—', size: '—', cut: 'track end', avail: '—', body: 'Black', mrp: 530, dlp: 460, unit: 'pc' },
+  { code: 'LMTICNC', img: 'lmticnc', name: 'Magnetic track wire connector, straight', pg: 11, w: '—', size: '—', cut: 'between 2 m pieces', avail: '—', body: 'Black', mrp: 640, dlp: 570, unit: 'pc' },
+  { code: 'LMTH4CNC', img: 'lmth4cnc', name: 'Magnetic track wire connector, corner', pg: 11, w: '—', size: '—', cut: 'at corners', avail: '—', body: 'Black', mrp: 830, dlp: 730, unit: 'pc' },
+  { code: 'LECOBB07 RG', img: 'lecobb07', name: 'Louis COB downlight, concealed', pg: 40, w: '7 W', size: 'Ø 107 × 50 mm', cut: 'Ø 75 mm', avail: 'WH, WW, NW', body: 'Black, rose-gold ring', mrp: 470, dlp: 350, unit: 'pc', pkg: 100, warn: 'Indoor type, used outside for price: only where rain cannot reach.' },
+  { code: 'LAGBCOB07 BK', img: 'lagbcob07', name: 'Corvus COB downlight 38°, concealed', pg: 8, w: '7 W', size: 'Ø 59 × 69 mm', cut: 'Ø 48 mm', avail: 'WH, WW, NW', body: 'Black', mrp: 730, dlp: 680, unit: 'pc' },
+  { code: 'LSO2835N', img: 'lso2835n', name: 'Capo LED strip, outdoor, 220 V (no driver)', pg: 13, w: '10 W/m', size: 'per metre', cut: 'in the LPL2414E BK profile', avail: 'WH, WW, NW', body: '—', mrp: 160, dlp: 150, unit: 'm', warn: 'Mains voltage: electrician to fit; seal the end caps.' },
+  { code: 'LPL2414E BK', img: 'lpl2414e', name: 'Energy aluminium profile 24 × 14, concealed, white diffuser', pg: 43, w: '—', size: '2 m lengths', cut: 'concealed in the ceiling', avail: '—', body: 'Black', mrp: 230, dlp: 200, unit: 'm' },
+  { code: 'LSOC2835 ECN 220V', img: 'lsoc2835', name: 'Capo outdoor strip power connector, 220 V', pg: 13, w: '—', size: '—', cut: 'one per strip run', avail: '—', body: '—', mrp: 190, dlp: 190, unit: 'pc' },
+  { code: 'LBKOVD12', img: 'lbkovd12', name: 'Boxy E5 oval bulkhead, sealed', pg: 30, w: '12 W', size: '—', cut: 'surface, on the wall', avail: 'WH, WW only (no NW)', body: 'White', mrp: 450, dlp: 380, unit: 'pc' },
+];
+// rooms: [floor, room, [[code, qty, colour, what / where]]]
+const ROOMS = [
+  ['Ground floor', 'Bedroom (D4)', [['LEPR05D', 12, 'WW', '4 groups of 3, 50 from the walls, in the floating ceiling'], ['LS2835', '≈ 12.6 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver, reachable'], ['LT520P', 1, 'WW', 'under-bed glow, under the bed frame']]],
+  ['Ground floor', 'Master bedroom (B2)', [['LEPR05D', 12, 'WW', '4 groups of 3, in the floating ceiling'], ['LEPR05D', 2, 'WW', 'bay window (B3), in the bay top slab'], ['LS2835', '≈ 13.2 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar, hidden behind the WPC bar (see Bed-head light bar)'], ['LT520P', 1, 'WW', 'under-bed glow']]],
+  ['Ground floor', 'Wash / dressing area (D1)', [['LEPR08DN', 1, 'NW', 'ceiling (268)'], ['LMR14', 1, '3in1', 'over the mirror (basin of toilet 1 is here)']]],
+  ['Ground floor', 'Master dress (B6)', [['LEPR08DN', 1, 'NW', 'ceiling (268)']]],
+  ['Ground floor', 'Toilet 1', [['LEPR08DN', 2, 'NW', 'dry area, 40 apart']]],
+  ['Ground floor', 'Master toilet', [['LEPR08DN', 2, 'NW', 'dry area, 40 apart'], ['LMR14', 1, '3in1', 'over the mirror']]],
+  ['Ground floor', 'Kitchen', [['LEPR12DN', 5, 'NW', 'false ceiling (268)'], ['LS2835', '2 m', 'NW', 'under the wall B upper cabinets'], ['LPL1807', '2 m', '', 'profile for that strip'], ['LSD02', 1, '', 'driver, inside the cabinet']]],
+  ['Ground floor', 'Work area', [['LEPR12DN', 1, 'NW', 'ceiling'], ['LT510P', 1, 'NW', 'over the counter (K6)']]],
+  ['Ground floor', 'Hall: magnetic track (installed LMTCHRC2MBK, 3 circuits)', [['LMTLN18', 2, 'NW', 'M1 dining'], ['LMTLN20', 2, 'NW', 'M2 family living'], ['LMTLN18', 2, 'NW', 'M3 drawing'], ['LMTDR100', 3, '', '1 driver per circuit, behind an access panel'], ['LMTHCNC', 3, '', '1 feed per circuit'], ['LMTICNC', 2, '', 'straight joints: dining 1, family living 1 (none at the 2 split points)'], ['LMTH4CNC', 3, '', 'corners: dining 2, drawing 1']]],
+  ['Ground floor', 'Living extension: TV unit', [['LT520P', 1, 'WW?', 'foot light under the TV unit (TV unit H7). Colour to confirm: this tube has no NW']]],
+  ['Ground floor', 'Staircase', [['LCOB10NI', 2, 'NW', 'one over each flight, ceiling at 570']]],
+  ['Ground floor · outside', 'West verandah (under the side balcony)', [['LECOBB07 RG', 3, 'NW', 'ceiling, 26 from the wall'], ['LSO2835N', '9.3 m', 'NW', 'channel light, 60 in from the edge']]],
+  ['Ground floor · outside', 'Front verandah (under the front balcony)', [['LECOBB07 RG', 2, 'NW', 'ceiling, 26 from the wall'], ['LSO2835N', '6.0 m', 'NW', 'channel light, 60 in from the edge']]],
+  ['Ground floor · outside', 'Living extension, outside', [['LECOBB07 RG', 1, 'NW', 'beside the extension (east)'], ['LECOBB07 RG', 2, 'NW', 'in front of the extension, under the first floor band']]],
+  ['Ground floor · outside', 'Front, over the 400-high stair / dining window', [['LAGBCOB07 BK', 3, 'NW', 'roof overhang ceiling, 5.7 m up, 26 from the wall']]],
+  ['Ground floor · outside', 'East and back walls', [['LBKOVD12', 5, 'WH', 'east wall 2, back wall 3, at 230']]],
+  ['First floor', 'Bedroom 1', [['LEPR05D', 12, 'WW', '4 groups of 3'], ['LS2835', '≈ 12.6 m', 'WW', 'cove'], ['LSD12', 1, '', 'cove driver']]],
+  ['First floor', 'Bedroom 2', [['LEPR05D', 12, 'WW', '4 groups of 3'], ['LS2835', '≈ 13.2 m', 'WW', 'cove'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar (see Bed-head light bar)']]],
+  ['First floor', 'Dress 1 and dress 2', [['LEPR08DN', 2, 'NW', 'one in each, ceiling (268)']]],
+  ['First floor', 'Toilet 1', [['LEPR08DN', 2, 'NW', 'dry area'], ['LMR14', 1, '3in1', 'over the mirror']]],
+  ['First floor', 'Master toilet', [['LEPR08DN', 2, 'NW', 'dry area'], ['LMR14', 1, '3in1', 'over the mirror']]],
+  ['First floor', 'Hall (floating ceiling round the double-height void)', [['LCOB602SQ', 7, 'NW', 'along the void railing, reachable from the first floor'], ['LCOB602SQ', 2, 'NW', 'family living, one at each end'], ['LS2835', '30.8 m', 'NW', 'cove'], ['LSD12', 2, '', 'cove drivers, one per half']]],
+  ['First floor · outside', 'Side balcony', [['LECOBB07 RG', 3, 'NW', 'ceiling, 26 from the wall']]],
+  ['First floor · outside', 'Front balcony', [['LECOBB07 RG', 2, 'NW', 'ceiling, one at each end']]],
+  ['First floor · outside', 'Roof overhang', [['LSO2835N', '17.9 m', 'NW', 'front, 60 in from the edge'], ['LSO2835N', '9.3 m', 'NW', 'over the side balcony'], ['LSO2835N', '1.4 m', 'NW', 'east end']]],
+  ['First floor · outside', 'Open terrace', [['LBKOVD12', 2, 'WH', 'on the bedroom wall and the stair wall, at 200']]],
+  ['All outdoor channel runs', 'Channel parts (5 runs)', [['LPL2414E BK', '46 m', '', 'black profile with white diffuser, 2 m lengths'], ['LSOC2835 ECN 220V', 5, '', 'one power connector per run']]],
+];
+// totals to buy (strip rounded up to 5 m rolls)
+const QTY = { 'LEPR05D': 50, 'LEPR08DN': 12, 'LEPR12DN': 6, 'LCOB602SQ': 9, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 5, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '44 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LBKOVD12': 7 };
+const CHOSEN = { 'LEPR05D': 'WW', 'LEPR08DN': 'NW', 'LEPR12DN': 'NW', 'LCOB602SQ': 'NW', 'LCOB10NI': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW (4); TV foot light: WW or WH, to confirm', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const cc = c => !c ? '' : `<span class="cc ${c.startsWith('WW') ? 'ww' : c === 'NW' ? 'nw' : c === 'WH' ? 'wh' : ''}">${c === '3in1' ? '3-in-1' : c}</span>`;
+  const P = Object.fromEntries(PROD.map(p => [p.code, p]));
+  let h = '', fl = '';
+  ROOMS.forEach(([f, room, items]) => {
+    if (f !== fl) { h += `<div class="floor">${esc(f)}</div>`; fl = f; }
+    h += `<div class="room"><h4>${esc(room)}</h4><div class="tbl"><table><thead><tr><th>Code</th><th>What</th><th class="num">Qty</th><th>Colour</th><th>Where exactly</th></tr></thead><tbody>` +
+      items.map(([c, q, col, w]) => `<tr><td><code>${esc(c)}</code></td><td>${esc(P[c] ? `${P[c].name}${P[c].w !== '—' && !P[c].name.includes(P[c].w) ? ', ' + P[c].w : ''}` : '')}</td><td class="num">${esc(q)}</td><td>${cc(col)}</td><td>${esc(w)}</td></tr>`).join('') + '</tbody></table></div></div>';
+  });
+  document.getElementById('rooms').innerHTML = h;
+  const inr = n => n.toLocaleString('en-IN');
+  document.getElementById('prods').innerHTML = PROD.map(p => `<article class="card">
+    <div class="ph"><img src="img/luker/${p.img}.jpg" alt="${esc(p.code)} catalogue photo" loading="lazy"></div>
+    <div><h4><span class="code">${esc(p.code)}</span></h4><div>${esc(p.name)}</div></div>
+    <dl><dt>Power</dt><dd>${esc(p.w)}</dd><dt>Size</dt><dd>${esc(p.size)}</dd><dt>Cut-out / fixing</dt><dd>${esc(p.cut)}</dd>
+      <dt>Colours made</dt><dd>${esc(p.avail)}</dd>${CHOSEN[p.code] ? `<dt>Colour chosen</dt><dd>${esc(CHOSEN[p.code])}</dd>` : ''}<dt>Body</dt><dd>${esc(p.body)}</dd>
+      <dt>Price</dt><dd>MRP ₹${inr(p.mrp)} / DLP ₹${inr(p.dlp)} per ${p.unit}${p.pkg ? ` · box of ${p.pkg}` : ''}</dd>
+      <dt>Qty (house)</dt><dd><b>${esc(QTY[p.code])}</b></dd><dt>Catalogue</dt><dd>page ${p.pg}</dd></dl>
+    ${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</article>`).join('');
+  // tabs (arrow keys move between them)
+  const tabs = [...document.querySelectorAll('#lights [role=tab]')];
+  const pick = t => { tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; }); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } }); });
+})();
+</script>
 </body>
 </html>

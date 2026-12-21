@@ -70,7 +70,7 @@ beds/beds-plan.pdf      16-page A4 print set for the welder
 wardrobes/index.html    Pocket wardrobes: front and inside elevations, side section, plan, front schedule, cut list, sheet cutting layout
 wardrobes/3d.html       Wardrobe 3D: W1 / W2 picker, open shutters, drawers and locker, shutter colours, clothes, see-through. Link options ?w=W1|W2&view=front|corner|close|top&open=true&full-screen=true
 wardrobes/wardrobes-plan.pdf   A4 print set for the carpenter
-misc/index.html         Miscellaneous: bed-head light bar (drawings, parts, fixing order) and the lights list decided so far
+misc/index.html         Miscellaneous: bed-head light bar (drawings, parts, fixing order) and the Lights section in 3 tabs: By room (where each light goes), Products (catalogue photo + specs, photos in misc/img/luker/) and Price list
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF
 .nojekyll               Tells GitHub Pages to serve files as they are
