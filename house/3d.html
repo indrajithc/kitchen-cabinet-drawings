@@ -40,6 +40,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 details.assume { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
 details.assume summary { cursor: pointer; font-weight: 600; }
 #tagInfo { position: absolute; left: 10px; bottom: 10px; z-index: 3; max-width: min(460px, calc(100% - 20px)); background: rgba(255,255,255,.96); border: 2px solid #a5520b; border-radius: 8px; padding: 8px 12px; font-size: .88rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+#elLegend { position: absolute; left: 10px; top: 10px; z-index: 3; display: grid; gap: 3px; background: rgba(255,255,255,.93); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .8rem; }
+#elLegend[hidden] { display: none; }
+#elLegend span { display: flex; align-items: center; gap: 6px; }
+#elLegend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 #tagInfo b { font-family: var(--mono); color: #a5520b; }
 #tagInfo button { float: right; margin-left: 8px; border: 0; background: none; font-size: 1.1rem; cursor: pointer; min-width: 32px; min-height: 32px; }
 #tagRows { display: grid; gap: 12px; margin-top: 8px; }
@@ -107,6 +111,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   <div id="stage">
     <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
     <div id="tagInfo" role="status" hidden></div>
+    <div id="elLegend" hidden></div>
     <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
   </div>
   <div class="facts">
@@ -125,7 +130,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <summary>Electrical: what the drawings (Frame 29 ground floor, Frame 30 first floor) show</summary>
     <p class="note">Turn on <b>Electrical</b> above (best with Level: Ground floor or First floor, View: Plan). Positions are scaled off the Figma drawings (about ±10) and set on this model's walls; switch board heights are assumed (120 centre, the two “new” boards 6" = 15). With Part labels on, every fitting has an EL code.</p>
     <ul>
-      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light inside (yellow-green), outside light (amber), group of 3 small round panels (bedrooms), single round downlight (dressing areas, toilets), up / down wall light (two bulbs on a dark body), tube light (pale cyan bar), LED strip / cove (mint), LED channel light outside (black profile, white diffuser; Luker LSO2835N 220 V strip in LPL2414E BK), light beams (amber cones / wedges, <b>Light beams</b> button, off at start), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame; its code in blue with the <b>Electrical labels</b> button, off at start), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
+      <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light inside (yellow-green), outside light (amber), group of 3 small round panels (bedrooms), single round downlight (dressing areas, toilets), outside wall light (oval bulkhead, dark body with an amber face), tube light (pale cyan bar), LED strip / cove (mint), LED channel light outside (black profile, white diffuser; Luker LSO2835N 220 V strip in LPL2414E BK), light beams (amber cones / wedges, <b>Light beams</b> button, off at start), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame; its code in blue with the <b>Electrical labels</b> button, off at start), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
       <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
       <li><b>Kitchen and work area:</b> K1: kitchen light, kitchen fan, kitchen exhaust fan · K2, K3, K4, K8: socket switch, socket · K5: electric chimney, socket switch, socket · K6, K7: light.</li>
       <li><b>Master bedroom side (B, T):</b> B1: 4 lights, ceiling fan, socket switch, socket · B2: 4 lights, fan, AC switch, socket switch, socket, under-bed ambient, bed-top ambient · B3: bay window lights · B4: wardrobe area lights · B5: socket switch, socket, wardrobe ambient light · B6: toilet light, exhaust fan · T1: socket switch, socket, toilet mirror light.</li>
@@ -136,7 +141,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Toilets and work area:</b> one damp-proof (IP65) ceiling light in each toilet, and a ceiling light in the work area (added: there were only mirror / counter lights).</li>
       <li><b>Hall:</b> a concealed magnetic track (looks like one continuous track, wired as 3 circuits: M1 dining and M2 family living on board 3, M3 drawing on board 1, joints marked blue; heads are movable: spot, linear or pendant), recessed in the plain hall false ceiling, round the dining, family living and drawing, about 60 in from the walls, stopping before the double-height void; a 120 ceiling fan over the dining; a wall fan on the drawing room front wall. Living extension: 65" TV (202 bar) on the front wall, Wi-Fi router. The Dolby speakers in the drawing are hidden for now.</li>
       <li><b>Under the stair:</b> MDB and the CCTV console; every CCTV camera has its own ethernet run to the console. Main switch outside on the east wall.</li>
-      <li><b>Outside (reduced):</b> every spot under a ceiling sits 26 – 30 from the wall so it washes the wall (premium look): 15 are Luker Louis LECOBB07 RG concealed COB downlights (7 W, black body, rose-gold ring, cut-out Ø 7.5) and the 3 over the 400-high stair / dining window (5.7 m up) are narrow 38° Luker Corvus LAGBCOB07 BK (7 W, black, cut-out Ø 4.8); normal types chosen for price, in the outside false ceiling; the LED track lights light the outer edge.  side balcony 3 spots (was 6), verandah under it 3 (was 4), front of the stair window and dining one row of 3 (was two rows, 8), front balcony 3, none at roof level in front of the extension (the LED track lights cover the edges).  at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace; CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
+      <li><b>Outside (reduced):</b> every spot under a ceiling sits 26 – 30 from the wall so it washes the wall (premium look): 14 are Luker Louis LECOBB07 RG concealed COB downlights (7 W, black body, rose-gold ring, cut-out Ø 7.5) and the 3 over the 400-high stair / dining window (5.7 m up) are narrow 38° Luker Corvus LAGBCOB07 BK (7 W, black, cut-out Ø 4.8); normal types chosen for price, in the outside false ceiling; the LED track lights light the outer edge.  side balcony 3 spots (was 6), verandah under it 3 (was 4), front of the stair window and dining one row of 3 (was two rows, 8), front balcony 3, none at roof level in front of the extension (the LED track lights cover the edges).  at the front and on the verandah and balconies every light is in the ceiling (spots and an LED track light 60 in from the edge under the balconies and the roof overhang); wall lights only on the back and east walls and the open terrace (7 Luker Boxy LBKOVD12 oval bulkheads, 12 W, sealed waterproof); CCTV (own <b>CCTV</b> button, off at start): 10 cameras at the ground floor corners and the front, 3 at first floor level, 1 inside the kitchen; doorbell camera by the main door.</li>
       <li><b>Not drawn in 3D:</b> the wiring lines (2-way, 1-way, speaker and CCTV runs) and the green check marks.</li>
     </ul>
   </details>
@@ -372,13 +377,16 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const r0 = v => Math.round(v * 10) / 10;
   const span = (a, b) => `${r0(Math.min(a, b))} – ${r0(Math.max(a, b))}`;
   const boxSize = (X1, X2, Y1, Y2, Z1, Z2) => `${r0(Math.abs(X2 - X1))} × ${r0(Math.abs(Y2 - Y1))} × ${r0(Math.abs(Z2 - Z1))} (X ${span(X1, X2)}, Y ${span(Y1, Y2)}, Z ${span(Z1, Z2)})`;
-  function tag(k, desc, size, x, y, z, grp) {
-    tagN[k] = (tagN[k] || 0) + 1; const code = k + tagN[k];
+  function tagTex(code, bg) {   // the label picture: white code on a coloured box
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 40;
     ctx.font = `700 ${fs}px IBM Plex Mono, monospace`; cv.width = Math.ceil(ctx.measureText(code).width) + 22; cv.height = fs + 16;
-    ctx.font = `700 ${fs}px IBM Plex Mono, monospace`; ctx.fillStyle = '#a5520b'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.font = `700 ${fs}px IBM Plex Mono, monospace`; ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(code, 11, cv.height / 2 + 2);
-    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+    const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; return { cv, tex };
+  }
+  function tag(k, desc, size, x, y, z, grp) {
+    tagN[k] = (tagN[k] || 0) + 1; const code = k + tagN[k];
+    const { cv, tex } = tagTex(code, '#a5520b');
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true, sizeAttenuation: false })); const h = 0.026; sp.scale.set(h * cv.width / cv.height, h, 1);
     sp.position.set(x, z, y); sp.renderOrder = 11;   // sizeAttenuation off: same size on screen at any distance
     sp.userData.code = code; G.tags.add(sp);
@@ -1058,7 +1066,18 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const out = (x, y, n, d) => n[1] === 'x' ? [x + (n[0] === '+' ? d : -d), y] : [x, y + (n[0] === '+' ? d : -d)];
     function plate(x, y, n, z1, z2, w, d, m) { const [x2, y2] = out(x, y, n, d); return n[1] === 'x' ? box(x, x2, y - w / 2, y + w / 2, z1, z2, m) : box(x - w / 2, x + w / 2, y, y2, z1, z2, m); }
     const fl = z => z < FF ? 'GF' : 'FF';
-    const el = (desc, size, x, y, z, grp) => tag('EL', desc, size, x, y, z < FF ? Math.min(z, 140) : Math.min(z, FF + 140), grp || g);
+    // electrical code colours by type (legend on the view while Electrical codes is on)
+    const ELCOL = [['Switch boards, main switch, MDB', '#1b1464', /switch|MDB/i],
+      ['Fans and exhausts', '#5c636a', /fan/i],
+      ['Wall lights', '#8a3ffc', /wall (spot )?light/i],
+      ['Strips, tubes and bars', '#2b8a3e', /strip|channel|tube|bar|under-bed/i],
+      ['Spots, COB lights, magnetic track', '#e8590c', /COB|spot|magnetic track/i],
+      ['Downlights and panels', '#1c5fc4', /downlight|panel|ceiling light/i],
+      ['CCTV, doorbell, TV, router, speakers', '#c2255c', /.*/]];
+    const elCol = d => { const head = d.split(/[,(:]/)[0]; return ELCOL.find(([, , re]) => re.test(head))[1]; };   // by the fitting's name only
+    { const lg = document.getElementById('elLegend'); lg.innerHTML = ELCOL.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join(''); }
+    const el = (desc, size, x, y, z, grp) => { const c = tag('EL', desc, size, x, y, z - 4, grp || g), t = TAGS[TAGS.length - 1]; t.sp.center.set(0.5, 1);
+      t.baseMap = t.sp.material.map; t.colMap = tagTex(c, elCol(desc)).tex; return c; };   // type colour only while Electrical codes is on   // the code hangs just under its fitting
     // code labels for the switch boards (blue, like the drawing)
     function code(t, x, y, z) {
       const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 40;
@@ -1094,10 +1113,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90);   // Louis: wide, about 90° (assumed; the price list gives no angle)
        if (OUTL) { cyl(x, y, z - 1.5, z, 5.35, E.body); cyl(x, y, z - 2, z - 1.5, 3.2, E.outL); } else sph(x, y, z, 6, E.spot);   // outside: Louis LECOBB07 RG concealed COB (Ø10.7)
       el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
-    function wallSpot(x, y, n, z, where, pair) {   // wall light on a wall face; pair = up / down washer
-      plate(x, y, n, z - 9, z + 9, 9, 9, E.body); const [a, b] = out(x, y, n, 5);
-      const lm = OUTL ? E.outL : E.spot; if (pair) { sph(a, b, z + 11, 4.5, lm); sph(a, b, z - 11, 4.5, lm); } else sph(...out(x, y, n, 10), z + 3, 5.5, lm);
-      el(`${pair ? 'Up / down wall light (pair)' : 'Wall spot light'}, ${where}`, `${fl(z)}, on the wall at X ${x}, Y ${y}, Z ${z}`, a, b, z);
+    // outside wall light: Luker Boxy LBKOVD12 oval bulkhead, 12 W, LED sealed in its own waterproof cover (about 26 × 13 × 7, size assumed)
+    function bulkhead(x, y, n, z, where) {
+      plate(x, y, n, z - 6.5, z + 6.5, 26, 6, E.body); const [a, b] = out(x, y, n, 6); plate(a, b, n, z - 4.5, z + 4.5, 22, 1.2, E.outL);
+      el(`Outside wall light (Luker Boxy LBKOVD12 oval bulkhead, 12 W, sealed waterproof cover), ${where}`, `${fl(z)}, on the wall at X ${x}, Y ${y}, Z ${z}`, a, b, z);
     }
     // mirror light bar over the basin: Luker Lita T10 LMR14, 14 W, 3-IN-1 colour (length about 40, check at the shop), on the wall above the mirror
     function mirrorBar(x, y, n, z, where) { const along = n[1] === 'x' ? 'y' : 'x', [a, b] = out(x, y, n, 4);
@@ -1258,14 +1277,14 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     plate(0, 481, '-x', 130, 170, 25, 10, E.red); el('Main switch, outside on the east wall', 'Z 130 – 170 (assumed)', -10, 481, 140);
     // outside, ground floor
     OUTL = true;
-    [163, 519].forEach(y => wallSpot(0, y, '-x', 230, 'outside, east wall'));
-    [230, 864, 1312].forEach(x => wallSpot(x, 0, '-y', 230, 'outside, back wall'));
+    [163, 519].forEach(y => bulkhead(0, y, '-x', 230, 'outside, east wall'));
+    [230, 864, 1312].forEach(x => bulkhead(x, 0, '-y', 230, 'outside, back wall'));
     [130, 396, 662].forEach(y => spot(1534, y, ZB, 'open verandah (west), in the ceiling under the side balcony (reduced 4 → 3, with the LED track)'));
     [116, 350, 589].forEach(x => { cyl(x, 818, ZF - 1.5, ZF, 3, E.body); cyl(x, 818, ZF - 2, ZF - 1.5, 1.8, E.outL); beamCone(x, 818, ZF - 2, 0, 38);   // narrow 38° COB for the 5.7 m height
       el('Concealed narrow-beam COB downlight (Luker Corvus LAGBCOB07 BK, 7 W, 38°, black, Ø 5.9, cut-out Ø 4.8), front of the stair window and dining (over the 400-high window), in the roof overhang ceiling, 26 from the wall to wash it (one row); normal type, for price', `${fl(ZF)}, X ${x}, Y 818, Z ${Math.round(ZF)}`, x, 818, ZF); });
     spot(674, 850, ZB, 'beside the extension (east), in the ceiling under the first floor band');
     [845, 1080].forEach(x => spot(x, 962, ZB, 'in front of the extension, in the ceiling under the first floor band'));
-    [[1193, 818], [1405, 818], [1578, 818]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony), 26 from the wall to wash it'));
+    [[1193, 818], [1405, 818]].forEach(([x, y]) => spot(x, y, ZB, 'verandah ceiling (under the front balcony), 26 from the wall to wash it'));   // the third (X 1578) dropped
     OUTL = false;
     plate(1290, 792, '+y', 135, 155, 9, 4, E.red); el('Doorbell camera, beside the main door', 'outside, Z about 145', 1290, 796, 145);
     ltrack(1700, 0, 1700, 932, ZB, 'under the side balcony, 60 in from its edge (GF verandah ceiling)');
@@ -1286,7 +1305,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     mirrorBar(1055, 24, '+y', FF + 200, 'first floor master toilet, over the mirror above the basin');
     neo8(824, 318, FF + 267, 'first floor dress 1, one light, in the false ceiling (268)'); neo8(1048, 320, FF + 267, 'first floor dress 2, one light, in the false ceiling (268)');
     OUTL = true;
-    wallSpot(354, 256, '-x', FF + 200, 'open terrace, on the bedroom wall'); wallSpot(69, 544, '-y', FF + 200, 'open terrace, on the stair wall');
+    bulkhead(354, 256, '-x', FF + 200, 'open terrace, on the bedroom wall'); bulkhead(69, 544, '-y', FF + 200, 'open terrace, on the stair wall');
     [130, 396, 662].forEach(y => spot(1534, y, ZF, 'side balcony, in the ceiling (reduced 6 → 3, with the LED track)'));
     [1175, 1310, 1428].forEach(x => spot(x, 818, ZF, 'front balcony, in the ceiling, 26 from the wall to wash it'));   // the stair / dining part of this row is dropped: one row there now
     // in front of the extension at roof level: no spots, the LED track along the roof edge is enough there
@@ -1352,9 +1371,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   G.tags.visible = false;
   const tagsBtn = document.getElementById('t-tags'), elTagsBtn = document.getElementById('t-eltags');
   const tagOK = t => (!t.grp || t.grp.visible || (t.grp === G.roof && level === 'all' && roofBtn.getAttribute('aria-pressed') === 'true'))
-    && (level === 'all' || (level === 'gf' ? t.z < 150 : t.z > FF - 60 && t.z < FF + 150));
+    && (level === 'all' || (t.kind === 'EL' ? (level === 'gf' ? t.z < FF - 8 : t.z >= FF - 8)   // electrical codes sit at their fitting: split by floor
+      : (level === 'gf' ? t.z < 150 : t.z > FF - 60 && t.z < FF + 150)));
   function refreshTags() { const all = tagsBtn.getAttribute('aria-pressed') === 'true', elOnly = elTagsBtn.getAttribute('aria-pressed') === 'true';
-    G.tags.visible = all || elOnly; TAGS.forEach(t => { t.sp.visible = (tagOK(t) && (all || t.kind === 'EL')) || t === selTag; }); }
+    G.tags.visible = all || elOnly; TAGS.forEach(t => { if (t.colMap) { const m = elOnly ? t.colMap : t.baseMap; if (t.sp.material.map !== m) { t.sp.material.map = m; t.sp.material.needsUpdate = true; } } t.sp.visible = (tagOK(t) && (all || t.kind === 'EL')) || t === selTag; }); }
   let selTag = null;
   const info = document.getElementById('tagInfo');
   function showTag(t) {
@@ -1368,7 +1388,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     info.hidden = false; refreshTags(); urlPing();
   }
   toggle('t-tags', on => { if (!on) showTag(null); refreshTags(); });
-  toggle('t-eltags', on => { if (on && !G.elec.visible) document.getElementById('t-elec').click(); if (!on) showTag(null); refreshTags(); });   // electrical codes only (turns Electrical on)
+  toggle('t-eltags', on => { document.getElementById('elLegend').hidden = !on; if (on && !G.elec.visible) document.getElementById('t-elec').click(); if (!on) showTag(null); refreshTags(); });   // electrical codes only (turns Electrical on)
   function flyTo(t) {
     if (tagsBtn.getAttribute('aria-pressed') !== 'true') tagsBtn.click();
     if (!tagOK(t)) setLevel('all');
