@@ -1212,7 +1212,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
     { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
       // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Each circuit: its own 48 V driver (LMTDR100) and feed connector (LMTHCNC);
-      // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 2 / 2: LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living. Plus 1 LMTSP10 spot (10 W) on M3 near the corner, for an accent.
+      // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 2 / 2: LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living.
       const z = FF - 50, CIRC = [
         ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]], 2],
         ['M2', 'family living', [[674, 494], [1260, 494]], 2, 'LMTLN20'],
@@ -1227,8 +1227,6 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
         const [ex, ey] = pts[pts.length - 1];
         if (code !== 'M3') { box(ex - 3, ex + 3, ey - 3.2, ey + 3.2, z - 0.8, z - 0.4, E.rim); }   // circuit split: the track runs on, its power line is broken here (blue mark)
         const [mx, my] = pts[Math.floor(pts.length / 2)];
-        if (code === 'M3') { const sx = 1397, sy = 545; cyl(sx, sy, z - 8, z - 0.4, 2.6, E.track); cyl(sx, sy, z - 8.4, z - 8, 2, E.led);   // LMTSP10 accent spot near the corner
-          el('Magnetic track spot, drawing (circuit M3): Luker LMTSP10, 10 W, black, aimable; aim it at a picture / feature on the drawing room wall', 'on the M3 track near the corner, at 260', sx, sy, z - 8); }
         el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track (Luker LMTCHRC2MBK), switched on its own; ${heads} × ${type === 'LMTLN20' ? 'LMTLN20 linear diffuser head (20 W each, 60 long)' : 'LMTLN18 linear lens head (18 W each)'}, own LMTDR100 driver and LMTHCNC feed`, `path ${pts.map(p => p.join(',')).join(' → ')} (${Math.round(tot)} long); recessed in the hall false ceiling at 260`, mx, my, z);
       });
     }
