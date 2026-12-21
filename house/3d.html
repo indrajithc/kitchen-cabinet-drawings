@@ -1098,13 +1098,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // c = light colour: 'N' neutral white 4000 K (pale cream), 'W' warm white 3000 K (orange)
     const flo = z => z >= FF ? FF : 0, bm = c => c === 'N' ? E.beamN : E.beamW;
     function beamCone(x, y, z, zf, deg, c = 'W') { const h = z - zf, g = new THREE.ConeGeometry(h * Math.tan(deg * Math.PI / 360), h, 32, 1, true); g.translate(0, -h / 2, 0);
-      const m = new THREE.Mesh(g, bm(c)); m.position.set(x, z, y); m.renderOrder = 6; m.userData.ff = z >= FF - 8; G.beam.add(m); }
+      const m = new THREE.Mesh(g, bm(c)); m.position.set(x, z, y); m.renderOrder = 6; m.userData.ff = z >= FF - 8; m.userData.src = [x, y, z - 15]; G.beam.add(m); }
     function beamWedge(X1, Y1, X2, Y2, z, zf, deg, c = 'W') { const w = (z - zf) * Math.tan(deg * Math.PI / 360), ax = X1 !== X2, P = [];
       const q = (x, y, zz) => P.push(x, zz, y), side = (sg) => { const o = sg * w;
         const A = [X1, Y1], B = [X2, Y2], A2 = ax ? [X1, Y1 + o] : [X1 + o, Y1], B2 = ax ? [X2, Y2 + o] : [X2 + o, Y2];
         q(...A, z); q(...B, z); q(...B2, zf); q(...A, z); q(...B2, zf); q(...A2, zf); };
       side(1); side(-1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-      const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; m.userData.ff = Math.min(z, zf) >= FF - 8 || z >= FF - 8; G.beam.add(m); }
+      const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; m.userData.ff = Math.min(z, zf) >= FF - 8 || z >= FF - 8; m.userData.src = [(X1 + X2) / 2, (Y1 + Y2) / 2, zf > z ? z + 10 : z - 15]; G.beam.add(m); }
     function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90); else beamCone(x, y, z - 6, flo(z), 60, 'N');   // Louis: wide, about 90° (assumed; the price list gives no angle)
        if (OUTL) { cyl(x, y, z - 1.5, z, 5.35, E.body); cyl(x, y, z - 2, z - 1.5, 3.2, E.outL); } else sph(x, y, z, 6, E.spot);   // outside: Louis LECOBB07 RG concealed COB (Ø10.7)
       el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
@@ -1357,12 +1357,20 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
   toggle('t-cctv', on => { G.cctv.visible = on; refreshTags(); });
   toggle('t-beam', on => { G.beam.visible = on; document.getElementById('beamLegend').hidden = !on; });
+  // light beams stop at the walls: from each light, find the nearest wall in the 4 plan directions and clip its beam there (only while Walls is on)
+  { scene.updateMatrixWorld(true); const W = [...WALLS], ray = new THREE.Raycaster(); ray.far = 3000;
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => new THREE.Vector3(a, 0, b));
+    G.beam.children.forEach(m => { const [x, y, z] = m.userData.src, o = new THREE.Vector3(x, z, y), P = [];
+      dirs.forEach(d => { ray.set(o, d); const h = ray.intersectObjects(W, false)[0]; if (!h) return;
+        P.push(new THREE.Plane(d.clone().negate(), d.x ? d.x * h.point.x : d.z * h.point.z)); });
+      m.userData.planes = P; m.material = m.material.clone(); m.material.clippingPlanes = P; }); }
   // walls: hide them, or make them see-through (a faint copy of each material)
   { const ghost = new Map(), orig = new Map(); WALLS.forEach(w => orig.set(w, w.material));
     const ghostOf = m => { if (!ghost.has(m)) { const c = m.clone(); c.transparent = true; c.opacity = 0.14; c.depthWrite = false; ghost.set(m, c); } return ghost.get(m); };
     const wallsBtn = document.getElementById('t-walls'), xrayBtn = document.getElementById('t-xray');
     const apply = () => { const show = wallsBtn.getAttribute('aria-pressed') === 'true', xr = xrayBtn.getAttribute('aria-pressed') === 'true';
-      WALLS.forEach(w => { w.visible = show; const m = orig.get(w); w.material = xr ? (Array.isArray(m) ? m.map(ghostOf) : ghostOf(m)) : m; w.castShadow = !xr; }); };
+      WALLS.forEach(w => { w.visible = show; const m = orig.get(w); w.material = xr ? (Array.isArray(m) ? m.map(ghostOf) : ghostOf(m)) : m; w.castShadow = !xr; });
+      G.beam.children.forEach(b => { b.material.clippingPlanes = show ? b.userData.planes : null; b.material.needsUpdate = true; }); };   // walls off: beams run free
     toggle('t-walls', apply); toggle('t-xray', apply);
     window.addEventListener('load', apply); setTimeout(apply, 0); }
   ['t-roof', 't-furn'].forEach(id => document.getElementById(id).addEventListener('click', () => refreshTags()));
