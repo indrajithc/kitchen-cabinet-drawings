@@ -149,7 +149,7 @@ svg text.halo { paint-order: stroke; stroke: var(--wallfill); stroke-width: 0.35
   </section>
 
   <section class="sheet" id="hwWhere">
-    <div class="sheet-head"><h2>Hardware locations</h2><span class="tag">Front view of the box with the wall behind it · main items H1–H6 · cm from the floor</span></div>
+    <div class="sheet-head"><h2>Hardware locations</h2><span class="tag">Front view of the box with the wall behind it · main items H1–H7 · cm from the floor</span></div>
     <div class="draw" id="hwElev"></div>
     <div class="tbl hwkey"><table id="hwKey"></table></div>
     <ul class="verify"><li><b>Not shown:</b> screws, glue and edge band.</li></ul>
@@ -161,14 +161,14 @@ svg text.halo { paint-order: stroke; stroke: var(--wallfill); stroke-width: 0.35
       <figure id="F1"><div id="fixCleat"></div><figcaption><b>F1 · French cleat and wall anchors (H1).</b> Wall strip bevel up, its top 1.7 below the box top line (53.3 from the floor). Drill 6 holes Ø8, nylon anchors, 50 mm screws through the strip. Box strip bevel down, glued and screwed up into the top panel with 35 mm screws every 20. Lift the box on and push it down.</figcaption></figure>
       <figure id="F2"><div id="fixTilt"></div><figcaption><b>F2 · Anti-tilt L-bracket 50 × 50 (H2).</b> In the middle of each end bay, tight in the back corner. 2 screws down into the bottom panel, 1 anchor and screw into the wall. Fit it after the box hangs on the cleat.</figcaption></figure>
       <figure id="F3"><div id="fixCorner"></div><figcaption><b>F3 · Corner and divider brackets (H3, H4).</b> Corners: glue the 45° mitre, clamp, then one 25 × 25 bracket inside each corner at the back, 2 short screws each leg. Dividers: one 25 × 25 bracket at the top and one at the bottom, at the back edge, in the 3.4 cable gap so they stay hidden.</figcaption></figure>
-      <figure id="F4"><div id="fixCable"></div><figcaption><b>F4 · Conduit and sockets (H5, H6).</b> Electrician's job, before the wall is painted. 32 mm conduit recessed straight down the wall centre from the box behind the TV (105) to the box in the middle bay (40). Keep the cleat anchors at least 25 to each side of it.</figcaption></figure>
+      <figure id="F4"><div id="fixCable"></div><figcaption><b>F4 · Conduit and sockets (H5, H6).</b> Electrician's job, before the wall is painted. Also a short wire from the middle-bay box to the H7 foot-light tube under the box, on its own switch. 32 mm conduit recessed straight down the wall centre from the box behind the TV (105) to the box in the middle bay (40). Keep the cleat anchors at least 25 to each side of it.</figcaption></figure>
     </div>
   </section>
 
   <section class="sheet">
     <h2>Making and fitting order</h2>
     <ol class="verify">
-      <li>Electrician: chase and fit the 32 mm conduit, the box behind the TV and the socket box in the middle bay. Plaster and paint the wall.</li>
+      <li>Electrician: chase and fit the 32 mm conduit, the box behind the TV and the socket box in the middle bay (with a switch and a wire for the H7 foot-light tube). Plaster and paint the wall.</li>
       <li>Cut all parts from the sheet as in the layout. Mitre the top, bottom and side ends at 45° (table saw or track saw for clean joints).</li>
       <li>Edge-band all front edges (1 mm PVC, sheet colour). The mitred ends need no band.</li>
       <li>Glue the 4 mitres (PU glue), clamp square, check diagonals, fit the 4 corner L-brackets.</li>
@@ -177,6 +177,7 @@ svg text.halo { paint-order: stroke; stroke: var(--wallfill); stroke-width: 0.35
       <li>Screw the wall cleat strip: level, its top 1.7 cm below the box top line (55 cm), centred on the wall, 6 anchors.</li>
       <li>Lift the box onto the cleat, push it to the wall, then screw the 2 bottom anti-tilt brackets.</li>
       <li>Run the cables along the back channel; mount the TV.</li>
+      <li>Screw the H7 LED tube (4 ft T5) with its clips under the bottom panel, centred, about 10 back from the front edge, and connect its wire through a small hole in the bottom near the back.</li>
     </ol>
   </section>
 
@@ -356,6 +357,7 @@ renderBuy('buy', 'buyTotal', [
   { icon: 'bracket', name: 'L-bracket 25 × 25', spec: 'Steel, with screws', qty: 8, unit: 'bracket', lo: 15, hi: 30, note: '4 corner mitres, 2 dividers', ref: '#hwWhere', see: 'H3, H4 · detail F3' },
   { icon: 'bracket', name: 'L-bracket 50 × 50', spec: 'Steel', qty: 2, unit: 'bracket', lo: 30, hi: 60, note: 'Anti-tilt, bottom back to the wall', ref: '#hwWhere', see: 'H2 · detail F2' },
   { icon: 'anchor', name: 'Wall anchor + screw', spec: '8 mm nylon anchor or sleeve anchor', qty: 8, unit: 'anchor', lo: 10, hi: 20, note: 'Cleat (6) and anti-tilt brackets (2)', ref: '#hwWhere', see: 'H1, H2 · details F1, F2' },
+  { icon: 'tube', name: 'LED T5 tube light 4 ft (foot light)', spec: 'Luker LT520P, 20 W, neutral white, with its clips', qty: 1, unit: 'tube', lo: 380, hi: 380, note: 'Soft glow on the floor under the box', ref: '#hwWhere', see: 'H7' },
   { icon: 'screw', name: 'WPC screws 35 mm', spec: 'Full thread, small pack', qty: 1, unit: 'pack', lo: 100, hi: 200, note: 'Brackets and cleat' },
 ]);
 
@@ -389,6 +391,8 @@ const HWP = (() => {
   const c = HWP.cleat;
   el('rect', { x: c.x1, y: Y(c.top), width: c.x2 - c.x1, height: c.h, fill: 'var(--board)', stroke: 'var(--boardline)', 'stroke-width': 0.4, 'stroke-dasharray': '2 1' }, s);
   HWP.anchors.forEach(x => { el('circle', { cx: x, cy: Y(c.top - c.h / 2), r: 1.6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.6 }, s); el('circle', { cx: x, cy: Y(c.top - c.h / 2), r: 0.5, fill: 'var(--ink)' }, s); });
+  // H7 foot-light tube under the bottom panel (hidden from the front), dashed
+  el('rect', { x: HWP.mid - 58.5, y: Y(BOX.bot) + 0.4, width: 117, height: 2.2, fill: 'none', stroke: 'var(--pipe)', 'stroke-width': 0.6, 'stroke-dasharray': '2 1' }, s);
   // H2 anti-tilt
   HWP.tilt.forEach(x => el('rect', { x: x - 2.5, y: Y(BOX.bot + T + 5), width: 5, height: 5, fill: 'var(--open)', stroke: 'var(--ink)', 'stroke-width': 0.4 }, s));
   // H3 corner brackets, H4 divider brackets
@@ -414,6 +418,7 @@ const HWP = (() => {
   hwTag(s, 'H5', [HWP.mid, Y(75)], [HWP.mid + 25, Y(84)], 5);
   hwTag(s, 'H6', [HWP.mid + 4, Y(PIPE.topY)], [HWP.mid + 25, Y(PIPE.topY + 6)], 5);
   hwTag(s, 'H6', [HWP.mid + 4, Y(PIPE.botY)], [HWP.mid + 20, Y(20)], 5);
+  hwTag(s, 'H7', [HWP.mid + 45, Y(BOX.bot) + 1.5], [HWP.mid + 50, Y(20)], 5);
   hwKey('hwKey', [
     { n: 1, mark: '<rect x="1" y="3" width="14" height="6" fill="#d9d4cc" stroke="#6f675c" stroke-dasharray="2 1"/><circle cx="8" cy="6" r="2" fill="#fff" stroke="#1d2a2e"/>', name: 'French cleat (2 strips T5) + 6 wall anchors', qty: '1 pair + 6', where: `Wall strip ${fmt(c.x1)} to ${fmt(c.x2)} from the box's left end, its top at ${fmt(c.top)} from the floor. Anchors at ${HWP.anchors.map(fmt).join(', ')}: the middle two are 25 each side of the conduit.`, fix: '#F1', fixT: 'F1' },
     { n: 2, mark: '<rect x="5" y="3" width="6" height="6" fill="#b7791f"/>', name: 'Anti-tilt L-bracket 50 × 50 + anchor', qty: 2, where: `Back corner of the bottom panel, in the middle of the two end bays (${fmt(HWP.tilt[0])} and ${fmt(HWP.tilt[1])} from the left end).`, fix: '#F2', fixT: 'F2' },
@@ -421,6 +426,7 @@ const HWP = (() => {
     { n: 4, mark: '<rect x="5" y="3" width="6" height="6" fill="#1f6f78"/>', name: 'L-bracket 25 × 25, dividers', qty: 4, where: `Top and bottom of each divider at its back edge (dividers at ${HWP.divs.map(x => fmt(x)).join(' and ')} from the left end).`, fix: '#F3', fixT: 'F3' },
     { n: 5, mark: '<path d="M1 6h14" stroke="#1f6f78" stroke-width="2.4" stroke-dasharray="4 1.5"/>', name: '32 mm PVC conduit + 2 boxes', qty: '1 run', where: `In the wall on the centre line (${fmt(HWP.mid)} from the box's left end), from ${PIPE.topY} down to ${PIPE.botY}.`, fix: '#F4', fixT: 'F4' },
     { n: 6, mark: '<rect x="4" y="2" width="8" height="8" fill="#fff" stroke="#1f6f78"/>', name: 'Switch + socket board', qty: 2, where: `One behind the TV at ${PIPE.topY}, one inside the middle bay at ${PIPE.botY}.`, fix: '#F4', fixT: 'F4' },
+    { n: 7, mark: '<rect x="1" y="5" width="14" height="3" fill="none" stroke="#1f6f78" stroke-dasharray="2 1"/>', name: 'LED T5 tube light 4 ft (Luker LT520P, 20 W, neutral white), foot light', qty: 1, where: `Under the bottom panel, centred (${fmt(HWP.mid - 58.5)} to ${fmt(HWP.mid + 58.5)} from the box's left end), about 10 back from the front edge so it is not seen; lights the floor below. Own switch, wired from the middle-bay box (H6).`, fix: '#F4', fixT: 'F4' },
   ]);
 })();
 

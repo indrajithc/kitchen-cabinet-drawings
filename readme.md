@@ -616,7 +616,7 @@ Every project has a `parts.html` search page (header link "Parts finder", also o
 
 - **Kitchen** (`kitchen/parts.html`): has its own script, described below.
 - **TV unit, beds, wardrobes:** share the engine `assets/parts.js` and the styles `assets/parts.css` (the kitchen uses the same CSS). Each `parts.html` has a short `build()` that reads the drawings page's top-level data through the hidden frame (`w.eval('NAME')`), plus joint texts for each part in both languages. The hardware key rows come from `window.HW_KEYS`, which `assets/hw.js` fills when the page calls `hwKey()`.
-  - **TV unit:** boards T1 – T5 (where, cut size, joints, hardware), H1 – H6, and sheet pieces `1-1` … `1-8` from the one-sheet layout.
+  - **TV unit:** boards T1 – T5 (where, cut size, joints, hardware), H1 – H7, and sheet pieces `1-1` … `1-8` from the one-sheet layout.
   - **Beds:** steel parts F1 – F9 and W1 – W2 with King and Queen lengths and how each is welded, the 4 rooms (GF-M … FF-S) with bed and frame size, and H1 – H6. No sheet pieces.
   - **Wardrobes:** W1 and W2 (every piece, grouped by box, each with its joints and the sheet pieces it is cut from), every front W1-D1 … W2-L3 (position, cut size, hinge count and centres, which panel takes the plates), H1 – H10, and sheet pieces (`2-7`, `8-1-3`). `W1 partition` opens that piece.
 - A new piece name needs a joint text in that project's `parts.html`, or it shows none.
@@ -654,11 +654,12 @@ Every project page (kitchen, TV unit, beds, wardrobes) has a **Buying list** sec
 
 The other three pages follow the kitchen pattern. Each has a "Hardware locations" sheet with numbered marks and a key table, and a "Fixing details" sheet. The shared helpers are in `assets/hw.js` (number tags and the key table) and in `assets/site.css` (`.fixgrid`). Each main buying-list card links to its mark ("Where: …"). Screws, glue, edge band, shelf pins and paint are not marked.
 
-- **TV unit** (front view of the box, H1–H6):
+- **TV unit** (front view of the box, H1–H7):
   - French cleat with 6 anchors at 15, 55, 95, 145, 185 and 225 from the left end. The middle two are 25 each side of the conduit.
   - Anti-tilt brackets in the middle of the two end bays.
   - Corner brackets and divider brackets.
   - Conduit and the 2 socket boards.
+  - H7: the foot-light tube under the bottom panel (dashed).
   - Details F1–F4: cleat, anti-tilt bracket, corner and divider brackets, conduit.
 - **Beds** (King frame top view, H1–H6):
   - Barrel hinges, which link to the barrel hinge sheet.
@@ -820,6 +821,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - **Hanging:** French cleat (two 45° WPC strips) inside, under the top at the back, wall strip on 6 anchors. 2 anti-tilt L-brackets at the bottom back.
 - **Cables:** 32 mm PVC conduit in the wall from a box behind the TV (about 105 cm) down to a box in the middle bay (about 40 cm). Socket board in the middle bay and one behind the TV.
 - **TV:** drawn as 55″ (123 × 71) on its own wall bracket, bottom at 70 cm. For 65″ keep the bottom at 70.
+- **Foot light (H7):** one LED T5 tube, 4 ft (Luker LT520P, 20 W, neutral white, ₹380), screwed under the bottom panel, centred, about 10 back from the front edge, so it is hidden and lights the floor below. Own switch, wired from the middle-bay box.
 - **Cost (rough; item prices are on the site's Buying list, never in the PDF):**
 
   | Item | ₹ |
@@ -827,8 +829,9 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
   | 17 mm prelam WPC sheet, 8 × 4 ft | 4,500 – 7,500 |
   | Edge band about 6 m + PU glue | 300 – 450 |
   | L-brackets, screws, 8 wall anchors | 300 – 550 |
+  | LED T5 tube 4 ft (foot light, H7) | 380 |
   | Carpenter (about 1 day) | 1,500 – 3,000 |
-  | **Unit total** | **6,600 – 11,500** |
+  | **Unit total** | **7,000 – 11,900** |
 
   The WPC sheet is more than half the cost: compare 2–3 brands at 0.65 g/cc, ask for a fixed job price, and reuse a kitchen offcut if one is 240 × 90 or larger. Glass doors or an LED strip add about ₹2,000–5,000.
 - **Options later:** glass flap or sliding doors (needs a vent slot along the top back), LED strip under the top.

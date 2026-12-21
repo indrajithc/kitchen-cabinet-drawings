@@ -1227,6 +1227,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       [-20, 20].forEach(d => neo8(dry[0] + d, dry[1], z, f + ' toilet 1, dry zone, 1 of 2, in the false ceiling (also lights the shower through the clear glass)'));
       [-20, 20].forEach(d => neo8(1045 + d, 105, z, f + ' master toilet, dry zone (WC / basin), 1 of 2, in the false ceiling (also lights the shower through the clear glass)')); });
     ledLight(189, 129, ZG, 'work area, ceiling (only the counter tube light before)');
+    // TV unit foot light (TV unit H7): 4 ft T5 tube under the floating box (bottom at 30), centred (X 903), about 10 back from its front edge
+    box(844.5, 961.5, 886.9, 889.1, 27.7, 30, E.tube); beamWedge(844.5, 888, 961.5, 888, 27.7, 0.5, 150, 'N');
+    el('TV unit foot light (TV unit H7): LED T5 tube 4 ft (Luker LT520P, 20 W, neutral white) under the floating box, hidden; lights the floor below', 'GF, under the box bottom (30), X 844.5 – 961.5, Y 888', 903, 888, 28);
     // open hall
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
     { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
