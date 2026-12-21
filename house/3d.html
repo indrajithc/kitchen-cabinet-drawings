@@ -41,7 +41,10 @@ details.assume { background: var(--sheet); border: 1px solid var(--line); border
 details.assume summary { cursor: pointer; font-weight: 600; }
 #tagInfo { position: absolute; left: 10px; bottom: 10px; z-index: 3; max-width: min(460px, calc(100% - 20px)); background: rgba(255,255,255,.96); border: 2px solid #a5520b; border-radius: 8px; padding: 8px 12px; font-size: .88rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
 #elLegend { position: absolute; left: 10px; top: 10px; z-index: 3; display: grid; gap: 3px; color: #1d1d1f; font-weight: 500; background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .8rem; }
-#elLegend[hidden] { display: none; }
+#elLegend[hidden], #beamLegend[hidden] { display: none; }
+#beamLegend { position: absolute; right: 10px; top: 52px; z-index: 3; display: grid; gap: 3px; color: #1d1d1f; font-weight: 500; background: rgba(255,255,255,.96); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .8rem; }
+#beamLegend span { display: flex; align-items: center; gap: 6px; }
+#beamLegend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 #elLegend span { display: flex; align-items: center; gap: 6px; }
 #elLegend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 #tagInfo b { font-family: var(--mono); color: #a5520b; }
@@ -93,7 +96,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-elabel" type="button" aria-pressed="false" title="Switch board codes (K1 – K8, D1 – D4, B1 – B6, T1, S1, S2, 1 – 8) on the electrical layer">Electrical labels</button>
       <button id="t-eltags" type="button" aria-pressed="false" title="A code (EL1, EL2 …) on every electrical fitting only: tap a code to see what it is, or name the code to ask about it">Electrical codes</button>
       <button id="t-cctv" type="button" aria-pressed="false" title="CCTV cameras with their view cones, from the electrical drawings">CCTV</button>
-      <button id="t-beam" type="button" aria-pressed="false" title="Beam angle of the outside lights: spots as cones, LED channel lights as wedges, down to the floor below">Light beams</button>
+      <button id="t-beam" type="button" aria-pressed="false" title="Beam and light colour of every light: cones for spots and downlights, wedges for linear lights, cove and bed-head glow; cream = neutral white 4000 K, orange = warm white 3000 K">Light beams</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
       <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
     </div>
@@ -112,6 +115,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <div id="err" hidden>The 3D library did not load. Check the connection and reload.</div>
     <div id="tagInfo" role="status" hidden></div>
     <div id="elLegend" hidden></div>
+    <div id="beamLegend" hidden><span><i style="background:#fff1c2;border:1px solid #d9c98f"></i>Neutral white 4000 K</span><span><i style="background:#ff9a2e"></i>Warm white 3000 K</span></div>
     <button id="t-full" class="fs" type="button" aria-pressed="false">⤢ Full screen</button>
   </div>
   <div class="facts">
@@ -1055,7 +1059,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const E = {
       led: sm(0xffffff, 0xdff6ff), rim: sm(0x1aa7e6, 0x0a5a80), fan: sm(0x1d1d1d), spot: sm(0xd8f000, 0x9aac00), outL: sm(0xff6a10, 0xd04000), body: sm(0x3a3a3a),
       tube: sm(0xc8fbff, 0x6ff3ff), strip: sm(0x4dffc3, 0x2fcf95), track: sm(0x1a1a1a), brd: sm(0xfafafa), brdF: sm(0x2433d9, 0x0c1470),
-      beam: new THREE.MeshBasicMaterial({ color: 0xffb030, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }), red: sm(0xe0201a, 0x700a08), cone: new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
+      beamW: new THREE.MeshBasicMaterial({ color: 0xff9a2e, transparent: true, opacity: 0.15, depthWrite: false, side: THREE.DoubleSide }),   // warm white 3000 K
+      beamN: new THREE.MeshBasicMaterial({ color: 0xfff1c2, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }),   // neutral white 4000 K red: sm(0xe0201a, 0x700a08), cone: new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
       spk: sm(0x2f8a4e), alu: sm(0xb8bcc0, 0x000000, { metalness: 0.4 }), tv: sm(0x111111, 0x000000, { roughness: 0.2 }), mag: sm(0xe0066f, 0x60032f), mdb: sm(0xd8321e), cctvc: sm(0xa64dd8),
     };
     const g = G.elec;
@@ -1090,9 +1095,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     }
 
     // ---- fittings ----
-    function ledLight(x, y, z, where) { cyl(x, y, z - 3, z, 13, E.rim); cyl(x, y, z - 3.6, z - 2.5, 11, E.led); el(`LED surface ceiling light, ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
+    function ledLight(x, y, z, where) { beamCone(x, y, z - 3.6, flo(z), 110, 'N'); cyl(x, y, z - 3, z, 13, E.rim); cyl(x, y, z - 3.6, z - 2.5, 11, E.led); el(`LED surface ceiling light, ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
     // a group of 3 small round LED panels in a row (bedroom corners: three small lights instead of one big one) — Luker Esso LEPR05D, 5 W, Ø 8 cm, cut-out Ø 6 cm
-    function ledPair(x, y, z, where) { [-12, 0, 12].forEach(d => { cyl(x + d, y, z - 1.5, z, 4, E.rim); cyl(x + d, y, z - 2, z - 1.5, 3.3, E.led); });
+    function ledPair(x, y, z, where) { [-12, 0, 12].forEach(d => { beamCone(x + d, y, z - 2, flo(z), 100, 'N'); cyl(x + d, y, z - 1.5, z, 4, E.rim); cyl(x + d, y, z - 2, z - 1.5, 3.3, E.led); });
       el(`Group of 3 small round concealed LED panels, white body (Luker Esso LEPR05D, 5 W, Ø 8, cut-out Ø 6), 4 apart in a row, ${where}`, `${fl(z)}, centre X ${x}, Y ${y}, ceiling`, x, y, z); }
     function fan(x, y, z, where, sweep) {
       sweep = sweep || 120; cyl(x, y, z - 30, z, 1.5, E.fan, 8); cyl(x, y, z - 40, z - 30, 9, E.fan);
@@ -1101,41 +1106,45 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       el(`Ceiling fan, ${where}`, `sweep ${sweep}, ${fl(z)} at X ${x}, Y ${y}`, x, y, z - 30);
     }
     let OUTL = false;   // true while drawing the outside lights: they get their own amber colour
-    // light beams (Light beams button): a cone down from a spot, or a wedge down from a linear light, to the floor below (zf); deg = full beam angle
-    function beamCone(x, y, z, zf, deg) { const h = z - zf, g = new THREE.ConeGeometry(h * Math.tan(deg * Math.PI / 360), h, 32, 1, true); g.translate(0, -h / 2, 0);
-      const m = new THREE.Mesh(g, E.beam); m.position.set(x, z, y); m.renderOrder = 6; G.beam.add(m); }
-    function beamWedge(X1, Y1, X2, Y2, z, zf, deg) { const w = (z - zf) * Math.tan(deg * Math.PI / 360), ax = X1 !== X2, P = [];
+    // light beams (Light beams button): a cone down from a spot, or a wedge from a linear light, to zf (the floor below, or up for cove / bed-head); deg = full beam angle;
+    // c = light colour: 'N' neutral white 4000 K (pale cream), 'W' warm white 3000 K (orange)
+    const flo = z => z >= FF ? FF : 0, bm = c => c === 'N' ? E.beamN : E.beamW;
+    function beamCone(x, y, z, zf, deg, c = 'W') { const h = z - zf, g = new THREE.ConeGeometry(h * Math.tan(deg * Math.PI / 360), h, 32, 1, true); g.translate(0, -h / 2, 0);
+      const m = new THREE.Mesh(g, bm(c)); m.position.set(x, z, y); m.renderOrder = 6; G.beam.add(m); }
+    function beamWedge(X1, Y1, X2, Y2, z, zf, deg, c = 'W') { const w = (z - zf) * Math.tan(deg * Math.PI / 360), ax = X1 !== X2, P = [];
       const q = (x, y, zz) => P.push(x, zz, y), side = (sg) => { const o = sg * w;
         const A = [X1, Y1], B = [X2, Y2], A2 = ax ? [X1, Y1 + o] : [X1 + o, Y1], B2 = ax ? [X2, Y2 + o] : [X2 + o, Y2];
         q(...A, z); q(...B, z); q(...B2, zf); q(...A, z); q(...B2, zf); q(...A2, zf); };
       side(1); side(-1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-      const m = new THREE.Mesh(g, E.beam); m.renderOrder = 6; G.beam.add(m); }
-    function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90);   // Louis: wide, about 90° (assumed; the price list gives no angle)
+      const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; G.beam.add(m); }
+    function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90); else beamCone(x, y, z - 6, flo(z), 60, 'N');   // Louis: wide, about 90° (assumed; the price list gives no angle)
        if (OUTL) { cyl(x, y, z - 1.5, z, 5.35, E.body); cyl(x, y, z - 2, z - 1.5, 3.2, E.outL); } else sph(x, y, z, 6, E.spot);   // outside: Louis LECOBB07 RG concealed COB (Ø10.7)
       el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
     // outside wall light: Luker Boxy LBKOVD12 oval bulkhead, 12 W, LED sealed in its own waterproof cover (about 26 × 13 × 7, size assumed)
     function bulkhead(x, y, n, z, where) {
-      plate(x, y, n, z - 6.5, z + 6.5, 26, 6, E.body); const [a, b] = out(x, y, n, 6); plate(a, b, n, z - 4.5, z + 4.5, 22, 1.2, E.outL);
+      plate(x, y, n, z - 6.5, z + 6.5, 26, 6, E.body); const [a, b] = out(x, y, n, 6); beamCone(a, b, z - 4.5, flo(z), 120, 'N'); plate(a, b, n, z - 4.5, z + 4.5, 22, 1.2, E.outL);
       el(`Outside wall light (Luker Boxy LBKOVD12 oval bulkhead, 12 W, sealed waterproof cover), ${where}`, `${fl(z)}, on the wall at X ${x}, Y ${y}, Z ${z}`, a, b, z);
     }
     // mirror light bar over the basin: Luker Lita T10 LMR14, 14 W, 3-IN-1 colour (length about 40, check at the shop), on the wall above the mirror
-    function mirrorBar(x, y, n, z, where) { const along = n[1] === 'x' ? 'y' : 'x', [a, b] = out(x, y, n, 4);
+    function mirrorBar(x, y, n, z, where) { const along = n[1] === 'x' ? 'y' : 'x', [a, b] = out(x, y, n, 4); beamCone(...out(x, y, n, 8), z - 1.6, flo(z), 110, 'N');   // 3-in-1: set to neutral
       if (along === 'x') { box(x - 20, x + 20, Math.min(y, a === x ? b : y), Math.max(y, b), z - 1.5, z + 1.5, E.body); }
       else { box(Math.min(x, a), Math.max(x, a), y - 20, y + 20, z - 1.5, z + 1.5, E.body); }
       const [c, d] = out(x, y, n, 4.2); if (along === 'x') box(x - 19, x + 19, Math.min(y, d), Math.max(y, d), z - 1.6, z - 1.2, E.led); else box(Math.min(x, c), Math.max(x, c), y - 19, y + 19, z - 1.6, z - 1.2, E.led);
       el(`Mirror light bar (Luker Lita T10 LMR14, 14 W, 3-IN-1 colour, about 40 long), ${where}`, `${fl(z)}, on the wall at X ${x}, Y ${y}, Z ${z}`, a, b, z); }
-    function neo8(x, y, z, where) { cyl(x, y, z - 1.5, z, 6, E.rim); cyl(x, y, z - 2, z - 1.5, 4.8, E.led);
+    function neo8(x, y, z, where) { beamCone(x, y, z - 2, flo(z), 100, 'N'); cyl(x, y, z - 1.5, z, 6, E.rim); cyl(x, y, z - 2, z - 1.5, 4.8, E.led);
       el(`Round concealed LED downlight (Luker Esso Neo LEPR08DN, 8 W, white, Ø 12, cut-out Ø 9.3), ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
     // bed-head light bar (misc/index.html): WPC bar 130 × 5 × 1.8, held 6 off the bed-head wall (Y 24) on two 4-wide end blocks, bottom at 145, centred on the bed (X 1300);
     // a 4 ft T5 tube (LT520P, warm white) fixed to the wall behind it, hidden; the light leaves above and below the bar
     function headBar(z0, where) { const wood = E.wpc || (E.wpc = sm(0xb98a5e)), z = z0 + 145;
       box(1235, 1365, 30, 31.8, z, z + 5, wood); box(1235, 1239, 24, 30, z, z + 5, wood); box(1361, 1365, 24, 30, z, z + 5, wood);
       box(1244, 1356, 24, 27.4, z + 1.35, z + 3.65, E.tube); box(1242, 1358, 24.5, 29.5, z + 5, z + 5.3, E.strip); box(1242, 1358, 24.5, 29.5, z - 0.3, z, E.strip);
+      beamWedge(1242, 27, 1358, 27, z + 5.3, z + 45, 40, 'W'); beamWedge(1242, 27, 1358, 27, z - 0.3, z - 70, 40, 'W');   // warm glow up and down the wall
       el(`Bed-head light bar, ${where}: WPC bar 130 × 5 × 1.8, 6 off the wall, bottom at 145, level and centred on the bed; hidden LED T5 tube behind (Luker LT520P, 4 ft, 20 W, warm white); see misc/index.html`, `${fl(z)}, X 1235 – 1365, wall Y 24, Z ${z} – ${z + 5}`, 1300, 31, z); }
     function tube(x, y, n, z, len, where) { const along = n[1] === 'x' ? 'y' : 'x'; const [a, b] = out(x, y, n, 2);
       if (along === 'y') box(a - 2, a + 2, y - len / 2, y + len / 2, z - 2, z + 2, E.tube); else box(x - len / 2, x + len / 2, b - 2, b + 2, z - 2, z + 2, E.tube);
+      if (along === 'y') beamWedge(a, y - len / 2, a, y + len / 2, z - 2, flo(z), 120, 'N'); else beamWedge(x - len / 2, b, x + len / 2, b, z - 2, flo(z), 120, 'N');
       el(`Tube light, ${where}`, `${len} long, ${fl(z)}, Z ${z}`, a, b, z); }
-    function strip(X1, Y1, X2, Y2, z, where) { box(Math.min(X1, X2) - 3, Math.max(X1, X2) + 3, Math.min(Y1, Y2) - 3, Math.max(Y1, Y2) + 3, z - 2, z, E.strip);
+    function strip(X1, Y1, X2, Y2, z, where) { beamWedge(X1, Y1, X2, Y2, z - 2, z - 76, 120, 'N'); box(Math.min(X1, X2) - 3, Math.max(X1, X2) + 3, Math.min(Y1, Y2) - 3, Math.max(Y1, Y2) + 3, z - 2, z, E.strip);
       el(`LED strip, ${where}`, `${Math.round(Math.hypot(X2 - X1, Y2 - Y1))} long, Z ${Math.round(z)}`, (X1 + X2) / 2, (Y1 + Y2) / 2, z); }
     // LED channel light (outside, in the balcony and roof soffits): Luker Capo LSO2835N outdoor 220 V strip (10 W/m, no driver) in an LPL2414E BK concealed black
     // aluminium profile (24 × 14) with a white diffuser; one LSOC2835 ECN 220V power connector per run; beam about 120°
@@ -1148,7 +1157,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       const inside = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
       pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; const a = Math.min(p[0], q[0]), b = Math.max(p[0], q[0]), c = Math.min(p[1], q[1]), d = Math.max(p[1], q[1]);
         if (c === d) { const s = inside((a + b) / 2, c + 3) ? 1 : -1; box(a, b, c + s * 0.5, c + s * 3, ztop, ztop + 2.5, E.strip); }
-        else { const s = inside(a + 3, (c + d) / 2) ? 1 : -1; box(a + s * 0.5, a + s * 3, c, d, ztop, ztop + 2.5, E.strip); } });
+        else { const s = inside(a + 3, (c + d) / 2) ? 1 : -1; box(a + s * 0.5, a + s * 3, c, d, ztop, ztop + 2.5, E.strip); }
+        beamWedge(p[0], p[1], q[0], q[1], ztop + 2.5, ztop + 40, 80, 'W'); });   // warm wash up onto the ceiling
       el(`LED cove strip on the floating false ceiling edge, facing the walls, ${where}`, `round the panel edge, top Z ${ztop}`, pts[0][0] + 20, pts[0][1] + 20, ztop); }
     function ceilExhaust(x, y, z, where) {   // ceiling exhaust fan: square grille flush under the false ceiling, ducted out through the wall above
       box(x - 13, x + 13, y - 13, y + 13, z - 1.5, z + 0.5, E.brd); for (let i = -9; i <= 9; i += 4.5) box(x - 10, x + 10, y + i - 0.8, y + i + 0.8, z - 2.2, z - 1.5, E.fan);
@@ -1179,7 +1189,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     fan(177, 437, ZK, 'kitchen, from the false ceiling (268)');
     ceilExhaust(90, 440, ZK, 'kitchen, in the false ceiling (268) near wall B; duct out through wall B above the false ceiling (K1)');
     [[0, 'ground floor', ZGB, 870, 947], [FF, 'first floor', ZF, 828, 952]].forEach(([z0, f, z, x1, x2]) => { ceilExhaust(x1, 48, z, f + ' toilet 1, in the false ceiling over the wet zone, at the back (away from the door), clear of the overhead shower'); ceilExhaust(x2, 55, z, f + ' toilet 2 (master), in the false ceiling over the WC, at the back (away from the door)'); });
-    strip(59, 258, 59, 440, 166.5, 'kitchen, under the wall B upper cabinets (UB2 / UB3, 182 long), near their front edge: LS2835 warm white strip in an LPL1807 aluminium profile with diffuser, small driver (LSD02) inside the cabinet');
+    strip(59, 258, 59, 440, 166.5, 'kitchen, under the wall B upper cabinets (UB2 / UB3, 182 long), near their front edge: LS2835 neutral white strip in an LPL1807 aluminium profile with diffuser, small driver (LSD02) inside the cabinet');
     tube(218, 234, '-y', 200, 65, 'work area, above the counter (K6)');
     cctv(330, 535, 255, 0, -1, 'inside the kitchen, looking at the back door');
     board('K8', 233, 24, '+y', 120, 2, 'socket switch + socket', 'work area back wall');
@@ -1210,6 +1220,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // cheaper, easy to buy and replace; it lights the floor on both sides and the foot. Hidden from above (frame underside at 26).
     [[1300, 1300, 70, 190, 'master bedroom (B2)'], [440, 560, 204, 204, 'ground floor bedroom (D4)']].forEach(([x1, x2, y1, y2, nm]) => { const z = 22;
       if (x1 === x2) box(x1 - 1.6, x1 + 1.6, y1, y2, z, z + 3, E.tube); else box(x1, x2, y1 - 1.6, y1 + 1.6, z, z + 3, E.tube);
+      beamWedge(x1, y1, x2, y2, z, 0.5, 150, 'W');   // warm glow on the floor
       el('Under-bed ambient light, ' + nm + ': one LED T5 tube batten, 4 ft (120), about 16 W warm white, fixed down the middle of the floating frame underside (hidden, lights the floor)', `frame underside Z 26, batten Z 22 – 25; X ${x1}${x1 !== x2 ? ' – ' + x2 : ''}, Y ${y1}${y1 !== y2 ? ' – ' + y2 : ''}`, (x1 + x2) / 2, (y1 + y2) / 2, 24); });
     board('B2', 1182, 24, '+y', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient, bed-top ambient', 'master bedroom, by the bed');
     board('', 1418, 24, '+y', 65, 1, 'bed-side socket', 'master bedroom, above the right bedside table');
@@ -1242,6 +1253,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
           box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 0.4, z + 4, E.track); }   // recessed channel, only its black slot shows
         for (let h = 0; h < heads; h++) { const t = (h + 0.5) / heads * tot, [a, b, c, d, s0, L] = seg.find(q => t <= q[4] + q[5]) || seg[seg.length - 1], f = Math.min(1, Math.max(0, (t - s0) / L)),
             x = a + (c - a) * f, y = b + (d - b) * f, ax = a !== c, hl = type === 'LMTLN20' ? 30 : 16.1;
+          if (type === 'LMTLN20') beamWedge(ax ? x - hl : x, ax ? y : y - hl, ax ? x + hl : x, ax ? y : y + hl, z - 2.9, 0, 100, 'N'); else beamCone(x, y, z - 2.9, 0, 36, 'N');
           box(ax ? x - hl : x - 1.1, ax ? x + hl : x + 1.1, ax ? y - 1.1 : y - hl, ax ? y + 1.1 : y + hl, z - 2.5, z - 0.4, E.track); box(ax ? x - hl + 1 : x - 0.7, ax ? x + hl - 1 : x + 0.7, ax ? y - 0.7 : y - hl + 1, ax ? y + 0.7 : y + hl - 1, z - 2.9, z - 2.5, E.led); }   // LMTLN18 lens / LMTLN20 diffuser head
         const [ex, ey] = pts[pts.length - 1];
         if (code !== 'M3') { box(ex - 3, ex + 3, ey - 3.2, ey + 3.2, z - 0.8, z - 0.4, E.rim); }   // circuit split: the track runs on, its power line is broken here (blue mark)
@@ -1315,6 +1327,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     function cob(x1, y1, x2, y2, z, where, bars) {
       const ax = y1 === y2, L = ax ? x2 - x1 : y2 - y1, len = 12.5, gap = (L - bars * len) / Math.max(1, bars - 1);
       for (let i = 0; i < bars; i++) { const s0 = (ax ? x1 : y1) + i * (len + gap), s1 = s0 + len;
+        beamCone(ax ? (s0 + s1) / 2 : x1, ax ? y1 : (s0 + s1) / 2, z - 2.1, flo(z), 60, 'N');
         if (ax) { box(s0, s1, y1 - 1.8, y1 + 1.8, z - 1.5, z, E.rim); for (let j = 0; j < 4; j++) box(s0 + 1.8 + j * 3 - 1, s0 + 1.8 + j * 3 + 1, y1 - 1, y1 + 1, z - 2.1, z - 1.5, E.led); }
         else { box(x1 - 1.8, x1 + 1.8, s0, s1, z - 1.5, z, E.rim); for (let j = 0; j < 4; j++) box(x1 - 1, x1 + 1, s0 + 1.8 + j * 3 - 1, s0 + 1.8 + j * 3 + 1, z - 2.1, z - 1.5, E.led); } }
       el(`Mini linear COB light, Luker LCOB602SQ white body, 12 W (${bars} × 12.5 long, 4 COB heads each, cut-out 12 × 2.5), ${where}`, `${fl(z)}, in the floating false ceiling; line X ${x1}${x1 !== x2 ? ' – ' + x2 : ''}, Y ${y1}${y1 !== y2 ? ' – ' + y2 : ''}`, (x1 + x2) / 2, (y1 + y2) / 2, z);
@@ -1322,7 +1335,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     cob(424, 547, 1324, 547, ZF, 'spread evenly from the first floor family living along the railing on the long edge of the double-height void, reachable from the first floor (7, about 84 W; not meant to read as a line)', 7);
     cob(436, 683, 616, 683, ZF, 'first floor family living (sitting zone), about 85 in from the front wall: clear of a TV there, close enough to light the wall side (3)', 3);
     // staircase: a single round COB downlight over each flight (Luker Corvus Neo LCOB10NI, 10 W, white, Ø 12.8, cut-out Ø 9.9), in the plain false ceiling over the stair (570)
-    [618, 718].forEach(y => { cyl(190, y, ZF - 1.5, ZF, 6.4, E.rim); cyl(190, y, ZF - 2.2, ZF - 1.5, 2.2, E.led);
+    [618, 718].forEach(y => { beamCone(190, y, ZF - 2.2, FF / 2, 40, 'N'); cyl(190, y, ZF - 1.5, ZF, 6.4, E.rim); cyl(190, y, ZF - 2.2, ZF - 1.5, 2.2, E.led);
       el(`Round COB downlight (Luker Corvus Neo LCOB10NI, 10 W, white body, Ø 12.8, cut-out Ø 9.9), staircase, one over each flight, in the plain false ceiling over the stair (570)`, `FF ceiling, at X 190, Y ${y}`, 190, y, ZF); });
     FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
     ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
@@ -1356,7 +1369,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
   toggle('t-elabel', on => { G.elecLbl.visible = on; });
   toggle('t-cctv', on => { G.cctv.visible = on; refreshTags(); });
-  toggle('t-beam', on => { G.beam.visible = on; });
+  toggle('t-beam', on => { G.beam.visible = on; document.getElementById('beamLegend').hidden = !on; });
   // walls: hide them, or make them see-through (a faint copy of each material)
   { const ghost = new Map(), orig = new Map(); WALLS.forEach(w => orig.set(w, w.material));
     const ghostOf = m => { if (!ghost.has(m)) { const c = m.clone(); c.transparent = true; c.opacity = 0.14; c.depthWrite = false; ghost.set(m, c); } return ghost.get(m); };
