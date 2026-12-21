@@ -48,6 +48,7 @@ details.assume summary { cursor: pointer; font-weight: 600; }
 #elLegend span { display: flex; align-items: center; gap: 6px; }
 #elLegend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 #tagInfo b { font-family: var(--mono); color: #a5520b; }
+#tagInfo .llink { display: inline-block; margin-top: 4px; padding: 6px 0; font-weight: 600; color: #1f6f78; }
 #tagInfo button { float: right; margin-left: 8px; border: 0; background: none; font-size: 1.1rem; cursor: pointer; min-width: 32px; min-height: 32px; }
 #tagRows { display: grid; gap: 12px; margin-top: 8px; }
 #tagRows h3 { font-size: .9rem; margin: 0 0 4px; }
@@ -67,6 +68,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <nav class="site-nav" aria-label="House pages">
       <span class="crumb">House</span>
       <a href="3d.html" aria-current="page">3D view</a>
+      <a href="lights.html">Lights list</a>
       <a href="../kitchen/3d.html">Kitchen 3D</a>
     </nav>
   </div>
@@ -188,6 +190,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="../assets/nav3d.js"></script>
 <script src="../assets/urlstate3d.js?v=20261213b"></script>
+<script src="lights-data.js"></script>
 <script>
 (function () {
   const stage = document.getElementById('stage');
@@ -1083,7 +1086,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       t.baseMap = t.sp.material.map; t.colMap = tagTex(c, elCol(desc)).tex; return c; };   // type colour only while Electrical codes is on   // the code hangs just under its fitting
 
     // ---- fittings ----
-    function ledLight(x, y, z, where) { beamCone(x, y, z - 3.6, flo(z), 110, 'N'); cyl(x, y, z - 3, z, 13, E.rim); cyl(x, y, z - 3.6, z - 2.5, 11, E.led); el(`LED surface ceiling light, ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
+    function ledLight(x, y, z, where) { beamCone(x, y, z - 3.6, flo(z), 110, 'N'); cyl(x, y, z - 3, z, 13, E.rim); cyl(x, y, z - 3.6, z - 2.5, 11, E.led); el(`Round concealed LED downlight (Luker Esso Neo LEPR12DN, 12 W, neutral white 4000 K, Ø 14.5, cut-out Ø 11.5), ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
     // a group of 3 small round LED panels in a row (bedroom corners: three small lights instead of one big one) — Luker Esso LEPR05D, 5 W, Ø 8 cm, cut-out Ø 6 cm
     // (bedrooms only: warm white beams)
     function ledPair(x, y, z, where) { [-12, 0, 12].forEach(d => { beamCone(x + d, y, z - 2, flo(z), 100, 'W'); cyl(x + d, y, z - 1.5, z, 4, E.rim); cyl(x + d, y, z - 2, z - 1.5, 3.3, E.led); });
@@ -1108,7 +1111,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; m.userData.ff = Math.min(z, zf) >= FF - 8 || z >= FF - 8; m.userData.src = [(X1 + X2) / 2, (Y1 + Y2) / 2, zf > z ? z + 10 : z - 15]; G.beam.add(m); }
     function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90, 'N'); else beamCone(x, y, z - 6, flo(z), 60, 'W');   // inside spots: only the bay window (master bedroom): warm   // Louis: wide, about 90° (assumed; the price list gives no angle)
        if (OUTL) { cyl(x, y, z - 1.5, z, 5.35, E.body); cyl(x, y, z - 2, z - 1.5, 3.2, E.outL); } else sph(x, y, z, 6, E.spot);   // outside: Louis LECOBB07 RG concealed COB (Ø10.7)
-      el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
+      el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Small round concealed LED panel (Luker Esso LEPR05D, 5 W, warm white 3000 K, Ø 8, cut-out Ø 6), ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
     // outside wall light: Luker Boxy LBKOVD12 oval bulkhead, 12 W, LED sealed in its own waterproof cover (about 26 × 13 × 7, size assumed)
     function bulkhead(x, y, n, z, where) {
       plate(x, y, n, z - 6.5, z + 6.5, 26, 6, E.body); const [a, b] = out(x, y, n, 6); beamCone(a, b, z - 4.5, flo(z), 120, 'N'); plate(a, b, n, z - 4.5, z + 4.5, 22, 1.2, E.outL);
@@ -1132,7 +1135,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     function tube(x, y, n, z, len, where) { const along = n[1] === 'x' ? 'y' : 'x'; const [a, b] = out(x, y, n, 2);
       if (along === 'y') box(a - 2, a + 2, y - len / 2, y + len / 2, z - 2, z + 2, E.tube); else box(x - len / 2, x + len / 2, b - 2, b + 2, z - 2, z + 2, E.tube);
       if (along === 'y') beamWedge(a, y - len / 2, a, y + len / 2, z - 2, flo(z), 120, 'N'); else beamWedge(x - len / 2, b, x + len / 2, b, z - 2, flo(z), 120, 'N');
-      el(`Tube light, ${where}`, `${len} long, ${fl(z)}, Z ${z}`, a, b, z); }
+      el(`Tube light (Luker Lumos Ecco LT510P T5 set, 2 ft, 10 W, neutral white 4000 K), ${where}`, `${len} long, ${fl(z)}, Z ${z}`, a, b, z); }
     function strip(X1, Y1, X2, Y2, z, where) { beamWedge(X1, Y1, X2, Y2, z - 2, z - 76, 120, 'N'); box(Math.min(X1, X2) - 3, Math.max(X1, X2) + 3, Math.min(Y1, Y2) - 3, Math.max(Y1, Y2) + 3, z - 2, z, E.strip);
       el(`LED strip, ${where}`, `${Math.round(Math.hypot(X2 - X1, Y2 - Y1))} long, Z ${Math.round(z)}`, (X1 + X2) / 2, (Y1 + Y2) / 2, z); }
     // LED channel light (outside, in the balcony and roof soffits): Luker Capo LSO2835N outdoor 220 V strip (10 W/m, no driver) in an LPL2414E BK concealed black
@@ -1210,7 +1213,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     [[1300, 1300, 70, 190, 'master bedroom (B2)'], [440, 560, 204, 204, 'ground floor bedroom (D4)']].forEach(([x1, x2, y1, y2, nm]) => { const z = 22;
       if (x1 === x2) box(x1 - 1.6, x1 + 1.6, y1, y2, z, z + 3, E.tube); else box(x1, x2, y1 - 1.6, y1 + 1.6, z, z + 3, E.tube);
       beamWedge(x1, y1, x2, y2, z, 0.5, 150, 'W');   // warm glow on the floor
-      el('Under-bed ambient light, ' + nm + ': one LED T5 tube batten, 4 ft (120), about 16 W warm white, fixed down the middle of the floating frame underside (hidden, lights the floor)', `frame underside Z 26, batten Z 22 – 25; X ${x1}${x1 !== x2 ? ' – ' + x2 : ''}, Y ${y1}${y1 !== y2 ? ' – ' + y2 : ''}`, (x1 + x2) / 2, (y1 + y2) / 2, 24); });
+      el('Under-bed ambient light, ' + nm + ': one LED T5 tube batten, 4 ft (120) (Luker Lumos Ecco LT520P, 20 W, warm white 3000 K), fixed down the middle of the floating frame underside (hidden, lights the floor)', `frame underside Z 26, batten Z 22 – 25; X ${x1}${x1 !== x2 ? ' – ' + x2 : ''}, Y ${y1}${y1 !== y2 ? ' – ' + y2 : ''}`, (x1 + x2) / 2, (y1 + y2) / 2, 24); });
     board('B2', 1182, 24, '+y', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient, bed-top ambient', 'master bedroom, by the bed');
     board('', 1418, 24, '+y', 65, 1, 'bed-side socket', 'master bedroom, above the right bedside table');
     board('B1', 1230, 384, '-y', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'master bedroom, by the door');
@@ -1229,7 +1232,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     ledLight(189, 129, ZG, 'work area, ceiling (only the counter tube light before)');
     // TV unit foot light (TV unit H7): 4 ft T5 tube under the floating box (bottom at 30), centred (X 903), about 10 back from its front edge
     box(844.5, 961.5, 886.9, 889.1, 27.7, 30, E.tube); beamWedge(844.5, 888, 961.5, 888, 27.7, 0.5, 150, 'N');
-    el('TV unit foot light (TV unit H7): LED T5 tube 4 ft (Luker LT520P, 20 W, neutral white) under the floating box, hidden; lights the floor below', 'GF, under the box bottom (30), X 844.5 – 961.5, Y 888', 903, 888, 28);
+    el('TV unit foot light (TV unit H7): LED T5 tube 4 ft (Luker LT520P, 20 W; colour to confirm: this tube has no neutral white, WW or WH) under the floating box, hidden; lights the floor below', 'GF, under the box bottom (30), X 844.5 – 961.5, Y 888', 903, 888, 28);
     // open hall
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
     { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
@@ -1389,13 +1392,17 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     G.tags.visible = all || elOnly; TAGS.forEach(t => { if (t.colMap) { const m = elOnly ? t.colMap : t.baseMap; if (t.sp.material.map !== m) { t.sp.material.map = m; t.sp.material.needsUpdate = true; } } t.sp.visible = (tagOK(t) && (all || t.kind === 'EL')) || t === selTag; }); }
   let selTag = null;
   const info = document.getElementById('tagInfo');
+  // the Luker product named in an electrical item's text (the first code in it), for the Lights list link
+  const lightCode = t => { if (t.kind !== 'EL' || typeof PROD === 'undefined') return null; let best = null, at = 1e9;
+    PROD.forEach(p => { const i = t.desc.indexOf(p.code.split(' ')[0]); if (i >= 0 && (i < at || (i === at && p.code.length > best.length))) { at = i; best = p.code; } }); return best; };
   function showTag(t) {
     if (selTag) { selTag.sp.material.color.set(0xffffff); selTag.sp.scale.multiplyScalar(1 / 1.7); }
     selTag = t || null;
     document.querySelectorAll('#tagRows tr').forEach(r => r.classList.toggle('sel', !!t && r.dataset.code === t.code));
     if (!t) { info.hidden = true; refreshTags(); return; }
     t.sp.material.color.set(0xffe08a); t.sp.scale.multiplyScalar(1.7);
-    info.innerHTML = `<button type="button" aria-label="Close">✕</button><b>${t.code}</b> · ${KIND[t.kind]}<br>${t.desc}<br><span style="font-family:var(--mono);font-size:.82rem">${t.size}</span>`;
+    const lc = lightCode(t);
+    info.innerHTML = `<button type="button" aria-label="Close">✕</button><b>${t.code}</b> · ${KIND[t.kind]}<br>${t.desc}<br><span style="font-family:var(--mono);font-size:.82rem">${t.size}</span>` + (lc ? `<br><a class="llink" href="lights.html#${lightId(lc)}" target="_blank" rel="noopener">${lc} in the Lights list →</a>` : '');
     info.querySelector('button').onclick = () => showTag(null);
     info.hidden = false; refreshTags(); urlPing();
   }
