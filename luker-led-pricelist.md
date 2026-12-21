@@ -12,10 +12,11 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Where | Light | Body | Qty | MRP / DLP each | Total MRP |
 |---|---|---|---|---|---|
-| 4 bedrooms (4 groups of 3 each) + 4 dress / wash areas (1 group of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 | **white** | 48 + 12 = 60 | 195 / 175 | 11,700 |
+| 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 | **white** | 48 | 195 / 175 | 9,360 |
+| 4 dress / wash areas, one light each | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 4 | 250 / 240 | 1,000 |
 | Main hall double-height ceiling (7 along the void railing + 3 over the FF family living) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
 | Staircase (1 over each flight, ceiling at 570) | LCOB10NI Corvus Neo round COB 10 W, Ø128, cut Ø99 | **white** | 2 | 880 / 740 | 1,760 |
-| Toilets, dry-area ceiling (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 4 | 320 | 1,280 |
+| Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 8 | 250 / 240 | 2,000 |
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
 | Kitchen ceiling (false ceiling 268) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 5 | 320 | 1,600 |
 | Work area ceiling | LEPR12DN Esso Neo 12 W | **white** | 1 | 320 | 320 |
