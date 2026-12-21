@@ -350,7 +350,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   G.cctv = new THREE.Group(); G.cctv.visible = false; elecScene.add(G.cctv);
   G.beam = new THREE.Group(); G.beam.visible = false; elecScene.add(G.beam);   // light beam cones / wedges: own toggle, hidden at start
   elecScene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.9)); { const d = new THREE.DirectionalLight(0xffffff, 0.5); d.position.set(500, 1500, 800); elecScene.add(d); }
-  const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
+  const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5), elecFloor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e5);   // top cut, and the floor cut for First floor
 
   // ===== Helpers: B(X1, X2, Y1, Y2, Z1, Z2) in plan coordinates =====
   function B(X1, X2, Y1, Y2, Z1, Z2, m, g, shadow = true) {
@@ -1098,13 +1098,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // c = light colour: 'N' neutral white 4000 K (pale cream), 'W' warm white 3000 K (orange)
     const flo = z => z >= FF ? FF : 0, bm = c => c === 'N' ? E.beamN : E.beamW;
     function beamCone(x, y, z, zf, deg, c = 'W') { const h = z - zf, g = new THREE.ConeGeometry(h * Math.tan(deg * Math.PI / 360), h, 32, 1, true); g.translate(0, -h / 2, 0);
-      const m = new THREE.Mesh(g, bm(c)); m.position.set(x, z, y); m.renderOrder = 6; G.beam.add(m); }
+      const m = new THREE.Mesh(g, bm(c)); m.position.set(x, z, y); m.renderOrder = 6; m.userData.ff = z >= FF - 8; G.beam.add(m); }
     function beamWedge(X1, Y1, X2, Y2, z, zf, deg, c = 'W') { const w = (z - zf) * Math.tan(deg * Math.PI / 360), ax = X1 !== X2, P = [];
       const q = (x, y, zz) => P.push(x, zz, y), side = (sg) => { const o = sg * w;
         const A = [X1, Y1], B = [X2, Y2], A2 = ax ? [X1, Y1 + o] : [X1 + o, Y1], B2 = ax ? [X2, Y2 + o] : [X2 + o, Y2];
         q(...A, z); q(...B, z); q(...B2, zf); q(...A, z); q(...B2, zf); q(...A2, zf); };
       side(1); side(-1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-      const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; G.beam.add(m); }
+      const m = new THREE.Mesh(g, bm(c)); m.renderOrder = 6; m.userData.ff = Math.min(z, zf) >= FF - 8 || z >= FF - 8; G.beam.add(m); }
     function spot(x, y, z, where) { if (OUTL) beamCone(x, y, z - 2, z > FF ? FF : 0, 90); else beamCone(x, y, z - 6, flo(z), 60, 'N');   // Louis: wide, about 90° (assumed; the price list gives no angle)
        if (OUTL) { cyl(x, y, z - 1.5, z, 5.35, E.body); cyl(x, y, z - 2, z - 1.5, 3.2, E.outL); } else sph(x, y, z, 6, E.spot);   // outside: Louis LECOBB07 RG concealed COB (Ø10.7)
       el(OUTL ? `Concealed COB downlight (Luker Louis LECOBB07 RG, 7 W, black body with rose-gold ring, Ø 10.7, cut-out Ø 7.5; normal indoor type, kept for price), ${where}` : `Spot light, ${where}`, `${fl(z)}, X ${x}, Y ${y}, Z ${Math.round(z)}`, x, y, z); }
@@ -1475,7 +1475,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     controls.update(); renderer.render(scene, camera);
     if (G.elec.visible || G.cctv.visible || G.beam.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
       elecCut.constant = level === 'gf' ? FF - 2 : level === 'ff' ? RF - 45 : 1e5;
-      const keep = renderer.clippingPlanes; renderer.clippingPlanes = [elecCut]; renderer.autoClear = false;
+      elecFloor.constant = level === 'ff' ? -(FF - 8) : 1e5;   // First floor: nothing of the ground floor below
+      G.beam.children.forEach(m => { m.visible = level !== 'gf' || !m.userData.ff; });   // Ground floor: no first floor light beams reaching down
+      const keep = renderer.clippingPlanes; renderer.clippingPlanes = [elecCut, elecFloor]; renderer.autoClear = false;
       renderer.render(elecScene, camera); renderer.clippingPlanes = keep; renderer.autoClear = true;
     }
     requestAnimationFrame(loop);
