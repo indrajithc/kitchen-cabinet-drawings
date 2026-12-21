@@ -12,7 +12,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Where | Light | Body | Qty | MRP / DLP each | Total MRP |
 |---|---|---|---|---|---|
-| 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 | **white** | 48 | 195 / 175 | 9,360 |
+| 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60, **warm white 3000 K** | **white** | 48 | 195 / 175 | 9,360 |
 | 4 dress / wash areas, one light each | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 4 | 250 / 240 | 1,000 |
 | Main hall double-height ceiling (7 along the void railing + 2 over the FF family living) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 9 | 1090 / 980 | 9,810 |
 | Staircase (1 over each flight, ceiling at 570) | LCOB10NI Corvus Neo round COB 10 W, Ø128, cut Ø99 | **white** | 2 | 880 / 740 | 1,760 |
@@ -22,8 +22,9 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Work area ceiling | LEPR12DN Esso Neo 12 W | **white** | 1 | 320 | 320 |
 | Under-bed glow (GF master, GF bedroom) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
 | Bed-head light bar (GF master, FF bedroom 2): hidden behind a WPC bar 130 × 5, 6 off the wall, bottom at 145 (drawing: misc/index.html) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
-| Bay window (B3), in the top slab underside | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 (same as the bedrooms) | **white** | 2 | 195 / 175 | 390 |
-| Cove strip round every floating ceiling (4 bedrooms 12.6 / 13.2 m each + FF hall 30.8 m ≈ 82 m), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **neutral white 4000 K** | — | 85 m (17 × 5 m) | 90 / 80 per m | 7,650 |
+| Bay window (B3), in the top slab underside | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 (same as the bedrooms), **warm white 3000 K** | **white** | 2 | 195 / 175 | 390 |
+| Cove strip, 4 bedrooms (12.6 / 13.2 m each ≈ 51.6 m), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **warm white 3000 K** | — | 55 m (11 × 5 m) | 90 / 80 per m | 4,950 |
+| Cove strip, FF hall (30.8 m), same fixing | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **neutral white 4000 K** | — | 35 m (7 × 5 m) | 90 / 80 per m | 3,150 |
 | Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |
 | Work area, over the counter (K6) | LT510P Lumos Ecco T5 2 ft 10 W | white | 1 | 290 | 290 |
 | Kitchen under the wall B upper cabinets (182 long, near the front edge) | LS2835 strip (2 m, from a 5 m roll; neutral white NW) in LPL1807 aluminium surface profile with diffuser (2 m) + LSD02 Ampio 12 V 24 W driver inside the cabinet | — | 1 run | strip 90 / m · profile 170 / 140 per m · driver 750 / 540 | about 1,540 (with a full 5 m roll: 1,880) |
@@ -40,7 +41,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Magnetic track straight joints (2 m pieces), to carry power across each joint inside a circuit; **none at the 2 split points** — site count: dining 1, family living 1, drawing 0 | LMTICNC wire connector, straight | black | 2 | 640 / 570 | 1,280 |
 | Magnetic track corner joints (3 corners: dining 2, drawing 1) | LMTH4CNC wire connector, corner | black | 3 | 830 / 730 | 2,490 |
 
-**Light colour (order with these):** **neutral white 4000 K (NW)** for every light, inside and out: bedroom / bay LEPR05D, dress / toilet LEPR08DN, kitchen / work area LEPR12DN, hall LCOB602SQ, stair LCOB10NI, magnetic track heads, kitchen under-cabinet strip, work area tube, cove strip LS2835, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral). **Warm white 3000 K (WW)** only for the bed-head bar and under-bed tubes (LT520P).
+**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LEPR05D panels (bay window included), the bedroom cove strip (55 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: dress / toilet LEPR08DN, kitchen / work area LEPR12DN, hall LCOB602SQ, stair LCOB10NI, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
 
 ## Short-list for the house
 
