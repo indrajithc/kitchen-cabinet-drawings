@@ -59,7 +59,7 @@ const ROOMS = [
   ['All outdoor channel runs', 'Channel parts (5 runs)', [['LPL2414E BK', '46 m', '', 'black profile with white diffuser, 2 m lengths'], ['LSOC2835 ECN 220V', 5, '', 'one power connector per run']]],
 ];
 // totals to buy (strip rounded up to 5 m rolls)
-const QTY = { 'LEPR05D': 50, 'LEPR08DN': 12, 'LEPR12DN': 6, 'LCOB602SQ': 9, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '44 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LBKOVD12': 7 };
+const QTY = { 'LEPR05D': 50, 'LEPR08DN': 12, 'LEPR12DN': 6, 'LCOB602SQ': 9, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LBKOVD12': 7 };
 const CHOSEN = { 'LEPR05D': 'WW', 'LEPR08DN': 'NW', 'LEPR12DN': 'NW', 'LCOB602SQ': 'NW', 'LCOB10NI': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW', 'LT5-24P': 'NW', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
 // quotation lines: one per code and colour (never merge different codes)
 const QUOTE = [
@@ -67,7 +67,7 @@ const QUOTE = [
   ['LMR14', '3-in-1', 4, 'pc'], ['LT520P', 'WW', 4, 'pc'], ['LT5-24P', 'NW', 1, 'pc'], ['LT510P', 'NW', 1, 'pc'],
   ['LS2835', 'WW', 55, 'm', '11 rolls of 5 m'], ['LS2835', 'NW', 40, 'm', '8 rolls of 5 m'], ['LSD12', '', 6, 'pc'], ['LSD02', '', 1, 'pc'], ['LPL1807', '', 2, 'm'],
   ['LMTLN18', 'NW', 4, 'pc'], ['LMTLN20', 'NW', 2, 'pc'], ['LMTDR100', '', 3, 'pc'], ['LMTHCNC', '', 3, 'pc'], ['LMTICNC', '', 2, 'pc'], ['LMTH4CNC', '', 3, 'pc'],
-  ['LECOBB07 RG', 'NW', 13, 'pc'], ['LAGBCOB07 BK', 'NW', 3, 'pc'], ['LSO2835N', 'NW', 44, 'm'], ['LPL2414E BK', '', 46, 'm', '23 lengths of 2 m'], ['LSOC2835 ECN 220V', '', 5, 'pc'],
+  ['LECOBB07 RG', 'NW', 13, 'pc'], ['LAGBCOB07 BK', 'NW', 3, 'pc'], ['LSO2835N', 'NW', 46, 'm', 'cuts only at its 1 m marks: each run rounded up'], ['LPL2414E BK', '', 46, 'm', '23 lengths of 2 m'], ['LSOC2835 ECN 220V', '', 5, 'pc'],
   ['LBKOVD12', 'WH', 7, 'pc', 'no NW in this one'],
 ];
 const lightId = c => 'L-' + c.replace(/\s+/g, '-');   // anchor on house/lights.html
