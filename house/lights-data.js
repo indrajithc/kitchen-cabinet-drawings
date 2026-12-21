@@ -9,6 +9,7 @@ const PROD = [
   { code: 'LCOB10NI', img: 'lcob10ni', name: 'Corvus Neo round COB downlight, concealed', pg: 9, w: '10 W', size: 'Ø 128 × 47 mm', cut: 'Ø 99 mm', avail: 'ask the dealer', body: 'White', mrp: 880, dlp: 740, unit: 'pc' },
   { code: 'LMR14', img: 'lmr14', name: 'Lita T10 mirror light bar, 3-in-1', pg: 18, w: '14 W', size: 'about 40 long (check at the shop)', cut: 'surface, on the wall', avail: '3 IN 1 (switch WH / NW / WW)', body: 'White', mrp: 970, dlp: 780, unit: 'pc' },
   { code: 'LT520P', img: 'lt520p', name: 'Lumos Ecco T5 tube set, 4 ft', pg: 3, w: '20 W', size: '4 ft', cut: 'surface (clips)', avail: 'WH, WW only (no NW)', body: 'White', mrp: 380, dlp: 380, unit: 'pc', pkg: 30 },
+  { code: 'LT5-24P', img: 'lt5-24p', name: 'Lumos Ecco T5 tube set, 1100 mm', pg: 3, w: '24 W', size: '1100 mm', cut: 'surface (clips)', avail: 'WH, WW, NW', body: 'White', mrp: 480, dlp: 480, unit: 'pc', pkg: 30 },
   { code: 'LT510P', img: 'lt510p', name: 'Lumos Ecco T5 tube set, 2 ft', pg: 3, w: '10 W', size: '560 mm', cut: 'surface (clips)', avail: 'WH, WW, NW', body: 'White', mrp: 290, dlp: 290, unit: 'pc', pkg: 30 },
   { code: 'LS2835', img: 'ls2835', name: 'Vero LED strip, indoor, 12 V, 60 LED/m', pg: 13, w: '6 W/m', size: '5 m roll', cut: 'in a channel / clips', avail: 'ask the dealer (WW and NW needed)', body: '—', mrp: 90, dlp: 80, unit: 'm' },
   { code: 'LSD12', img: 'lsd12', name: 'Ampio strip driver 12 V, 12.5 A (150 W)', pg: 12, w: '150 W', size: '217 × 52 × 30 mm', cut: 'above the false ceiling, reachable', avail: '—', body: '—', mrp: 1890, dlp: 1650, unit: 'pc' },
@@ -38,7 +39,7 @@ const ROOMS = [
   ['Ground floor', 'Kitchen', [['LEPR12DN', 5, 'NW', 'false ceiling (268)'], ['LS2835', '2 m', 'NW', 'under the wall B upper cabinets'], ['LPL1807', '2 m', '', 'profile for that strip'], ['LSD02', 1, '', 'driver, inside the cabinet']]],
   ['Ground floor', 'Work area', [['LEPR12DN', 1, 'NW', 'ceiling'], ['LT510P', 1, 'NW', 'over the counter (K6)']]],
   ['Ground floor', 'Hall: magnetic track (installed LMTCHRC2MBK, 3 circuits)', [['LMTLN18', 2, 'NW', 'M1 dining'], ['LMTLN20', 2, 'NW', 'M2 family living'], ['LMTLN18', 2, 'NW', 'M3 drawing'], ['LMTDR100', 3, '', '1 driver per circuit, behind an access panel'], ['LMTHCNC', 3, '', '1 feed per circuit'], ['LMTICNC', 2, '', 'straight joints: dining 1, family living 1 (none at the 2 split points)'], ['LMTH4CNC', 3, '', 'corners: dining 2, drawing 1']]],
-  ['Ground floor', 'Living extension: TV unit', [['LT520P', 1, 'WW?', 'foot light under the TV unit (TV unit H7). Colour to confirm: this tube has no NW']]],
+  ['Ground floor', 'Living extension: TV unit', [['LT5-24P', 1, 'NW', 'foot light under the TV unit (TV unit H7), 1100 mm']]],
   ['Ground floor', 'Staircase', [['LCOB10NI', 2, 'NW', 'one over each flight, ceiling at 570']]],
   ['Ground floor · outside', 'West verandah (under the side balcony)', [['LECOBB07 RG', 3, 'NW', 'ceiling, 26 from the wall'], ['LSO2835N', '9.3 m', 'NW', 'channel light, 60 in from the edge']]],
   ['Ground floor · outside', 'Front verandah (under the front balcony)', [['LECOBB07 RG', 2, 'NW', 'ceiling, 26 from the wall'], ['LSO2835N', '6.0 m', 'NW', 'channel light, 60 in from the edge']]],
@@ -58,12 +59,12 @@ const ROOMS = [
   ['All outdoor channel runs', 'Channel parts (5 runs)', [['LPL2414E BK', '46 m', '', 'black profile with white diffuser, 2 m lengths'], ['LSOC2835 ECN 220V', 5, '', 'one power connector per run']]],
 ];
 // totals to buy (strip rounded up to 5 m rolls)
-const QTY = { 'LEPR05D': 50, 'LEPR08DN': 12, 'LEPR12DN': 6, 'LCOB602SQ': 9, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 5, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '44 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LBKOVD12': 7 };
-const CHOSEN = { 'LEPR05D': 'WW', 'LEPR08DN': 'NW', 'LEPR12DN': 'NW', 'LCOB602SQ': 'NW', 'LCOB10NI': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW (4); TV foot light: WW or WH, to confirm', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
+const QTY = { 'LEPR05D': 50, 'LEPR08DN': 12, 'LEPR12DN': 6, 'LCOB602SQ': 9, 'LCOB10NI': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 1, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '44 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LBKOVD12': 7 };
+const CHOSEN = { 'LEPR05D': 'WW', 'LEPR08DN': 'NW', 'LEPR12DN': 'NW', 'LCOB602SQ': 'NW', 'LCOB10NI': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW', 'LT5-24P': 'NW', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
 // quotation lines: one per code and colour (never merge different codes)
 const QUOTE = [
   ['LEPR05D', 'WW', 50, 'pc'], ['LEPR08DN', 'NW', 12, 'pc'], ['LEPR12DN', 'NW', 6, 'pc'], ['LCOB602SQ', 'NW', 9, 'pc'], ['LCOB10NI', 'NW', 2, 'pc'],
-  ['LMR14', '3-in-1', 4, 'pc'], ['LT520P', 'WW', 4, 'pc'], ['LT520P', 'WW or WH (to confirm)', 1, 'pc', 'TV unit foot light: this tube has no NW'], ['LT510P', 'NW', 1, 'pc'],
+  ['LMR14', '3-in-1', 4, 'pc'], ['LT520P', 'WW', 4, 'pc'], ['LT5-24P', 'NW', 1, 'pc'], ['LT510P', 'NW', 1, 'pc'],
   ['LS2835', 'WW', 55, 'm', '11 rolls of 5 m'], ['LS2835', 'NW', 40, 'm', '8 rolls of 5 m'], ['LSD12', '', 6, 'pc'], ['LSD02', '', 1, 'pc'], ['LPL1807', '', 2, 'm'],
   ['LMTLN18', 'NW', 4, 'pc'], ['LMTLN20', 'NW', 2, 'pc'], ['LMTDR100', '', 3, 'pc'], ['LMTHCNC', '', 3, 'pc'], ['LMTICNC', '', 2, 'pc'], ['LMTH4CNC', '', 3, 'pc'],
   ['LECOBB07 RG', 'NW', 13, 'pc'], ['LAGBCOB07 BK', 'NW', 3, 'pc'], ['LSO2835N', 'NW', 44, 'm'], ['LPL2414E BK', '', 46, 'm', '23 lengths of 2 m'], ['LSOC2835 ECN 220V', '', 5, 'pc'],

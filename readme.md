@@ -74,7 +74,7 @@ misc/index.html         Miscellaneous: bed-head light bar (drawings, parts, fixi
 house/3d.html           Whole house 3D. With Electrical codes on, tap a light's EL code: its popup links to that product's line in the Lights list
 house/lights.html       Lights list for the quotation: one line per Luker code and colour, with catalogue photo, specs, qty, where it goes, and blank Rate / Amount columns for the shop. Find box; #L-<code> marks a code's lines
 house/lights-data.js    The one lights list (products, rooms, quotation lines) used by house/lights.html, house/3d.html and misc/index.html
-house/lights-quotation.pdf   4-page A4 print of the Lights list (no prices), for the shop
+house/lights-quotation.pdf   A4 print of the Lights list (no prices), for the shop
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF
 .nojekyll               Tells GitHub Pages to serve files as they are
@@ -825,7 +825,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 - **Hanging:** French cleat (two 45° WPC strips) inside, under the top at the back, wall strip on 6 anchors. 2 anti-tilt L-brackets at the bottom back.
 - **Cables:** 32 mm PVC conduit in the wall from a box behind the TV (about 105 cm) down to a box in the middle bay (about 40 cm). Socket board in the middle bay and one behind the TV.
 - **TV:** drawn as 55″ (123 × 71) on its own wall bracket, bottom at 70 cm. For 65″ keep the bottom at 70.
-- **Foot light (H7):** one LED T5 tube, 4 ft (Luker LT520P, 20 W, neutral white, ₹380), screwed under the bottom panel, centred, about 10 back from the front edge, so it is hidden and lights the floor below. Own switch, wired from the middle-bay box.
+- **Foot light (H7):** one LED T5 tube, 1100 mm (Luker Lumos Ecco LT5-24P, 24 W, neutral white 4000 K, ₹480; the 4 ft LT520P is not made in neutral white), screwed under the bottom panel, centred, about 10 back from the front edge, so it is hidden and lights the floor below. Own switch, wired from the middle-bay box.
 - **Cost (rough; item prices are on the site's Buying list, never in the PDF):**
 
   | Item | ₹ |
@@ -833,9 +833,9 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
   | 17 mm prelam WPC sheet, 8 × 4 ft | 4,500 – 7,500 |
   | Edge band about 6 m + PU glue | 300 – 450 |
   | L-brackets, screws, 8 wall anchors | 300 – 550 |
-  | LED T5 tube 4 ft (foot light, H7) | 380 |
+  | LED T5 tube 1100 mm (foot light, H7) | 480 |
   | Carpenter (about 1 day) | 1,500 – 3,000 |
-  | **Unit total** | **7,000 – 11,900** |
+  | **Unit total** | **7,100 – 12,000** |
 
   The WPC sheet is more than half the cost: compare 2–3 brands at 0.65 g/cc, ask for a fixed job price, and reuse a kitchen offcut if one is 240 × 90 or larger. Glass doors or an LED strip add about ₹2,000–5,000.
 - **Options later:** glass flap or sliding doors (needs a vent slot along the top back), LED strip under the top.
