@@ -73,12 +73,13 @@ wardrobes/wardrobes-plan.pdf   A4 print set for the carpenter
 misc/index.html         Miscellaneous: bed-head light bar (drawings, parts, fixing order) and the Lights section in 3 tabs: By room (where each light goes), Products (catalogue photo + specs, photos in misc/img/luker/) and Price list; data from house/lights-data.js
 house/3d.html           Whole house 3D. With Electrical codes on, tap a light's EL code: its popup links to that product's line in the Lights list
 house/lights.html       Lights list for the quotation: one line per Luker code and colour, with catalogue photo, specs, qty, where it goes, no prices by default (safe to share with the electrician). Add ?price for Rate / Amount / total at MRP, ?price=dlp for dealer price. Find box; #L-<code> marks a code's lines
-house/electrician.html  Lights fitting notes for the electrician: colour rule, ceiling cut-outs (from the data), outdoor 220 V channel, 12 V cove feeds, magnetic track circuits, outdoor spots, tubes, checks. PDF: house/lights-electrician.pdf
+house/electrician.html  Lights fitting notes for the electrician, starting with a 2D wiring plan per floor (every EL point, a line from each light or fan to its switch board: solid = from the Figma electrical drawing, dashed = proposed for lights added since; 2-way board pairs; a board schedule; tap a point to name it). Then: colour rule, ceiling cut-outs (from the data), outdoor 220 V channel, 12 V cove feeds, magnetic track circuits, outdoor spots, tubes, checks. PDF: house/lights-electrician.pdf
+house/elec-plan.json    Walls and every electrical point (code, text, X / Y / Z), exported from house/3d.html for the 2D wiring plan. Remake it after any electrical change: serve the site on port 8000, then node tools/export-elec-plan.mjs
 house/lights-data.js    The one lights list (products, rooms, quotation lines) used by house/lights.html, house/3d.html and misc/index.html; no prices in it
 house/lights-prices.json   Luker MRP and DLP per code (May 2026); loaded only by house/lights.html?price and the misc Products tab
 house/lights-quotation.pdf   A4 print of the Lights list (no prices), for the electrician and the shop
 readme.md               This file: full context, every decision and size
-tools/                  Helper scripts to sync the readme, tables and PDF
+tools/                  Helper scripts to sync the readme, tables and PDF; export-elec-plan.mjs writes house/elec-plan.json
 .nojekyll               Tells GitHub Pages to serve files as they are
 ```
 

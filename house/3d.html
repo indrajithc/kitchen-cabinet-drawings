@@ -634,6 +634,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const WALLS = new Set();
   { const mk = (f, gi) => function (...a) { const g = a[gi] || scene, n = g.children.length; const r = f.apply(this, a); g.children.slice(n).forEach(o => o.traverse(c => { if (c.isMesh) WALLS.add(c); })); return r; };
     wall = mk(wall, 8); tface = mk(tface, 9); }
+  // every wall call is kept too, for the 2D electrical plan export (tools/export-elec-plan.mjs → house/elec-plan.json)
+  const WREC = []; { const w0 = wall; wall = function (...a) { WREC.push(a.slice(0, 8)); return w0.apply(this, a); }; }
   // outer walls
   wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ef(932)], g1);   // back (south)
   wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 258, s2: 438, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }, ef(425)], g1);   // kitchen: 180 × 60 fixed glass, sill 104, its edge at the wall C (work area wall) corner, as in the kitchen drawing                                                          // east: work area, kitchen
@@ -1336,11 +1338,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
     ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
     // first floor boards (the drawing gives them no codes)
-    board('', 378, 92, '+x', 75, 2, 'bed-side', 'FF bedroom 1, above the back bedside table (clear of the headboard)'); board('', 708, 210, '-x', 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', 120, 2, '', 'FF bedroom 1, east wall');
-    board('', 745, 384, '-y', 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', 120, 2, '', 'FF hall, east wall');
-    board('', 422, 768, '-y', 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', 120, 2, '', 'FF bedroom 2, by the bed (clear of the headboard)'); board('', 1418, 24, '+y', 75, 1, 'bed-head strip', 'FF bedroom 2, above the right bedside table');
-    board('', 1120, 251, '+x', 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', 120, 2, '', 'FF bedroom 2, by the hall slider');
-    board('', 1096, 46, '-x', 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', 120, 2, '', 'FF hall, by the balcony slider'); board('', 814, 408, '+y', 120, 1, '(the "?" in the drawing)', 'FF hall back wall, between the bedroom sliders');
+    board('', 378, 92, '+x', FF + 75, 2, 'bed-side', 'FF bedroom 1, above the back bedside table (clear of the headboard)'); board('', 708, 210, '-x', FF + 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', FF + 120, 2, '', 'FF bedroom 1, east wall');
+    board('', 745, 384, '-y', FF + 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', FF + 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', FF + 120, 2, '', 'FF hall, east wall');
+    board('', 422, 768, '-y', FF + 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', FF + 120, 2, '', 'FF bedroom 2, by the bed (clear of the headboard)'); board('', 1418, 24, '+y', FF + 75, 1, 'bed-head strip', 'FF bedroom 2, above the right bedside table');
+    board('', 1120, 251, '+x', FF + 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', FF + 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', FF + 120, 2, '', 'FF bedroom 2, by the hall slider');
+    board('', 1096, 46, '-x', FF + 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', FF + 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', FF + 120, 2, '', 'FF hall, by the balcony slider'); board('', 814, 408, '+y', FF + 120, 1, '(the "?" in the drawing)', 'FF hall back wall, between the bedroom sliders');
     cctv(1687, -90, FF + 240, -1, 0.05, 'first floor, side balcony back corner, looking along the back'); cctv(-75, 495, FF + 240, 0.6, -1, 'first floor, over the terrace'); cctv(1644, 990, FF + 240, -1, 0.05, 'first floor, front balcony west corner, looking along the front');
   }
 
@@ -1430,6 +1432,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       showTag(hit ? TAGS.find(t => t.sp === hit.object) : null);
     });
   }
+  window.__elecPlan = () => ({ walls: WREC.map(([axis, t1, t2, s1, s2, z1, z2, ops]) => ({ axis, t1, t2, s1, s2, z1, z2, ops: (ops || []).map(o => ({ s1: o.s1, s2: o.s2, z1: o.z1, z2: o.z2, k: o.k })) })),
+    el: TAGS.filter(t => t.kind === 'EL').map(t => ({ code: t.code, desc: t.desc, x: Math.round(t.x * 10) / 10, y: Math.round(t.y * 10) / 10, z: Math.round(t.z + 4) })), FF });
   // the list under the view, grouped by kind
   { const host = document.getElementById('tagRows'); document.getElementById('tagCount').textContent = TAGS.length;
     Object.keys(KIND).forEach(k => {

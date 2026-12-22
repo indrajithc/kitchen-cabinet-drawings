@@ -29,6 +29,43 @@ table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 4p
 th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
 td.num { text-align: right; font-family: var(--mono); }
+
+/* ----- 2D wiring plan ----- */
+.plan { padding-bottom: 14px; }
+.ptabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 8px; align-items: center; }
+.ptabs button { font: inherit; font-size: .9rem; min-height: 38px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.ptabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ptabs .sp { flex: 1; }
+.pbox { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-height: 80vh; }
+.pbox svg { display: block; width: 100%; height: auto; }
+.pbox.big svg { width: 220%; }
+.plegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); margin: 8px 0 4px; }
+.plegend span { display: inline-flex; align-items: center; gap: 5px; }
+.plegend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.plegend i.sq { border-radius: 2px; }
+.plegend i.ln { width: 22px; height: 0; border-radius: 0; border-top: 2px solid #555; }
+.plegend i.ln.d { border-top-style: dashed; }
+.plegend i.ln.w { border-top: 3px dotted #d6336c; }
+.sched { width: 100%; font-size: .84rem; margin-top: 10px; }
+.sched td:first-child { white-space: nowrap; font-family: var(--mono); font-weight: 600; }
+.sched td:nth-child(2) { width: 26%; }
+.sched .src { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.sched .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.todo { margin-top: 8px; font-size: .84rem; }
+.pfl { display: none; }
+@media print {
+  .ptabs, .pbox.big { display: none; }
+  .pbox { max-height: none; border: 0; overflow: visible; }
+  .plan { break-inside: auto; border: 0; padding: 0; }
+  .plan > p, #psched, #pinfo, #plegend { display: none !important; }
+  .plan .pfl { display: block; break-before: page; }
+  .plan > h2 { display: none; }
+  .plan .pfl:first-child { break-before: auto; }
+  .plan .pfl .sched { font-size: 7.6pt; }
+  .plan .pfl .plegend { font-size: 7.4pt; }
+  .plan .pfl h3 { font-size: 11pt; margin: 4px 0; }
+  .pbox.scr { display: none; }
+}
 @page { size: A4; margin: 12mm 11mm; }
 @media print {
   :root { --paper: #fff; --sheet: #fff; --ink: #000; --muted: #444; --line: #bbb; --accent: #0d4d54; --warn: #8a3a00; }
@@ -60,6 +97,22 @@ td.num { text-align: right; font-family: var(--mono); }
     <a href="lights.html">Lights list</a>
     <a href="3d.html?ui=t-eltags">3D view with codes</a>
   </div>
+
+  <section class="plan" id="plan">
+    <h2>Wiring plan (2D)</h2>
+    <p style="margin:0 0 4px">Every electrical point from the <a href="3d.html?ui=t-eltags">3D view</a>, with its EL code, and a line from each light or fan to the switch board that controls it. <b>Solid lines</b> follow the electrical drawing (ground floor: its switch board schedule; first floor: its wiring lines). <b>Dashed lines</b> are lights added since the drawing: the switch is proposed, so confirm it on site. Tap a point to see what it is.</p>
+    <div class="ptabs" role="group" aria-label="Floor">
+      <button type="button" data-fl="gf" aria-pressed="true">Ground floor</button>
+      <button type="button" data-fl="ff" aria-pressed="false">First floor</button>
+      <span class="sp"></span>
+      <button type="button" id="pzoom" aria-pressed="false">Zoom in</button>
+    </div>
+    <div class="pbox scr" id="pbox"></div>
+    <div class="plegend" id="plegend"></div>
+    <p class="todo" id="pinfo" role="status" style="min-height:1.4em"></p>
+    <div id="psched"></div>
+    <div id="pprint"></div>
+  </section>
 
   <section>
     <h2><span class="n">1</span> Light colour: do not mix</h2>
@@ -153,6 +206,143 @@ td.num { text-align: right; font-family: var(--mono); }
   document.getElementById('cuts').innerHTML = PROD.filter(p => /^(Ø|\d)/.test(p.cut || '') && /mm/.test(p.cut)).map(p => {
     const q = QUOTE.filter(x => x[0] === p.code).reduce((a, x) => a + (typeof x[2] === 'number' ? x[2] : 0), 0);
     return `<tr><td><code>${esc(p.code)}</code></td><td>${esc(p.name)}, ${esc(p.w)}</td><td><b>${esc(p.cut)}</b></td><td class="num">${q}</td></tr>`; }).join('');
+})();
+</script>
+<script>
+// ===== 2D wiring plan: points from elec-plan.json (exported from the 3D view by tools/export-elec-plan.mjs) =====
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // type colours: the same as the Electrical codes in the 3D view (by the fitting's name)
+  const TYPES = [['Switch boards, MDB', '#1b1464', /switch|MDB/i], ['Fans and exhausts', '#5c636a', /fan/i], ['Wall lights', '#8a3ffc', /wall (spot )?light/i],
+    ['Strips, tubes and bars', '#2b8a3e', /strip|channel|tube|bar|under-bed|foot light/i], ['Spots, COB lights, magnetic track', '#e8590c', /COB|spot|magnetic track/i],
+    ['Downlights and panels', '#1c5fc4', /downlight|panel|ceiling light/i], ['CCTV, doorbell, TV, router', '#c2255c', /.*/]];
+  const typeOf = d => { const h = d.split(/[,(:]/)[0]; return TYPES.find(([, , re]) => re.test(h)); };
+  // switching. [board (start of its name), source, [what it switches, by name], 2-way partner board]
+  // source 'pdf': from the electrical drawing (ground floor board schedule / first floor wiring lines); 'new': proposed for lights added since
+  const SW = [
+    ['Switch board K1', 'pdf', [/downlight.*\), kitchen/, /^Ceiling fan, kitchen/, /^Ceiling exhaust fan, kitchen/]],
+    ['Switch board K1', 'new', [/^LED strip, kitchen/]],
+    ['Switch board K6', 'pdf', [/^Tube light.*work area/]],
+    ['Switch board K7', 'pdf', [/downlight.*work area/]],
+    ['Switch board K8', 'new', [/^Outside wall light.*(east|back) wall/]],
+    ['Switch board D3', 'pdf', [/panels.*ground floor bedroom/, /^Ceiling fan, ground floor bedroom/], 'Switch board D4'],
+    ['Switch board D3', 'new', [/cove strip.*ground floor bedroom/]],
+    ['Switch board D4', 'pdf', [/^Under-bed.*ground floor bedroom/]],
+    ['Switch board D2', 'pdf', [/downlight.*ground floor toilet 1/, /exhaust fan, ground floor toilet 1/]],
+    ['Switch board D1', 'pdf', [/downlight.*wash \/ dressing/, /^Mirror light bar.*wash area/]],
+    ['Switch board B1', 'pdf', [/panels.*\), 4 apart in a row, master bedroom/, /^Ceiling fan, master bedroom/], 'Switch board B2'],
+    ['Switch board B1', 'new', [/cove strip.*ground floor master bedroom/]],
+    ['Switch board B2', 'pdf', [/^Under-bed.*master bedroom/, /^Bed-head.*, master bedroom/]],
+    ['Switch board B3', 'pdf', [/bay window/]],
+    ['Switch board B4', 'pdf', [/downlight.*ground floor dress/]],
+    ['Switch board B6', 'pdf', [/downlight.*ground floor master toilet/, /exhaust fan, ground floor toilet 2/]],
+    ['Switch board T1', 'pdf', [/^Mirror light bar.*\), master toilet/]],
+    ['Switch board 3', 'pdf', [/circuit M1,/, /circuit M2,/, /^Wall fan/], 'Switch board 1'],
+    ['Switch board 1', 'pdf', [/circuit M3,/, /open verandah/, /verandah ceiling/, /^LED channel light.*under the (side|front) balcony/]],
+    ['Switch board 1', 'new', [/front of the stair window and dining/, /^LED channel light.*roof (front )?overhang/]],
+    ['Switch board 4', 'pdf', [/^Ceiling fan, dining/]],
+    ['Switch board 6', 'new', [/beside the extension|in front of the extension/]],
+    ['Switch board 5', 'new', [/^TV unit foot light/]],
+    ['Switch board 7', 'pdf', [], 'Switch board 8'],
+    ['Switch / socket board, FF hall, east wall', 'pdf', [/staircase, one over each flight/]],
+    ['Switch / socket board, FF bedroom 1, east wall', 'pdf', [/panels.*first floor bedroom 1/, /^Ceiling fan, first floor bedroom 1/], 'Switch / socket board, FF bedroom 1, west wall'],
+    ['Switch / socket board, FF bedroom 1, east wall', 'new', [/cove strip.*first floor bedroom 1/]],
+    ['Switch / socket board, FF bedroom 2, east wall', 'pdf', [/panels.*first floor bedroom 2/, /^Ceiling fan, first floor bedroom 2/], 'Switch / socket board, FF bedroom 2, by the bed'],
+    ['Switch / socket board, FF bedroom 2, east wall', 'new', [/cove strip.*first floor bedroom 2/]],
+    ['Switch / socket board, FF bedroom 2, above the right bedside', 'pdf', [/^Bed-head.*first floor bedroom 2/]],
+    ['Switch / socket board, FF dress 1', 'pdf', [/downlight.*first floor dress 1/]],
+    ['Switch / socket board, FF dress 2', 'pdf', [/downlight.*first floor dress 2/]],
+    ['Switch / socket board, FF dress 1, basin', 'new', [/downlight.*first floor toilet 1/, /exhaust fan, first floor toilet 1/, /^Mirror light bar.*first floor toilet 1/]],
+    ['Switch / socket board, FF master toilet, basin', 'new', [/downlight.*first floor master toilet/, /exhaust fan, first floor toilet 2/, /^Mirror light bar.*first floor master toilet/]],
+    ['Switch / socket board, FF hall, by the terrace door', 'pdf', [/^Outside wall light.*open terrace/]],
+    ['Switch / socket board, FF hall, by the balcony slider', 'pdf', [/side balcony, in the ceiling/, /front balcony, in the ceiling/, /^LED channel light.*over the side balcony/]],
+    ['Switch / socket board, FF hall, by the balcony slider', 'new', [/^Mini linear COB light/, /cove strip.*first floor hall/], 'Switch / socket board, FF hall, east wall'],
+  ];
+  const NOTE = { 'Switch board 7': 'the 2 staircase lights (first floor plan), 2-way with board 8, and with the first floor hall east wall board at the top', 'Switch board 5': 'or a switch in the TV unit middle bay (TV unit H6)' };
+  const HUES = ['#d9480f', '#1971c2', '#2f9e44', '#9c36b5', '#e67700', '#0c8599', '#c2255c', '#5f3dc4', '#66a80f', '#a61e4d', '#1864ab', '#087f5b', '#d6336c', '#862e9c', '#364fc7', '#e8590c'];
+
+  fetch('elec-plan.json').then(r => r.json()).then(P => {
+    const FF = P.FF;
+    const floorOf = e => e.z >= FF - 8 ? 'ff' : 'gf';   // by height (the 3D view puts every point at its real height)
+    P.el.forEach(e => { e.fl = floorOf(e); e.t = typeOf(e.desc); e.board = /^(Switch|MDB|Main switch)/.test(e.desc); e.lab = e.board && /^Switch board (\S+)/.test(e.desc) ? e.desc.match(/^Switch board (\S+?)[,:]/)[1] : e.code; });
+    const findBoard = k => P.el.find(e => e.desc.startsWith(k));
+    // wire each light to its board
+    const links = [], twoWay = [], used = new Set(), bInfo = new Map();
+    let hue = 0;
+    SW.forEach(([bk, src, res, partner]) => {
+      const b = findBoard(bk); if (!b) return;
+      if (!bInfo.has(b.code)) bInfo.set(b.code, { b, col: HUES[hue++ % HUES.length], items: [], partner: null });
+      const bi = bInfo.get(b.code);
+      if (partner) { const p2 = findBoard(partner); if (p2) { bi.partner = p2; twoWay.push([b, p2, src]); if (!bInfo.has(p2.code)) bInfo.set(p2.code, { b: p2, col: bi.col, items: [], partner: b }); } }
+      P.el.filter(e => !e.board && res.some(re => re.test(e.desc))).forEach(e => { if (used.has(e.code)) return; used.add(e.code); links.push([b, e, src]); bi.items.push([e, src]); });
+    });
+    const isLoad = e => !e.board && /light|lamp|fan|strip|tube|bar|panel|COB|track|foot light/i.test(e.desc.split(/[,(:]/)[0]) && !/^(CCTV|Doorbell|TV 65|Wi-Fi)/.test(e.desc);
+    const orphans = P.el.filter(e => isLoad(e) && !used.has(e.code));
+
+    // ---- drawing ----
+    const X0 = -140, Y0 = -130, W = 1960, H = 1180;
+    function svg(fl) {
+      let o = `<svg viewBox="${X0} ${Y0} ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${fl === 'gf' ? 'Ground' : 'First'} floor wiring plan" font-family="IBM Plex Sans, sans-serif">`;
+      o += `<rect x="${X0}" y="${Y0}" width="${W}" height="${H}" fill="#fff"/>`;
+      // the house outline beyond the walls: verandah, extension and balconies (light fill)
+      o += `<rect x="-24" y="-24" width="1820" height="1000" fill="#f3f5f5" stroke="#dde3e3" stroke-dasharray="6 6"/>`;
+      o += `<rect x="0" y="0" width="1504" height="792" fill="#fafbfb"/>`;
+      // walls (with gaps at doors and windows)
+      P.walls.filter(w => fl === 'gf' ? w.z1 < FF - 20 : w.z2 > FF + 20).forEach(w => {
+        const ops = w.ops.filter(o2 => o2.k).sort((a, b) => a.s1 - b.s1); let c = w.s1; const seg = [];
+        ops.forEach(o2 => { if (o2.s1 > c) seg.push([c, o2.s1]); c = Math.max(c, o2.s2); }); if (c < w.s2) seg.push([c, w.s2]);
+        seg.forEach(([a, b]) => { const [x, y, ww, hh] = w.axis === 'X' ? [a, w.t1, b - a, w.t2 - w.t1] : [w.t1, a, w.t2 - w.t1, b - a]; o += `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="#4a5a5f"/>`; });
+        ops.forEach(o2 => { const m = (w.t1 + w.t2) / 2; o += w.axis === 'X' ? `<line x1="${o2.s1}" y1="${m}" x2="${o2.s2}" y2="${m}" stroke="#9fb7bd" stroke-width="3"/>` : `<line x1="${m}" y1="${o2.s1}" x2="${m}" y2="${o2.s2}" stroke="#9fb7bd" stroke-width="3"/>`; });
+      });
+      const pts = P.el.filter(e => e.fl === fl);
+      // 2-way links between boards
+      twoWay.filter(([a, b]) => a.fl === fl && b.fl === fl).forEach(([a, b]) => { o += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#d6336c" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>`; });
+      // board → light lines
+      links.forEach(([b, e, src]) => { if (e.fl !== fl) return; const col = bInfo.get(b.code).col;
+        if (b.fl !== fl) { o += `<text x="${e.x + 14}" y="${e.y + 30}" font-size="15" fill="${col}" font-weight="600">→ ${esc(b.lab)} (${b.fl === 'gf' ? 'GF' : 'FF'})</text>`; return; }
+        o += `<line x1="${b.x}" y1="${b.y}" x2="${e.x}" y2="${e.y}" stroke="${col}" stroke-width="2.2" ${src === 'new' ? 'stroke-dasharray="10 7"' : ''} opacity=".85"/>`; });
+      // points
+      pts.forEach(e => { const c = e.t[1], tip = esc(`${e.code}: ${e.desc}`);
+        o += `<g class="pt" data-code="${e.code}" tabindex="0"><title>${tip}</title>`;
+        const sw = bInfo.has(e.code);   // boards that switch lights or fans: big and coloured; socket-only boards: small and grey
+        if (e.board) o += sw || !/^Switch/.test(e.desc) ? `<rect x="${e.x - 11}" y="${e.y - 11}" width="22" height="22" rx="3" fill="${sw ? bInfo.get(e.code).col : c}" stroke="#fff" stroke-width="2"/>` : `<rect x="${e.x - 6}" y="${e.y - 6}" width="12" height="12" rx="2" fill="#aab4b6" stroke="#fff" stroke-width="1.5"/>`;
+        else o += `<circle cx="${e.x}" cy="${e.y}" r="${/fan/i.test(e.t[0]) ? 13 : 9}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+        const lab = e.board ? e.lab : e.code.replace('EL', ''), big = e.board && (sw || !/^Switch/.test(e.desc));
+        o += `<text x="${e.x + 13}" y="${e.y - 10}" font-size="${big ? 19 : e.board ? 12 : 15}" font-weight="${big ? 700 : 500}" fill="${big ? '#1b1464' : e.board ? '#8a979a' : '#333'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(lab)}</text></g>`; });
+      o += `<text x="${X0 + 20}" y="${Y0 + 40}" font-size="30" font-weight="600" fill="#1d2a2e">${fl === 'gf' ? 'Ground floor' : 'First floor'}</text>`;
+      o += `<text x="${X0 + 20}" y="${Y0 + 70}" font-size="17" fill="#5d6b6f">Point numbers are EL codes (EL omitted). Squares are switch boards. Back (south) at the top, road (north) at the bottom.</text>`;
+      return o + '</svg>';
+    }
+    const legend = TYPES.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') +
+      '<span><i class="sq" style="background:#1b1464"></i>Switch board (colour = its lines)</span><span><i class="sq" style="background:#aab4b6"></i>Socket board, no lights</span><span><i class="ln"></i>Wired (from the drawing)</span><span><i class="ln d"></i>Proposed: confirm on site</span><span><i class="ln w"></i>2-way pair of boards</span>';
+    document.getElementById('plegend').innerHTML = legend;
+    // the schedule under each plan
+    const nm = e => esc(e.desc.split(/[,(:;]/)[0].replace(/^Group of 3 small round concealed LED panels/, '3 small panels').replace(/^Round concealed LED downlight/, 'Downlight').replace(/^Concealed (narrow-beam )?COB downlight/, 'COB spot').replace(/ \d+ of \d+$/, ''));
+    function sched(fl) {
+      const rows = [...bInfo.values()].filter(v => v.b.fl === fl || v.items.some(([e]) => e.fl === fl)).map(v => {
+        const groups = {}; v.items.forEach(([e, src]) => { const k = nm(e) + '|' + src; (groups[k] = groups[k] || []).push(e.code.replace('EL', '')); });
+        const list = Object.entries(groups).map(([k, cs]) => { const [n, src] = k.split('|'); return `${n} <span class="src">(${cs.join(', ')})${src === 'new' ? ' · proposed' : ''}</span>`; }).join('; ');
+        return `<tr><td><span class="sw" style="background:${v.col}"></span>${esc(v.b.lab)}</td><td>${esc(v.b.desc.replace(/^Switch( \/ socket)? board,? ?\S*?,? /, '').split(':')[0])}</td><td>${list || ''}${v.partner ? ` <span class="src">· 2-way with ${esc(v.partner.lab)}</span>` : ''}${NOTE[(v.b.desc.match(/^Switch board [^\s,:]+/) || [])[0]] ? ` <span class="src">· ${esc(NOTE[v.b.desc.match(/^Switch board [^\s,:]+/)[0]])}</span>` : ''}</td></tr>`; }).join('');
+      const orph = orphans.filter(e => e.fl === fl);
+      return `<table class="sched"><thead><tr><th>Board</th><th>Where</th><th>Switches (EL codes)</th></tr></thead><tbody>${rows}</tbody></table>` +
+        (orph.length ? `<p class="todo"><b>Switch not decided yet:</b> ${orph.map(e => `${nm(e)} (${e.code.replace('EL', '')})`).join(', ')}.</p>` : '');
+    }
+    const box = document.getElementById('pbox'), sch = document.getElementById('psched'), info = document.getElementById('pinfo');
+    let cur = 'gf';
+    function show(fl) { cur = fl; box.innerHTML = svg(fl); sch.innerHTML = sched(fl); info.textContent = '';
+      document.querySelectorAll('.ptabs [data-fl]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fl === fl))); }
+    document.querySelectorAll('.ptabs [data-fl]').forEach(b => b.addEventListener('click', () => show(b.dataset.fl)));
+    const zb = document.getElementById('pzoom');
+    zb.addEventListener('click', () => { const on = !box.classList.contains('big'); box.classList.toggle('big', on); zb.setAttribute('aria-pressed', String(on)); zb.textContent = on ? 'Zoom out' : 'Zoom in'; });
+    // tap a point: say what it is and what switches it
+    const pick = g => { const e = P.el.find(x => x.code === g.dataset.code); if (!e) return; const l = links.find(([, x]) => x === e);
+      info.innerHTML = `<b>${e.code}</b> · ${esc(e.desc.split(/[;]/)[0])}${l ? ` <b>→ switch board ${esc(l[0].lab)}</b>${l[2] === 'new' ? ' (proposed)' : ''}` : ''}`; };
+    box.addEventListener('click', ev => { const g = ev.target.closest('.pt'); if (g) pick(g); });
+    box.addEventListener('keydown', ev => { const g = ev.target.closest('.pt'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); pick(g); } });
+    show('gf');
+    // print: both floors, each with its schedule
+    document.getElementById('pprint').innerHTML = ['gf', 'ff'].map(fl => `<div class="pfl"><h3>${fl === 'gf' ? 'Ground floor' : 'First floor'} wiring plan</h3><div class="pbox">${svg(fl)}</div><div class="plegend">${legend}</div>${sched(fl)}</div>`).join('');
+  }).catch(err => { document.getElementById('pbox').innerHTML = '<p style="padding:12px">Could not load elec-plan.json.</p>'; console.error(err); });
 })();
 </script>
 </body>
