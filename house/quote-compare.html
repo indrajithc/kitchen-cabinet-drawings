@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lights quotation check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Not linked from any page: open by its address only. Prices only with ?price (from quote-sq1-prices.json). Requested (house/lights.html) vs the shop's quotation SQ-1, 22-Dec-26. */
+:root { --paper: #f4f6f5; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78;
+  --ok: #2b8a3e; --okb: #e6f4ea; --col: #a35d00; --colb: #fff1d6; --alt: #1c5fc4; --altb: #e3eefc; --bad: #c92a2a; --badb: #ffe3e3; --mis: #862e9c; --misb: #f3e3f8;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 18px 16px 48px; }
+body:not(.priced) .pc { display: none !important; }
+.internal { display: inline-block; background: #1d2a2e; color: #fff; font-size: .74rem; font-weight: 600; letter-spacing: .06em; padding: 3px 8px; border-radius: 4px; }
+h1 { font-size: 1.6rem; margin: 8px 0 4px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 14px; max-width: 80ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.card b { display: block; font-size: 1.5rem; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.card span { font-size: .8rem; color: var(--muted); }
+.card.big { grid-column: span 2; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; align-items: center; }
+.bar button { font: inherit; font-size: .88rem; min-height: 38px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.bar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.bar .sp { flex: 1; }
+.tbl { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 1000px; table-layout: fixed; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+thead th { background: var(--sheet); position: sticky; top: 0; z-index: 1; font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+col.c-n { width: 34px; } col.c-st { width: 132px; } col.c-note { width: 26%; }
+.it { display: grid; grid-template-columns: 64px 1fr; gap: 8px; }
+.ph { width: 64px; height: 52px; border-radius: 6px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
+.ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ph.none { background: #eee; color: #999; font-size: .68rem; text-align: center; }
+.code { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+.nm { font-size: .82rem; }
+.sp2 { font-size: .76rem; color: var(--muted); }
+.q { font-family: var(--mono); font-weight: 600; }
+.cc { display: inline-block; font-family: var(--mono); font-size: .74rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #eee; }
+.cc.ww { background: #ffe2b8; color: #6b3a00; } .cc.nw { background: #f3f1e4; color: #3d3a20; border: 1px solid #d7d2b0; } .cc.wh { background: #e1eefc; color: #12385f; }
+.cc.wrong { outline: 2px solid var(--bad); }
+.diff { color: var(--bad); font-weight: 600; }
+.st { display: inline-block; font-size: .76rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.st.ok { background: var(--okb); color: var(--ok); } .st.col { background: var(--colb); color: var(--col); } .st.alt { background: var(--altb); color: var(--alt); }
+.st.bad { background: var(--badb); color: var(--bad); } .st.mis { background: var(--misb); color: var(--mis); } .st.qty { background: var(--colb); color: var(--col); }
+td.note { font-size: .82rem; }
+td.note b { font-weight: 600; }
+.money { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+tr.hide { display: none; }
+.none-q { color: var(--mis); font-weight: 600; font-size: .86rem; }
+.foot { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+.foot li { margin: 3px 0; }
+h2 { font-size: 1.1rem; margin: 22px 0 8px; }
+.ask { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; }
+.ask li { margin: 4px 0; }
+
+.itm { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; break-inside: avoid; }
+.itm.hide { display: none; }
+.ihead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.ihead .n { font-family: var(--mono); color: var(--muted); }
+.ihead .t { font-weight: 600; font-size: 1rem; }
+.cmp { width: 100%; border-collapse: collapse; font-size: .88rem; table-layout: fixed; }
+.cmp th, .cmp td { border-bottom: 1px solid #e6ebeb; padding: 6px 12px; text-align: left; vertical-align: top; }
+.cmp thead th { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: #f8faf9; }
+.cmp th[scope=row] { width: 150px; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.cmp td.d { background: #fff0f0; color: var(--bad); font-weight: 600; }
+.cmp td.d::after { content: "differs"; margin-left: 8px; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: var(--bad); color: #fff; padding: 1px 6px; border-radius: 4px; vertical-align: 1px; }
+.cmp .photo { width: 120px; height: 90px; border-radius: 8px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
+.cmp .photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cmp .photo.none { background: #eee; color: #999; font-size: .76rem; }
+.cmp .code { font-size: .95rem; }
+.advice { padding: 10px 14px; font-size: .9rem; background: #fafbfb; }
+.advice b { font-weight: 600; }
+@page { size: A4; margin: 9mm; }
+@media print { .itm.hide { display: block; } .cmp .photo { width: 80px; height: 60px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: #fff; font-size: 9pt; } .wrap { max-width: none; padding: 0; } .bar { display: none; } .tbl { border: 0; overflow: visible; } table { min-width: 0; font-size: 7.6pt; } thead th { position: static; } tr { break-inside: avoid; } tr.hide { display: table-row; } .ph, .cc, .st { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="internal">NOT LINKED · DIRECT ADDRESS ONLY</span>
+  <h1>Lights quotation check: what we asked vs what was quoted</h1>
+  <p class="lead">Our list (<a href="lights.html">Lights list</a>) against the shop's quotation <b>SQ-1, 22-Dec-26</b>. Photos: left what we asked, right what was quoted. <span class="pc">Rates are the quoted rate including 18% GST; MRP is from the Luker price list of May 2026.</span></p>
+  <div class="cards" id="cards"></div>
+  <div class="bar" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="ok" aria-pressed="false">Correct</button>
+    <button type="button" data-f="col" aria-pressed="false">Wrong colour</button>
+    <button type="button" data-f="alt" aria-pressed="false">Different product</button>
+    <button type="button" data-f="mis" aria-pressed="false">Missing</button>
+    <button type="button" data-f="qty" aria-pressed="false">Quantity / extra</button>
+    <span class="sp"></span>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+  <div id="rows"></div>
+  <h2>Send back to the shop</h2>
+  <ol class="ask" id="ask"></ol>
+  <ul class="foot">
+    <li>The arithmetic of the quotation is correct: every quantity × rate matches the amount, and the tax is added correctly.</li>
+    <li class="pc">"Estimate for missing items" uses the same discount the shop gave on the rest (their rate as a share of MRP), so it is only a guide.</li>
+    <li>Quantities already include the spares (LEPR05D +2, LEPR08DN +1, LEPR12DN +1, LCOB602SQ +1).</li>
+  </ul>
+</main>
+<script src="lights-data.js"></script>
+<script>
+// ---- the quotation SQ-1, 22-Dec-26, as the shop wrote it (rate per unit, excl. GST) ----
+const QUOTED = [
+  { n: 1, desc: 'LED SLIM PANEL ENERGY RD 06W WW', code: 'LEPR06', col: 'WW', qty: 52, unit: 'pc', img: 'lepr06', name: 'Vesta slim panel, round', w: '6 W', size: 'Ø 120 mm', cut: 'Ø 100 mm', body: 'White', avail: 'WH, WW, NW' },
+  { n: 2, desc: 'LED SLIM PANEL ENERGY RD 09W NW', code: 'LEPR09', col: 'NW', qty: 13, unit: 'pc', img: 'lepr09', name: 'Vesta slim panel, round', w: '9 W', size: 'Ø 145 mm', cut: 'Ø 130 mm', body: 'White', avail: 'WH, WW, NW' },
+  { n: 3, desc: 'LED SLIM PANEL ENERGY RD 12W NW', code: 'LEPR12', col: 'NW', qty: 7, unit: 'pc', img: 'lepr12', name: 'Vesta slim panel, round', w: '12 W', size: 'Ø 169 mm', cut: 'Ø 150 mm', body: 'White', avail: 'WH, WW, NW' },
+  { n: 4, desc: 'LED COB LIGHT WH SQ 6X02W WW', code: 'LCOB602SQ', col: 'WW', qty: 9, unit: 'pc', mine: 'lcob602sq', name: 'Corvus mini linear COB, 12 W', spec: 'white body' },
+  { n: 5, desc: 'LED SPOT LIGHT TILTRD 01W WW', code: 'LSCOBM01', col: 'WW', qty: 2, unit: 'pc', img: 'lscobm01', name: 'Corvus tiltable spot light', w: '1 W (as the quote says)', size: '—', cut: 'Ø 81 mm', body: 'White', avail: 'WH, WW, NW' },
+  { n: 6, desc: 'LED MIRROR LIGHT LMR14 14W 3IN1', code: 'LMR14', col: '3-in-1', qty: 4, unit: 'pc', mine: 'lmr14', name: 'Lita T10 mirror light bar, 14 W', spec: '3-in-1' },
+  { n: 7, desc: 'LED TUBE T5 4FT PLASTIC 20W WH', code: 'LT520P', col: 'WH', qty: 4, unit: 'pc', mine: 'lt520p', name: 'Lumos Ecco T5 tube, 4 ft, 20 W', spec: '' },
+  { n: 8, desc: 'LED TUBE T5 4FT PLASTIC 24W WH', code: 'LT524P', col: 'WH', qty: 1, unit: 'pc', img: 'lt524p', name: 'Lumos Ecco T5 tube set, 4 ft', w: '24 W', size: '4 ft', cut: 'surface (clips)', body: 'White', avail: 'WH, WW only (no NW)' },
+  { n: 9, desc: 'LED TUBE T5 2FT PLASTIC 10W WH', code: 'LT510P', col: 'WH', qty: 1, unit: 'pc', mine: 'lt510p', name: 'Lumos Ecco T5 tube, 2 ft, 10 W', spec: '' },
+  { n: 10, desc: 'LED STRIP IND2835 06W WW', code: 'LS2835', col: 'WW', qty: 55, unit: 'm', mine: 'ls2835', name: 'Vero indoor strip 12 V', spec: '' },
+  { n: 11, desc: 'LED STRIP IND2835 06W NW', code: 'LS2835', col: 'NW', qty: 40, unit: 'm', mine: 'ls2835', name: 'Vero indoor strip 12 V', spec: '' },
+  { n: 12, desc: 'LED STRIP DRIVE 12P5 AMPS', code: 'LSD12', col: '', qty: 6, unit: 'pc', mine: 'lsd12', name: 'Ampio strip driver 12 V, 12.5 A', spec: '' },
+  { n: 13, desc: 'LED STRIP DRIVE 02 AMPS', code: 'LSD02', col: '', qty: 1, unit: 'pc', mine: 'lsd02', name: 'Ampio strip driver 12 V, 2 A', spec: '' },
+  { n: 14, desc: 'PROFILE AL CHANNEL 1807 2M', code: 'LPL1807', col: '', qty: 4, qtyText: '2 × 2 m = 4 m', unit: 'm', mine: 'lpl1807', name: 'Aluminium profile 18 × 7', spec: '2 m lengths' },
+  { n: 15, desc: 'LED COB LGT AGRD 07 BG WW', code: 'LAGBCOB07 RG', col: 'WW', qty: 3, unit: 'pc', img: 'lagbcob07rg', name: 'Corvus COB downlight, rose-gold reflector', w: '7 W', size: 'Ø 59 × 70 mm', cut: 'check with the shop', body: 'Black, rose-gold reflector', avail: 'WH, WW, NW' },
+  { n: 16, desc: 'LED STRIP OD2835 N2 220V WW', code: 'LSO2835 N2 220V', col: 'WW', qty: 50, unit: 'm', mine: 'lso2835n', name: 'Capo outdoor strip 220 V, N2 (black packing)', same: 'LSO2835N' },
+  { n: 17, desc: 'PROFILE AL CHANNEL ENS 2414 2M', code: 'LPL2414E', col: '', qty: 46, qtyText: '23 × 2 m = 46 m', unit: 'm', img: 'lpl2414e-alu', name: 'Energy concealed profile 24 × 14, white diffuser', w: '—', size: '2 m lengths', cut: 'concealed in the ceiling', body: 'Aluminium (not black)' },
+  { n: 18, desc: 'STRIP CONECTOR OD2835 ECN2 220V', code: 'LSOC2835 ECN2 220V', col: '', qty: 5, unit: 'pc', mine: 'lsoc2835', name: 'Capo outdoor strip power connector, ECN2 (for the N2 strip)', same: 'LSOC2835 ECN 220V' },
+  { n: 19, desc: 'LED BULKHEAD BOXY E5 LBKOVD12 WH', code: 'LBKOVD12', col: 'WH', qty: 7, unit: 'pc', mine: 'lbkovd12', name: 'Boxy E5 oval bulkhead, 12 W', spec: '' },
+];
+// ---- our line → their line, the verdict and the advice ----
+// st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
+const MAP = {
+  'LEPR05D|WW': [1, 'bad', '<b>Not suitable.</b> The Vesta 6 W is Ø 120 (cut-out Ø 100), ours is Ø 80. Our bedroom groups have 3 panels 12 cm apart centre to centre, so Ø 120 panels would touch. <b>Ask for LEPR05D WW.</b> If they do not have it, the closest that fits is the Vesta <b>LEPR03</b> (3 W, Ø 83, cut-out Ø 69).'],
+  'LEPR08DN|NW': [2, 'alt', '<b>Works, but costs more and needs a bigger hole.</b> Vesta 9 W is brighter (fine for toilets) but Ø 145 with a Ø 130 cut-out (ours Ø 93). <b>Ask the rate for LEPR08DN NW;</b> take LEPR09 only if the rate is close and the ceiling is not cut yet.'],
+  'LEPR12DN|NW': [3, 'alt', '<b>Works, but costs more and needs a bigger hole.</b> Vesta 12 W, Ø 169, cut-out Ø 150 (ours Ø 115). <b>Ask the rate for LEPR12DN NW</b> first.'],
+  'LCOB602SQ|NW': [4, 'col', 'Right product. <b>Change the colour to NW</b> (the hall is neutral white).'],
+  'LCOB10NI|NW': [5, 'bad', '<b>Reject.</b> A small tilting spot (the quote says 01 W) is far too weak for the staircase, 5.7 m up. <b>Ask for LCOB10NI NW</b> (10 W round COB, cut-out Ø 99).'],
+  'LMR14|3-in-1': [6, 'ok', 'Correct.'],
+  'LT520P|WW': [7, 'col', 'Right product. <b>Change to WW</b>: these are the bed-head and under-bed tubes in the bedrooms.'],
+  'LT5-24P|NW': [8, 'col', 'LT524P is made only in WH and WW. <b>Ask for LT5-24P NW</b> (same Ecco family, 1100 mm, 24 W, made in NW) for the TV foot light.'],
+  'LT510P|NW': [9, 'col', 'Right product. <b>Change to NW</b> (work area).'],
+  'LS2835|WW': [10, 'ok', 'Correct.'],
+  'LS2835|NW': [11, 'ok', 'Correct.'],
+  'LSD12|': [12, 'ok', 'Correct.'],
+  'LSD02|': [13, 'ok', 'Correct.'],
+  'LPL1807|': [14, 'qty', '<b>One length too many:</b> we need 1 × 2 m (2 m), they quoted 2 × 2 m. Drop one.'],
+  'LAGBCOB07 BK|NW': [15, 'alt', '<b>Wrong body and colour.</b> They quoted the rose-gold LAGBCOB07 RG in WW. <b>Ask for LAGBCOB07 BK, NW</b>: black is our choice.'],
+  'LSO2835N|NW': [16, 'col', 'The N2 strip is fine: it is the black-packing version, and the ECN2 connector (line 18) fits it. <b>Change the colour to NW.</b> 50 m vs our 46 m is fine if it comes as a 50 m roll; otherwise ask for 46 m.'],
+  'LPL2414E BK|': [17, 'alt', 'Same profile, <b>aluminium finish instead of black</b>. Length is right (23 × 2 m). <b>Ask for LPL2414E BK</b>: the black matches the outdoor ceiling look. Aluminium is acceptable if black is not in stock.'],
+  'LSOC2835 ECN 220V|': [18, 'ok', 'Correct: the ECN2 connector goes with the N2 strip they quoted.'],
+  'LBKOVD12|WH': [19, 'ok', 'Correct.'],
+  'LMTLN18|NW': [0, 'mis', '<b>Missing.</b> Magnetic track lens head, 18 W, black, NW × 4.'],
+  'LMTLN20|NW': [0, 'mis', '<b>Missing.</b> Magnetic track diffuser head, 20 W, black, NW × 2.'],
+  'LMTDR100|': [0, 'mis', '<b>Missing.</b> 48 V magnetic track driver × 3 (one per circuit).'],
+  'LMTHCNC|': [0, 'mis', '<b>Missing.</b> Track feed connector × 3.'],
+  'LMTICNC|': [0, 'mis', '<b>Missing.</b> Track straight connector × 2.'],
+  'LMTH4CNC|': [0, 'mis', '<b>Missing.</b> Track corner connector × 3.'],
+  'LECOBB07 RG|NW': [0, 'mis', '<b>Missing.</b> Louis COB downlight, black with rose-gold ring, NW × 13 (outdoor ceiling spots).'],
+  'LSO2835N end cap|': [0, 'mis', '<b>Missing.</b> End caps for the outdoor strip × 5. Ask the code that fits the N2 strip.'],
+  'LPL2414E BK end cap|': [0, 'mis', '<b>Missing.</b> End caps for the profile × 10 (and mounting clips if not included).'],
+};
+(function () {
+  const esc = s => (s === undefined || s === null || s === '' ? '—' : String(s)).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const P = Object.fromEntries(PROD.map(p => [p.code, p]));
+  const cc = (c, wrong) => c ? `<span class="cc ${c === 'WW' ? 'ww' : c === 'NW' ? 'nw' : c === 'WH' ? 'wh' : ''}${wrong ? ' wrong' : ''}">${esc(c)}</span>` : '';
+  const ST = { ok: 'Correct', col: 'Wrong colour', alt: 'Different product', bad: 'Reject', mis: 'Missing', qty: 'Quantity' };
+  const PRICED = new URLSearchParams(location.search).has('price');
+  const load = u => fetch(u).then(r => r.json()).catch(() => ({}));
+  (PRICED ? Promise.all([load('lights-prices.json'), load('quote-sq1-prices.json')]) : Promise.resolve([{}, {}])).then(([MRP, QP]) => {
+    if (PRICED) { QUOTED.forEach(q => Object.assign(q, (QP.lines || {})[q.n])); document.body.classList.add('priced'); }
+    // the shop's discount: their rate incl. GST as a share of MRP, over all quoted lines
+    const qInc = QUOTED.reduce((a, q) => a + q.qty * (q.rate || 0) * 1.18, 0), qMrp = QUOTED.reduce((a, q) => a + q.qty * (q.mrp || 0), 0), share = qMrp ? qInc / qMrp : 0;
+    const used = new Set(); let html = '', misEst = 0; const cnt = { ok: 0, col: 0, alt: 0, bad: 0, mis: 0, qty: 0 }; const ask = [];
+    const u = un => un === 'm' ? 'm' : 'pc';
+    const norm = v => String(v || '').replace(/\s+/g, '').toLowerCase();
+    const row = (label, a, b, cmp = true) => `<tr><th scope="row">${label}</th><td>${a ?? '—'}</td><td class="${cmp && b !== undefined && norm(strip(a)) !== norm(strip(b)) ? 'd' : ''}">${b ?? '—'}</td></tr>`;
+    const strip = h => String(h ?? '').replace(/<[^>]+>/g, '');
+    const photo = src => src ? `<div class="photo"><img src="${src}" alt=""></div>` : '<div class="photo none">no photo</div>';
+    QUOTE.forEach(([code, col, qty, unit], i) => {
+      const key = code + '|' + col, m = MAP[key] || [0, 'mis', 'Not in the quotation.'], p = P[code] || {}, q = QUOTED.find(x => x.n === m[0]);
+      const st = m[1]; cnt[st]++; if (q) used.add(q.n);
+      // the quoted item's specs: its own, or ours when it is the same product
+      const qs = q ? (q.w !== undefined ? q : (P[q.same || q.code] || P[code] || {})) : null;
+      const mrpA = MRP[code] ? `${inr(MRP[code].mrp)} per ${u(unit)}` : 'ask';
+      let body = '';
+      if (q) {
+        const img = q.img ? `quote-img/${q.img}.jpg` : `../misc/img/luker/${q.mine}.jpg`;
+        body = `<table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">We asked</th><th scope="col">They quoted (line ${q.n})</th></tr></thead><tbody>
+          ${row('Photo', photo(p.img ? `../misc/img/luker/${p.img}.jpg` : ''), photo(img), false)}
+          ${row('Code', `<span class="code">${esc(code)}</span>`, `<span class="code">${esc(q.code)}</span>`)}
+          ${row('Product', esc(p.name), esc(q.name), false)}
+          ${row('Power', esc(p.w), esc(qs.w))}
+          ${row('Size', esc(p.size), esc(qs.size))}
+          ${row('Cut-out / fixing', esc(p.cut), esc(qs.cut))}
+          ${row('Body colour', esc(p.body), esc(qs.body))}
+          ${row('Light colour', col ? cc(col) : '—', q.col ? cc(q.col) : '—')}
+          ${row('Colours made', esc(p.avail), esc(qs.avail), false)}
+          ${row('Quantity', `${qty} ${u(unit)}`, q.qtyText ? esc(q.qtyText) : `${q.qty} ${u(q.unit)}`)}
+          ${PRICED ? row('MRP', mrpA, `${inr(q.mrp)} per ${u(q.unit)}`, false) + row('Their rate (incl. GST)', '—', `${inr(q.rate * 1.18)} per ${u(q.unit)}`, false) + row('Amount (incl. GST)', '—', inr(q.qty * q.rate * 1.18), false) : ''}
+          ${row('Written in the quote', '—', '“' + esc(q.desc) + '”', false)}
+        </tbody></table>`;
+      } else {
+        const est = MRP[code] ? MRP[code].mrp * qty * share : 0; misEst += est;
+        body = `<table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">We asked</th><th scope="col">They quoted</th></tr></thead><tbody>
+          ${row('Photo', photo(p.img ? `../misc/img/luker/${p.img}.jpg` : ''), '<span class="none-q">Not quoted</span>', false)}
+          ${row('Code', `<span class="code">${esc(code)}</span>`, '—', false)}
+          ${row('Product', esc(p.name), '—', false)}
+          ${row('Power', esc(p.w), '—', false)}
+          ${row('Size', esc(p.size), '—', false)}
+          ${row('Cut-out / fixing', esc(p.cut), '—', false)}
+          ${row('Body colour', esc(p.body), '—', false)}
+          ${row('Light colour', col ? cc(col) : '—', '—', false)}
+          ${row('Quantity', `${qty} ${u(unit)}`, '—', false)}
+          ${PRICED ? row('MRP', mrpA, '—', false) + row('Estimate at their discount', '—', est ? 'about ' + inr(est) : 'ask', false) : ''}
+        </tbody></table>`;
+      }
+      if (st !== 'ok') ask.push(`<b>${esc(code)}${col ? ' ' + esc(col) : ''} × ${qty}${unit === 'm' ? ' m' : ''}</b>: ${m[2].replace(/<[^>]+>/g, '')}`);
+      html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
+    });
+    QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
+    document.getElementById('rows').innerHTML = html;
+    document.getElementById('ask').innerHTML = ask.map(a => `<li>${a}</li>`).join('');
+    const total = QP.total || 0;
+    document.getElementById('cards').innerHTML = [
+      [cnt.ok, 'correct'], [cnt.col, 'right product, wrong colour'], [cnt.alt + cnt.bad, `different product (${cnt.bad} to reject)`], [cnt.mis, 'missing'], [cnt.qty, 'quantity / extra'],
+      ...(!PRICED ? [] : [[inr(total), 'quotation total (incl. GST)'], [`${Math.round(share * 100)}%`, 'their rate as a share of MRP'], ['≈ ' + inr(misEst), 'estimate for missing items'], ['≈ ' + inr(total + misEst), 'likely total once complete']])
+    ].map(([v, t]) => `<div class="card"><b>${v}</b><span>${t}</span></div>`).join('');
+    // filters
+    const rows = [...document.querySelectorAll('#rows .itm')];
+    document.querySelectorAll('.bar [data-f]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.bar [data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      rows.forEach(r => r.classList.toggle('hide', b.dataset.f !== 'all' && r.dataset.st !== b.dataset.f)); }));
+  });
+})();
+</script>
+</body>
+</html>
