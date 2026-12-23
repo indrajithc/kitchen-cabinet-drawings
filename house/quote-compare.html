@@ -219,7 +219,7 @@ const MAP = {
         </tbody></table>`;
       }
       if (st !== 'ok') ask.push(`<b>${esc(code)}${col ? ' ' + esc(col) : ''} × ${qty}${unit === 'm' ? ' m' : ''}</b>: ${m[2].replace(/<[^>]+>/g, '')}`);
-      html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span><a class="in3d" target="_blank" href="3d.html?light=${encodeURIComponent(code)}${col ? '&col=' + encodeURIComponent(col) : ''}">Show in 3D ↗</a></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
+      html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(code)}${col ? '&col=' + encodeURIComponent(col) : ''}">Show in 3D ↗</a></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
     });
     QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
     document.getElementById('rows').innerHTML = html;

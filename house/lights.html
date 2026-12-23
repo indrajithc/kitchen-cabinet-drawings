@@ -165,7 +165,7 @@ tr.hide { display: none; }
       <td class="ph"><div>${p.img ? `<img src="../misc/img/luker/${p.img}.jpg" alt="${esc(code)} photo" loading="lazy">` : '<span style="color:#aaa;font-size:.72rem">no photo</span>'}</div></td>
       <td><div class="code">${esc(code)}</div><div class="nm">${esc(p.name || '')}</div><div class="sp">${spec.map(s => `<span>${esc(s)}</span>`).join(' · ')}</div>${note ? `<div class="warn">${esc(note)}</div>` : ''}${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</td>
       <td>${cc(col)}</td><td class="bd">${bodyCell(p.body)}</td><td class="q">${qty}<small>${unit === 'm' ? 'metre' : 'pc'}</small></td>
-      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><a class="in3d" target="_blank" href="3d.html?light=${encodeURIComponent(code)}${/^(WW|NW|WH)$/.test(col) ? '&col=' + col : ''}">Show in 3D ↗</a></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
+      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(code)}${/^(WW|NW|WH)$/.test(col) ? '&col=' + col : ''}">Show in 3D ↗</a></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
   }).join('');
   if (PRICED) fetch('lights-prices.json').then(r => r.json()).then(J => {
     const inr = n => '₹' + Math.round(n).toLocaleString('en-IN'); let sum = 0;
