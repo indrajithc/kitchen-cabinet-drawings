@@ -63,6 +63,8 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
 .ihead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .ihead .n { font-family: var(--mono); color: var(--muted); }
 .ihead .t { font-weight: 600; font-size: 1rem; }
+.ihead .in3d { margin-left: auto; font-size: .82rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; white-space: nowrap; }
+@media print { .in3d { display: none; } }
 .cmp { width: 100%; border-collapse: collapse; font-size: .88rem; table-layout: fixed; }
 .cmp th, .cmp td { border-bottom: 1px solid #e6ebeb; padding: 6px 12px; text-align: left; vertical-align: top; }
 .cmp thead th { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: #f8faf9; }
@@ -217,7 +219,7 @@ const MAP = {
         </tbody></table>`;
       }
       if (st !== 'ok') ask.push(`<b>${esc(code)}${col ? ' ' + esc(col) : ''} × ${qty}${unit === 'm' ? ' m' : ''}</b>: ${m[2].replace(/<[^>]+>/g, '')}`);
-      html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
+      html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span><a class="in3d" target="_blank" href="3d.html?light=${encodeURIComponent(code)}${col ? '&col=' + encodeURIComponent(col) : ''}">Show in 3D ↗</a></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
     });
     QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
     document.getElementById('rows').innerHTML = html;

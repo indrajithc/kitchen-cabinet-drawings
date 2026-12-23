@@ -48,6 +48,11 @@ details.assume summary { cursor: pointer; font-weight: 600; }
 #elLegend span { display: flex; align-items: center; gap: 6px; }
 #elLegend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 #tagInfo b { font-family: var(--mono); color: #a5520b; }
+#hiPanel { position: absolute; left: 10px; top: 10px; z-index: 4; max-width: min(520px, calc(100% - 20px)); background: rgba(255,250,220,.97); color: #1d1d1f; border: 2px solid #e0b400; border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.4; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+#hiPanel b { font-family: var(--mono); }
+#hiPanel > button { float: right; border: 0; background: none; font-size: 1.1rem; cursor: pointer; min-width: 32px; min-height: 32px; color: #1d1d1f; }
+#hiPanel .hl { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; max-height: 120px; overflow: auto; }
+#hiPanel .hl button { font: 600 .78rem var(--mono); min-height: 30px; padding: 2px 8px; border-radius: 5px; border: 1px solid #c9a400; background: #fff; color: #1d1d1f; cursor: pointer; }
 #tagInfo .llink { display: inline-block; margin-top: 4px; padding: 6px 0; font-weight: 600; color: #1f6f78; }
 #tagInfo button { float: right; margin-left: 8px; border: 0; background: none; color: #1d1d1f; font-size: 1.1rem; cursor: pointer; min-width: 32px; min-height: 32px; }
 #tagRows { display: grid; gap: 12px; margin-top: 8px; }
@@ -1392,14 +1397,15 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     && (level === 'all' || (t.kind === 'EL' ? (level === 'gf' ? t.z < FF - 8 : t.z >= FF - 8)   // electrical codes sit at their fitting: split by floor
       : (level === 'gf' ? t.z < 150 : t.z > FF - 60 && t.z < FF + 150)));
   function refreshTags() { const all = tagsBtn.getAttribute('aria-pressed') === 'true', elOnly = elTagsBtn.getAttribute('aria-pressed') === 'true';
-    G.tags.visible = all || elOnly; TAGS.forEach(t => { if (t.colMap) { const m = elOnly ? t.colMap : t.baseMap; if (t.sp.material.map !== m) { t.sp.material.map = m; t.sp.material.needsUpdate = true; } } t.sp.visible = (tagOK(t) && (all || t.kind === 'EL')) || t === selTag; }); }
+    G.tags.visible = all || elOnly; TAGS.forEach(t => { if (t.colMap) { const m = elOnly ? t.colMap : t.baseMap; if (t.sp.material.map !== m) { t.sp.material.map = m; t.sp.material.needsUpdate = true; } } t.sp.visible = (tagOK(t) && (all || t.kind === 'EL') && (!HI || HI.has(t))) || t === selTag; }); if (HIG) { HIG.visible = G.tags.visible; HIG.children.forEach(m => m.position.y = Math.min(m.userData.t.z, cut.constant - 12)); } }
+  let HI = null, HIG = null;   // ?light=CODE: the points of one product, highlighted
   let selTag = null;
   const info = document.getElementById('tagInfo');
   // the Luker product named in an electrical item's text (the first code in it), for the Lights list link
   const lightCode = t => { if (t.kind !== 'EL' || typeof PROD === 'undefined') return null; let best = null, at = 1e9;
     PROD.forEach(p => { const i = t.desc.indexOf(p.code.split(' ')[0]); if (i >= 0 && (i < at || (i === at && p.code.length > best.length))) { at = i; best = p.code; } }); return best; };
   function showTag(t) {
-    if (selTag) { selTag.sp.material.color.set(0xffffff); selTag.sp.scale.multiplyScalar(1 / 1.7); }
+    if (selTag) { selTag.sp.material.color.set(HI && HI.has(selTag) ? 0xfff3a0 : 0xffffff); selTag.sp.scale.multiplyScalar(1 / 1.7); }
     selTag = t || null;
     document.querySelectorAll('#tagRows tr').forEach(r => r.classList.toggle('sel', !!t && r.dataset.code === t.code));
     if (!t) { info.hidden = true; refreshTags(); return; }
@@ -1411,8 +1417,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   }
   toggle('t-tags', on => { if (!on) showTag(null); refreshTags(); });
   toggle('t-eltags', on => { document.getElementById('elLegend').hidden = !on; if (on && !G.elec.visible) document.getElementById('t-elec').click(); if (!on) showTag(null); refreshTags(); });   // electrical codes only (turns Electrical on)
-  function flyTo(t) {
-    if (tagsBtn.getAttribute('aria-pressed') !== 'true') tagsBtn.click();
+  function flyTo(t, codesOnly) {
+    if (!codesOnly && tagsBtn.getAttribute('aria-pressed') !== 'true') tagsBtn.click();
     if (!tagOK(t)) setLevel('all');
     const t1 = new THREE.Vector3(t.x, t.z, t.y);
     let dx = t.x - 752, dy = t.y - 450; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;   // come in from outside the house, on the part's side
@@ -1491,6 +1497,33 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // the link keeps the chosen part (?piece=WN3)
   const tagLabels = { pin: (c, p, turn) => { const t = TAGS.find(x => x.code === c); if (t) turn ? flyTo(t) : (tagsBtn.getAttribute('aria-pressed') !== 'true' && tagsBtn.click(), showTag(t)); }, current: () => selTag ? { code: selTag.code } : null, onChange: fn => { urlPing = fn; } };
   if (window.UrlState3D) UrlState3D({ camera, controls, labels: tagLabels, skip: ['t-full'] });
+  // ?light=LEPR05D (&col=WW): show only that product's electrical points, ringed in yellow, and fly to the first (links from the Lights list and the quotation check)
+  { const want = qs.get('light'), col = (qs.get('col') || '').toUpperCase();
+    const norm = s => String(s).replace(/\s+/g, '').toUpperCase();
+    if (want) {
+      const key = norm(want.split(/\s+/)[0]);
+      const colRe = { WW: /warm white/i, NW: /neutral white/i, WH: /cool white|\bWH\b/i }[col];
+      const list = TAGS.filter(t => t.kind === 'EL' && norm(t.desc).includes(key) && (!colRe || !/warm white|neutral white|cool white/i.test(t.desc) || colRe.test(t.desc)));
+      const panel = document.createElement('div'); panel.id = 'hiPanel'; stage.appendChild(panel);
+      const close = () => { HI = null; if (HIG) { HIG.parent.remove(HIG); HIG = null; } TAGS.forEach(t => { if (t !== selTag) t.sp.material.color.set(0xffffff); }); panel.remove();
+        const q = new URLSearchParams(location.search); q.delete('light'); q.delete('col'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); refreshTags(); };
+      if (!list.length) panel.innerHTML = `<button type="button" aria-label="Close">✕</button><b>${want}</b> is not drawn in the 3D view (a driver, connector or spare). See the Lights list for where it goes.`;
+      else {
+        HI = new Set(list);
+        if (elTagsBtn.getAttribute('aria-pressed') !== 'true') elTagsBtn.click();
+        const xr = document.getElementById('t-xray'); if (xr && xr.getAttribute('aria-pressed') !== 'true') xr.click();
+        HIG = new THREE.Group(); G.tags.parent.add(HIG);
+        const ringM = new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.55, depthTest: false });
+        list.forEach(t => { t.sp.material.color.set(0xfff3a0); const m = new THREE.Mesh(new THREE.SphereGeometry(16, 20, 14), ringM); m.position.set(t.x, t.z, t.y); m.userData.t = t; m.renderOrder = 10; HIG.add(m); });
+        const fl = new Set(list.map(t => t.z < FF - 8 ? 'gf' : 'ff')); setLevel(fl.size === 1 ? [...fl][0] : 'all');
+        panel.innerHTML = `<button type="button" aria-label="Close">✕</button><b>${want}${col ? ' ' + col : ''}</b> · ${list.length} in the 3D view, ringed in yellow. Tap a code to go to it:<div class="hl">${list.map(t => `<button type="button" data-c="${t.code}">${t.code}</button>`).join('')}</div>`;
+        panel.querySelector('.hl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = TAGS.find(x => x.code === b.dataset.c); if (t) { if (!tagOK(t)) setLevel(t.z < FF - 8 ? 'gf' : 'ff'); flyTo(t, true); } });
+        setTimeout(() => flyTo(list[0], true), 300);
+      }
+      panel.querySelector('button[aria-label=Close]').onclick = close;
+      refreshTags();
+    }
+  }
   window.PAGE3D = { scene, TAGS, elec: G.elec };   // for checks
   (function loop(now) {
     now = now || performance.now();

@@ -32,6 +32,8 @@ td.n { font-family: var(--mono); color: var(--muted); }
 .ph div { width: 84px; height: 66px; border-radius: 6px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
 .ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .code { font-family: var(--mono); font-weight: 600; font-size: 1rem; color: var(--accent); white-space: nowrap; }
+.in3d { display: inline-block; margin-top: 6px; font-size: .8rem; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; white-space: nowrap; }
+@media print { .in3d { display: none !important; } }
 .nm { font-weight: 500; }
 .sp { color: var(--muted); font-size: .82rem; margin-top: 2px; }
 .sp span { white-space: nowrap; }
@@ -163,7 +165,7 @@ tr.hide { display: none; }
       <td class="ph"><div>${p.img ? `<img src="../misc/img/luker/${p.img}.jpg" alt="${esc(code)} photo" loading="lazy">` : '<span style="color:#aaa;font-size:.72rem">no photo</span>'}</div></td>
       <td><div class="code">${esc(code)}</div><div class="nm">${esc(p.name || '')}</div><div class="sp">${spec.map(s => `<span>${esc(s)}</span>`).join(' · ')}</div>${note ? `<div class="warn">${esc(note)}</div>` : ''}${p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</td>
       <td>${cc(col)}</td><td class="bd">${bodyCell(p.body)}</td><td class="q">${qty}<small>${unit === 'm' ? 'metre' : 'pc'}</small></td>
-      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
+      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><a class="in3d" target="_blank" href="3d.html?light=${encodeURIComponent(code)}${/^(WW|NW|WH)$/.test(col) ? '&col=' + col : ''}">Show in 3D ↗</a></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
   }).join('');
   if (PRICED) fetch('lights-prices.json').then(r => r.json()).then(J => {
     const inr = n => '₹' + Math.round(n).toLocaleString('en-IN'); let sum = 0;
