@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lights Quotation Dec 2026</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root { --paper: #f4f6f5; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78; --hi: #fff4cf;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #111819; --sheet: #182224; --ink: #e8eeee; --muted: #9fb0b2; --line: #33444a; --accent: #7fd0d8; --hi: #3b3418; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 6px 0 4px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 12px; max-width: 75ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
+.bar button, .bar a { font: inherit; font-size: .92rem; min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; cursor: pointer; }
+.bar .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar .primary { color: #0d1314; } }
+.bar input { font: inherit; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); width: min(260px, 100%); }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 18px; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .9rem; }
+.meta b { display: block; font-size: .75rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+.meta span.fill { display: block; border-bottom: 1px solid var(--line); min-height: 1.4em; }
+.tbl { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 900px; table-layout: fixed; }
+col.c-n { width: 36px; } col.c-ph { width: 100px; } col.c-col { width: 92px; } col.c-q { width: 70px; } col.c-use { width: 150px; } col.c-body { width: 120px; } col.c-b { width: 86px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 8px; text-align: left; vertical-align: top; }
+thead th { position: sticky; top: 0; background: var(--sheet); font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+td.n { font-family: var(--mono); color: var(--muted); }
+.ph div { width: 84px; height: 66px; border-radius: 6px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
+.ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.code { font-family: var(--mono); font-weight: 600; font-size: 1rem; color: var(--accent); white-space: nowrap; }
+.in3d { display: inline-block; margin-top: 6px; font-size: .8rem; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; white-space: nowrap; }
+@media print { .in3d { display: none !important; } }
+.nm { font-weight: 500; }
+.sp { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+.sp span { white-space: nowrap; }
+.warn { margin-top: 4px; font-size: .8rem; color: #9a4a00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { color: #ffb36b; } }
+td.q { font-family: var(--mono); font-weight: 600; font-size: 1rem; white-space: nowrap; text-align: right; }
+td.q small { display: block; font-weight: 400; font-size: .74rem; color: var(--muted); }
+td.use { font-size: .8rem; color: var(--muted); }
+td.use ul { margin: 6px 0 0; padding-left: 14px; }
+td.use details { border-radius: 6px; }
+td.use summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--accent); font-weight: 500; white-space: nowrap; }
+td.use summary::-webkit-details-marker { display: none; }
+td.use summary::after { content: "▸"; font-size: .8em; transition: transform .15s; }
+td.use details[open] summary::after { transform: rotate(90deg); }
+td.use details[open] { position: relative; }
+tr.open td { background: var(--hi); }
+tr.places td { padding: 4px 12px 10px 136px; font-size: .84rem; color: var(--ink); border-top: 0; }
+tr.places ul { columns: 2 260px; margin: 4px 0 0; }
+td.use details ul { display: none; }
+td.blank { border-left: 1px dashed var(--line); }
+td.bd { font-size: .84rem; }
+td.bd small { display: block; color: var(--muted); font-size: .76rem; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #888; vertical-align: -1px; margin-right: 5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+td.r { text-align: right; font-family: var(--mono); white-space: nowrap; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+/* Rate and Amount only with ?price (MRP) or ?price=dlp: prices load from lights-prices.json */
+body:not(.priced) .pc { display: none; }
+.pmode { font-size: .85rem; color: var(--muted); }
+.cc { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; border: 1px solid transparent; }
+.cc.ww { background: #ffe2b8; color: #6b3a00; }
+.cc.nw { background: #f3f1e4; color: #3d3a20; border-color: #d7d2b0; }
+.cc.wh { background: #e1eefc; color: #12385f; }
+.cc.x { background: #eee; color: #333; }
+.cc.tbc { background: #ffd9d9; color: #7a1010; }
+tr.hit td { background: var(--hi); }
+tr.hide { display: none; }
+.foot { margin-top: 14px; font-size: .86rem; color: var(--muted); }
+.foot li { margin: 3px 0; }
+.sign { display: none; }
+@page { size: A4; margin: 11mm 9mm; }
+@media print {
+  :root { --paper: #fff; --sheet: #fff; --ink: #000; --muted: #444; --line: #bbb; --accent: #0d4d54; }
+  body { font-size: 10pt; }
+  .wrap { max-width: none; padding: 0; }
+  .bar, .site-header, .noprint { display: none !important; }
+  .tbl { border: 0; overflow: visible; border-radius: 0; }
+  table { min-width: 0; font-size: 8.4pt; }
+  th, td { padding: 4px 5px; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tr { break-inside: avoid; }
+  tr.hide { display: table-row; }
+  tr.hit td { background: none; }
+  .ph div { width: 60px; height: 48px; background: #1b1b1b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cc { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  td.use { font-size: 7.4pt; }
+  td.use summary { border: 0; padding: 0; min-height: 0; color: var(--muted); }
+  td.use summary::after { content: none; }
+  td.use ul, tr.places { display: none !important; }
+  col.c-ph { width: 68px; } col.c-b { width: 60px; } col.c-col { width: 70px; } col.c-q { width: 48px; } col.c-n { width: 24px; } col.c-use { width: 70px; } col.c-body { width: 70px; }
+  .sign { display: flex; justify-content: space-between; margin-top: 18px; font-size: 9pt; }
+  .sign span { border-top: 1px solid #000; padding-top: 3px; min-width: 40%; }
+}
+
+col.c-chg { width: 96px; }
+.chg { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; letter-spacing: .03em; }
+.chg.new { background: #ffe9a8; color: #5a4000; }
+.chg.same { background: #e3f1e6; color: #1d5a2c; }
+.was { margin-top: 4px; font-size: .78rem; color: var(--muted); }
+.was s { font-family: var(--mono); }
+h2 { font-size: 1.15rem; margin: 22px 0 8px; }
+.swaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.swap { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.swap .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+.swap .pair > div { text-align: center; font-family: var(--mono); font-weight: 600; font-size: .86rem; overflow-wrap: anywhere; }
+.swap .pair .ph2 { width: 100%; max-width: 120px; height: 76px; margin: 0 auto 4px; border-radius: 6px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
+.swap .pair .ph2 img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.swap .pair .old { color: var(--muted); }
+.swap .pair .old .t { text-decoration: line-through; }
+.swap .arrow { font-size: 1.3rem; color: var(--accent); }
+.swap p { margin: 4px 0 0; font-size: .86rem; }
+.swap .dif { font-family: var(--mono); font-size: .82rem; margin-top: 6px; }
+.keep { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px 8px 30px; font-size: .88rem; }
+.keep li { margin: 4px 0; }
+.cmpt { display: none; }
+body.priced .cmpt { display: block; }
+@media (max-width: 640px) { h1 { font-size: 1.35rem; } }
+@media print { h2 { break-after: avoid; } .swap { break-inside: avoid; } .swap .pair .ph2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; height: 56px; max-width: 80px; } .swaps { grid-template-columns: 1fr 1fr; } col.c-chg { width: 56px; } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="House pages">
+      <span class="crumb">House</span>
+      <a href="3d.html">3D view</a>
+      <a href="lights.html">Lights list</a>
+      <a href="lights-dec2026.html" aria-current="page">Quotation (Dec 2026)</a>
+      <a href="electrician.html">Electrician notes</a>
+      <a class="btn-dl" href="lights-quotation-dec2026.pdf" download="House-Lights-Quotation-Dec2026.pdf">Download PDF</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1>House lights: quotation from the Dec 2026 price list</h1>
+  <p class="lead">The same lights as our list, checked against Luker's new price lists (main list and Energy Series, Dec 2026, from 28.12.2026). Four codes change; everything else stays. Please quote the exact code and colour on each line. If a code is not in stock, ask before taking a different one.</p>
+  <div class="bar">
+    <button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+    <input id="q" type="search" placeholder="Find a code, e.g. LEPR12D" aria-label="Find a code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <a href="lights.html">Earlier list (May 2026)</a>
+  </div>
+
+  <h2>What changed from our earlier list</h2>
+  <div class="swaps" id="swaps"></div>
+  <div class="cmpt" id="cmpt"></div>
+
+  <h2>Kept the same, with a note</h2>
+  <ul class="keep">
+    <li><b>LMTLN18</b> magnetic head: the list now also has <b>LMTLN18N</b>, same price, 329 mm long instead of 322 mm. Take it only if the dealer confirms it fits the track already fixed (LMTCHRC2MBK).</li>
+    <li><b>LAGBCOB07 BK</b> outdoor spots, 5.7 m up: kept. The cheaper Energy LEAGBCOB07 BK needs a bigger hole (Ø 55 mm against Ø 48 mm) and its beam angle is not given.</li>
+    <li><b>LS2835</b> strip: kept. The Energy strip LPLS60E is not made in neutral white (NW).</li>
+    <li><b>LEPR08DN</b>, <b>LEPR05D</b>, <b>LECOBB07 RG</b>, <b>LPL2414E BK</b> are now in the Energy Series list, same codes and colours.</li>
+  </ul>
+
+  <h2>Full list for the quotation</h2>
+  <div class="meta">
+    <div><b>Brand</b>Luker (price lists Dec 2026)</div>
+    <div><b>Lines</b><span id="nLines"></span></div>
+    <div><b>Colour codes</b><span class="cc ww">WW</span> warm 3000 K · <span class="cc nw">NW</span> neutral 4000 K · <span class="cc wh">WH</span> cool 6500 K</div>
+    <div><b>Shop / date</b><span class="fill"></span></div>
+  </div>
+  <div class="tbl">
+    <table>
+      <colgroup><col class="c-n"><col class="c-ph"><col><col class="c-chg"><col class="c-col"><col class="c-body"><col class="c-q"><col class="c-use"><col class="c-b pc"><col class="c-b pc"></colgroup>
+      <thead><tr><th>#</th><th>Photo</th><th>Code and item</th><th>Change</th><th>Light colour</th><th>Body colour</th><th style="text-align:right">Qty</th><th>Where it goes</th><th class="pc">Rate</th><th class="pc">Amount</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot class="pc" id="tot"></tfoot>
+    </table>
+  </div>
+  <div class="sign"><span>Prepared by</span><span>Shop: name, signature and date</span></div>
+  <ul class="foot">
+    <li>Photos and specs are from the Luker price lists of Dec 2026 (and May 2026 for items not shown in the new list). The photo shows the type of fitting; its body colour may differ.</li>
+    <li>LED strip is sold in 5 m rolls. The profiles come in 2 m lengths.</li>
+    <li>The magnetic track (LMTCHRC2MBK) is already fixed in the hall ceiling, so it is not on this list. Only its heads, drivers and connectors are.</li>
+  </ul>
+</main>
+<script src="lights-data.js"></script>
+<script>
+(function () {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // the four swaps made for the Dec 2026 lists: earlier code -> new code
+  const SWAP = {
+    'LEPR12DN': { code: 'LEPR12D', why: 'LEPR12DN is now made in warm white (WW) only; the kitchen and work area need neutral white (NW). LEPR12D is the same 12 W and the same Ø 145 mm size, in NW.', dif: 'Ceiling hole Ø 125 mm (was Ø 115 mm): tell the ceiling worker.' },
+    'LSD12': { code: 'LESD10V1', why: 'Volto Energy 12 V driver, 120 W. The biggest cove run (hall, 15.4 m at 6 W/m ≈ 92 W) uses 77 % of it; the bedrooms use about 66 %. Smaller and much cheaper than the 150 W LSD12.', dif: '138 × 50 × 23 mm (was 217 × 52 × 30 mm).' },
+    'LSD02': { code: 'LESD02V1', why: 'Volto Energy 12 V driver, 24 W, for the 2 m kitchen strip (about 12 W). Same rating as LSD02, cheaper.', dif: '95 × 35 × 23 mm.' },
+    'LMTDR100': { code: 'LMTDR100N', why: 'The new Fuoco magnetic driver: same 48 V, 100 W, black. Cheaper than LMTDR100.', dif: '219 × 22 × 44 mm. Confirm with the dealer it suits the LMTCHRC2MBK track.' },
+  };
+  const NEWP = {
+    'LEPR12D': { code: 'LEPR12D', img: 'lepr12d', name: 'Esso Energy panel, round, concealed', pg: 'Energy 4', w: '12 W', size: 'Ø 145 × 30 mm', cut: 'Ø 125 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc' },
+    'LESD10V1': { code: 'LESD10V1', img: 'lesd10v1', name: 'Volto Energy strip driver 12 V, 10 A (120 W)', pg: 'Energy 6', w: '120 W', size: '138 × 50 × 23 mm', cut: 'above the false ceiling, reachable', body: '—', unit: 'pc' },
+    'LESD02V1': { code: 'LESD02V1', img: 'lesd02v1', name: 'Volto Energy strip driver 12 V, 2 A (24 W)', pg: 'Energy 6', w: '24 W', size: '95 × 35 × 23 mm', cut: 'inside the cabinet', body: '—', unit: 'pc' },
+    'LMTDR100N': { code: 'LMTDR100N', img: 'lmtdr100', name: 'Fuoco magnetic track driver 48 V (new)', w: '100 W', size: '219 × 22 × 44 mm', cut: 'above the false ceiling, behind an access panel', body: 'Black', unit: 'pc' },
+  };
+  const P = Object.assign(Object.fromEntries(PROD.map(p => [p.code, p])), NEWP);
+  const cc = c => !c ? '<span class="cc x">—</span>' : `<span class="cc ${/confirm/.test(c) ? 'tbc' : c === 'WW' ? 'ww' : c === 'NW' ? 'nw' : c === 'WH' ? 'wh' : 'x'}">${esc(c)}</span>`;
+  const same = (rc, qc) => { rc = rc === '3in1' ? '3-in-1' : rc; return rc.endsWith('?') ? /confirm/.test(qc) : rc === qc || (!rc && !qc); };
+  const SW = { white: '#fff', black: '#111', aluminium: 'linear-gradient(135deg,#d9dcdf,#9ea3a8)' };
+  const bodyCell = b => { if (!b || b === '—') return '<span style="color:var(--muted)">—</span>';
+    const m = b.match(/^([^(,]+)[,(]?\s*(.*?)\)?$/), main = m[1].trim(), rest = m[2];
+    return `<span class="sw" style="background:${SW[main.toLowerCase()] || '#ccc'}"></span>${esc(main)}${rest ? `<small>${esc(rest)}</small>` : ''}`; };
+  const photo = (p, cls) => `<div class="${cls}">${p && p.img ? `<img src="../misc/img/luker/${p.img}.jpg" alt="${esc(p.code)} photo" loading="lazy">` : '<span style="color:#aaa;font-size:.72rem">no photo</span>'}</div>`;
+  // new quotation lines: same as the earlier list, with the swapped codes
+  const Q2 = QUOTE.map(([code, col, qty, unit, note]) => ({ old: code, code: SWAP[code] ? SWAP[code].code : code, col, qty, unit, note }));
+  const qp = new URLSearchParams(location.search), PRICED = qp.has('price'), KIND = (qp.get('price') || 'mrp').toLowerCase() === 'dlp' ? 'dlp' : 'mrp';
+  // swap cards
+  document.getElementById('swaps').innerHTML = Object.entries(SWAP).map(([o, s]) => { const q = Q2.find(x => x.old === o);
+    return `<article class="swap" data-old="${esc(o)}"><div class="pair"><div class="old">${photo(P[o], 'ph2')}<span class="t">${esc(o)}</span></div><span class="arrow" aria-label="becomes">→</span><div>${photo(P[s.code], 'ph2')}${esc(s.code)}</div></div>
+      <p><b>${q ? `${q.qty} ${q.unit === 'm' ? 'm' : 'pc'}${q.col ? ' · ' + esc(q.col) : ''}` : ''}</b> · ${esc(s.why)}</p><div class="dif">${esc(s.dif)}</div><div class="dif pc" data-swp></div></article>`; }).join('');
+  // the full table
+  const seen = {};
+  document.getElementById('rows').innerHTML = Q2.map((L, i) => {
+    const { old, code, col, qty, unit, note } = L, p = P[code] || {}, chg = old !== code; const first = !seen[code]; seen[code] = 1;
+    const use = []; ROOMS.forEach(([f, room, items]) => items.forEach(([c, q, rc]) => { if (c === old && (QUOTE.filter(x => x[0] === old).length === 1 || same(rc, col))) use.push(`${f.replace(' · outside', ', outside')} · ${room}: ${q}`); }));
+    const spec = [p.w && p.w !== '—' && `${p.w}`, p.size && p.size !== '—' && `size ${p.size}`, p.cut && `fixing ${p.cut}`].filter(Boolean);
+    return `<tr data-code="${esc(code)}"${first ? ` id="${lightId(code)}"` : ''}><td class="n">${i + 1}</td>
+      <td class="ph">${photo(p, '')}</td>
+      <td><div class="code">${esc(code)}</div><div class="nm">${esc(p.name || '')}</div><div class="sp">${spec.map(s => `<span>${esc(s)}</span>`).join(' · ')}</div>${chg ? `<div class="was">in place of <s>${esc(old)}</s></div>` : ''}${note ? `<div class="warn">${esc(note)}</div>` : ''}${!chg && p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</td>
+      <td><span class="chg ${chg ? 'new' : 'same'}">${chg ? 'New code' : 'Same'}</span></td>
+      <td>${cc(col)}</td><td class="bd">${bodyCell(p.body)}</td><td class="q">${qty}<small>${unit === 'm' ? 'metre' : 'pc'}</small></td>
+      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(old)}${/^(WW|NW|WH)$/.test(col) ? '&col=' + col : ''}">Show in 3D ↗</a></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
+  }).join('');
+  document.getElementById('nLines').textContent = `${Q2.length} lines, ${new Set(Q2.map(q => q.code)).size} codes (${Object.keys(SWAP).length} new codes)`;
+  // prices only with ?price (MRP) or ?price=dlp: new from lights-prices-dec2026.json, earlier from lights-prices.json
+  if (PRICED) Promise.all(['lights-prices-dec2026.json', 'lights-prices.json'].map(f => fetch(f).then(r => r.json()))).then(([N, O]) => {
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN'); let sum = 0, old = 0, ask = [];
+    document.querySelectorAll('#rows tr[data-code]').forEach((tr, i) => { const L = Q2[i], pr = N[L.code], po = O[L.old];
+      if (po) old += L.qty * po[KIND];
+      if (!pr) { tr.querySelector('[data-rate]').textContent = 'ask'; ask.push(L.code); return; }
+      const r = pr[KIND]; tr.querySelector('[data-rate]').textContent = inr(r) + (L.unit === 'm' ? '/m' : ''); tr.querySelector('[data-amt]').textContent = inr(L.qty * r); sum += L.qty * r; });
+    document.getElementById('tot').innerHTML = `<tr><td colspan="9" style="text-align:right">Total (${KIND.toUpperCase()}, Luker Dec 2026)${ask.length ? ` · ${ask.length} lines to ask` : ''}</td><td class="r">${inr(sum)}</td></tr>`;
+    document.querySelectorAll('[data-swp]').forEach(d => { const o = d.closest('.swap').dataset.old, L = Q2.find(x => x.old === o), a = O[o], b = N[L.code]; if (!a || !b) return;
+      const sv = (a[KIND] - b[KIND]) * L.qty; d.textContent = `${KIND.toUpperCase()} ${inr(a[KIND])} → ${inr(b[KIND])} each · ${sv >= 0 ? 'saves' : 'costs'} ${inr(Math.abs(sv))} on ${L.qty}`; });
+    document.getElementById('cmpt').innerHTML = `<div class="meta" style="margin-top:10px"><div><b>Earlier list (May 2026 prices)</b>${inr(old)}</div><div><b>This list (Dec 2026 prices)</b>${inr(sum)}</div><div><b>Difference</b>${sum <= old ? 'saves ' : 'costs '}${inr(Math.abs(old - sum))}</div><div><b>Prices</b>${KIND.toUpperCase()}, end caps not priced</div></div>`;
+    document.body.classList.add('priced'); }).catch(() => alert('Could not load the price files'));
+  // find box and #L-CODE
+  const rows = [...document.querySelectorAll('#rows tr')];
+  const mark = code => { rows.forEach(r => r.classList.toggle('hit', !!code && r.dataset.code === code)); };
+  function fromHash() { const id = decodeURIComponent(location.hash.slice(1)); const r = id && document.getElementById(id); if (!r) return mark(null); mark(r.dataset.code); r.scrollIntoView({ block: 'center' }); }
+  addEventListener('hashchange', fromHash); fromHash();
+  document.getElementById('rows').addEventListener('toggle', e => { const d = e.target, tr = d.closest('tr'); tr.classList.toggle('open', d.open);
+    const nx = tr.nextElementSibling; if (nx && nx.classList.contains('places')) nx.remove();
+    if (d.open) { const r = document.createElement('tr'); r.className = 'places open'; r.innerHTML = `<td colspan="${PRICED ? 10 : 8}"><b>${tr.dataset.code}</b> goes in:${d.querySelector('ul').outerHTML}</td>`; tr.after(r); } }, true);
+  document.getElementById('q').addEventListener('input', e => { const v = e.target.value.trim().toUpperCase().replace(/\s+/g, ' ');
+    rows.forEach(r => r.classList.toggle('hide', !!v && !r.dataset.code.includes(v) && !r.textContent.toUpperCase().includes(v))); });
+})();
+</script>
+</body>
+</html>
