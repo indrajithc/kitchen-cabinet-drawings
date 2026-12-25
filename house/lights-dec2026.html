@@ -266,7 +266,6 @@ body.priced .cmpt { display: block; }
         ${row('Size', x => esc(x.size))}
         ${row('Ceiling hole', x => esc(x.cut))}
         ${row('Light colour', () => cc(L.col), false)}
-        ${row('Colours made', x => esc(x.avail))}
         ${row('Body colour', x => esc(x.body))}
         ${row('Note', (x, k) => k ? `<span class="${x.lo ? 'warn' : ''}">${esc(x.note)}</span>` : 'as on the list', false)}
         ${priceRows}</tbody></table></article>`; }).join('');
