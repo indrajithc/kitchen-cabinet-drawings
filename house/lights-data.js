@@ -6,7 +6,7 @@ const PROD = [
   { code: 'LEPR08DN', img: 'lepr08dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '8 W', size: 'Ø 120 × 25 mm', cut: 'Ø 93 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 20 },
   { code: 'LEPR12DN', img: 'lepr12dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '12 W', size: 'Ø 145 × 30 mm', cut: 'Ø 115 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 20 },
   { code: 'LCOB602SQ', img: 'lcob602sq', name: 'Corvus mini linear COB, 4 heads, concealed', pg: 9, w: '12 W', size: 'about 125 × 36 mm', cut: '120 × 25 mm', avail: 'ask the dealer', body: 'White (photo shows the black one, LCOBB602SQ)', unit: 'pc' },
-  { code: 'LAGCOB12', img: '', name: 'Corvus anti-glare COB downlight 25°, concealed', pg: 8, w: '12 W', size: 'about Ø 85 (check at the shop)', cut: 'about Ø 75 mm (confirm with the dealer)', avail: 'WH, WW, NW', body: 'White', unit: 'pc' },
+  { code: 'LAGCOB12', img: 'lagcob12', name: 'Corvus anti-glare COB downlight 25°, trimless, concealed', pg: 8, w: '12 W', size: 'Ø 79 × 80 mm', cut: 'Ø 69 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc' },
   { code: 'LMR14', img: 'lmr14', name: 'Lita T10 mirror light bar, 3-in-1', pg: 18, w: '14 W', size: 'about 40 long (check at the shop)', cut: 'surface, on the wall', avail: '3 IN 1 (switch WH / NW / WW)', body: 'White', unit: 'pc' },
   { code: 'LT520P', img: 'lt520p', name: 'Lumos Ecco T5 tube set, 4 ft', pg: 3, w: '20 W', size: '4 ft', cut: 'surface (clips)', avail: 'WH, WW only (no NW)', body: 'White', unit: 'pc', pkg: 30 },
   { code: 'LT5-24P', img: 'lt5-24p', name: 'Lumos Ecco T5 tube set, 1100 mm', pg: 3, w: '24 W', size: '1100 mm', cut: 'surface (clips)', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 30 },

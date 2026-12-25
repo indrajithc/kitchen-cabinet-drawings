@@ -1432,9 +1432,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     }
     cob(424, 547, 1324, 547, ZF, 'spread evenly from the first floor family living along the railing on the long edge of the double-height void, reachable from the first floor (6, about 72 W, about 1.8 m apart; not meant to read as a line)', 6);
     cob(436, 683, 616, 683, ZF, 'first floor family living (sitting zone), about 85 in from the front wall: clear of a TV there, close enough to light the wall side (2, one at each end; the middle one dropped)', 2);
-    // staircase: a single anti-glare COB downlight over each flight (Luker Corvus LAGCOB12, 12 W, 25°, white, cut-out about Ø 7.5), in the plain false ceiling over the stair (570)
+    // staircase: a single anti-glare COB downlight over each flight (Luker Corvus LAGCOB12, 12 W, 25°, white, Ø 7.9, cut-out Ø 6.9), in the plain false ceiling over the stair (570)
     [618, 718].forEach(y => { beamCone(190, y, ZF - 2.2, FF / 2, 40, 'N'); cyl(190, y, ZF - 1.5, ZF, 6.4, E.rim); cyl(190, y, ZF - 2.2, ZF - 1.5, 2.2, E.led);
-      el(`Anti-glare COB downlight (Luker Corvus LAGCOB12, 12 W, 25° narrow beam, white body, cut-out about Ø 7.5), staircase, one over each flight, in the plain false ceiling over the stair (570)`, `FF ceiling, at X 190, Y ${y}`, 190, y, ZF); });
+      el(`Anti-glare COB downlight (Luker Corvus LAGCOB12, 12 W, 25° narrow beam, white body, Ø 7.9, cut-out Ø 6.9), staircase, one over each flight, in the plain false ceiling over the stair (570)`, `FF ceiling, at X 190, Y ${y}`, 190, y, ZF); });
     FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
     ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
     // first floor boards (the drawing gives them no codes)
