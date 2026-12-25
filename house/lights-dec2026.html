@@ -226,7 +226,7 @@ body.priced .cmpt { display: block; }
     <h3>Strips, drivers and outdoor channel</h3>
     <ul>
       <li><input type="checkbox" aria-label="done"><span><b>Volto LESD10V1</b> (120 W): quality and warranty against Ampio LSD12. Hall cove uses 77 % of it: take <b>LSD12 for the 2 hall drivers</b> if the price is close.</span></li>
-      <li><input type="checkbox" aria-label="done"><span><b>LS2835</b> in both WW (55 m) and NW (40 m), 5 m rolls.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LS2835</b> in both WW (55 m, includes 2.1 m for the 2 hall exhaust vent rings) and NW (40 m), 5 m rolls.</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LSO2835N</b> outdoor strip 46 m: black or orange packing? The connector changes with it: <b>LSOC2835 ECN 220V</b> for black, LSOC2835 220V for orange, ECN2 220V for the N2 strip.</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>End caps</b>: code and price for the LSO2835N strip (×5) and the LPL2414E BK profile (×10). Are mounting clips (LSOCL2835) needed?</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LPL2414E BK</b> must be black with white diffuser (SQ-1 gave aluminium), 23 lengths of 2 m.</span></li>
@@ -277,14 +277,14 @@ body.priced .cmpt { display: block; }
   const SWAP = {
     'LEPR12DN': { code: 'LEPR12D', why: 'LEPR12DN is now made in warm white (WW) only; the kitchen and work area need neutral white (NW). LEPR12D is the same 12 W and the same Ø 145 mm size, in NW.', dif: 'Ceiling hole Ø 125 mm (was Ø 115 mm): tell the ceiling worker.' },
     'LSD12': { code: 'LESD10V1', why: 'Volto Energy 12 V driver, 120 W. The biggest cove run (hall, 15.4 m at 6 W/m ≈ 92 W) uses 77 % of it; the bedrooms use about 66 %. Smaller and much cheaper than the 150 W LSD12.', dif: '138 × 50 × 23 mm (was 217 × 52 × 30 mm).' },
-    'LSD02': { code: 'LESD02V1', why: 'Volto Energy 12 V driver, 24 W, for the 2 m kitchen strip (about 12 W). Same rating as LSD02, cheaper.', dif: '95 × 35 × 23 mm.' },
+    'LSD02': { code: 'LESD02V1', why: 'Volto Energy 12 V driver, 24 W: 3 pcs, one for the 2 m kitchen strip (about 12 W) and one for each hall exhaust vent ring (about 6 W). Same rating as LSD02, cheaper.', dif: '95 × 35 × 23 mm.' },
     'LMTDR100': { code: 'LMTDR100N', why: 'The new Fuoco magnetic driver: same 48 V, 100 W, black. Cheaper than LMTDR100.', dif: '219 × 22 × 44 mm. Confirm with the dealer it suits the LMTCHRC2MBK track.' },
   };
   const NEWP = {
     'LEPR12D': { code: 'LEPR12D', img: 'lepr12d', name: 'Esso Energy panel, round, concealed', pg: 'Energy 4', w: '12 W', size: 'Ø 145 × 30 mm', cut: 'Ø 125 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc' },
     'LVR08D': { code: 'LVR08D', img: 'lvr08d', name: 'Vito downlight, round, concealed', pg: 'main 7', w: '8 W', size: 'Ø 100 × 30 mm', cut: 'Ø 75 mm', avail: 'WH, NW, WW', body: 'White', unit: 'pc' },
     'LESD10V1': { code: 'LESD10V1', img: 'lesd10v1', name: 'Volto Energy strip driver 12 V, 10 A (120 W)', pg: 'Energy 6', w: '120 W', size: '138 × 50 × 23 mm', cut: 'above the false ceiling, reachable', body: '—', unit: 'pc' },
-    'LESD02V1': { code: 'LESD02V1', img: 'lesd02v1', name: 'Volto Energy strip driver 12 V, 2 A (24 W)', pg: 'Energy 6', w: '24 W', size: '95 × 35 × 23 mm', cut: 'inside the cabinet', body: '—', unit: 'pc' },
+    'LESD02V1': { code: 'LESD02V1', img: 'lesd02v1', name: 'Volto Energy strip driver 12 V, 2 A (24 W)', pg: 'Energy 6', w: '24 W', size: '95 × 35 × 23 mm', cut: 'inside the cabinet (kitchen); beside each hall exhaust vent, above the floating ceiling', body: '—', unit: 'pc' },
     'LMTDR100N': { code: 'LMTDR100N', img: 'lmtdr100', name: 'Fuoco magnetic track driver 48 V (new)', w: '100 W', size: '219 × 22 × 44 mm', cut: 'above the false ceiling, behind an access panel', body: 'Black', unit: 'pc' },
   };
   // panels: the closest panel from the main (premium) Dec 2026 list, size and colour first
