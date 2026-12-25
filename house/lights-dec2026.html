@@ -98,7 +98,43 @@ tr.hide { display: none; }
   .sign span { border-top: 1px solid #000; padding-top: 3px; min-width: 40%; }
 }
 
-col.c-chg { width: 96px; }
+table { min-width: 1080px; }
+col.c-chg { width: 96px; } col.c-prem { width: 190px; }
+.itm { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; break-inside: avoid; }
+.ihead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.ihead .n { font-family: var(--mono); color: var(--muted); }
+.ihead .t { font-weight: 600; font-size: 1rem; }
+.ihead .in3d { margin: 0 0 0 auto; }
+.cmp { width: 100%; min-width: 0; border-collapse: collapse; font-size: .88rem; table-layout: fixed; }
+.cmp th, .cmp td { border-bottom: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.cmp thead th { position: static; font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: color-mix(in srgb, var(--sheet) 92%, var(--accent)); }
+.cmp thead th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.cmp th[scope=row] { width: 140px; color: var(--muted); font-weight: 500; font-size: .82rem; }
+.cmp td.d { background: #fff0f0; color: #c92a2a; font-weight: 600; }
+.cmp td.d::after { content: "differs"; margin-left: 8px; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: #c92a2a; color: #fff; padding: 1px 6px; border-radius: 4px; vertical-align: 1px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cmp td.d { background: #3a1d1d; color: #ff9b9b; } }
+.cmp .photo { width: 120px; height: 90px; border-radius: 8px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
+.cmp .photo img { max-width: 100%; max-height: 100%; object-fit: contain; min-width: 0; }
+.cmp .photo.none { background: #eee; color: #999; font-size: .76rem; }
+.cmp .code { font-size: .95rem; }
+.cmp tr.pc th, .cmp tr.pc td { background: color-mix(in srgb, var(--sheet) 94%, #e0b400); }
+.advice { padding: 10px 14px; font-size: .9rem; }
+@media (max-width: 640px) {
+  .cmp { font-size: .8rem; } .cmp th, .cmp td { padding: 6px 5px; } .cmp th[scope=row] { width: 24%; font-size: .72rem; }
+  .cmp thead th { font-size: .62rem; letter-spacing: 0; } .cmp .photo { width: 100%; max-width: 100px; height: 66px; }
+  .cmp td.d::after { display: block; width: max-content; margin: 3px 0 0; } .ihead { padding: 10px; }
+}
+@media print { .cmp .photo { width: 70px; height: 52px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .cmp { font-size: 7.6pt; } .cmp th, .cmp td { padding: 3px 6px; } .cmp td.d, .cmp td.d::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.prem { font-size: .8rem; }
+.prem .pp { display: flex; gap: 8px; align-items: flex-start; }
+.prem .pp div.i { flex: 0 0 56px; height: 44px; border-radius: 5px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
+.prem .pp img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.prem .pc2 { font-family: var(--mono); font-weight: 600; color: var(--accent); white-space: nowrap; }
+.prem .m { color: var(--muted); }
+.prem .lo { color: #9a4a00; }
+.prem .alt { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
+td.none { color: var(--muted); }
+@media print { col.c-prem { width: 120px; } .prem .pp div.i { flex-basis: 34px; height: 28px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .prem { font-size: 7pt; } }
 .chg { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; letter-spacing: .03em; }
 .chg.new { background: #ffe9a8; color: #5a4000; }
 .chg.same { background: #e3f1e6; color: #1d5a2c; }
@@ -151,6 +187,10 @@ body.priced .cmpt { display: block; }
   <div class="swaps" id="swaps"></div>
   <div class="cmpt" id="cmpt"></div>
 
+  <h2>Premium panel option</h2>
+  <p class="lead">The shop may not stock the Energy Series panels. For each panel line the table below also shows the closest panel from the main price list, matched on size and light colour first. Choose one per line; the ceiling hole changes with the choice.</p>
+  <div id="pcmp"></div>
+
   <h2>Kept the same, with a note</h2>
   <ul class="keep">
     <li><b>LMTLN18</b> magnetic head: the list now also has <b>LMTLN18N</b>, same price, 329 mm long instead of 322 mm. Take it only if the dealer confirms it fits the track already fixed (LMTCHRC2MBK).</li>
@@ -168,8 +208,8 @@ body.priced .cmpt { display: block; }
   </div>
   <div class="tbl">
     <table>
-      <colgroup><col class="c-n"><col class="c-ph"><col><col class="c-chg"><col class="c-col"><col class="c-body"><col class="c-q"><col class="c-use"><col class="c-b pc"><col class="c-b pc"></colgroup>
-      <thead><tr><th>#</th><th>Photo</th><th>Code and item</th><th>Change</th><th>Light colour</th><th>Body colour</th><th style="text-align:right">Qty</th><th>Where it goes</th><th class="pc">Rate</th><th class="pc">Amount</th></tr></thead>
+      <colgroup><col class="c-n"><col class="c-ph"><col><col class="c-chg"><col class="c-col"><col class="c-body"><col class="c-q"><col class="c-use"><col class="c-prem"><col class="c-b pc"><col class="c-b pc"></colgroup>
+      <thead><tr><th>#</th><th>Photo</th><th>Code and item</th><th>Change</th><th>Light colour</th><th>Body colour</th><th style="text-align:right">Qty</th><th>Where it goes</th><th>Premium panel option (main list)</th><th class="pc">Rate</th><th class="pc">Amount</th></tr></thead>
       <tbody id="rows"></tbody>
       <tfoot class="pc" id="tot"></tfoot>
     </table>
@@ -198,6 +238,39 @@ body.priced .cmpt { display: block; }
     'LESD02V1': { code: 'LESD02V1', img: 'lesd02v1', name: 'Volto Energy strip driver 12 V, 2 A (24 W)', pg: 'Energy 6', w: '24 W', size: '95 × 35 × 23 mm', cut: 'inside the cabinet', body: '—', unit: 'pc' },
     'LMTDR100N': { code: 'LMTDR100N', img: 'lmtdr100', name: 'Fuoco magnetic track driver 48 V (new)', w: '100 W', size: '219 × 22 × 44 mm', cut: 'above the false ceiling, behind an access panel', body: 'Black', unit: 'pc' },
   };
+  // panels: the closest panel from the main (premium) Dec 2026 list, size and colour first
+  const PREM = {
+    'LEPR05D': [{ code: 'LIPR03 N', img: 'lipr-n', name: 'Liviano slim panel', w: '3 W', size: 'Ø 82 × 22 mm', cut: 'Ø 66 mm', avail: 'WH, NW, WW', note: 'Same size; 3 W, so about 40 % less light than 5 W', lo: 1, body: 'White' },
+                { code: 'LDR05 MTL', img: 'ldr05mtl', name: 'Duro downlight, metal body', w: '5 W', size: 'Ø 98 × 45 mm', cut: 'Ø 65 mm', avail: 'WW and colours', note: 'Same 5 W light, but a wider Ø 98 rim', body: 'White' }],
+    'LEPR08DN': [{ code: 'LIPR06 N', img: 'lipr-n', name: 'Liviano slim panel', w: '6 W', size: 'Ø 120 × 22 mm', cut: 'Ø 103 mm', avail: 'WH, NW, WW', note: 'Same Ø 120 size; 6 W instead of 8 W (fine for toilets and dress areas)', lo: 1, body: 'White' }],
+    'LEPR12DN': [{ code: 'LNPR12N', img: 'lnpr12n', name: 'Elegant Neo slim panel', w: '12 W', size: 'Ø 146 × 20 mm', cut: 'Ø 130 mm', avail: 'WH, NW, WW', note: 'Same 12 W and Ø 145 size, in NW', body: 'White' }],
+  };
+  const premCell = (old, col) => { const L = PREM[old]; if (!L) return '<td class="none">—</td>';
+    return `<td class="prem">${L.map((x, k) => `<div class="${k ? 'alt' : ''}"><div class="pp"><div class="i">${x.img ? `<img src="../misc/img/luker/${x.img}.jpg" alt="${esc(x.code)} photo" loading="lazy">` : '<span style="color:#aaa;font-size:.6rem">no photo</span>'}</div><div><span class="pc2">${esc(x.code)}</span>${k ? ' <span class="m">(or)</span>' : ''} ${cc(col)}<div class="m">${esc(x.name)} · ${esc(x.w)} · ${esc(x.size)} · hole ${esc(x.cut)}</div></div></div><div class="${x.lo ? 'lo' : 'm'}">${esc(x.note)}</div><div class="pc m" data-prem="${esc(x.code)}"></div></div>`).join('')}</td>`; };
+  // spec-by-spec cards for the panel lines: Energy panel on this list against the premium option(s); with prices, rate and amount rows too
+  function panelCards(N) {
+    const ph = x => x && x.img ? `<div class="photo"><img src="../misc/img/luker/${x.img}.jpg" alt="${esc(x.code)} photo"></div>` : '<div class="photo none">no photo</div>';
+    const nrm = v => String(v ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '').toLowerCase().split(',').sort().join(',');   // 'WH, WW, NW' = 'WH, NW, WW'
+    const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    document.getElementById('pcmp').innerHTML = Object.entries(PREM).map(([old, opts], i) => {
+      const L = Q2.find(x => x.old === old), e = P[L.code] || {}, cols = [e, ...opts], u = L.unit === 'm' ? 'm' : 'pc';
+      const row = (label, f, cmp = true, cls = '') => { const v = cols.map(f); return `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${label}</th>${v.map((x, k) => `<td class="${cmp && k && nrm(x) !== nrm(v[0]) ? 'd' : ''}">${x ?? '—'}</td>`).join('')}</tr>`; };
+      const pr = x => N && N[x.code] ? N[x.code] : null;
+      const priceRows = N ? row('MRP each', x => pr(x) ? inr(pr(x).mrp) : 'ask', false, 'pc') + row('DLP each', x => pr(x) ? inr(pr(x).dlp) : 'ask', false, 'pc') + row(`Amount (${KIND.toUpperCase()} × ${L.qty})`, x => pr(x) ? inr(L.qty * pr(x)[KIND]) : 'ask', false, 'pc') : '';
+      return `<article class="itm"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(L.code)} · ${esc(L.col)} × ${L.qty} ${u}</span><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(old)}&col=${L.col}">Show in 3D ↗</a></div>
+        <table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">This list<small>Energy Series</small></th>${opts.map((x, k) => `<th scope="col">Premium option ${opts.length > 1 ? k + 1 : ''}<small>main list</small></th>`).join('')}</tr></thead><tbody>
+        ${row('Photo', ph, false)}
+        ${row('Code', x => `<span class="code">${esc(x.code)}</span>`)}
+        ${row('Product', x => esc(x.name), false)}
+        ${row('Power', x => esc(x.w))}
+        ${row('Size', x => esc(x.size))}
+        ${row('Ceiling hole', x => esc(x.cut))}
+        ${row('Light colour', () => cc(L.col), false)}
+        ${row('Colours made', x => esc(x.avail))}
+        ${row('Body colour', x => esc(x.body))}
+        ${row('Note', (x, k) => k ? `<span class="${x.lo ? 'warn' : ''}">${esc(x.note)}</span>` : 'as on the list', false)}
+        ${priceRows}</tbody></table></article>`; }).join('');
+  }
   const P = Object.assign(Object.fromEntries(PROD.map(p => [p.code, p])), NEWP);
   const cc = c => !c ? '<span class="cc x">—</span>' : `<span class="cc ${/confirm/.test(c) ? 'tbc' : c === 'WW' ? 'ww' : c === 'NW' ? 'nw' : c === 'WH' ? 'wh' : 'x'}">${esc(c)}</span>`;
   const same = (rc, qc) => { rc = rc === '3in1' ? '3-in-1' : rc; return rc.endsWith('?') ? /confirm/.test(qc) : rc === qc || (!rc && !qc); };
@@ -209,6 +282,7 @@ body.priced .cmpt { display: block; }
   // new quotation lines: same as the earlier list, with the swapped codes
   const Q2 = QUOTE.map(([code, col, qty, unit, note]) => ({ old: code, code: SWAP[code] ? SWAP[code].code : code, col, qty, unit, note }));
   const qp = new URLSearchParams(location.search), PRICED = qp.has('price'), KIND = (qp.get('price') || 'mrp').toLowerCase() === 'dlp' ? 'dlp' : 'mrp';
+  panelCards(null);
   // swap cards
   document.getElementById('swaps').innerHTML = Object.entries(SWAP).map(([o, s]) => { const q = Q2.find(x => x.old === o);
     return `<article class="swap" data-old="${esc(o)}"><div class="pair"><div class="old">${photo(P[o], 'ph2')}<span class="t">${esc(o)}</span></div><span class="arrow" aria-label="becomes">→</span><div>${photo(P[s.code], 'ph2')}${esc(s.code)}</div></div>
@@ -224,7 +298,7 @@ body.priced .cmpt { display: block; }
       <td><div class="code">${esc(code)}</div><div class="nm">${esc(p.name || '')}</div><div class="sp">${spec.map(s => `<span>${esc(s)}</span>`).join(' · ')}</div>${chg ? `<div class="was">in place of <s>${esc(old)}</s></div>` : ''}${note ? `<div class="warn">${esc(note)}</div>` : ''}${!chg && p.warn ? `<div class="warn">${esc(p.warn)}</div>` : ''}</td>
       <td><span class="chg ${chg ? 'new' : 'same'}">${chg ? 'New code' : 'Same'}</span></td>
       <td>${cc(col)}</td><td class="bd">${bodyCell(p.body)}</td><td class="q">${qty}<small>${unit === 'm' ? 'metre' : 'pc'}</small></td>
-      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(old)}${/^(WW|NW|WH)$/.test(col) ? '&col=' + col : ''}">Show in 3D ↗</a></td><td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
+      <td class="use"><details><summary>${use.length} place${use.length === 1 ? '' : 's'}</summary><ul>${use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(old)}${/^(WW|NW|WH)$/.test(col) ? '&col=' + col : ''}">Show in 3D ↗</a></td>${premCell(old, col)}<td class="blank pc r" data-rate></td><td class="blank pc r" data-amt></td></tr>`;
   }).join('');
   document.getElementById('nLines').textContent = `${Q2.length} lines, ${new Set(Q2.map(q => q.code)).size} codes (${Object.keys(SWAP).length} new codes)`;
   // prices only with ?price (MRP) or ?price=dlp: new from lights-prices-dec2026.json, earlier from lights-prices.json
@@ -234,10 +308,15 @@ body.priced .cmpt { display: block; }
       if (po) old += L.qty * po[KIND];
       if (!pr) { tr.querySelector('[data-rate]').textContent = 'ask'; ask.push(L.code); return; }
       const r = pr[KIND]; tr.querySelector('[data-rate]').textContent = inr(r) + (L.unit === 'm' ? '/m' : ''); tr.querySelector('[data-amt]').textContent = inr(L.qty * r); sum += L.qty * r; });
-    document.getElementById('tot').innerHTML = `<tr><td colspan="9" style="text-align:right">Total (${KIND.toUpperCase()}, Luker Dec 2026)${ask.length ? ` · ${ask.length} lines to ask` : ''}</td><td class="r">${inr(sum)}</td></tr>`;
+    document.getElementById('tot').innerHTML = `<tr><td colspan="10" style="text-align:right">Total (${KIND.toUpperCase()}, Luker Dec 2026)${ask.length ? ` · ${ask.length} lines to ask` : ''}</td><td class="r">${inr(sum)}</td></tr>`;
     document.querySelectorAll('[data-swp]').forEach(d => { const o = d.closest('.swap').dataset.old, L = Q2.find(x => x.old === o), a = O[o], b = N[L.code]; if (!a || !b) return;
       const sv = (a[KIND] - b[KIND]) * L.qty; d.textContent = `${KIND.toUpperCase()} ${inr(a[KIND])} → ${inr(b[KIND])} each · ${sv >= 0 ? 'saves' : 'costs'} ${inr(Math.abs(sv))} on ${L.qty}`; });
     document.getElementById('cmpt').innerHTML = `<div class="meta" style="margin-top:10px"><div><b>Earlier list (May 2026 prices)</b>${inr(old)}</div><div><b>This list (Dec 2026 prices)</b>${inr(sum)}</div><div><b>Difference</b>${sum <= old ? 'saves ' : 'costs '}${inr(Math.abs(old - sum))}</div><div><b>Prices</b>${KIND.toUpperCase()}, end caps not priced</div></div>`;
+    // premium option prices, and the total if the first premium option is taken for every panel line
+    let premSum = sum; Q2.forEach(L => { const x = (PREM[L.old] || [])[0]; if (x && N[x.code] && N[L.code]) premSum += L.qty * (N[x.code][KIND] - N[L.code][KIND]); });
+    document.querySelectorAll('[data-prem]').forEach(d => { const pr = N[d.dataset.prem]; if (pr) d.textContent = `${KIND.toUpperCase()} ${inr(pr[KIND])} each`; });
+    panelCards(N);
+    document.getElementById('cmpt').querySelector('.meta').insertAdjacentHTML('beforeend', `<div><b>With the premium panels (first option)</b>${inr(premSum)}</div>`);
     document.body.classList.add('priced'); }).catch(() => alert('Could not load the price files'));
   // find box and #L-CODE
   const rows = [...document.querySelectorAll('#rows tr')];
@@ -246,7 +325,7 @@ body.priced .cmpt { display: block; }
   addEventListener('hashchange', fromHash); fromHash();
   document.getElementById('rows').addEventListener('toggle', e => { const d = e.target, tr = d.closest('tr'); tr.classList.toggle('open', d.open);
     const nx = tr.nextElementSibling; if (nx && nx.classList.contains('places')) nx.remove();
-    if (d.open) { const r = document.createElement('tr'); r.className = 'places open'; r.innerHTML = `<td colspan="${PRICED ? 10 : 8}"><b>${tr.dataset.code}</b> goes in:${d.querySelector('ul').outerHTML}</td>`; tr.after(r); } }, true);
+    if (d.open) { const r = document.createElement('tr'); r.className = 'places open'; r.innerHTML = `<td colspan="${PRICED ? 11 : 9}"><b>${tr.dataset.code}</b> goes in:${d.querySelector('ul').outerHTML}</td>`; tr.after(r); } }, true);
   document.getElementById('q').addEventListener('input', e => { const v = e.target.value.trim().toUpperCase().replace(/\s+/g, ' ');
     rows.forEach(r => r.classList.toggle('hide', !!v && !r.dataset.code.includes(v) && !r.textContent.toUpperCase().includes(v))); });
 })();
