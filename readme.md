@@ -83,6 +83,7 @@ house/lights-prices-dec2026.json   Luker MRP and DLP per code, Dec 2026 lists (a
 house/lights-ideas.html   Possible extra lights, not in the quotation: toilet ceiling options (top-corner glow, T5 batten, surface light) and hidden T5 / strip ideas room by room, each with how hard it is and how to bring power (toilets are tiled to the ceiling); approximate cost only with ?price
 house/lights-quotation-dec2026.pdf   A4 print of house/lights-dec2026.html (no prices), to give the shop
 luker-*-dec2026*.ignore.pdf   The Dec 2026 Luker price lists (git-ignored)
+C4100.ignore.pdf   Main door order (Cuirass PO C4100, 24.01.2026): painted GI single pivot door 147.5 × 239.5, frame 241 × 100 × 1.5 mm with sill and architrave, SS pivot hinges right, digital lock, 6 ft SS handle both sides, lens, Asian Paints Mineshaft 8285 matt (git-ignored; drawn in house/3d.html)
 readme.md               This file: full context, every decision and size
 tools/                  Helper scripts to sync the readme, tables and PDF; export-elec-plan.mjs writes house/elec-plan.json
 .nojekyll               Tells GitHub Pages to serve files as they are
