@@ -354,11 +354,14 @@ svg .lbl { fill: var(--muted); }
           <tr><td>GF master</td><td>74 × 44</td><td>44 × 20</td><td>74 × 10</td><td class="num">0.58 m²</td></tr>
           <tr><td>FF master</td><td>74 × 44</td><td>44 × 20</td><td>74 × 10</td><td class="num">0.58 m²</td></tr>
           <tr><td>FF toilet 1</td><td>70 × 44</td><td>44 × 20</td><td>70 × 10</td><td class="num">0.55 m²</td></tr>
-          <tr><td><b>GF wash area cubby</b> (planned)</td><td>84 × 49</td><td>49 × 33.3</td><td>84 × 10</td><td class="num">0.82 m²</td></tr>
+          <tr><td><b>GF wash area cubby</b> (planned)</td><td>84 × 49</td><td>49 × 33.3</td><td>80.6 × 10</td><td class="num">0.82 m²</td></tr>
         </tbody>
         <tfoot><tr><td colspan="4">Total 17 mm WPC (8 × 4 ft sheet = 2.97 m²)</td><td class="num">2.5 m², about 1 sheet</td></tr></tfoot>
       </table>
     </div>
+    <h4 class="cuth">GF wash area cubby: WPC pieces (17 mm, cut sizes)</h4>
+    <p class="note">Still floating: nothing touches the floor. The sides screw up into the box frame and to the wall (one side is on the front wall), and the back rail screws into the 892 wall, so the cubby hangs under the box with the floor clear up to 20. The bottom spans the full 84 under both sides; the back rail fits between the sides.</p>
+    <div class="cuts" id="cubbyCuts"></div>
     <p class="note">The boxes themselves need 2.9 m² of WPC (see WPC pieces above), about 1 sheet: the 2 spare 17 mm sheets from the kitchen order cover it. With the shelves too: about 5.4 m², 2 sheets with almost nothing left, so buy 1 more sheet if the shelves are made. If you skip the shelf, the box is the same as above.</p>
 
     <h3>Fixing order</h3>
@@ -532,6 +535,11 @@ svg .lbl { fill: var(--muted); }
     wpc('Master toilet, GF and FF (make 2) · about 0.69 m² each', 74, 49, 47.3, 'OPEN SIDE'),
     wpc('FF toilet 1 · about 0.66 m²', 70, 49, 47.3, 'GLASS SIDE'),
     wpc('GF wash area · about 0.82 m²', 84, 54, 52.3, 'OPEN END')]);
+  cutSheets(document.getElementById('cubbyCuts'), { L: 90, W: 120, s: 4, what: 'WPC', note: false, pieces: true }, [{ name: 'Wash area cubby · about 0.82 m²', pieces: [
+    { x: 0, y: 0, w: 84, h: 49, fill: '#ecdcc6', t: 'CUBBY BOTTOM', e: { t: 'wall (892)', b: 'front, edge band' } },
+    { x: 0, y: 52, w: 49, h: 33.3, fill: '#ecdcc6', t: 'SIDE, open end', e: { t: 'top, under the box', r: 'front' } },
+    { x: 52, y: 52, w: 49, h: 33.3, fill: '#ecdcc6', t: 'SIDE, front wall', e: { t: 'top, under the box', l: 'front' } },
+    { x: 0, y: 88.3, w: 80.6, h: 10, fill: '#ecdcc6', t: 'BACK RAIL' }] }]);
 })();
 </script>
 </body>
