@@ -902,11 +902,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   [rect(-150, 544, 0, 992), rect(0, 792, 704, 992), rect(704, 932, 1102, 992)].forEach(r => slab(r, null, zc + 1.2, 1.2, M.slab, G.roof));
   tag('GY', 'Flat underside of the roof overhangs (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams', 'underside Z 570; X −150 – 0 × Y 544 – 992, X 0 – 704 × Y 792 – 992, X 704 – 1102 × Y 932 – 992', 300, 900, zc - 8, G.roof);
   tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 570; side 1504 – 1764 × 0 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
-  // roof drains and a water tank on the roof (typical; not drawn)
-  B(420, 620, 60, 260, RF, RF + 20, M.concrete, G.roof);
-  { const tk = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 140, 20), mat(0x26303a)); tk.position.set(520, RF + 90, 160); tk.castShadow = true; G.roof.add(tk); }
-  tagBox('RF', 'Water tank stand on the roof (typical, not drawn)', 420, 620, 60, 260, RF, RF + 20, G.roof, [520, 260 + 14, RF + 14]);
-  tag('RF', 'Overhead water tank (typical, not drawn)', 'Ø 130 × 140 high', 520, 160, RF + 175, G.roof);
+  // roof drains and the water tank on the roof: over the centre of the two first floor toilets (toilet 1 X 732 – 892, master X 916 – 1096, Y 24 – 244), so the pipes drop short and straight
+  B(814, 1014, 34, 234, RF, RF + 20, M.concrete, G.roof);
+  { const tk = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 140, 20), mat(0x26303a)); tk.position.set(914, RF + 90, 134); tk.castShadow = true; G.roof.add(tk); }
+  tagBox('RF', 'Water tank stand on the roof, over the centre of the two first floor toilets', 814, 1014, 34, 234, RF, RF + 20, G.roof, [914, 234 + 14, RF + 14]);
+  tag('RF', 'Overhead water tank, over the centre of the two first floor toilets (was over first floor bedroom 1)', 'Ø 130 × 140 high (size assumed); centre X 914, Y 134', 914, 134, RF + 175, G.roof);
 
   // ===== Living extension (old courtyard): wood-tile clad walls rising above the roof (to about 718); roofed, double height =====
   { const g = G.court, top = 718, n0 = g.children.length;
