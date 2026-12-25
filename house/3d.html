@@ -103,6 +103,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-elec" type="button" aria-pressed="false" title="Lights, fans, switch boards, LED strips, CCTV, speakers, from the electrical drawings (Frame 29 and 30)">Electrical</button>
       <button id="t-eltags" type="button" aria-pressed="false" title="A code (EL1, EL2 …) on every electrical fitting only: tap a code to see what it is, or name the code to ask about it">Electrical codes</button>
       <button id="t-cctv" type="button" aria-pressed="false" title="CCTV cameras with their view cones, from the electrical drawings">CCTV</button>
+      <button id="t-vent" type="button" aria-pressed="false" title="Exhaust and chimney ducts and the toilets' fresh-air inlets, above the false ceilings">Ventilation</button>
       <button id="t-beam" type="button" aria-pressed="false" title="Beam and light colour of every light: cones for spots and downlights, wedges for linear lights, cove and bed-head glow; cream = neutral white 4000 K, orange = warm white 3000 K">Light beams</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
       <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
@@ -167,7 +168,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Kitchen window:</b> 180 × 60 fixed glass, sill 104, top 164, Y 258 – 438 from the wall C corner, as in the kitchen drawing; the upper cabinets fill the rest of wall B.</li>
       <li><b>Kitchen ceiling:</b> plain gypsum false ceiling at 268, level with the top of the upper cabinets; the kitchen lights, fan and the ceiling exhaust fan are in it.</li>
       <li><b>Staircase and dressing:</b> no wall lights inside the staircase: 2 round COB downlights (Luker Corvus Neo LCOB10NI, 10 W, white; one over each flight) in the plain false ceiling over the stair (570). All 4 dressing areas (including the ground floor wash area) have one round concealed downlight each (Luker Esso Neo LEPR08DN, 8 W, white, Ø 12, cut-out Ø 9.3).</li>
-      <li><b>Exhaust fans:</b> all ceiling exhaust fans (kitchen and every toilet), in the false ceiling, ducted out through the wall above it; the wall EF openings are now the duct outlets, high above the false ceiling (Z 265 – 295 above each floor). All toilets have a plain gypsum false ceiling at 260 with the exhaust fan in it; toilet wall tiles run floor to false ceiling. All 4 dressing areas (ground floor wash / dress and both first floor dress areas) have a plain false ceiling at 268, the same as the kitchen and the wardrobe pages, with the wardrobes running up to it.</li>
+      <li><b>Exhaust fans:</b> all ceiling exhaust fans (kitchen and every toilet), in the false ceiling, ducted out through the wall above it; the wall EF openings are now the duct outlets, high above the false ceiling (Z 265 – 295 above each floor). Toilet exhausts sit high and far from the door so the air crosses the room: over the WC in the master toilets, over the wet zone on the WC side in toilet 1 (moved). <b>Ventilation</b> button: every exhaust duct, the kitchen chimney duct and the toilets' fresh-air inlets (hidden at start). <b>Kitchen:</b> two holes in wall B above the false ceiling: the exhaust outlet (EF) and a new Ø 15 chimney duct hole; the chimney duct runs from the top of the chimney over the hob (wall C) along above the false ceiling, about 1.1 m. The kitchen exhaust stays near the window wall: far from the dining opening and the back door, so the air crosses the kitchen, and about 1.7 m from the chimney so they do not fight. <b>Fresh-air inlets</b> (new, passive): a hole in the back wall beside each toilet exhaust outlet, above the false ceiling, a Ø 10 aluminium flexible duct to a round air-in grille on the far side of the ceiling near the door; louvre cap with insect mesh outside. First floor toilet 1: the two openings swap roles (exhaust out through the new hole, air in through the old exhaust opening), so the ducts do not cross. Keep the inlet hole away from the exhaust outlet outside (or turn the outlet down with a bend), so the stale air is not drawn back in. All toilets have a plain gypsum false ceiling at 260 with the exhaust fan in it; toilet wall tiles run floor to false ceiling. All 4 dressing areas (ground floor wash / dress and both first floor dress areas) have a plain false ceiling at 268, the same as the kitchen and the wardrobe pages, with the wardrobes running up to it.</li>
       <li><b>Furniture:</b> the kitchen, beds, wardrobes and TV unit are the same models as on their own pages, loaded in the background; simple boxes show until then.</li>
       <li><b>Stair front window:</b> fixed glass about 400 tall (100 – 500), four panes, split once up and once across.</li>
       <li><b>Ground floor windows</b> (and the side stair window): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
@@ -357,6 +358,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // electrical fittings: their own scene, drawn after the house with their own level cut (see the render loop)
   const elecScene = new THREE.Scene(); G.elec = new THREE.Group(); G.elec.visible = false; elecScene.add(G.elec);
   G.cctv = new THREE.Group(); G.cctv.visible = false; elecScene.add(G.cctv);
+  G.vent = new THREE.Group(); G.vent.visible = false; elecScene.add(G.vent);   // ducts above the false ceilings, air-in grilles (Ventilation button)
   G.beam = new THREE.Group(); G.beam.visible = false; elecScene.add(G.beam);   // light beam cones / wedges: own toggle, hidden at start
   elecScene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.9)); { const d = new THREE.DirectionalLight(0xffffff, 0.5); d.position.set(500, 1500, 800); elecScene.add(d); }
   const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5), elecFloor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e5);   // top cut, and the floor cut for First floor
@@ -410,6 +412,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     return `${floorName(z1, z2)} ${side}`;
   }
   function openingDesc(o) {
+    if (o.note) return o.note;
     if (o.k === 'win' && o.wood && o.fixed) return `Fixed glass in a wood-finish steel frame${o.grid ? `, ${o.grid[0]} × ${o.grid[1]} panes` : ''}`;
     if (o.k === 'win' && o.wood) return `Tata Pravesh steel window, wood finish, 3 layers (glass casements, mesh, grill)${o.tall ? ', tall with transoms' : ''}`;
     if (o.k === 'win') return 'Window, glass in a dark frame';
@@ -417,6 +420,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     if (o.k === 'door') return o.wc ? 'Toilet door D2' : 'Door D1';
     if (o.k === 'sd') return 'Sliding glass door, 2 leaves';
     if (o.k === 'ef') return 'Exhaust duct outlet EF (from the ceiling exhaust fan, above the false ceiling)';
+    if (o.k === 'ch') return 'Chimney duct hole (new, above the kitchen false ceiling): Ø 15 aluminium duct from the chimney over the hob, along the false ceiling to this wall; louvre cap outside';
+    if (o.k === 'ai') return 'Fresh-air inlet hole (new, beside the exhaust outlet, above the false ceiling): Ø 10 aluminium flexible duct to the air-in grille on the far side of the toilet ceiling; louvre cap with insect mesh outside';
     return 'Opening';
   }
 
@@ -488,7 +493,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
         along(axis, a, a + 4, tm + dt - 1.5, tm + dt + 1.5, o.z1, o.z2 - f, M.frame, g); along(axis, b - 4, b, tm + dt - 1.5, tm + dt + 1.5, o.z1, o.z2 - f, M.frame, g);
         along(axis, a + 4, b - 4, tm + dt - 0.6, tm + dt + 0.6, o.z1 + 6, o.z2 - f, M.glass, g);
       });
-    } else if (o.k === 'ef') {   // exhaust fan: grille box
+    } else if (o.k === 'ef' || o.k === 'ai' || o.k === 'ch') {   // exhaust outlet / fresh-air inlet: grille box
       along(axis, o.s1, o.s2, t1 - 1, t2 + 1, o.z1, o.z1 + 2, M.frame, g); along(axis, o.s1, o.s2, t1 - 1, t2 + 1, o.z2 - 2, o.z2, M.frame, g);
       for (let s = o.s1; s <= o.s2; s += 6) along(axis, s, s + 1.5, tm - 2, tm + 2, o.z1, o.z2, M.frame, g);
     }
@@ -501,7 +506,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       const [x, y, z] = P((best[0] + best[1]) / 2, out, z1 + 45);
       const wc = tag('WL', wallName(axis, t1, z1, z2), `${r0(s2 - s1)} long × ${r0(t2 - t1)} thick × ${r0(z2 - z1)} high (along ${axis} ${span(s1, s2)}, ${axis === 'X' ? 'Y' : 'X'} ${span(t1, t2)}, Z ${span(z1, z2)})`, x, y, z, g);
       ops.filter(o => o.k !== 'none').forEach(o => {
-        const k = o.k === 'win' || o.k === 'glass' ? 'WN' : o.k === 'sd' ? 'SD' : o.k === 'ef' ? 'EF' : 'DR', mid = (o.z1 + o.z2) / 2;
+        const k = o.k === 'win' || o.k === 'glass' ? 'WN' : o.k === 'sd' ? 'SD' : o.k === 'ef' || o.k === 'ai' || o.k === 'ch' ? 'EF' : 'DR', mid = (o.z1 + o.z2) / 2;
         const zt = mid > z1 + 140 && o.z1 < z1 + 140 ? z1 + 140 : mid, [ox, oy, oz] = P((o.s1 + o.s2) / 2, out, zt);
         tag(k, `${openingDesc(o)}, in ${wc} (${wallName(axis, t1, z1, z2)})`, `${r0(o.s2 - o.s1)} wide × ${r0(o.z2 - o.z1)} high, sill ${r0(o.z1 - z1)} above the floor (along ${axis} ${span(o.s1, o.s2)}, Z ${span(o.z1, o.z2)})`, ox, oy, oz, g);
       });
@@ -532,6 +537,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       [[[378 + 15, 408 + 15], [1480 - 15, 408 + 15], [1480 - 15, 768 - 15], [1078 - 15, 768 - 15], [1078 - 15, 908 - 15], [728 + 15, 908 - 15], [728 + 15, 768 - 15], [378 + 15, 768 - 15]], 'first floor hall, over the double-height void and the living extension']],
   };
   const CEIL = 260;   // first floor: full-height glass doors and the gypsum false ceiling at 260 (beam bottom): the first floor top is 50 deep (570 – 620), like the ground floor top (260 – 310)
+  const ch = (s1, z0 = 0) => ({ s1, s2: s1 + 16, z1: z0 + 272, z2: z0 + 288, k: 'ch' });   // kitchen chimney duct hole, above the false ceiling (268)
+  const ai = (s1, z0 = 0) => ({ s1, s2: s1 + 15, z1: z0 + 272, z2: z0 + 287, k: 'ai' });   // fresh-air inlet hole beside the exhaust outlet, above the toilet false ceiling (position assumed: check on site); aluminium duct to the air-in grille
   const ef = (s1, z0 = 0) => ({ s1, s2: s1 + 30, z1: z0 + 265, z2: z0 + 295, k: 'ef' });   // exhaust duct outlet: the exhaust fans are in the false ceilings (260 / 268), ducted out through the wall above them
 
   // ===== Site (site plan, 1:200): plot, road, well, septic tank, soak pit, rain water tank =====
@@ -642,8 +649,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // every wall call is kept too, for the 2D electrical plan export (tools/export-elec-plan.mjs → house/elec-plan.json)
   const WREC = []; { const w0 = wall; wall = function (...a) { WREC.push(a.slice(0, 8)); return w0.apply(this, a); }; }
   // outer walls
-  wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ef(932)], g1);   // back (south)
-  wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 258, s2: 438, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }, ef(425)], g1);   // kitchen: 180 × 60 fixed glass, sill 104, its edge at the wall C (work area wall) corner, as in the kitchen drawing                                                          // east: work area, kitchen
+  wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ai(785), ef(932), ai(970)], g1);   // back (south)
+  wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 258, s2: 438, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }, ch(262), ef(425)], g1);   // kitchen: 180 × 60 fixed glass, sill 104, its edge at the wall C (work area wall) corner, as in the kitchen drawing                                                          // east: work area, kitchen
   wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1305, s2: 1455, z1: 0, z2: 260, k: 'md' }], g1);   // front (north)
   wall('Y', 1480, 1504, 0, 792, 0, Z1, [{ s1: 54, s2: 354, z1: 53, z2: 270, k: 'none' }], g1);                         // west, with the bay window opening
   // stair core: east wall and front wall run full height (0 → 608) with tall glazing
@@ -741,7 +748,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
   // ===== First floor walls (Z 310 → 608) =====
   const g2 = G.ff, Z2a = FF, Z2b = RF - SL;
-  wall('X', 0, W, 354, 1504, Z2a, Z2b, [win(444, 643, 65, LT, FF), ef(754, FF), ef(937, FF)], g2);                 // back
+  wall('X', 0, W, 354, 1504, Z2a, Z2b, [win(444, 643, 65, LT, FF), Object.assign(ef(754, FF), { k: 'ai', note: 'First floor toilet 1: the old exhaust opening, now the fresh-air inlet (swapped so the two ducts do not cross): Ø 10 aluminium duct to the air-in grille front-left by the door; louvre cap with insect mesh outside' }), Object.assign(ai(790, FF), { k: 'ef', note: 'First floor toilet 1: the new hole, now the exhaust duct outlet (from the ceiling exhaust fan back-right; shorter duct, does not cross the inlet duct); turn it down with a bend or cowl outside' }), ef(937, FF), ai(975, FF)], g2);                 // back
   wall('Y', 354, 378, 0, 544, Z2a, Z2b, [door(407, 494, FF)], g2);                                                 // terrace side, door D1 to the terrace
   wall('Y', 1480, 1504, 0, 792, Z2a, Z2b, [sd(133, 383, FF, CEIL), sd(462, 713, FF, CEIL)], g2);                                // west: sliding doors to the side balcony
   wall('X', 768, 792, 354, 704, Z2a, Z2b, [], g2);                                                                 // front, over the dining
@@ -1188,7 +1195,34 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     ledLight(311, 351, ZK, 'kitchen, near the dining opening (drawn darker blue: check)');
     fan(177, 437, ZK, 'kitchen, from the false ceiling (268)');
     ceilExhaust(90, 440, ZK, 'kitchen, in the false ceiling (268) near wall B; duct out through wall B above the false ceiling (K1)');
-    [[0, 'ground floor', ZGB, 870, 947], [FF, 'first floor', ZF, 828, 952]].forEach(([z0, f, z, x1, x2]) => { ceilExhaust(x1, 48, z, f + ' toilet 1, in the false ceiling over the wet zone, at the back (away from the door), clear of the overhead shower'); ceilExhaust(x2, 55, z, f + ' toilet 2 (master), in the false ceiling over the WC, at the back (away from the door)'); });
+    // exhaust: high, far from the door (so the air crosses the room), over or near the WC and the shower. Masters: over the WC, back-left, diagonal from the door (front-right).
+    // Toilet 1: GF back-left over the wet zone, on the WC side, beside its outlet (door front-right); FF back-right over the shower corner behind the head, on the WC side (door front-left)
+    ceilExhaust(745, 40, ZGB, 'ground floor toilet 1, in the false ceiling over the wet zone, back-left on the WC side, diagonal from the door, clear of the overhead shower (was back-right)');
+    ceilExhaust(870, 45, ZF, 'first floor toilet 1, in the false ceiling over the shower corner behind the head, on the WC side, diagonal from the door (was back-middle)');
+    [[0, 'ground floor', ZGB, 947], [FF, 'first floor', ZF, 952]].forEach(([z0, f, z, x2]) => ceilExhaust(x2, 55, z, f + ' toilet 2 (master), in the false ceiling over the WC, at the back (away from the door)'));
+    // fresh-air inlet (passive, no fan): wall hole beside the exhaust outlet -> Ø 10 aluminium flexible duct above the false ceiling -> round air-in grille on the far side from the exhaust, near the door.
+    // It only draws air while the exhaust runs, so the air sweeps across the whole toilet. Hole positions assumed (beside each outlet): check on site
+    function duct(a, b, r, m) { const A = new THREE.Vector3(a[0], a[2], a[1]), C = new THREE.Vector3(b[0], b[2], b[1]), d = C.clone().sub(A);
+      const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 14, 1, true), m); me.position.copy(A).add(C).multiplyScalar(0.5); me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); G.vent.add(me); return me; }
+    const vcyl = (x, y, z1, z2, r, m) => { const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, z2 - z1, 20), m); me.position.set(x, (z1 + z2) / 2, y); G.vent.add(me); return me; };
+    function airIn(hx, gx, gy, z0, z, where) {
+      const zd = z + 14, hz = z0 + 279.5;   // duct just above the false ceiling; hole centre in the back wall
+      duct([hx, 24, hz], [hx, 40, hz], 5, E.alu); duct([hx, 40, hz], [gx, gy, zd], 5, E.alu); duct([gx, gy, zd], [gx, gy, z], 5, E.alu);
+      vcyl(gx, gy, z - 1.5, z + 0.5, 10, E.brd); vcyl(gx, gy, z - 2, z - 1.4, 6.5, E.fan); vcyl(gx, gy, z - 2.1, z - 1.9, 3, E.brd);
+      tag('EF', `Fresh-air inlet (passive, no fan), ${where}: round air-in grille in the false ceiling, Ø 10 aluminium flexible duct above the ceiling from the new hole in the back wall beside the exhaust outlet; louvre cap with insect mesh outside`,
+        `grille Ø 20 at X ${gx}, Y ${gy}, ${fl(z)} ceiling; duct about ${Math.round(Math.hypot(gx - hx, gy - 40) + 16)} long; hole X ${hx - 7.5} – ${hx + 7.5}, Z ${hz - 7.5 - z0} – ${hz + 7.5 - z0} (assumed)`, gx, gy, z - 3, G.vent); }
+    // exhaust ducts: from the top of each ceiling exhaust fan, just above the false ceiling, to its outlet EF in the wall
+    function exDuct(fx, fy, z, ox, oy, oz, r = 5) { const zd = z + 14; duct([fx, fy, z + 1], [fx, fy, zd], r, E.alu); duct([fx, fy, zd], [ox, oy, oz], r, E.alu); }
+    exDuct(90, 440, ZK, 24, 440, 280);   // kitchen: to EF in wall B
+    exDuct(745, 40, ZGB, 764, 24, 280); exDuct(947, 55, ZGB, 947, 24, 280);   // ground floor toilets
+    exDuct(870, 45, ZF, 797.5, 24, FF + 279.5); exDuct(952, 55, ZF, 952, 24, FF + 280);   // first floor toilets (toilet 1: out through the new hole; the old opening is its air inlet)
+    // kitchen chimney (CU2 box over the hob on wall C, X 84 – 178): Ø 15 duct up out of the chimney box, along above the false ceiling to the new hole in wall B
+    duct([131, 278, 262], [131, 278, ZK + 16], 7.5, E.alu); duct([131, 278, ZK + 16], [24, 270, 280], 7.5, E.alu);
+    tag('EF', 'Kitchen chimney duct (new): Ø 15 aluminium duct from the top of the chimney over the hob, up through the false ceiling and along above it to the new hole in wall B; louvre cap outside. Keep it short with few bends, and away from the exhaust outlet', 'chimney at X 84 – 178 on wall C; duct about 110 long above the false ceiling (268); hole in wall B at Y 262 – 278, Z 272 – 288 (assumed)', 80, 275, ZK + 16, G.vent);
+    airIn(792.5, 865, 185, 0, ZGB, 'ground floor toilet 1, front-right by the door (exhaust back-left)');
+    airIn(977.5, 1060, 205, 0, ZGB, 'ground floor toilet 2 (master), front-right over the dry area by the door (exhaust back-left over the WC)');
+    airIn(769, 765, 185, FF, ZF, 'first floor toilet 1, front-left by the door (exhaust back-right); air comes in through the old exhaust opening, the exhaust goes out through the new hole (swapped so the ducts do not cross)');
+    airIn(982.5, 1060, 205, FF, ZF, 'first floor toilet 2 (master), front-right over the dry area by the door (exhaust back-left over the WC)');
     strip(59, 258, 59, 440, 166.5, 'kitchen, under the wall B upper cabinets (UB2 / UB3, 182 long), near their front edge: LS2835 neutral white strip in an LPL1807 aluminium profile with diffuser, small driver (LSD02) inside the cabinet');
     tube(218, 234, '-y', 200, 65, 'work area, above the counter (K6)');
     cctv(330, 535, 255, 0, -1, 'inside the kitchen, looking at the back door');
@@ -1371,6 +1405,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-site', on => { G.site.visible = on; refreshTags(); });
   toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
   toggle('t-cctv', on => { G.cctv.visible = on; refreshTags(); });
+  toggle('t-vent', on => { G.vent.visible = on; refreshTags(); });
   toggle('t-beam', on => { G.beam.visible = on; document.getElementById('beamLegend').hidden = !on; });
   // light beams stop at the walls: from each light, find the nearest wall in the 4 plan directions and clip its beam there (only while Walls is on)
   { scene.updateMatrixWorld(true); const W = [...WALLS], ray = new THREE.Raycaster(); ray.far = 3000;
@@ -1530,8 +1565,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
     controls.update(); renderer.render(scene, camera);
-    if (G.elec.visible || G.cctv.visible || G.beam.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
-      elecCut.constant = level === 'gf' ? FF - 2 : level === 'ff' ? RF - 45 : 1e5;
+    if (G.elec.visible || G.cctv.visible || G.beam.visible || G.vent.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
+      elecCut.constant = level === 'gf' ? FF - 2 : level === 'ff' ? (G.vent.visible ? RF - SL - 1 : RF - 45) : 1e5;   // Ventilation: up to the roof slab, for the ducts above the first floor false ceilings
       elecFloor.constant = level === 'ff' ? -(FF - 8) : 1e5;   // First floor: nothing of the ground floor below
       G.beam.children.forEach(m => { m.visible = level !== 'gf' || !m.userData.ff; });   // Ground floor: no first floor light beams reaching down
       const keep = renderer.clippingPlanes; renderer.clippingPlanes = [elecCut, elecFloor]; renderer.autoClear = false;
