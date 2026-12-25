@@ -38,7 +38,7 @@ const ROOMS = [
   ['Ground floor', 'Master dress (B6)', [['LNPR12N', 1, 'NW', 'ceiling (268); 12 W so the wardrobe fronts are lit']]],
   ['Ground floor', 'Toilet 1', [['LVR08D', 2, 'NW', 'dry area, 40 apart']]],
   ['Ground floor', 'Master toilet', [['LVR08D', 2, 'NW', 'dry area, 40 apart'], ['LMR14', 1, '3in1', 'over the mirror']]],
-  ['Ground floor', 'Kitchen', [['LNPR12N', 5, 'NW', 'false ceiling (268)'], ['LS2835', '2 m', 'NW', 'under the wall B upper cabinets'], ['LPL1807', '2 m', '', 'profile for that strip'], ['LSD02', 1, '', 'driver, inside the cabinet']]],
+  ['Ground floor', 'Kitchen', [['LNPR12N', 4, 'NW', 'false ceiling (268)'], ['LS2835', '2 m', 'NW', 'under the wall B upper cabinets'], ['LPL1807', '2 m', '', 'profile for that strip'], ['LSD02', 1, '', 'driver, inside the cabinet']]],
   ['Ground floor', 'Work area', [['LNPR12N', 1, 'NW', 'ceiling'], ['LT510P', 1, 'NW', 'over the counter (K6)']]],
   ['Ground floor', 'Hall: magnetic track (installed LMTCHRC2MBK, 3 circuits)', [['LMTLN18', 2, 'NW', 'M1 dining'], ['LMTLN20', 2, 'NW', 'M2 family living'], ['LMTLN18', 2, 'NW', 'M3 drawing'], ['LMTDR100', 3, '', '1 driver per circuit, behind an access panel'], ['LMTHCNC', 3, '', '1 feed per circuit'], ['LMTICNC', 2, '', 'straight joints: dining 1, family living 1 (none at the 2 split points)'], ['LMTH4CNC', 3, '', 'corners: dining 2, drawing 1']]],
   ['Ground floor', 'Living extension: TV unit', [['LT5-24P', 1, 'NW', 'foot light under the TV unit (TV unit H7), 1100 mm']]],
@@ -62,11 +62,11 @@ const ROOMS = [
   ['Spares', 'Spares from the same batch (so the colour matches later)', [['LDR05 MTL', 2, 'WW', 'spare'], ['LVR08D', 1, 'NW', 'spare'], ['LNPR12N', 1, 'NW', 'spare'], ['LCOB602SQ', 1, 'NW', 'spare']]],
 ];
 // totals to buy (strip rounded up to 5 m rolls)
-const QTY = { 'LDR05 MTL': 52, 'LVR08D': 9, 'LNPR12N': 11, 'LCOB602SQ': 10, 'LAGCOB12': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 3, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LSO2835N end cap': 5, 'LPL2414E BK end cap': 10, 'LBKOVD12': 7 };
+const QTY = { 'LDR05 MTL': 52, 'LVR08D': 9, 'LNPR12N': 10, 'LCOB602SQ': 10, 'LAGCOB12': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 3, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LSO2835N end cap': 5, 'LPL2414E BK end cap': 10, 'LBKOVD12': 7 };
 const CHOSEN = { 'LDR05 MTL': 'WW', 'LVR08D': 'NW', 'LNPR12N': 'NW', 'LCOB602SQ': 'NW', 'LAGCOB12': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW', 'LT5-24P': 'NW', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms 51.6, hall exhaust vent rings 2.1), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
 // quotation lines: one per code and colour (never merge different codes)
 const QUOTE = [
-  ['LDR05 MTL', 'WW', 52, 'pc', 'includes 2 spare'], ['LVR08D', 'NW', 9, 'pc', 'includes 1 spare'], ['LNPR12N', 'NW', 11, 'pc', 'includes 1 spare; fallback LVR12D (Vito 12 W, hole Ø 100)'], ['LCOB602SQ', 'NW', 10, 'pc', 'includes 1 spare'], ['LAGCOB12', 'NW', 2, 'pc'],
+  ['LDR05 MTL', 'WW', 52, 'pc', 'includes 2 spare'], ['LVR08D', 'NW', 9, 'pc', 'includes 1 spare'], ['LNPR12N', 'NW', 10, 'pc', 'includes 1 spare; fallback LVR12D (Vito 12 W, hole Ø 100)'], ['LCOB602SQ', 'NW', 10, 'pc', 'includes 1 spare'], ['LAGCOB12', 'NW', 2, 'pc'],
   ['LMR14', '3-in-1', 4, 'pc'], ['LT520P', 'WW', 4, 'pc'], ['LT5-24P', 'NW', 1, 'pc'], ['LT510P', 'NW', 1, 'pc'],
   ['LS2835', 'WW', 55, 'm', '11 rolls of 5 m (bedroom coves 51.6 + hall vent rings 2.1)'], ['LS2835', 'NW', 40, 'm', '8 rolls of 5 m'], ['LSD12', '', 6, 'pc'], ['LSD02', '', 3, 'pc', 'kitchen strip 1, hall exhaust vent rings 2'], ['LPL1807', '', 2, 'm'],
   ['LMTLN18', 'NW', 4, 'pc'], ['LMTLN20', 'NW', 2, 'pc'], ['LMTDR100', '', 3, 'pc'], ['LMTHCNC', '', 3, 'pc'], ['LMTICNC', '', 2, 'pc'], ['LMTH4CNC', '', 3, 'pc'],
