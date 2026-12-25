@@ -174,7 +174,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Ground floor windows</b> (and the side stair window): Tata Pravesh steel windows in wood finish, three layers: side-hung glass casements outside, mosquito mesh shutters, and a safety grill inside.</li>
       <li><b>Front bands:</b> the roof band runs across the extension front as one full beam (the wood-tile wall shows above and below it). At first floor level a band (260 – 310) runs across the extension front and 60 further left, to 644, in line with the front balcony edge, but not further left like the roof. On the east side of the extension the band turns and runs back to the front wall (792).</li>
       <li><b>Stair side window:</b> GW 150 × 145 from the joinery schedule (both plans mark it GW), sill 90 above the stair landing (landing 163, window 253 – 398). Section A-B draws the glass from just above the landing up to about 524; the model follows the schedule size.</li>
-      <li><b>Main door:</b> solid teak pivot door, one leaf 150 wide × 260 high (X 1305 – 1455, in line with the steps), no glass.</li>
+      <li><b>Main door:</b> Cuirass PO C4100 (24.01.2026, delivery 50 days from confirmation): customised painted GI single pivot door, 147.5 wide × 239.5 high, frame 241 × 100 × 1.5 mm painted with sill and architrave (X 1306 – 1454, in line with the steps), pivot bearing hinges SS on the right (seen from outside), single digital lock, 6 ft SS handle both sides, door lens, Asian Paints Mineshaft 8285 matt (same as the slab edges), no glass.</li>
       <li><b>Ground floor base:</b> under the verandah and in front of the extension the base is one smooth 50 slab band (−50 – 0), the mirror of the ground floor top (260 – 310), with the same outline (644 – 1764 to the 992 line, and the west side). The verandah floor has the same smooth finish, and the entry steps are cut into the band's front edge (Y 902 – 992) in that finish too. No planter.</li>
       <li><b>Balcony and verandah ceilings:</b> the 260 / 200 cantilevers are carried by 3 beams each way inside the ground floor top and the first floor top. Gypsum fills between the beams flush with their bottoms, so both read from below as one thick flat slab with no drop at the edge (ground floor top 260 – 310, first floor top 570 – 620). The roof edge beams (front, back, sides) are the same 50 (570 – 620), flush with the slab edge, with no lip, parapet or drop, like the ground floor top edge; the roof overhangs have a flat underside at 570 too.</li>
       <li><b>First floor doors and ceiling:</b> the four sliding glass doors (both bedrooms to the hall, and the two to the side balcony) run full height to 260, the beam bottom. The gypsum false ceiling sits at 260 (Z 570), the beam bottom, so no beam shows. In both bedrooms and over the whole hall, the double-height void and the living extension it is a <b>floating</b> ceiling: it stops 15 short of the walls (gap assumed), the walls run on up to the slab in the gap, and an LED cove strip on the panel's top edge washes the walls. Toilets (260), the dress areas (268, the wardrobe height), the stair top and the balconies have plain gypsum flush to the walls.</li>
@@ -416,7 +416,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     if (o.k === 'win' && o.wood && o.fixed) return `Fixed glass in a wood-finish steel frame${o.grid ? `, ${o.grid[0]} × ${o.grid[1]} panes` : ''}`;
     if (o.k === 'win' && o.wood) return `Tata Pravesh steel window, wood finish, 3 layers (glass casements, mesh, grill)${o.tall ? ', tall with transoms' : ''}`;
     if (o.k === 'win') return 'Window, glass in a dark frame';
-    if (o.k === 'md') return 'Main door: solid teak pivot door, one leaf, no glass';
+    if (o.k === 'md') return 'Main door (Cuirass, PO C4100): customised painted GI single pivot door, Asian Paints Mineshaft 8285 matt; painted frame with sill and architrave, SS pivot bearing hinges (right, seen from outside), 6 ft SS handle both sides, digital lock, door lens; no glass';
     if (o.k === 'door') return o.wc ? 'Toilet door D2' : 'Door D1';
     if (o.k === 'sd') return 'Sliding glass door, 2 leaves';
     if (o.k === 'ef') return 'Exhaust duct outlet EF (from the ceiling exhaust fan, above the false ceiling)';
@@ -476,11 +476,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       if (o.k === 'win' && o.tall) for (let z = o.z1 + 77; z < o.z2 - 20; z += 77) along(axis, o.s1, o.s2, tm - 3, tm + 3, z, z + 4, M.frame, g);   // tall stair glazing: transoms
     } else if (o.k === 'door' || o.k === 'md') {
       frame(o.s1, o.s2, o.z1, o.z2);
-      if (o.k === 'md') {   // main door: one solid teak pivot leaf, full width and height, no glass; pivot pins top and bottom, long pull handle
-        along(axis, o.s1 + f, o.s2 - f, tm - 3, tm + 3, o.z1, o.z2 - f, M.wood, g);
-        for (let z = o.z1 + 20; z < o.z2 - 20; z += 12) along(axis, o.s1 + 15, o.s2 - 15, tm - 3.6, tm + 3.6, z, z + 4, M.woodLight, g);   // grooves
-        const pv = o.s2 - (o.s2 - o.s1) * 0.25; [o.z1, o.z2 - f - 2].forEach(z => along(axis, pv - 2, pv + 2, tm - 2, tm + 2, z - 1, z + 3, M.steel, g));   // pivot pins, a quarter in from the west side
-        const hx = o.s1 + f + 18; along(axis, hx - 2, hx + 2, tm - 9, tm + 9, o.z1 + 60, o.z1 + 180, M.steel, g);   // pull handle, both faces, on the east side (opening side)
+      if (o.k === 'md') {   // main door (Cuirass PO C4100): one painted GI pivot leaf, Asian Paints Mineshaft 8285 matt, no glass; SS pivot bearing hinges (right, seen from outside), 6 ft SS pull handle both faces, digital lock, door lens; frame with sill and architrave
+        along(axis, o.s1 + f, o.s2 - f, tm - 3, tm + 3, o.z1 + 1, o.z2 - f, M.slab, g);
+        along(axis, o.s1, o.s2, tm - 6, tm + 6, o.z1, o.z1 + 1, M.steel, g);   // sill
+        const pv = o.s2 - (o.s2 - o.s1) * 0.25; [o.z1 + 1, o.z2 - f - 2].forEach(z => along(axis, pv - 2, pv + 2, tm - 2, tm + 2, z - 1, z + 3, M.steel, g));   // pivot bearing pins, a quarter in from the west side
+        const hx = o.s1 + f + 18; along(axis, hx - 1.5, hx + 1.5, tm - 9, tm + 9, o.z1 + 30, o.z1 + 213, M.steel, g);   // 6 ft (183) SS pull handle, both faces, on the east side (opening side)
+        along(axis, hx + 5, hx + 11, tm - 4, tm + 4, o.z1 + 95, o.z1 + 120, M.frame, g);   // digital lock
+        const lx = (o.s1 + o.s2) / 2; along(axis, lx - 1, lx + 1, tm - 3.5, tm + 3.5, o.z1 + 149, o.z1 + 151, M.steel, g);   // door lens
       } else {
         along(axis, o.s1 + f, o.s2 - f, tm - 2, tm + 2, o.z1, o.z2 - f, o.wc ? M.white : M.wood, g);
         const hx = o.s2 - f - 8; along(axis, hx - 1, hx + 1, tm - 5, tm + 5, o.z1 + 95, o.z1 + 110, M.steel, g);   // handle
@@ -651,7 +653,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // outer walls
   wall('X', 0, W, 0, 1504, 0, Z1, [pw(94, 196, 110), door(265, 354), pw(444, 643, 65), ef(749), ai(785), ef(998.5), ai(1050)], g1);   // back (south)
   wall('Y', 0, W, 0, 544, 0, Z1, [{ s1: 258, s2: 438, z1: 104, z2: 164, k: 'win', wood: true, fixed: true }, ch(262), Object.assign(ef(425), { s2: 445, z1: 270, z2: 290 })], g1);   // kitchen: 180 × 60 fixed glass, sill 104, its edge at the wall C (work area wall) corner, as in the kitchen drawing                                                          // east: work area, kitchen
-  wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1305, s2: 1455, z1: 0, z2: 260, k: 'md' }], g1);   // front (north)
+  wall('X', 768, 792, 354, 1504, 0, Z1, [{ s1: 728, s2: 1078, z1: 0, z2: Z1, k: 'none' }, { s1: 1306.25, s2: 1453.75, z1: 0, z2: 241, k: 'md' /* main door: Cuirass PO C4100, 147.5 wide, frame 241 high */ }], g1);   // front (north)
   wall('Y', 1480, 1504, 0, 792, 0, Z1, [{ s1: 54, s2: 354, z1: 53, z2: 270, k: 'none' }], g1);                         // west, with the bay window opening
   // stair core: east wall and front wall run full height (0 → 608) with tall glazing
   wall('Y', 0, W, 544, 792, 0, RF - SL, [{ s1: 592, s2: 742, z1: 253, z2: 398, k: 'win', wood: true }], g1);   // stair side window: GW 150 × 145 (schedule), sill 90 above the stair landing (163)
