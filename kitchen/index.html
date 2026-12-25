@@ -505,7 +505,7 @@ const TP = 0, BRUN0 = FRIDGE.w + TP, BMOD = (242 - BRUN0) / 3; // no fridge side
 const UFACE = 40 + T;                  // upper shutter face from wall: 40 carcass + 1.7 shutter
 const ISL = { x: 113, w: 80, len: 180 };
 const SINK = { y: BRUN0 + BMOD - 38.1, len: 76.2, dep: 40.7, front: 11, bowl: 25.4, lip: 0.6 }; // lip: the slab cut-out is this much smaller than the bowl all round (stone overhangs the bowl edge, negative reveal) // Ruhe 32×18×10 (outside 81.3 × 45.8, rim 2.55): bowl centered over the sink unit; cutout 11 from the slab front, so the rim stays on the sub-top
-// Sink sub-top: 17 mm WPC on BC1 only. BC1 is 1.7 shorter so the slab stays at 85. Its cutout is 3 mm bigger all round than the slab cutout.
+// Sink sub-top: 17 mm WPC on BC1 only. BC1 is 1.7 shorter so the slab stays at 85. Its cutout is the bowl opening; the slab cutout is 6 mm smaller all round (SINK.lip), so the stone overhangs the bowl.
 const GBACK = { back: 3, h: 8, floor: 1.7, seal: 0.3, hob: 2, mid: [[33, 42.5], [59.5, 67]] };   // hob: CC1 grip back set back 2, in front of the hob cutout (8.5 from the slab front)   // floor: 17 mm strip closing the bottom of each finger pocket   // mid: fixed grip backs between the IC2 drawer boxes (from tile)   // grip back: on edge behind the 3 cm finger gap, so the inside is not seen through it
 const SUB = { t: 1.7, gap: 0, rim: 2.55, rec: 0.15, rail: 6, pocket: 1.6 };   // pocket: sub-top and sink grip back set back this far from the box front (the sink rim ends 2.25 behind it), so BC1 shows the same pocket as the other boxes   // sandwich mount: cutout = bowl opening, rim in a 1.5 mm recess on the WPC, stone on top
 const HOOD = { e: 62, w: 90, dep: 41, bottom: 164, h: 49.5, canopy: 10, duct: 26 }; // Silencio BLDC 90-T
@@ -1604,7 +1604,7 @@ const HW = [
     r(0, 0, W, BK, hid);                                                       // back panel
     r(T, BK, W - T, BK + T, hid); r(T, D - SUB.pocket - T, W - T, D - SUB.pocket, hid);   // back rail and grip back below
     el('rect', { x: X(cx1), y: Y(cy1), width: X(cx2 - cx1), height: Y(cy2 - cy1), rx: 6, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
-    // bowl seen through the cutout: flange edge = slab cutout, basin floor inset
+    // bowl seen through the cutout: flange edge = sub-top cutout, basin floor inset
     el('rect', { x: X(cx1 + SUB.gap + 2.5), y: Y(cy1 + SUB.gap + 2.5), width: X(SINK.len - 5), height: Y(SINK.dep - 5), rx: 9, ...metal, fill: 'var(--fridge)' }, s);
     el('circle', { cx: X((cx1 + cx2) / 2), cy: Y((cy1 + cy2) / 2 - 6), r: 9, fill: 'var(--sheet)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, s);
     // slab cut-out (dotted): 0.6 inside the sub-top cut-out all round, the stone overhangs the bowl edge

@@ -413,7 +413,7 @@ Length × width in cm, thickness in mm. Each heading gives the cabinet code, out
 |---|---|---|---|---|---|---|
 | Side | 2 | 71.8 | 53.5 | 17 | Front |  |
 | Bottom | 1 | 91.3 | 53.5 | 17 | Front |  |
-| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76.2 × 40.7 (the bowl opening, same as the slab cutout), 9.2 from the left end, 8.3 from the back. Rout a 1.5 mm deep recess for the sink rim around it, about 81.5 × 46, traced from the real sink (detail F4); about 1 of WPC stays in front of it. Seal the cut edges |
+| Sink sub-top | 1 | 94.7 | 52.7 | 17 | Front | Sits on the box, flush at the back, set back 1.6 from the box front and flush with the sink grip back, so the front looks like the other boxes. Cutout 76.2 × 40.7 (the bowl opening; the slab cutout is 6 mm smaller all round), 9.2 from the left end, 8.3 from the back. Rout a 1.5 mm deep recess for the sink rim around it, about 81.5 × 46, traced from the real sink (detail F4); about 1 of WPC stays in front of it. Seal the cut edges |
 | Sub-top cleat, inside top of each side | 2 | 53.5 | 4 | 17 | — | Sub-top screws down into these |
 | Sub-top rail, back, on edge | 1 | 91.3 | 6 | 17 | — | Flush with the top of the sides, against the back. Stops the strip behind the bowl sagging. No shelf |
 | Sink grip back, on edge (set back 1.6) | 1 | 91.3 | 6.3 | 17 | Front | Under the front edge of the sub-top, flush with it, 1.6 behind the box front, 2 clear of the bowl. Finger pocket for BB1 and BB2, and stiffens the front strip. Screw through the sides and up into the sub-top |
@@ -709,7 +709,7 @@ The kitchen drawings page has three more sheets before the install order. Each m
   - F1: base frame section. Skirting as the front rail, cross rail under the side, packers, screws down through the carcass bottom, silicone to the tile.
   - F2: concealed upper hanger with the hook plate and the notch in the back.
   - F3: sandwich sink rim. The rim sits in a 1.5 mm routed recess on the WPC sub-top with silicone above and below, and the slab clamps it. No clips.
-  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76.2 × 40.7 at the slab cutout position (9.2 from each end, 8.3 from the back, 3.7 from the front), rim recess about 81.5 × 46 traced from the sink, back rail and grip back below.
+  - F4: sink sub-top plan. 94.7 × 52.7 WPC, 1.6 behind the box front, cutout 76.2 × 40.7 (the bowl; the slab cutout above is 75 × 39.5, 6 mm inside it) (9.2 from each end, 8.3 from the back, 3.7 from the front), rim recess about 81.5 × 46 traced from the sink, back rail and grip back below.
   - F5: duct route from the hood through the CU2 top and the false ceiling to wall B, with a collar and a non-return flap.
 
 ## Sheet cutting layout

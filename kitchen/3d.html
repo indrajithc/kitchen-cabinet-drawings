@@ -323,7 +323,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   CODE = 'BC1'; hollow(301.7, 356, 10, SUB_Y, 100, B0 + 2 * BMOD, '-x', M.baseCarcass);                // BC1 sink cabinet, 1.7 shorter, no shelf
   {
     const z1 = 100, z2 = B0 + 2 * BMOD;
-    // H4 sub-top with the bowl cut-out (same as the slab cut-out)
+    // H4 sub-top with the bowl cut-out (the slab cut-out is 0.6 smaller all round)
     // set back 1.6 from the box front, flush with the grip back, so the front reads like the other boxes
     lSlab([[303.3, z1], [356, z1], [356, z2], [303.3, z2]], SUB_Y, 'BC1', 'Sink sub-top', [[[SX1, SZ1], [SX2, SZ1], [SX2, SZ2], [SX1, SZ2]]]);   // one board, bowl cut-out
     // back rail under it, 6 high, on edge; finger pocket at the front
@@ -432,7 +432,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   });
 
   // ---- Slab 15 mm ----
-  // B counter slab with the undermount sink cut-out (x 307–347.7, z 109.2–185.4): no rim on top
+  // B counter slab with the undermount sink cut-out 75 × 39.5 (x 307.6–347.1, z 109.8–184.8, 0.6 inside the bowl edge): no rim on top
   box(296, 356, 83.5, 85, 100, SZ1 + LP, M.slab);
   box(296, 356, 83.5, 85, SZ2 - LP, 282, M.slab);
   box(296, SX1 + LP, 83.5, 85, SZ1 + LP, SZ2 - LP, M.slab);
