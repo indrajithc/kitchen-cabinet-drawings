@@ -89,6 +89,11 @@ td.code { font-family: var(--mono); font-weight: 500; }
 .pill { font-family: var(--mono); font-size: .72rem; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--cab); white-space: nowrap; }
 .pill.todo { border-color: var(--open); color: var(--open); }
 svg text { font-family: var(--mono); fill: var(--ink); }
+#slabcut .cuts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+#slabcut .cutsheet { margin: 0; } #slabcut .cutsheet svg { display: block; width: 100%; min-width: 560px; height: auto; } #slabcut .cuts { overflow-x: auto; }
+#slabcut svg .dim { stroke: var(--dim); stroke-width: 1; fill: none; } #slabcut svg .dimt { fill: var(--dim); } #slabcut svg .lbl { fill: var(--muted); font-weight: 400; } #slabcut ul.note { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: .88rem; color: var(--muted); }
+@media print { #slabcut .cuts { grid-template-columns: 1fr 1fr; overflow: visible; } #slabcut .cutsheet { break-inside: avoid; } #slabcut .cutsheet svg { min-width: 0; } #slabcut ul.note { font-size: 8pt; } }
+
 svg .dimtxt { fill: var(--dim); font-size: 7px; }
 svg .lbl { font-size: 9px; font-family: var(--sans); font-weight: 600; }
 svg .item { font-size: 7.5px; font-family: var(--sans); font-weight: 600; fill: var(--ink); }
@@ -250,6 +255,18 @@ svg .nsize { font-size: 2.8px; fill: var(--muted); }
   <section class="sheet">
     <div class="sheet-head"><h2>Island cladding · back and end</h2><span class="tag">Same slab as the counter top · all corners 45° mitred</span></div>
     <div class="draw" id="elevI2"></div>
+  </section>
+
+  <section class="sheet" id="slabcut">
+    <div class="sheet-head"><h2>Slab cutting layout</h2><span class="tag">Kajaria Calacatta White 15 mm · 80 × 240 slabs · 5 slabs · cm</span></div>
+    <p class="note">For the stone / tile cutter. Each drawing is one 80 × 240 slab seen from its face. The sink is <b>undermount</b> (under the slab): the solid cut-out is the bowl opening, polished, as it shows; the dashed line is the sink rim, which sits under the slab on the BC1 sub-top. The hob sits on top of the slab, so its cut-out is hidden. Template both cut-outs from the real sink and hob on the fixed carcasses before cutting.</p>
+    <ul class="note">
+      <li><b>Edges:</b> every counter front gets the 5 × 4 mm drip groove underneath, 15 mm in from the edge, and a polished edge. The island is mitred 45° on all its corners (top to back, top to end, back to end).</li>
+      <li><b>Joints:</b> B counter to C counter at the corner (the B piece butts the C piece's front edge). Island back: 180 × 80 plus a 5 strip at the floor, in two pieces (122 + 58). Backsplash on wall C: two pieces, joint at 154 from wall B, just past the chimney end (152).</li>
+      <li><b>Backsplash:</b> 85 to 164 (79 high), 243 long. Mark socket and switch cut-outs on site, after the electrician fixes the boxes.</li>
+      <li><b>Check first:</b> the real slab size (it may be a few mm under 80 × 240). The island top uses the full 80 width, so it has no trim margin. Saw kerf 4 mm is allowed between pieces.</li>
+    </ul>
+    <div class="cuts" id="slabSheets"></div>
   </section>
 
   <section class="sheet">
@@ -2298,6 +2315,27 @@ initToc([
   { label: 'Cabinet details', from: 'Sink cabinet section' },
   { label: 'Hardware and install', from: 'Hardware locations' },
 ]);
+</script>
+<script src="../assets/cutsheet.js?v=20261225"></script>
+<script>
+(function () {   // stone slab cutting layout (80 × 240 slabs, cm); B and C counters 60 deep, island 80; sink and hob from SINK / HOB
+  const k = 0.4, sk = SINK, sy = sk.y - BRUN0, sw = 60 - sk.front - sk.dep, rim = 2.55, hob0 = HOB.e + (HOB.w - HOB.cutW) / 2, hobY = (60 - HOB.cutD) / 2;
+  cutSheets(document.getElementById('slabSheets'), { L: 240, W: 80, s: 2.6, what: 'Slab' }, [
+    { name: 'C counter (hob) + floor strip', pieces: [
+      { x: 0, y: 0, w: 163, h: 60, t: 'C COUNTER', e: { t: 'wall C', b: 'front (drip groove)', l: 'wall B' }, holes: [{ x: hob0, y: hobY, w: HOB.cutW, h: HOB.cutD, t: 'hob cut-out' }] },
+      { x: 0, y: 60 + k, w: 58, h: 5, t: 'island floor strip 2' }] },
+    { name: 'B counter (sink) + backsplash right + floor strip', pieces: [
+      { x: 0, y: 0, w: 122, h: 60, t: 'B COUNTER', e: { t: 'wall B', b: 'front (drip groove)', l: 'fridge end', r: 'corner' },
+        holes: [{ x: sy, y: sw, w: sk.len, h: sk.dep, t: 'sink cut-out (undermount)', r: 1, outer: [sy - rim, sw - rim, sk.len + 2 * rim, sk.dep + 2 * rim] }] },
+      { x: 122 + k, y: 0, w: 89, h: 79, t: 'BACKSPLASH R', e: { l: 'joint at 154', r: 'wall C end (243)', b: 'counter (85)' } },
+      { x: 0, y: 60 + k, w: 122, h: 5, t: 'island floor strip 1' }] },
+    { name: 'island top', pieces: [{ x: 0, y: 0, w: 180, h: 80, t: 'ISLAND TOP', m: 'tr', e: { t: 'back (side D)', r: 'end (wall A side)', b: 'working face', l: 'wall C' } }] },
+    { name: 'island back', pieces: [{ x: 0, y: 0, w: 180, h: 80, t: 'ISLAND BACK', m: 'tr', e: { t: 'top edge', r: 'end', b: 'floor side (5 strip below)', l: 'wall C' } }] },
+    { name: 'island end + backsplash left', pieces: [
+      { x: 0, y: 0, w: 85, h: 80, t: 'ISLAND END', m: 'tr', e: { r: 'top edge', t: 'back edge', l: 'floor' } },
+      { x: 85 + k, y: 0, w: 154, h: 79, t: 'BACKSPLASH L (hob wall)', e: { l: 'wall B', r: 'joint at 154', b: 'counter (85)', t: 'upper line (164)' } }] },
+  ]);
+})();
 </script>
 </body>
 </html>

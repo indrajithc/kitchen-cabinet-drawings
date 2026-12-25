@@ -57,10 +57,11 @@ This folder is a **static website**. Upload the whole folder to any static host 
 index.html              Home page: list of projects (kitchen now, TV unit and wardrobes later)
 assets/site.css         Shared header and nav for every page
 assets/nav3d.js         Shared 3D controls: move pad, zoom + / −, double-click to set the centre
+assets/cutsheet.js      Shared cutting sheets for tile / stone workers (pieces, cut-outs with distances, mitred edges): basin boxes on misc/index.html, slab layout on kitchen/index.html
 kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install order (prints to PDF)
 kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones). Tap a shutter, drawer or the oil pull-out to open just that one; Open buttons for all shutters, all drawers, close all.
                         Link options: ?full-screen=true opens it filling the screen, ?view=corner|b|c|island|top picks the start view
-kitchen/kitchen-plan.pdf   29-page A4 print set for workers (Download PDF button)
+kitchen/kitchen-plan.pdf   68-page A4 print set for workers (Download PDF button)
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
 beds/3d.html            Bed 3D model: room picker, lift slider (0–45°, mattress off), dimensions, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
 tv/index.html           TV unit: wall elevation, side section, mitre detail, sheet cutting layout, cut list, hardware
@@ -70,7 +71,7 @@ beds/beds-plan.pdf      16-page A4 print set for the welder
 wardrobes/index.html    Pocket wardrobes: front and inside elevations, side section, plan, front schedule, cut list, sheet cutting layout
 wardrobes/3d.html       Wardrobe 3D: W1 / W2 picker, open shutters, drawers and locker, shutter colours, clothes, see-through. Link options ?w=W1|W2&view=front|corner|close|top&open=true&full-screen=true
 wardrobes/wardrobes-plan.pdf   A4 print set for the carpenter
-misc/index.html         Miscellaneous: bed-head light bar (drawings, parts, fixing order), floating basin boxes (4: GF / FF master 81 × 60, FF toilet 1 74 × 60, GF wash area 80 × 55; all 30 deep, top 85, floor clear; Jaquar under-counter basins; plans with the free space, section, build, tile need 16 × 60 × 120) and the Lights section in 3 tabs: By room (where each light goes), Products (catalogue photo + specs, photos in misc/img/luker/) and Price list; data from house/lights-data.js
+misc/index.html         Miscellaneous: bed-head light bar (drawings, parts, fixing order), floating basin boxes (4: GF / FF master 81 × 60, FF toilet 1 74 × 60, GF wash area 80 × 55; all 30 deep, top 85, floor clear; Jaquar under-counter basins; plans with the free space, section, build, tile need 16 × 60 × 120, a cutting sheet per tile with the basin hole and the basin rim for the tile worker, and an optional open 17 mm WPC shelf under each box, no hinges, about 1 sheet) and the Lights section in 3 tabs: By room (where each light goes), Products (catalogue photo + specs, photos in misc/img/luker/) and Price list; data from house/lights-data.js
 house/3d.html           Whole house 3D. With Electrical codes on, tap a light's EL code: its popup links to that product's line in the Lights list
 house/lights.html       Lights list for the quotation: one line per Luker code and colour, with catalogue photo, specs, qty, where it goes, no prices by default (safe to share with the electrician). Add ?price for Rate / Amount / total at MRP, ?price=dlp for dealer price. Find box; #L-<code> marks a code's lines; each line has Show in 3D (opens house/3d.html?light=<code>&col=WW|NW: only that light's points, ringed in yellow, with a list to jump between them)
 house/electrician.html  Lights fitting notes for the electrician, starting with a 2D wiring plan per floor (every EL point, a line from each light or fan to its switch board: solid = from the Figma electrical drawing, dashed = proposed for lights added since; 2-way board pairs; a board schedule; tap a point to name it). Then: colour rule, ceiling cut-outs (from the data), outdoor 220 V channel, 12 V cove feeds, magnetic track circuits, outdoor spots, tubes, checks. PDF: house/lights-electrician.pdf
@@ -268,7 +269,7 @@ C-shaped counter plus an island:
 | Island end | 80 × 85, 45° mitre on top and back edges (cut along the slab length) |
 | Backsplash, wall C | 243 × 79 (one 80 × 240 slab plus a 3 cm strip, or two pieces) |
 
-About **5 to 6 slabs** with the backsplash. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
+About **5 slabs** with the backsplash: the kitchen page's **Slab cutting layout** draws each 80 × 240 slab with its pieces, the undermount sink cut-out (76.2 × 40.7, 11 from the front, 8.3 from the wall, rim dashed) and the hob cut-out (73 × 43), mitred edges marked; backsplash in two pieces, joint at 154 from wall B; island back 180 × 80 + a 5 floor strip in two pieces. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
 
 ---
 

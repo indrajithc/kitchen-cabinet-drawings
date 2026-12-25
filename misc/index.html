@@ -35,6 +35,12 @@ p { margin: 0; max-width: 80ch; }
 .draws { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
 @media (max-width: 760px) { .draws { grid-template-columns: 1fr; } }
 figure { margin: 0; }
+.cuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .cuts { grid-template-columns: 1fr; } }
+.cutsheet svg { display: block; width: 100%; height: auto; }
+.cuth { margin: 6px 0 0; font-size: .92rem; }
+@media print { .cutsheet { break-inside: avoid; } }
+
 .vdraws { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .vdraws figure:last-child { max-width: 380px; }
 
@@ -304,6 +310,38 @@ svg .lbl { fill: var(--muted); }
     </div>
     <p class="note">Each top fits in one 60 × 120 tile, so there is no joint on the top. Tile not chosen yet: the Frame 84 drawing shows the counters in a darker brown. Options: Statuario Luxe 60 × 120 glossy, the same as the toilet walls, so the box blends in; or a contrast tile (brown, wood-look or the Onyx Terquoise of the shower walls). Order from one batch.</p>
 
+
+    <h3>Tile cutting sheets (give these to the tile worker)</h3>
+    <p class="note">Each sheet is one 60 × 120 tile seen from its face. The top is one piece with the basin hole cut in it. The solid hole is the cut-out; the dashed line is the basin's outer rim, which sits under the tile. <b>Hole sizes are assumed</b> (rim about 3 all round): cut from the paper template in the Jaquar basin box, and polish the hole edge, because it shows. "Wall" marks the edge that goes to the wall; "front" is the edge you stand at.</p>
+    <h4 class="cuth">GF and FF master toilet (make 2 sets) · box 81 × 60 × 30 · Jaquar Fonte (60.5 × 41)</h4>
+    <div class="cuts" id="cutM"></div>
+    <h4 class="cuth">FF toilet 1 · box 74 × 60 × 30 · Jaquar Continental (48.5 × 37)</h4>
+    <div class="cuts" id="cutT"></div>
+    <h4 class="cuth">GF wash area · box 80 × 55 × 30 · Jaquar Continental, long side along the wall</h4>
+    <div class="cuts" id="cutW"></div>
+    <p class="note"><span style="display:inline-block;width:22px;height:4px;background:#e07a1f;vertical-align:middle"></span> = edge cut at 45° (mitre), where two tiles meet at an outside corner. Grey = offcut. Distances to the hole are from the piece edges. Cut the pieces to exact size; the mitre goes on the back face, so the face size stays as drawn.</p>
+
+    <h3>Option: open WPC shelf under the box (no hinges, no hardware)</h3>
+    <p>Yes, possible. Under the tiled box the space is free (the waste trap is inside the box), so a simple <b>open shelf box</b> can hang under it for towels and soap: open at the front, nothing to open or close, floor still clear below for mopping.</p>
+    <ul>
+      <li><b>Size:</b> as wide as the tiled box, 5 less deep (front set back 5), 20 high: shelf Z 35 – 55, right under the tiled box. Floor stays clear up to 35.</li>
+      <li><b>Build:</b> 17 mm WPC (the kitchen board: waterproof, fine in a toilet): a bottom, 2 sides and a 10 high back rail, screwed together; the back rail screws into the wall and the sides screw up into the tiled box's frame. Edge band on the front edges. No hinges, channels or handles.</li>
+      <li><b>Trap access</b> then moves to the front: fix the tiled front panel with screws hidden in the grout lines (or magnetic catches) so it comes off, instead of the bottom.</li>
+    </ul>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Shelf</th><th>Bottom</th><th>Sides (2)</th><th>Back rail</th><th class="num">Area</th></tr></thead>
+        <tbody>
+          <tr><td>GF master</td><td>81 × 55</td><td>55 × 20</td><td>81 × 10</td><td class="num">0.75 m²</td></tr>
+          <tr><td>FF master</td><td>81 × 55</td><td>55 × 20</td><td>81 × 10</td><td class="num">0.75 m²</td></tr>
+          <tr><td>FF toilet 1</td><td>74 × 55</td><td>55 × 20</td><td>74 × 10</td><td class="num">0.70 m²</td></tr>
+          <tr><td>GF wash area</td><td>80 × 50</td><td>50 × 20</td><td>80 × 10</td><td class="num">0.68 m²</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">Total 17 mm WPC (8 × 4 ft sheet = 2.97 m²)</td><td class="num">2.9 m², about 1 sheet</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="note">One sheet is just enough, with no room for mistakes. The kitchen order has 2 spare 17 mm sheets, so take one from there. If you skip the shelf, the box is the same as above.</p>
+
     <h3>Fixing order</h3>
     <ol>
       <li>Before wall tiling: fix the waste point (Z about 62) and the spout point (Z about 100) on the basin centre line.</li>
@@ -442,6 +480,26 @@ svg .lbl { fill: var(--muted); }
          : `<line class="dim" x1="${X(a)}" y1="${Y(b) - 4}" x2="${X(a)}" y2="${Y(b) + 4}"/><line class="dim" x1="${X(c)}" y1="${Y(b) - 4}" x2="${X(c)}" y2="${Y(b) + 4}"/><text x="${(X(a) + X(c)) / 2}" y="${Y(b) - 5}" text-anchor="middle" class="dimt" style="font-size:10px">${t}</text>`); });
   });
   document.getElementById('vplans').insertAdjacentHTML('beforeend', h);
+})();
+</script>
+<script src="../assets/cutsheet.js?v=20261225"></script>
+<script>
+(function () {   // basin box tile cutting sheets (60 × 120 tiles, cm)
+  const T = { L: 120, W: 60, s: 4, what: 'Tile', note: false }, k = 0.4;
+  const box = (w, d, open, hole, outer, side, extra) => {
+    const m = open === 'l' ? 'l' : 'r', ow = open === 'l' ? 'r' : 'l', E = { t: 'wall', b: 'front' }; E[ow] = 'side wall';
+    const sh = [
+      { name: 'top', pieces: [{ x: 0, y: 0, w, h: d, t: 'TOP', m: 'b' + m, e: E, holes: [{ x: (w - hole[0]) / 2, y: (d - hole[1]) / 2, w: hole[0], h: hole[1], t: 'basin hole', r: 1.5, outer: [(w - outer[0]) / 2, (d - outer[1]) / 2, outer[0], outer[1]] }] }] },
+      { name: 'bottom (screwed, comes off)', pieces: [{ x: 0, y: 0, w, h: d, t: 'BOTTOM', m: 'b' + m, e: E }] },
+      { name: 'front and ' + side, pieces: [{ x: 0, y: 0, w, h: 30, t: 'FRONT', m: 'tb' + m }, { x: 0, y: 30 + k, w: d, h: 30, t: side.toUpperCase(), m: 'tbl', e: { l: 'front' } }] },
+    ];
+    return sh.concat(extra || []);
+  };
+  cutSheets(document.getElementById('cutM'), T, box(81, 60, 'l', [54.5, 35], [60.5, 41], 'open side'));
+  cutSheets(document.getElementById('cutT'), T, box(74, 60, 'r', [42.5, 31], [48.5, 37], 'glass side'));
+  cutSheets(document.getElementById('cutW'), T, box(80, 55, 'l', [42.5, 31], [48.5, 37], 'open end', [
+    { name: 'splash on the 892 wall', pieces: [{ x: 0, y: 0, w: 80, h: 60, t: 'SPLASH, back wall', e: { b: 'counter top (85)', t: 'top (145)' } }] },
+    { name: 'splash on the front wall', pieces: [{ x: 0, y: 0, w: 55, h: 60, t: 'SPLASH, end wall', e: { b: 'top (85)' } }] }]));
 })();
 </script>
 </body>
