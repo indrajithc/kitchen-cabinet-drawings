@@ -961,7 +961,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       glass(916, 978, 130.5, 131.5, z0); glass(1014.5, 1015.5, 166, 244, z0); B(918, 946, 135, 185, z0, z0 + 45, ctr, F);
     });
     // ground floor toilet 1: wet area across the back (glass on its front, open at the right), WC on the left wall, basin outside in the wash area
-    glass(733, 824, 114.5, 115.5, 0); wc(737, 795, 157, 193, 0, '+x'); basin(837, 892, 299, 384, 0, 41, 60.5, { x: 892 - 3 - 20.5 }, [838, 892, 300, 384]); shower(774, 68, 0);   // wash area box 55 deep × 85, in the corner of the 892 wall and the front wall
+    glass(733, 824, 114.5, 115.5, 0); wc(737, 795, 157, 193, 0, '+x'); basin(837, 892, 299, 384, 0, 41, 60.5, { x: 892 - 3 - 20.5 }, [838, 892, 300, 384]); shower(774, 68, 0);
+    // wash area: open WPC cubby under the basin box, Z 20 – 55, 5 behind the box front, sides on the open end and on the front wall
+    B(843, 892, 300, 384, 20, 21.7, M.woodLight, F); B(843, 892, 300, 301.7, 21.7, 55, M.woodLight, F); B(843, 892, 382.3, 384, 21.7, 55, M.woodLight, F); B(890.3, 892, 301.7, 382.3, 45, 55, M.woodLight, F);   // wash area box 55 deep × 85, in the corner of the 892 wall and the front wall
     // first floor toilet 1: basin back-left, shower back-right (glass on its left and part of its front), WC on the right wall
     basin(733, 803, 24, 74, FF, 48.5, 37, { y: 24 + 3 + 18.5 }, [733, 803, 24, 73]); glass(803.5, 804.5, 24, 107, FF); glass(843, 892, 132.5, 133.5, FF); wc(834, 892, 158, 194, FF, '-x'); shower(850, 88, FF);   // box 70 × 50 from the wall (3 behind the basin, 10 in front); the shower glass (not fitted yet) goes right against the box
   }
