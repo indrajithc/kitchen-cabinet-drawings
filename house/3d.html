@@ -855,17 +855,17 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
   // ===== Roof slab, top 620, and the fascia band =====
   // overhang 150 on the east over the stair core (terrace open); front edge at 992 the full width, left of the extension too
-  const roofOutline = [[-150, 544], [354, 544], [354, 0], [1764, 0], [1764, 992], [-150, 992]];   // front edge at 992 all along: over the balconies, the extension and the stair / dining front
+  const roofOutline = [[-150, 544], [354, 544], [354, -90], [1764, -90], [1764, 992], [-150, 992]];   // back: 90 shade over the first floor back wall, like the ground floor top's back ledge   // front edge at 992 all along: over the balconies, the extension and the stair / dining front
   slab(roofOutline, null, RF, SL, M.roof, G.roof);
   slab(roofOutline, null, RF - SL, 0.5, M.slab, G.roof);   // ceiling finish under the overhangs (Mineshaft outside)
   // inside, where the roof is the ceiling (stair core, the void and the living extension): white
   slab(rect(24, 568, 354, 768), null, RF - SL - 0.52, 0.3, M.int, G.roof);
   slab([[674, 555], [1334, 555], [1334, 768], [1078, 768], [1078, 908], [728, 908], [728, 768], [674, 768]], null, RF - SL - 0.52, 0.3, M.int, G.roof);
-  tag('SB', 'Roof slab, 12 thick, top 620: 150 overhang on the east over the stair, front edge at 992 the full width, out to 1764 over the side balcony; open terrace not covered', 'outline X −150 – 1764, Y 0 – 992 (stair core −150 – 354 × 544 – 992); top Z 620', 1000, 300, RF + 10, G.roof);  // fascia / parapet band, about 55 high (605 → 660), on every roof edge
+  tag('SB', 'Roof slab, 12 thick, top 620: 150 overhang on the east over the stair, 90 shade at the back (like the ground floor top), front edge at 992 the full width, out to 1764 over the side balcony; open terrace not covered', 'outline X −150 – 1764, Y −90 – 992 (stair core −150 – 354 × 544 – 992); top Z 620', 1000, 300, RF + 10, G.roof);  // fascia / parapet band, about 55 high (605 → 660), on every roof edge
   roofOutline.forEach((p, i) => {
     const q = roofOutline[(i + 1) % roofOutline.length];
     const x1 = Math.min(p[0], q[0]), x2 = Math.max(p[0], q[0]), y1 = Math.min(p[1], q[1]), y2 = Math.max(p[1], q[1]);
-    const nm = y1 === y2 ? (y1 >= 992 ? 'front edge, across the full width (one full beam over the extension)' : y1 === 0 ? 'back edge' : 'edge over the terrace end') : (x1 >= 1764 ? 'west edge, over the side balcony' : x1 <= -150 ? 'east edge, stair overhang' : 'edge over the terrace side');
+    const nm = y1 === y2 ? (y1 >= 992 ? 'front edge, across the full width (one full beam over the extension)' : y1 === -90 ? 'back edge, 90 shade over the first floor back wall' : 'edge over the terrace end') : (x1 >= 1764 ? 'west edge, over the side balcony' : x1 <= -150 ? 'east edge, stair overhang' : 'edge over the terrace side');
     // roof edge beam: flush with the slab edge (no lip, nothing above or below), 50 deep (570 – 620) like the ground floor top edge (BM1)
     const zb = RF - 50, e = 0.3;   // e: a hair proud of the walls below, so faces do not flicker
     if (y1 === y2) { const inw = y1 >= 992 ? -1 : 1, ya = inw > 0 ? y1 - e : y1 - W, yb = inw > 0 ? y1 + W : y1 + e;
@@ -897,11 +897,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   slab(rect(378, 0, 1504, 792), null, RF - SL - 0.52, 0.3, M.int, G.roof);   // white slab underside above the floating panels, seen through the gap
   B(1479.5, 1480, 24, 792, zc, RF - SL, M.int, G.roof); B(1102, 1480, 767.5, 768, zc, RF - SL, M.int, G.roof);   // inner faces of the west and front beams, white like the wall below
   FLOAT.ff.forEach(([pts, nm]) => { slab(pts, null, zc + FTH, FTH, gyp, G.roof); tag('GY', 'Floating gypsum false ceiling, ' + nm + `: stops ${FGAP} short of the walls, LED cove strip on its top edge washing the walls`, `underside Z 570, ${FTH} thick; gap ${FGAP} (assumed) up to the slab underside at 608`, pts[0][0] + 60, pts[0][1] + 60, zc - 8, G.roof); });
-  slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, M.slab, G.roof);   // balcony ceiling: outside, Mineshaft
+  slab([[1504, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zc + 1.2, 1.2, M.slab, G.roof);   // balcony ceiling: outside, Mineshaft
     // flat underside at 570 under the roof overhangs outside the rooms too (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams
   [rect(-150, 544, 0, 992), rect(0, 792, 704, 992), rect(704, 932, 1102, 992)].forEach(r => slab(r, null, zc + 1.2, 1.2, M.slab, G.roof));
   tag('GY', 'Flat underside of the roof overhangs (east of the stair, front of the stair and dining, in front of the extension), flush with the edge beams', 'underside Z 570; X −150 – 0 × Y 544 – 992, X 0 – 704 × Y 792 – 992, X 704 – 1102 × Y 932 – 992', 300, 900, zc - 8, G.roof);
-  tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 570; side 1504 – 1764 × 0 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
+  tag('GY', 'Gypsum ceiling of both first floor balconies, flush with the beam bottoms', 'underside Z 570; side 1504 – 1764 × −90 – 792, front 1102 – 1764 × 792 – 992', 1634, 250, zc - 8, G.roof);
   // roof drains and the water tank on the roof: over the centre of the two first floor toilets (toilet 1 X 732 – 892, master X 916 – 1096, Y 24 – 244), so the pipes drop short and straight
   B(814, 1014, 34, 234, RF, RF + 20, M.concrete, G.roof);
   { const tk = new THREE.Mesh(new THREE.CylinderGeometry(65, 65, 140, 20), mat(0x26303a)); tk.position.set(914, RF + 90, 134); tk.castShadow = true; G.roof.add(tk); }
