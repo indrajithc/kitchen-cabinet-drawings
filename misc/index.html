@@ -286,7 +286,7 @@ svg .lbl { fill: var(--muted); }
         <thead><tr><th>Part</th><th>Material</th><th class="num">Size (cm)</th><th>Note</th></tr></thead>
         <tbody>
           <tr><td>Frame</td><td>SS 304 square tube 25 × 25 × 1.2 mm (or GI, painted)</td><td class="num">box size − 2.5</td><td>Two ladders (top and bottom) joined by short posts at the front; 4 L-brackets into the wall with chemical anchors (M8), 2 at the top and 2 at the bottom. Must carry the basin plus someone leaning on it (about 100 kg). On the shower-glass side (FF toilet 1), fix the frame to the wall only, not to the glass.</td></tr>
-          <tr><td>Board</td><td>12 mm fibre cement board (waterproof)</td><td class="num">top, front, open sides, bottom</td><td>Screwed to the frame. Cut the basin hole in the top from the basin's template, about 1 smaller than the bowl rim.</td></tr>
+          <tr><td>Board</td><td>12 mm fibre cement board (waterproof)</td><td class="num">top, front, open sides, bottom</td><td>Screwed to the frame. Cut the basin hole in the board from the basin's template, the size of the bowl opening (the tile on top is cut 6 mm smaller, so it overhangs the bowl).</td></tr>
           <tr><td>Basin</td><td>Jaquar under-counter, with its fixing brackets</td><td class="num">—</td><td>Hung from the top board with its brackets, then sealed to the top with white silicone all round.</td></tr>
           <tr><td>Tiles</td><td>60 × 120, C2 polymer tile adhesive, epoxy grout</td><td class="num">see below</td><td>Top in one piece (no joint), front and sides in strips. Edges mitred 45°. The bottom is screwed on (not glued) as one tiled panel, so it can come off to reach the waste.</td></tr>
           <tr><td>Plumbing</td><td>Wall spout above; waste point in the wall inside the box</td><td class="num">Z about 62</td><td>Tell the plumber now: the waste point must be <b>inside</b> the box (Z 57 – 80), not lower, or the trap shows below. Use a short bottle trap.</td></tr>
@@ -312,7 +312,7 @@ svg .lbl { fill: var(--muted); }
 
 
     <h3>Tile cutting sheets (give these to the tile worker)</h3>
-    <p class="note">Each sheet is one 60 × 120 tile seen from its face. The top is one piece with the basin hole cut in it. The solid hole is the cut-out; the dashed line is the basin's outer rim, which sits under the tile. <b>Hole sizes are assumed</b> (rim about 3 all round): cut from the paper template in the Jaquar basin box, and polish the hole edge, because it shows. "Wall" marks the edge that goes to the wall; "front" is the edge you stand at.</p>
+    <p class="note">Each sheet is one 60 × 120 tile seen from its face. The top is one piece with the basin hole cut in it. The solid hole is the cut-out; the dotted line is the bowl edge; the dashed line is the basin's outer rim, which sits under the tile. The hole is <b>6 mm smaller than the bowl all round</b>, so the tile overhangs the bowl edge by 6 mm (negative reveal): the rim joint and silicone are hidden and water drips straight into the bowl. <b>Bowl sizes are assumed</b> (rim about 3 all round): mark the bowl edge from the paper template in the Jaquar basin box, cut 6 mm inside it, and polish and round the hole edge (a 1 mm chamfer), because it shows. "Wall" marks the edge that goes to the wall; "front" is the edge you stand at.</p>
     <h4 class="cuth">GF and FF master toilet (make 2 sets) · box 81 × 60 × 30 · Jaquar Fonte (60.5 × 41)</h4>
     <div class="cuts" id="cutM"></div>
     <h4 class="cuth">FF toilet 1 · box 74 × 60 × 30 · Jaquar Continental (48.5 × 37)</h4>
@@ -346,7 +346,7 @@ svg .lbl { fill: var(--muted); }
     <ol>
       <li>Before wall tiling: fix the waste point (Z about 62) and the spout point (Z about 100) on the basin centre line.</li>
       <li>Tile the toilet walls first; fix the frame over the tiles with chemical anchors (drill through the tile joints where you can).</li>
-      <li>Screw on the cement board; cut the basin hole from the template; hang the basin on its brackets.</li>
+      <li>Screw on the cement board; cut the basin hole (bowl size) from the template; hang the basin on its brackets.</li>
       <li>Tile the top, front and sides with mitred edges; seal the basin rim with silicone.</li>
       <li>Connect the trap and test for leaks, then screw on the tiled bottom panel.</li>
     </ol>
@@ -482,14 +482,16 @@ svg .lbl { fill: var(--muted); }
   document.getElementById('vplans').insertAdjacentHTML('beforeend', h);
 })();
 </script>
-<script src="../assets/cutsheet.js?v=20261225"></script>
+<script src="../assets/cutsheet.js?v=20261225b"></script>
 <script>
 (function () {   // basin box tile cutting sheets (60 × 120 tiles, cm)
   const T = { L: 120, W: 60, s: 4, what: 'Tile', note: false }, k = 0.4;
-  const box = (w, d, open, hole, outer, side, extra) => {
+  const LIP = 0.6;   // tile overhangs the bowl edge by 6 mm (negative reveal): hole = bowl opening − 6 mm each side
+  const box = (w, d, open, bowl, outer, side, extra) => {
+    const hole = [bowl[0] - 2 * LIP, bowl[1] - 2 * LIP];
     const m = open === 'l' ? 'l' : 'r', ow = open === 'l' ? 'r' : 'l', E = { t: 'wall', b: 'front' }; E[ow] = 'side wall';
     const sh = [
-      { name: 'top', pieces: [{ x: 0, y: 0, w, h: d, t: 'TOP', m: 'b' + m, e: E, holes: [{ x: (w - hole[0]) / 2, y: (d - hole[1]) / 2, w: hole[0], h: hole[1], t: 'basin hole', r: 1.5, outer: [(w - outer[0]) / 2, (d - outer[1]) / 2, outer[0], outer[1]] }] }] },
+      { name: 'top', pieces: [{ x: 0, y: 0, w, h: d, t: 'TOP', m: 'b' + m, e: E, holes: [{ x: (w - hole[0]) / 2, y: (d - hole[1]) / 2, w: hole[0], h: hole[1], t: 'basin hole (6 mm lip)', r: 1.5, bowl: [(w - bowl[0]) / 2, (d - bowl[1]) / 2, bowl[0], bowl[1]], outer: [(w - outer[0]) / 2, (d - outer[1]) / 2, outer[0], outer[1]] }] }] },
       { name: 'bottom (screwed, comes off)', pieces: [{ x: 0, y: 0, w, h: d, t: 'BOTTOM', m: 'b' + m, e: E }] },
       { name: 'front and ' + side, pieces: [{ x: 0, y: 0, w, h: 30, t: 'FRONT', m: 'tb' + m }, { x: 0, y: 30 + k, w: d, h: 30, t: side.toUpperCase(), m: 'tbl', e: { l: 'front' } }] },
     ];

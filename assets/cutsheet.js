@@ -4,7 +4,7 @@
 // cutSheets(el, { L, W, s, what }, sheets)
 //   L × W: sheet size in cm (drawn with L across); s: px per cm; what: 'Tile' or 'Slab'
 //   sheets: [{ name, pieces: [{ x, y, w, h, t, m: 'tlbr' (mitred edges), e: { t: 'wall', b: 'front', ... },
-//            holes: [{ x, y, w, h, t, outer: [ox, oy, ow, oh] (basin / bowl outline, dashed), r }] }] }]
+//            holes: [{ x, y, w, h, t, outer: [ox, oy, ow, oh] (basin / sink rim, dashed), bowl: [bx, by, bw, bh] (bowl edge, dotted: the stone/tile overhangs it), r }] }] }]
 window.cutSheets = function (el, o, sheets) {
   const s = o.s, P = 34, f = n => Math.round(n * 10) / 10;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -33,6 +33,7 @@ window.cutSheets = function (el, o, sheets) {
       (p.holes || []).forEach(q => {
         const hx = p.x + q.x, hy = p.y + q.y;
         if (q.outer) { const [ox, oy, ow, oh] = q.outer; g += `<rect x="${X(p.x + ox)}" y="${Y(p.y + oy)}" width="${ow * s}" height="${oh * s}" fill="none" stroke="var(--dim)" stroke-dasharray="4 3"/>`; }
+        if (q.bowl) { const [bx, by, bw, bh] = q.bowl; g += `<rect x="${X(p.x + bx)}" y="${Y(p.y + by)}" width="${bw * s}" height="${bh * s}" rx="${(q.r || 0) * s}" fill="#fff" stroke="var(--dim)" stroke-dasharray="1.5 2"/>`; }
         g += `<rect x="${X(hx)}" y="${Y(hy)}" width="${q.w * s}" height="${q.h * s}" rx="${(q.r || 0) * s}" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>`;
         g += `<text x="${X(hx + q.w / 2)}" y="${Y(hy + q.h / 2) - 2}" text-anchor="middle" style="font-size:9.5px;font-weight:600">${esc(q.t)}</text>`;
         g += `<text x="${X(hx + q.w / 2)}" y="${Y(hy + q.h / 2) + 10}" text-anchor="middle" class="dimt" style="font-size:9.5px">${f(q.w)} × ${f(q.h)}</text>`;

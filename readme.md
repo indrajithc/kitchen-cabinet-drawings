@@ -243,7 +243,7 @@ C-shaped counter plus an island:
 | Item | Model / size | Position |
 |---|---|---|
 | Fridge | Space 100 W × 75 D × 190 H | A/B corner, doors toward side D |
-| Sink | **Ruhe 32 × 18 × 10** handmade single bowl, SS 304, 1.2 mm (bought, delivery expected 21 Dec 2026). Bowl 76.2 × 40.7, 25.4 deep; outside 81.3 × 45.8, rim 2.55 | Wall B, 109.2 to 185.4 from the wall A corner, centred on base units BB1 + BB2. Cutout 11 from slab front, 8.3 from the wall |
+| Sink | **Ruhe 32 × 18 × 10** handmade single bowl, SS 304, 1.2 mm (bought, delivery expected 21 Dec 2026). Bowl 76.2 × 40.7, 25.4 deep; outside 81.3 × 45.8, rim 2.55 | Wall B, 109.2 to 185.4 from the wall A corner, centred on base units BB1 + BB2. Sub-top cutout = bowl, 11 from slab front, 8.3 from the wall; slab cutout 6 mm smaller all round (75 × 39.5), so the stone overhangs the bowl edge |
 | Tap | Wall-mounted | Wall B, about 98 from tile, just below the window sill |
 | Hob | Faber Superia HT763 BR AI, 3 brass burners, gas. **76 × 45**, slab cutout **73 × 43** | Wall C counter, 69 to 145 from wall B, 22 from the island |
 | Chimney | Faber Hood Silencio BLDC HC SC FL BK IN 90-T. **90 W × 41 D × 49.5 H**, 1500 m³/h | Centred at 107 from wall B (62 to 152). Bottom at **164**, which is 79 above the counter |
@@ -269,7 +269,7 @@ C-shaped counter plus an island:
 | Island end | 80 × 85, 45° mitre on top and back edges (cut along the slab length) |
 | Backsplash, wall C | 243 × 79 (one 80 × 240 slab plus a 3 cm strip, or two pieces) |
 
-About **5 slabs** with the backsplash: the kitchen page's **Slab cutting layout** draws each 80 × 240 slab with its pieces, the undermount sink cut-out (76.2 × 40.7, 11 from the front, 8.3 from the wall, rim dashed) and the hob cut-out (73 × 43), mitred edges marked; backsplash in two pieces, joint at 154 from wall B; island back 180 × 80 + a 5 floor strip in two pieces. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
+About **5 slabs** with the backsplash: the kitchen page's **Slab cutting layout** draws each 80 × 240 slab with its pieces, the undermount sink cut-out (75 × 39.5: 6 mm inside the 76.2 × 40.7 bowl all round, so the stone overhangs it; 11.6 from the front, 8.9 from the wall, bowl dotted, rim dashed) and the hob cut-out (73 × 43), mitred edges marked; backsplash in two pieces, joint at 154 from wall B; island back 180 × 80 + a 5 floor strip in two pieces. The island back is 83.5 high but the slab is 80 wide, so it needs a joint or a 3.5 base strip. Confirm with the fabricator.
 
 ---
 

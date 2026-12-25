@@ -166,7 +166,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   const BMOD = 142 / 3, B0 = 100;           // wall B modules start at the fridge space
   const LIP = 2.5, T = 1.7, G = 0.15;        // upper lip, board, half shutter gap
   const BKT = 0.8;                           // 8 mm back panels (wall runs and uppers); the island backs are 17 mm
-  const SX1 = 307, SX2 = 347.7, SZ1 = 100 + 142 / 3 - 38.1, SZ2 = SZ1 + 76.2;   // Ruhe 32×18×10 bowl cut-out 76.2 × 40.7: 11 from the slab front, 8.3 from the wall
+  const SX1 = 307, SX2 = 347.7, SZ1 = 100 + 142 / 3 - 38.1, SZ2 = SZ1 + 76.2, LP = 0.6;   // Ruhe 32×18×10 bowl 76.2 × 40.7 (sub-top cut-out): 11 from the slab front, 8.3 from the wall; slab cut-out LP smaller all round (75 × 39.5), stone overhangs the bowl
   const SUB_T = 1.7, SUB_Y = 83.5 - SUB_T;   // BC1 is 1.7 shorter; 17 mm WPC sub-top on it, sink rim sandwiched under the slab
 
   const scene = new THREE.Scene();
@@ -433,10 +433,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   // ---- Slab 15 mm ----
   // B counter slab with the undermount sink cut-out (x 307–347.7, z 109.2–185.4): no rim on top
-  box(296, 356, 83.5, 85, 100, SZ1, M.slab);
-  box(296, 356, 83.5, 85, SZ2, 282, M.slab);
-  box(296, SX1, 83.5, 85, SZ1, SZ2, M.slab);
-  box(SX2, 356, 83.5, 85, SZ1, SZ2, M.slab);
+  box(296, 356, 83.5, 85, 100, SZ1 + LP, M.slab);
+  box(296, 356, 83.5, 85, SZ2 - LP, 282, M.slab);
+  box(296, SX1 + LP, 83.5, 85, SZ1 + LP, SZ2 - LP, M.slab);
+  box(SX2 - LP, 356, 83.5, 85, SZ1 + LP, SZ2 - LP, M.slab);
   box(193, 296, 83.5, 85, 222, 282, M.slab);
   box(114.5, 193, 83.5, 85, 103.5, 282, M.slab);
   // Gray veins on the slab (thin rotated strips)
