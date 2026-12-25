@@ -15,7 +15,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60, **warm white 3000 K** | **white** | 48 | 195 / 175 | 9,360 |
 | 4 dress / wash areas, one light each | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 4 | 250 / 240 | 1,000 |
 | Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 2 over the FF family living, + 1 spare for the family living middle if it feels dim) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 9 | 1090 / 980 | 9,810 |
-| Staircase (1 over each flight, ceiling at 570) | LCOB10NI Corvus Neo round COB 10 W, Ø128, cut Ø99 | **white** | 2 | 880 / 740 | 1,760 |
+| Staircase (1 over each flight, ceiling at 570) | LAGCOB12 Corvus anti-glare COB 12 W, 25° narrow beam, cut about Ø75 (confirm) | **white** | 2 | 970 / 920 | 1,940 |
 | Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 8 | 250 / 240 | 2,000 |
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
 | Kitchen ceiling (false ceiling 268) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 5 | 320 | 1,600 |
@@ -46,7 +46,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Profile end caps, 2 per run (and mounting clips if not supplied) | for LPL2414E BK | black | 10 | ask | — |
 | Spares from the same batch, so the colour matches later | LEPR05D WW × 2, LEPR08DN NW × 1, LEPR12DN NW × 1 | white | 4 | 195 / 250 / 320 | 960 |
 
-**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LEPR05D panels (bay window included), the bedroom cove strip (55 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: dress / toilet LEPR08DN, kitchen / work area LEPR12DN, hall LCOB602SQ, stair LCOB10NI, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
+**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LEPR05D panels (bay window included), the bedroom cove strip (55 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: dress / toilet LEPR08DN, kitchen / work area LEPR12DN, hall LCOB602SQ, stair LAGCOB12, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
 
 ## Short-list for the house
 
