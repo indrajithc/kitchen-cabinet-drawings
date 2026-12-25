@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Ideas</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root { --paper: #f4f6f5; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78; --hi: #fff4cf;
+  --easy: #1d5a2c; --easyb: #e3f1e6; --plan: #6b4a00; --planb: #ffefc2; --hard: #8a1c1c; --hardb: #ffe1e1;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #111819; --sheet: #182224; --ink: #e8eeee; --muted: #9fb0b2; --line: #33444a; --accent: #7fd0d8; --hi: #3b3418;
+  --easy: #9be0ad; --easyb: #1c3323; --plan: #ffd58a; --planb: #3a2e12; --hard: #ffa3a3; --hardb: #3d1d1d; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 6px 0 4px; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 12px; max-width: 78ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .88rem; margin: 8px 0 4px; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 5px; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.tag.easy { background: var(--easyb); color: var(--easy); } .tag.plan { background: var(--planb); color: var(--plan); } .tag.hard { background: var(--hardb); color: var(--hard); }
+.idea { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; break-inside: avoid; }
+.idea header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.idea header .n { font-family: var(--mono); color: var(--muted); }
+.idea header b { font-size: 1rem; }
+.idea header .cost { margin-left: auto; font-family: var(--mono); font-size: .88rem; }
+.body { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 14px; }
+.ph { width: 110px; height: 80px; border-radius: 8px; background: #1b1b1b; display: grid; place-items: center; overflow: hidden; }
+.ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
+dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 12px; margin: 0; font-size: .9rem; }
+dt { color: var(--muted); font-weight: 500; }
+dd { margin: 0; }
+code, .code { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+.pick { border-left: 4px solid var(--accent); }
+.opts { width: 100%; border-collapse: collapse; font-size: .88rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.opts th, .opts td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.opts thead th { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.opts tr.best td { background: var(--hi); }
+.tbl { overflow-x: auto; }
+.note { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-size: .9rem; }
+.note li { margin: 4px 0; }
+body:not(.priced) .pc { display: none; }
+@media (max-width: 640px) { .body { grid-template-columns: 1fr; } .ph { width: 100%; max-width: 160px; } dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } .idea header .cost { margin-left: 0; } }
+@page { size: A4; margin: 10mm; }
+@media print { :root { --paper: #fff; --sheet: #fff; --ink: #000; --muted: #444; } .site-header, .noprint { display: none !important; } .wrap { max-width: none; padding: 0; } body { font-size: 9.5pt; } .ph, .tag, .opts tr.best td { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="House pages">
+      <span class="crumb">House</span>
+      <a href="3d.html">3D view</a>
+      <a href="lights.html">Lights list</a>
+      <a href="lights-dec2026.html">Quotation (Dec 2026)</a>
+      <a href="lights-ideas.html" aria-current="page">Light ideas</a>
+      <a href="electrician.html">Electrician notes</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1>Light ideas: possible extras</h1>
+  <p class="lead">Low-cost lights that look premium: a cheap T5 tube or LED strip hidden so only the glow shows (as done under the bed and the TV unit). <b>None of these are in the quotation.</b> Check each on site first; some may not be possible. The main question for each is how to bring power to it.</p>
+  <div class="legend">
+    <span><span class="tag easy">Easy</span> power is already near</span>
+    <span><span class="tag plan">Plan first</span> needs a wire point before plaster, tiles or ceiling</span>
+    <span><span class="tag hard">Hard</span> difficult once the walls are tiled</span>
+  </div>
+
+  <h2>Toilets: ceiling light instead of 2 panels</h2>
+  <p class="lead">Now: 2 × round panels (LEPR08DN, 8 W) in the dry area, plus the LMR14 mirror light. Toilet walls are tiled floor to ceiling, so every option below takes its power from the ceiling, not the walls.</p>
+  <div class="tbl"><table class="opts">
+    <thead><tr><th>Option</th><th>What it looks like</th><th>Power</th><th>Good</th><th>Watch out</th><th class="pc">≈ per toilet</th></tr></thead>
+    <tbody id="toiletOpts"></tbody>
+  </table></div>
+  <p class="lead" style="margin-top:8px"><b>Pick:</b> the <b>top-corner glow</b> along the long dry wall. The light washes down the tiles (glossy tiles shine with it), there is no glare and no hole in the ceiling, and with the mirror light it is enough for a toilet. If the toilet has no space above the ceiling for the driver, use the <b>T5 batten</b> instead: no driver box at all.</p>
+
+  <h2>All ideas</h2>
+  <div id="ideas"></div>
+
+  <h2>Not worth it</h2>
+  <ul class="note">
+    <li><b>LED strip in the shower niche</b>: needs waterproof strip and a sealed cable entry; a leak ends it.</li>
+    <li><b>"Driverless" (DOB) lights</b>: the driver is just built onto the board. Cheaper, but they flicker more and do not last longer.</li>
+    <li><b>Light above the kitchen upper cabinets</b>: the cabinets go up to the ceiling, so there is no gap for it.</li>
+    <li><b>More lights on the double-height wall</b>: the hall cove and COB lights already light it.</li>
+  </ul>
+</main>
+<script>
+(function () {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const T = { easy: 'Easy', plan: 'Plan first', hard: 'Hard after tiling' };
+  // toilet ceiling options: parts are [code, qty] per toilet
+  const TOPT = [
+    { name: 'Keep 2 round panels (now)', look: 'two round lights in the ceiling', power: 'ceiling point (already planned)', good: 'simple, even light', watch: 'plain look; needs 2 ceiling holes', parts: [['LEPR08DN', 2]] },
+    { best: 1, name: 'Top-corner glow: LED strip in a corner profile at the wall–ceiling corner of the long dry wall', look: 'a soft line of light along the top of the wall', power: 'ceiling point; small 12 V driver (LESD02V1) above the ceiling next to the exhaust, or in the loft', good: 'premium look, no glare, no hole; light on the tiles', watch: 'driver must sit where it can be reached; not over the shower', parts: [['LPL2115', 2], ['LS2835', 2], ['LESD02V1', 1]] },
+    { name: 'T5 batten at the top of the long dry wall (LT520P, 4 ft), behind a small pelmet', look: 'like a cove: glow on the ceiling and the wall', power: 'ceiling point, 230 V; no driver box', good: 'cheapest premium look; unplug and swap if it fails', watch: 'needs a 4 ft clear wall top; carpenter or tile edge to hide it', parts: [['LT520P', 1]] },
+    { name: 'One surface ceiling light (LECL12P, 12 W, Energy)', look: 'one round light on the ceiling', power: 'ceiling point', good: 'no hole: fine if there is no false ceiling', watch: 'plain look', parts: [['LECL12P', 1]] },
+  ];
+  // all ideas; parts are [code, qty] for the whole idea
+  const IDEAS = [
+    { where: 'Staircase (floating treads, 19 risers)', what: 'LED strip under the front edge of each tread, in an aluminium profile: the treads look like they float', img: 'ls2835', lvl: 'plan', items: 'LS2835 WW in LPL1807 profile, about 18 m; 1 driver LESD16V1 (200 W) under the stair near the MDB',
+      power: 'Before plaster: a conduit up the stair wall with a small exit under each tread; thin 12 V wire to each strip. The driver sits under the stair.', note: 'The best value on this page: a signature look for little money. One switch at the bottom and one at the top (2-way).', parts: [['LS2835', 18], ['LPL1807', 18], ['LESD16V1', 1]] },
+    { where: 'Bedrooms (4): window', what: 'T5 tube on top of the curtain pelmet: light washes the wall and curtains', img: 'lt520p', lvl: 'plan', items: 'LT520P WW (4 ft), 1 per window',
+      power: 'A ceiling point just above the pelmet, before the ceiling is closed. Can share the cove switch or have its own.', note: 'Hotel look. Needs a pelmet box (carpenter) about 10 cm deep.', parts: [['LT520P', 4]] },
+    { where: 'Master toilets (2): floating vanity', what: 'Glow under the floating vanity box onto the floor: a night light', img: 'lt510p', lvl: 'hard', items: 'LT510P WW (560 mm) under the vanity, or LS2835 WW strip with a small driver',
+      power: 'The walls are tiled to the ceiling, so this is the hard one. Ways to get power, best first: (1) if tiles are not fixed yet, lay a conduit now from the mirror-light point down to behind the vanity box, hidden by the box; (2) take it from the mirror-light point inside the vanity box if the box reaches up behind the mirror; (3) 12 V only: a thin wire in a tile grout line from a driver hidden behind the mirror, sealed with silicone; never 230 V in grout; (4) a battery motion-sensor light under the box (not Luker, no wiring).', note: 'Do it only if one of these ways works on site.', parts: [['LT510P', 2]] },
+    { where: 'Wash area (D1) and FF toilet 1 basins', what: 'Glow under the basin counter', img: 'lt510p', lvl: 'hard', items: 'LT510P WW (560 mm)', power: 'Same ways as the master toilets above.', note: 'Same rule: only if power can reach it.', parts: [['LT510P', 2]] },
+    { where: 'Toilet mirrors (4)', what: 'T5 tube hidden at the top back of the mirror: a halo on the tiles', img: 'lt510p', lvl: 'easy', items: 'LT510P WW or NW (560 mm), 1 per mirror; mirror fixed 3–4 cm off the wall',
+      power: 'From the LMR14 mirror-light point: it is already there.', note: 'Keep LMR14 for light on the face; the halo is for looks. Or drop LMR14 and use only the halo (less light on the face).', parts: [['LT510P', 4]] },
+    { where: 'Kitchen: plinth', what: 'LED strip under the base cabinets, along the plinth: a night light to walk through', img: 'ls2835', lvl: 'easy', items: 'LS2835 WW, about 4 m, in LPL1807 profile; small driver LESD02V1 or LESD05V1',
+      power: 'From a socket inside a base cabinet (the kitchen has sockets near the counter).', note: 'Put it on a door or motion switch if possible.', parts: [['LS2835', 4], ['LPL1807', 4], ['LESD05V1', 1]] },
+    { where: 'Dress areas (3): wardrobes', what: 'T5 inside the wardrobe top: comes on when the door opens', img: 'lt510p', lvl: 'plan', items: 'LT510P NW, 1 per wardrobe, with a door switch', power: 'From the dress-area light point, into the wardrobe top.', note: 'Tell the carpenter so the wire comes out inside the wardrobe.', parts: [['LT510P', 3]] },
+    { where: 'Bedrooms 1 and 2 (FF)', what: 'Under-bed glow, like the GF bedroom (D4)', img: 'lt520p', lvl: 'plan', items: 'LT520P WW, 1 per bed', power: 'A point low on the wall behind the bed, before plaster.', note: 'Same as already planned in D4.', parts: [['LT520P', 2]] },
+    { where: 'Main door, outside', what: 'Soft light down the door frame or onto the name board', img: 'lt510p', lvl: 'plan', items: 'LT510P WW in a small profile, or a short LSO2835N piece', power: 'From the verandah light point, before plaster.', note: 'Check it does not clash with the outdoor channel strip above.', parts: [['LT510P', 1]] },
+  ];
+  const photo = img => `<div class="ph">${img ? `<img src="../misc/img/luker/${img}.jpg" alt="" loading="lazy">` : ''}</div>`;
+  document.getElementById('toiletOpts').innerHTML = TOPT.map((o, i) => `<tr${o.best ? ' class="best"' : ''}><td><b>${esc(o.name)}</b>${o.best ? ' <span class="tag easy">pick</span>' : ''}</td><td>${esc(o.look)}</td><td>${esc(o.power)}</td><td>${esc(o.good)}</td><td>${esc(o.watch)}</td><td class="pc" data-t="${i}"></td></tr>`).join('');
+  document.getElementById('ideas').innerHTML = IDEAS.map((x, i) => `<article class="idea"><header><span class="n">${i + 1}</span><b>${esc(x.where)}</b><span class="tag ${x.lvl}">${T[x.lvl]}</span><span class="cost pc" data-i="${i}"></span></header>
+    <div class="body">${photo(x.img)}<dl><dt>Idea</dt><dd>${esc(x.what)}</dd><dt>Items</dt><dd>${esc(x.items)}</dd><dt>Power</dt><dd>${esc(x.power)}</dd><dt>Note</dt><dd>${esc(x.note)}</dd></dl></div></article>`).join('');
+  // approximate cost only with ?price (MRP, or ?price=dlp), from the Dec 2026 price file
+  const qp = new URLSearchParams(location.search);
+  if (qp.has('price')) fetch('lights-prices-dec2026.json').then(r => r.json()).then(N => {
+    const K = (qp.get('price') || '').toLowerCase() === 'dlp' ? 'dlp' : 'mrp', inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    const cost = parts => parts.reduce((t, [c, q]) => t + (N[c] ? N[c][K] * q : 0), 0);
+    document.querySelectorAll('[data-t]').forEach(td => td.textContent = '≈ ' + inr(cost(TOPT[td.dataset.t].parts)));
+    document.querySelectorAll('[data-i]').forEach(s => s.textContent = '≈ ' + inr(cost(IDEAS[s.dataset.i].parts)) + ' ' + K.toUpperCase());
+    document.body.classList.add('priced'); });
+})();
+</script>
+</body>
+</html>
