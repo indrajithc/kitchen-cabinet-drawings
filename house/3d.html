@@ -185,7 +185,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <li><b>Colours:</b> every beam and band, the roof, the balcony and verandah tops, the base band, the steps, the pillars and every underside outside are Asian Paints Mineshaft (8285, about #484a48). Outside walls are plain colour, the light grey of Asian Paints Archi Concrete Distressed (about #d1d3c8), with no texture. Inside walls and ceilings are full white. Colours are taken from the makers' swatches, so check them against real samples.</li>
       <li><b>Floor tiles (Kajaria, full white body, all laid with the long side across the front like the verandah tiles):</b> the ground floor open hall (dining, family living, drawing) and the double-height living extension: Aesthetic Bianco 120 × 180 glossy (Swift Polish). All toilets, both floors: Statuario Luxe 60 × 120 matte. Every other room, the hall, kitchen, stair landing and both first floor balconies: Statuario Luxe 60 × 120 glossy (Super White). Toilet walls: Statuario Luxe 60 × 120 glossy floor to ceiling, except the two 90 wide walls of each shower corner in Onyx Terquoise 60 × 120 glossy. Patterns are drawn to show size and look, not the exact veining.</li>
       <li><b>Finishes:</b> the extension walls (front and both sides) are clad on the outside only (white plaster inside) in Kajaria timber oak wood-look tile, 20 × 120 planks laid horizontally (a gap line between rows, the plank ends butt tight), light oak. The verandah floor top is the same timber oak tile in 60 × 120; the edge of the 50 base band stays smooth.</li>
-      <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled.</li>
+      <li><b>Left out:</b> the first floor plan shows an outline about 90 in front of the stair and dining wall, but the front elevation shows no sunshade there, so it is not modelled. <b>Back sunshades:</b> both the ground floor top and the roof have a thin 90 sunshade (slab thickness only: 12 and 10) along the whole back; the deep 50 top and its beams stop at the pillar line (Y 0). The side balcony's back rail runs straight from the house wall to the back pillar, not round the sunshade. <b>Water tank:</b> on the roof over the centre of the two first floor toilets (centre X 914, Y 134), not over bedroom 1.</li>
       <li><b>Assumed (not drawn):</b> slab 12 thick; window heads at 210; sills 65 (bedrooms), 100 (kitchen), 110 (work area); the roof does not cover the open terrace;  a 100 high, 15 thick concrete parapet round the open terrace; other furniture (sofas, dining) is only to show scale.</li>
       <li>Check every size on site against the architect's drawing. This model is for seeing the house, not for setting out.</li>
     </ul>
@@ -713,23 +713,24 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   slab([[378, 0], [1504, 0], [1504, 792], ...VOIDNOTCH, [378, 792]], toiletsFF, FF + 0.5, 0.5, M.statGloss, G.ff);
   toiletsFF.forEach(r => slab(r, null, FF + 0.5, 0.5, M.statMatte, G.ff));
   slab([[326, 568], [378, 568], [378, 792], [326, 792]], null, FF + 0.5, 0.5, M.statGloss, G.ff);
-  slab([[1504, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, FF + 0.5, 0.5, M.statGloss, G.ff);   // balconies
+  slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, FF + 0.5, 0.5, M.statGloss, G.ff);   // balconies (the 90 sunshade behind the back rail is not tiled)
   tag('PN', 'First floor rooms, hall and both balconies: Kajaria Statuario Luxe 60 × 120, glossy (Super White), full white body, long side along X', 'Z 310', 1300, 600, FF + 8, G.ff);
   tag('PN', 'First floor toilets: Kajaria Statuario Luxe 60 × 120, matte, full white body', 'X 732 – 892 × Y 24 – 217 and X 916 – 1096 × Y 24 – 244, Z 310', 1006, 130, FF + 8, G.ff);
   // slab edge bands (drop beams) on the balconies, as on the front elevation
   // Ground floor top over the open verandah: the 260 / 200 cantilever is carried by 3 beams each way inside a 50 deep top.
   // Gypsum fills between the beams, flush with their bottoms (260), so from below it reads as one thick flat slab: no drop at the edge.
   { const zb = FF - 50, g = G.ff;
-    B(1102, 1764, 968, 992, zb, FF - SL, M.slabEdge, g); B(1740, 1764, -90, 992, zb, FF - SL, M.slabEdge, g); B(1504, 1764, -90, -66, zb, FF - SL, M.slabEdge, g);   // edge beams
+    B(1102, 1764, 968, 992, zb, FF - SL, M.slabEdge, g); B(1740, 1764, 0, 992, zb, FF - SL, M.slabEdge, g); B(1504, 1764, 0, 24, zb, FF - SL, M.slabEdge, g);   // edge beams: the deep top stops at the pillar line (Y 0); behind it only the thin 90 sunshade (slab thickness)
     [100, 400, 700].forEach(y => B(1504, 1740, y - 12, y + 12, zb, FF - SL, M.slabEdge, g));   // side cantilever beams
     [1200, 1400, 1620].forEach(x => B(x - 12, x + 12, 792, 968, zb, FF - SL, M.slabEdge, g));  // front cantilever beams
-    slab([[1504, -90], [1764, -90], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zb + 1.2, 1.2, M.slab, g);   // gypsum, flat
+    slab([[1504, 0], [1764, 0], [1764, 992], [1102, 992], [1102, 792], [1504, 792]], null, zb + 1.2, 1.2, M.slab, g);   // gypsum, flat
     tagBox('BM', 'GF top: front edge beam of the front balcony (outer face of the 50 thick top)', 1102, 1764, 968, 992, zb, FF - SL, g, [1300, 992 + 14, zb + 25]);
-    tagBox('BM', 'GF top: outer edge beam of the side balcony', 1740, 1764, -90, 992, zb, FF - SL, g, [1764 + 14, 250, zb + 25]);
-    tagBox('BM', 'GF top: back end beam of the side balcony', 1504, 1764, -90, -66, zb, FF - SL, g, [1634, -90 - 14, zb + 25]);
+    tagBox('BM', 'GF top: outer edge beam of the side balcony', 1740, 1764, 0, 992, zb, FF - SL, g, [1764 + 14, 250, zb + 25]);
+    tagBox('BM', 'GF top: back end beam of the side balcony, at the pillar line (the 90 behind it is thin sunshade only)', 1504, 1764, 0, 24, zb, FF - SL, g, [1634, -14, zb + 25]);
+    tagBox('SB', 'GF top: back sunshade, 90 deep, thin (slab thickness only, 12), along the whole back behind the house wall and the pillar line', 354, 1764, -90, 0, FF - SL, FF, g, [1000, -90 - 14, FF - 6]);
     [100, 400, 700].forEach(y => tagBox('BM', 'GF top: side balcony cantilever beam, hidden above the gypsum', 1504, 1740, y - 12, y + 12, zb, FF - SL, g, [1622, y, zb - 8]));
     [1200, 1400, 1620].forEach(x => tagBox('BM', 'GF top: front balcony cantilever beam, hidden above the gypsum', x - 12, x + 12, 792, 968, zb, FF - SL, g, [x, 880, zb - 8]));
-    tag('GY', 'Gypsum ceiling of the open verandah (under the balconies), flush with the beam bottoms', 'underside Z 260 (50 below the 310 slab top); X 1102 – 1764 front, 1504 – 1764 west', 1634, 600, zb - 8, g);
+    tag('GY', 'Gypsum ceiling of the open verandah (under the balconies), flush with the beam bottoms', 'underside Z 260 (50 below the 310 slab top); X 1102 – 1764 front, 1504 – 1764 × 0 – 792 west', 1634, 600, zb - 8, g);
   }
   B(1078, 1102, 768, 992, FF - 50, FF - SL, M.slabEdge, G.ff);
   tagBox('BM', 'GF top: beam on the east end of the front balcony (over the extension side wall line)', 1078, 1102, 768, 992, FF - 50, FF - SL, G.ff, [1090, 992 + 14, FF - 25]);
