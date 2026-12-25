@@ -949,21 +949,21 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       if (ax) B(wall - 0.6 * s, wall + 0.6 * s, my - 11, my + 11, z0 + 95, z0 + 110, M.frame, F); else B(mx - 11, mx + 11, wall - 0.6 * s, wall + 0.6 * s, z0 + 95, z0 + 110, M.frame, F); };
     // Jaquar under-counter basins: Continental 48.5 × 37 (all 3 toilets), Fonte 60.5 × 41 (GF wash area, outside); bw along X, bd along Y
     // floating basin box (misc/index.html#vanity): tiled box Z 55 – 85 (top 85, 30 deep front), fixed to the wall, floor clear below; basin under the top
-    // basin(box x1–x2, y1–y2, floor z0, basin bw along X × bd along Y, bowl centre { x, y } (default: box centre), wpc: front / sides / bottom in WPC, only the top tiled)
+    // basin(box x1–x2, y1–y2, floor z0, basin bw along X × bd along Y, bowl centre { x, y } (default: box centre), wpc: [x1, x2, y1, y2] of the WPC body (front / sides / bottom), set 1 in under the tiled top at the front and open side so water drips clear)
     const basin = (x1, x2, y1, y2, z0, bw, bd, c = {}, wpc) => {
-      if (wpc) { B(x1, x2, y1, y2, z0 + 55, z0 + 84, M.woodLight, F); B(x1, x2, y1, y2, z0 + 84, z0 + 85, ctr, F); } else B(x1, x2, y1, y2, z0 + 55, z0 + 85, ctr, F);
+      if (wpc) { const [a1, a2, b1, b2] = wpc; B(a1, a2, b1, b2, z0 + 55, z0 + 84, M.woodLight, F); B(x1, x2, y1, y2, z0 + 84, z0 + 85, ctr, F); } else B(x1, x2, y1, y2, z0 + 55, z0 + 85, ctr, F);
       const mx = c.x ?? (x1 + x2) / 2, my = c.y ?? (y1 + y2) / 2; B(mx - bw / 2, mx + bw / 2, my - bd / 2, my + bd / 2, z0 + 64.5, z0 + 85.3, cer, F); };
     // Jaquar Maze overhead shower 30 × 30 on a 20 ceiling arm, from the false ceiling at 260
     const shower = (x, y, z0) => { B(x - 1.2, x + 1.2, y - 1.2, y + 1.2, z0 + 240, z0 + 260, M.frame, F); B(x - 15, x + 15, y - 15, y + 15, z0 + 238.5, z0 + 240, M.frame, F); };
     const glass = (x1, x2, y1, y2, z0) => B(x1, x2, y1, y2, z0, z0 + 200, gl, F);
     [0, FF].forEach(z0 => {   // master toilet (X 916 – 1096, Y 24 – 244): WC back-left, basin back-right, shower front-left with an L of glass and a bench
-      wc(934, 970, 24, 82, z0, '+y'); basin(1021, 1096, 24, 74, z0, 48.5, 37, { y: 24 + 3 + 18.5 }, true); shower(975, 195, z0);   // floating basin box 75 × 50 (basin + 13 each side; 3 behind the basin, 10 in front), back-right corner; tiled top, WPC front / side / bottom
+      wc(934, 970, 24, 82, z0, '+y'); basin(1021, 1096, 24, 74, z0, 48.5, 37, { y: 24 + 3 + 18.5 }, [1022, 1096, 24, 73]); shower(975, 195, z0);   // floating basin box 75 × 50 (basin + 13 each side; 3 behind the basin, 10 in front), back-right corner; tiled top, WPC front / side / bottom
       glass(916, 978, 130.5, 131.5, z0); glass(1014.5, 1015.5, 166, 244, z0); B(918, 946, 135, 185, z0, z0 + 45, ctr, F);
     });
     // ground floor toilet 1: wet area across the back (glass on its front, open at the right), WC on the left wall, basin outside in the wash area
-    glass(733, 824, 114.5, 115.5, 0); wc(737, 795, 157, 193, 0, '+x'); basin(837, 892, 299, 384, 0, 41, 60.5, { x: 892 - 3 - 20.5 }, true); shower(774, 68, 0);   // wash area box 55 deep × 85, in the corner of the 892 wall and the front wall
+    glass(733, 824, 114.5, 115.5, 0); wc(737, 795, 157, 193, 0, '+x'); basin(837, 892, 299, 384, 0, 41, 60.5, { x: 892 - 3 - 20.5 }, [838, 892, 300, 384]); shower(774, 68, 0);   // wash area box 55 deep × 85, in the corner of the 892 wall and the front wall
     // first floor toilet 1: basin back-left, shower back-right (glass on its left and part of its front), WC on the right wall
-    basin(733, 803, 24, 74, FF, 48.5, 37, { y: 24 + 3 + 18.5 }, true); glass(803.5, 804.5, 24, 107, FF); glass(843, 892, 132.5, 133.5, FF); wc(834, 892, 158, 194, FF, '-x'); shower(850, 88, FF);   // box 70 × 50 from the wall (3 behind the basin, 10 in front); the shower glass (not fitted yet) goes right against the box
+    basin(733, 803, 24, 74, FF, 48.5, 37, { y: 24 + 3 + 18.5 }, [733, 803, 24, 73]); glass(803.5, 804.5, 24, 107, FF); glass(843, 892, 132.5, 133.5, FF); wc(834, 892, 158, 194, FF, '-x'); shower(850, 88, FF);   // box 70 × 50 from the wall (3 behind the basin, 10 in front); the shower glass (not fitted yet) goes right against the box
   }
   // bed with its head on an east wall (X = x0), running along +X: 200 long, 180 wide
   function bedX(x0, y1, z0 = 0, w = 180, l = 200, top = true) { x0 += 6; B(x0, x0 + l, y1, y1 + w, z0, z0 + 30, M.bedFrame, F); B(x0 + 4, x0 + l - 4, y1 + 4, y1 + w - 4, z0 + 30, z0 + 50, M.bed, F); B(x0 - 6, x0, y1, y1 + w, z0, z0 + 100, M.bedFrame, F);
