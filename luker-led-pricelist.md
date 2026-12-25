@@ -12,17 +12,17 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Where | Light | Body | Qty | MRP / DLP each | Total MRP |
 |---|---|---|---|---|---|
-| 4 bedrooms (4 groups of 3 each) | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60, **warm white 3000 K** | **white** | 48 | 195 / 175 | 9,360 |
-| 4 dress / wash areas, one light each | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 4 | 250 / 240 | 1,000 |
+| 4 bedrooms (4 groups of 3 each, 4 apart) | LDR05 MTL Duro 5 W, metal body, Ø98, cut Ø65, **warm white 3000 K** | **white** | 48 | 330 / 320 | 15,840 |
+| 4 dress / wash areas, one light each (12 W, so the wardrobe fronts are lit) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 3 over the FF family living (one at each end, one in the middle), + 1 spare) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
 | Staircase (1 over each flight, ceiling at 570) | LAGCOB12 Corvus anti-glare COB 12 W, 25° narrow beam, Ø79 × 80, cut Ø69 | **white** | 2 | 970 / 920 | 1,940 |
-| Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LEPR08DN Esso Neo round downlight 8 W, Ø120, cut Ø93 | **white** | 8 | 250 / 240 | 2,000 |
+| Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LVR08D Vito round downlight 8 W, Ø100, cut Ø75 | **white** | 8 | 260 / 210 | 2,080 |
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
-| Kitchen ceiling (false ceiling 268) | LEPR12DN Esso Neo round downlight 12 W, Ø145, cut Ø115 | **white** | 5 | 320 | 1,600 |
-| Work area ceiling | LEPR12DN Esso Neo 12 W | **white** | 1 | 320 | 320 |
+| Kitchen ceiling (false ceiling 268) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 5 | 590 / 520 | 2,950 |
+| Work area ceiling | LNPR12N Elegant Neo 12 W | **white** | 1 | 590 / 520 | 590 |
 | Under-bed glow (GF master, GF bedroom) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
 | Bed-head light bar (GF master, FF bedroom 2): hidden behind a WPC bar 130 × 5, 6 off the wall, bottom at 145 (drawing: misc/index.html) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
-| Bay window (B3), in the top slab underside | LEPR05D Esso ◎ 5 W, Ø80, cut Ø60 (same as the bedrooms), **warm white 3000 K** | **white** | 2 | 195 / 175 | 390 |
+| Bay window (B3), in the top slab underside | LDR05 MTL Duro 5 W, Ø98, cut Ø65 (same as the bedrooms), **warm white 3000 K** | **white** | 2 | 330 / 320 | 660 |
 | Cove strip, 4 bedrooms (12.6 / 13.2 m each ≈ 51.6 m; the same rolls also give the 2.1 m for the hall exhaust vent rings), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **warm white 3000 K** | — | 55 m (11 × 5 m) | 90 / 80 per m | 4,950 |
 | Cove strip, FF hall (30.8 m), same fixing | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **neutral white 4000 K** | — | 35 m (7 × 5 m) | 90 / 80 per m | 3,150 |
 | Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |
@@ -44,15 +44,15 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Magnetic track corner joints (3 corners: dining 2, drawing 1) | LMTH4CNC wire connector, corner | black | 3 | 830 / 730 | 2,490 |
 | Outdoor strip end caps, one on the unpowered end of each run, sealed | the cap that fits LSO2835N (shop to give the code) | — | 5 | ask | — |
 | Profile end caps, 2 per run (and mounting clips if not supplied) | for LPL2414E BK | black | 10 | ask | — |
-| Spares from the same batch, so the colour matches later | LEPR05D WW × 2, LEPR08DN NW × 1, LEPR12DN NW × 1 | white | 4 | 195 / 250 / 320 | 960 |
+| Spares from the same batch, so the colour matches later | LDR05 MTL WW × 2, LVR08D NW × 1, LNPR12N NW × 1 | white | 4 | 330 / 260 / 590 | 1,510 |
 
-**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LEPR05D panels (bay window included), the bedroom cove strip (55 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: dress / toilet LEPR08DN, kitchen / work area LEPR12DN, hall LCOB602SQ, stair LAGCOB12, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
+**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LDR05 MTL downlights (bay window included), the bedroom cove strip (55 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: toilet LVR08D, kitchen / work area / dress LNPR12N, hall LCOB602SQ, stair LAGCOB12, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
 
 ## Short-list for the house
 
 | Use | Code | W | Size / cut | MRP / DLP |
 |---|---|---|---|---|
-| Bedroom / dress group of 3 (decided) | LEPR05D Esso ◎ | 5 | Ø80 / cut Ø60 | 195 / 175 |
+| Bedroom group of 3 (decided, v2) | LDR05 MTL Duro, metal body | 5 | Ø98 / cut Ø65 | 330 / 320 |
 | — square version | LEPS05D Esso □ | 5 | 82 □ / cut 62 | 195 / 175 |
 | Bigger square, cheap | LEPS08D Esso □ | 8 | 115 □ / cut 100 | 270 / 245 |
 | — slim, thin (12 mm) | LNPS06N Elegant Neo □ | 6 | 119 □ / cut 105 | 410 / 370 |

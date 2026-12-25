@@ -2,9 +2,9 @@
 // ===== Lights data: products (catalogue specs) and where each goes (by room) =====
 // cc: colour codes chosen, 'WW' warm 3000 K, 'NW' neutral 4000 K, 'WH' cool 6500 K, '3in1' switchable
 const PROD = [
-  { code: 'LEPR05D', img: 'lepr05d', name: 'Esso energy panel, round, concealed', pg: 41, w: '5 W', size: 'Ø 80 × 36 mm', cut: 'Ø 60 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 30 },
-  { code: 'LEPR08DN', img: 'lepr08dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '8 W', size: 'Ø 120 × 25 mm', cut: 'Ø 93 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 20 },
-  { code: 'LEPR12DN', img: 'lepr12dn', name: 'Esso Neo downlight, round, concealed', pg: 43, w: '12 W', size: 'Ø 145 × 30 mm', cut: 'Ø 115 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', pkg: 20 },
+  { code: 'LDR05 MTL', img: 'ldr05mtl', name: 'Duro downlight, metal body, round, concealed', pg: 6, w: '5 W', size: 'Ø 98 × 45 mm', cut: 'Ø 65 mm', avail: 'WW and colours', body: 'White', unit: 'pc' },
+  { code: 'LVR08D', img: 'lvr08d', name: 'Vito downlight, round, concealed', pg: 7, w: '8 W', size: 'Ø 100 × 30 mm', cut: 'Ø 75 mm', avail: 'WH, NW, WW', body: 'White', unit: 'pc' },
+  { code: 'LNPR12N', img: 'lnpr12n', name: 'Elegant Neo slim panel, round, concealed', pg: 5, w: '12 W', size: 'Ø 146 × 20 mm', cut: 'Ø 130 mm', avail: 'WH, NW, WW', body: 'White', unit: 'pc' },
   { code: 'LCOB602SQ', img: 'lcob602sq', name: 'Corvus mini linear COB, 4 heads, concealed', pg: 9, w: '12 W', size: 'about 125 × 36 mm', cut: '120 × 25 mm', avail: 'ask the dealer', body: 'White (photo shows the black one, LCOBB602SQ)', unit: 'pc' },
   { code: 'LAGCOB12', img: 'lagcob12', name: 'Corvus anti-glare COB downlight 25°, trimless, concealed', pg: 8, w: '12 W', size: 'Ø 79 × 80 mm', cut: 'Ø 69 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc' },
   { code: 'LMR14', img: 'lmr14', name: 'Lita T10 mirror light bar, 3-in-1', pg: 18, w: '14 W', size: 'about 40 long (check at the shop)', cut: 'surface, on the wall', avail: '3 IN 1 (switch WH / NW / WW)', body: 'White', unit: 'pc' },
@@ -32,14 +32,14 @@ const PROD = [
 ];
 // rooms: [floor, room, [[code, qty, colour, what / where]]]
 const ROOMS = [
-  ['Ground floor', 'Bedroom (D4)', [['LEPR05D', 12, 'WW', '4 groups of 3, 50 from the walls, in the floating ceiling'], ['LS2835', '≈ 12.6 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver, reachable'], ['LT520P', 1, 'WW', 'under-bed glow, under the bed frame']]],
-  ['Ground floor', 'Master bedroom (B2)', [['LEPR05D', 12, 'WW', '4 groups of 3, in the floating ceiling'], ['LEPR05D', 2, 'WW', 'bay window (B3), in the bay top slab'], ['LS2835', '≈ 13.2 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar, hidden behind the WPC bar (see Bed-head light bar)'], ['LT520P', 1, 'WW', 'under-bed glow']]],
-  ['Ground floor', 'Wash / dressing area (D1)', [['LEPR08DN', 1, 'NW', 'ceiling (268)'], ['LMR14', 1, '3in1', 'over the mirror (basin of toilet 1 is here)']]],
-  ['Ground floor', 'Master dress (B6)', [['LEPR08DN', 1, 'NW', 'ceiling (268)']]],
-  ['Ground floor', 'Toilet 1', [['LEPR08DN', 2, 'NW', 'dry area, 40 apart']]],
-  ['Ground floor', 'Master toilet', [['LEPR08DN', 2, 'NW', 'dry area, 40 apart'], ['LMR14', 1, '3in1', 'over the mirror']]],
-  ['Ground floor', 'Kitchen', [['LEPR12DN', 5, 'NW', 'false ceiling (268)'], ['LS2835', '2 m', 'NW', 'under the wall B upper cabinets'], ['LPL1807', '2 m', '', 'profile for that strip'], ['LSD02', 1, '', 'driver, inside the cabinet']]],
-  ['Ground floor', 'Work area', [['LEPR12DN', 1, 'NW', 'ceiling'], ['LT510P', 1, 'NW', 'over the counter (K6)']]],
+  ['Ground floor', 'Bedroom (D4)', [['LDR05 MTL', 12, 'WW', '4 groups of 3 (4 apart, centres 14), 50 from the walls, in the floating ceiling'], ['LS2835', '≈ 12.6 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver, reachable'], ['LT520P', 1, 'WW', 'under-bed glow, under the bed frame']]],
+  ['Ground floor', 'Master bedroom (B2)', [['LDR05 MTL', 12, 'WW', '4 groups of 3, in the floating ceiling'], ['LDR05 MTL', 2, 'WW', 'bay window (B3), in the bay top slab'], ['LS2835', '≈ 13.2 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar, hidden behind the WPC bar (see Bed-head light bar)'], ['LT520P', 1, 'WW', 'under-bed glow']]],
+  ['Ground floor', 'Wash / dressing area (D1)', [['LNPR12N', 1, 'NW', 'ceiling (268); 12 W so the wardrobe fronts are lit'], ['LMR14', 1, '3in1', 'over the mirror (basin of toilet 1 is here)']]],
+  ['Ground floor', 'Master dress (B6)', [['LNPR12N', 1, 'NW', 'ceiling (268); 12 W so the wardrobe fronts are lit']]],
+  ['Ground floor', 'Toilet 1', [['LVR08D', 2, 'NW', 'dry area, 40 apart']]],
+  ['Ground floor', 'Master toilet', [['LVR08D', 2, 'NW', 'dry area, 40 apart'], ['LMR14', 1, '3in1', 'over the mirror']]],
+  ['Ground floor', 'Kitchen', [['LNPR12N', 5, 'NW', 'false ceiling (268)'], ['LS2835', '2 m', 'NW', 'under the wall B upper cabinets'], ['LPL1807', '2 m', '', 'profile for that strip'], ['LSD02', 1, '', 'driver, inside the cabinet']]],
+  ['Ground floor', 'Work area', [['LNPR12N', 1, 'NW', 'ceiling'], ['LT510P', 1, 'NW', 'over the counter (K6)']]],
   ['Ground floor', 'Hall: magnetic track (installed LMTCHRC2MBK, 3 circuits)', [['LMTLN18', 2, 'NW', 'M1 dining'], ['LMTLN20', 2, 'NW', 'M2 family living'], ['LMTLN18', 2, 'NW', 'M3 drawing'], ['LMTDR100', 3, '', '1 driver per circuit, behind an access panel'], ['LMTHCNC', 3, '', '1 feed per circuit'], ['LMTICNC', 2, '', 'straight joints: dining 1, family living 1 (none at the 2 split points)'], ['LMTH4CNC', 3, '', 'corners: dining 2, drawing 1']]],
   ['Ground floor', 'Living extension: TV unit', [['LT5-24P', 1, 'NW', 'foot light under the TV unit (TV unit H7), 1100 mm']]],
   ['Ground floor', 'Staircase', [['LAGCOB12', 2, 'NW', 'one over each flight, ceiling at 570; narrow 25° beam so the light reaches the steps']]],
@@ -48,25 +48,25 @@ const ROOMS = [
   ['Ground floor · outside', 'Living extension, outside', [['LECOBB07 RG', 1, 'NW', 'beside the extension (east)'], ['LECOBB07 RG', 2, 'NW', 'in front of the extension, under the first floor band']]],
   ['Ground floor · outside', 'Front, over the 400-high stair / dining window', [['LAGBCOB07 BK', 3, 'NW', 'roof overhang ceiling, 5.7 m up, 26 from the wall']]],
   ['Ground floor · outside', 'East and back walls', [['LBKOVD12', 5, 'WH', 'east wall 2, back wall 3, at 230']]],
-  ['First floor', 'Bedroom 1', [['LEPR05D', 12, 'WW', '4 groups of 3'], ['LS2835', '≈ 12.6 m', 'WW', 'cove'], ['LSD12', 1, '', 'cove driver']]],
-  ['First floor', 'Bedroom 2', [['LEPR05D', 12, 'WW', '4 groups of 3'], ['LS2835', '≈ 13.2 m', 'WW', 'cove'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar (see Bed-head light bar)']]],
-  ['First floor', 'Dress 1 and dress 2', [['LEPR08DN', 2, 'NW', 'one in each, ceiling (268)']]],
-  ['First floor', 'Toilet 1', [['LEPR08DN', 2, 'NW', 'dry area'], ['LMR14', 1, '3in1', 'over the mirror']]],
-  ['First floor', 'Master toilet', [['LEPR08DN', 2, 'NW', 'dry area'], ['LMR14', 1, '3in1', 'over the mirror']]],
+  ['First floor', 'Bedroom 1', [['LDR05 MTL', 12, 'WW', '4 groups of 3'], ['LS2835', '≈ 12.6 m', 'WW', 'cove'], ['LSD12', 1, '', 'cove driver']]],
+  ['First floor', 'Bedroom 2', [['LDR05 MTL', 12, 'WW', '4 groups of 3'], ['LS2835', '≈ 13.2 m', 'WW', 'cove'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar (see Bed-head light bar)']]],
+  ['First floor', 'Dress 1 and dress 2', [['LNPR12N', 2, 'NW', 'one in each, ceiling (268); 12 W so the wardrobe fronts are lit']]],
+  ['First floor', 'Toilet 1', [['LVR08D', 2, 'NW', 'dry area'], ['LMR14', 1, '3in1', 'over the mirror']]],
+  ['First floor', 'Master toilet', [['LVR08D', 2, 'NW', 'dry area'], ['LMR14', 1, '3in1', 'over the mirror']]],
   ['First floor', 'Hall (floating ceiling round the double-height void)', [['LCOB602SQ', 6, 'NW', 'along the void railing, about 1.8 m apart, reachable from the first floor'], ['LCOB602SQ', 3, 'NW', 'family living, one at each end and one in the middle'], ['LS2835', '30.8 m', 'NW', 'cove'], ['LSD12', 2, '', 'cove drivers, one per half'], ['LS2835', '≈ 2.1 m', 'WW', 'fan-on glow ring round each of the 2 hall exhaust vents (≈ 1.05 m each), in a round gypsum groove; from the WW rolls'], ['LSD02', 2, '', 'ring drivers, one beside each vent above the floating ceiling (reached through the vent opening), on the hall exhaust fan switched line']]],
   ['First floor · outside', 'Side balcony', [['LECOBB07 RG', 3, 'NW', 'ceiling, 26 from the wall']]],
   ['First floor · outside', 'Front balcony', [['LECOBB07 RG', 2, 'NW', 'ceiling, one at each end']]],
   ['First floor · outside', 'Roof overhang', [['LSO2835N', '17.9 m', 'NW', 'front, 60 in from the edge'], ['LSO2835N', '9.3 m', 'NW', 'over the side balcony'], ['LSO2835N', '1.4 m', 'NW', 'east end']]],
   ['First floor · outside', 'Open terrace', [['LBKOVD12', 2, 'WH', 'on the bedroom wall and the stair wall, at 200']]],
   ['All outdoor channel runs', 'Channel parts (5 runs)', [['LPL2414E BK', '46 m', '', 'black profile with white diffuser, 2 m lengths'], ['LSOC2835 ECN 220V', 5, '', 'one power connector per run'], ['LSO2835N end cap', 5, '', 'one on the unpowered end of each run'], ['LPL2414E BK end cap', 10, '', 'two per run']]],
-  ['Spares', 'Spares from the same batch (so the colour matches later)', [['LEPR05D', 2, 'WW', 'spare'], ['LEPR08DN', 1, 'NW', 'spare'], ['LEPR12DN', 1, 'NW', 'spare'], ['LCOB602SQ', 1, 'NW', 'spare']]],
+  ['Spares', 'Spares from the same batch (so the colour matches later)', [['LDR05 MTL', 2, 'WW', 'spare'], ['LVR08D', 1, 'NW', 'spare'], ['LNPR12N', 1, 'NW', 'spare'], ['LCOB602SQ', 1, 'NW', 'spare']]],
 ];
 // totals to buy (strip rounded up to 5 m rolls)
-const QTY = { 'LEPR05D': 52, 'LEPR08DN': 13, 'LEPR12DN': 7, 'LCOB602SQ': 10, 'LAGCOB12': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 3, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LSO2835N end cap': 5, 'LPL2414E BK end cap': 10, 'LBKOVD12': 7 };
-const CHOSEN = { 'LEPR05D': 'WW', 'LEPR08DN': 'NW', 'LEPR12DN': 'NW', 'LCOB602SQ': 'NW', 'LAGCOB12': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW', 'LT5-24P': 'NW', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms 51.6, hall exhaust vent rings 2.1), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
+const QTY = { 'LDR05 MTL': 52, 'LVR08D': 9, 'LNPR12N': 11, 'LCOB602SQ': 10, 'LAGCOB12': 2, 'LMR14': 4, 'LT520P': 4, 'LT5-24P': 1, 'LT510P': 1, 'LS2835': '95 m (WW 55, NW 40)', 'LSD12': 6, 'LSD02': 3, 'LPL1807': '2 m', 'LMTLN18': 4, 'LMTLN20': 2, 'LMTDR100': 3, 'LMTHCNC': 3, 'LMTICNC': 2, 'LMTH4CNC': 3, 'LECOBB07 RG': 13, 'LAGBCOB07 BK': 3, 'LSO2835N': '46 m', 'LPL2414E BK': '46 m', 'LSOC2835 ECN 220V': 5, 'LSO2835N end cap': 5, 'LPL2414E BK end cap': 10, 'LBKOVD12': 7 };
+const CHOSEN = { 'LDR05 MTL': 'WW', 'LVR08D': 'NW', 'LNPR12N': 'NW', 'LCOB602SQ': 'NW', 'LAGCOB12': 'NW', 'LMR14': '3-in-1 (set to NW)', 'LT520P': 'WW', 'LT5-24P': 'NW', 'LT510P': 'NW', 'LS2835': 'WW 55 m (bedrooms 51.6, hall exhaust vent rings 2.1), NW 40 m (hall 35, kitchen 5)', 'LMTLN18': 'NW', 'LMTLN20': 'NW', 'LECOBB07 RG': 'NW', 'LAGBCOB07 BK': 'NW', 'LSO2835N': 'NW', 'LBKOVD12': 'WH (cool; no NW in this one)' };
 // quotation lines: one per code and colour (never merge different codes)
 const QUOTE = [
-  ['LEPR05D', 'WW', 52, 'pc', 'includes 2 spare'], ['LEPR08DN', 'NW', 13, 'pc', 'includes 1 spare'], ['LEPR12DN', 'NW', 7, 'pc', 'includes 1 spare'], ['LCOB602SQ', 'NW', 10, 'pc', 'includes 1 spare'], ['LAGCOB12', 'NW', 2, 'pc'],
+  ['LDR05 MTL', 'WW', 52, 'pc', 'includes 2 spare'], ['LVR08D', 'NW', 9, 'pc', 'includes 1 spare'], ['LNPR12N', 'NW', 11, 'pc', 'includes 1 spare; fallback LVR12D (Vito 12 W, hole Ø 100)'], ['LCOB602SQ', 'NW', 10, 'pc', 'includes 1 spare'], ['LAGCOB12', 'NW', 2, 'pc'],
   ['LMR14', '3-in-1', 4, 'pc'], ['LT520P', 'WW', 4, 'pc'], ['LT5-24P', 'NW', 1, 'pc'], ['LT510P', 'NW', 1, 'pc'],
   ['LS2835', 'WW', 55, 'm', '11 rolls of 5 m (bedroom coves 51.6 + hall vent rings 2.1)'], ['LS2835', 'NW', 40, 'm', '8 rolls of 5 m'], ['LSD12', '', 6, 'pc'], ['LSD02', '', 3, 'pc', 'kitchen strip 1, hall exhaust vent rings 2'], ['LPL1807', '', 2, 'm'],
   ['LMTLN18', 'NW', 4, 'pc'], ['LMTLN20', 'NW', 2, 'pc'], ['LMTDR100', '', 3, 'pc'], ['LMTHCNC', '', 3, 'pc'], ['LMTICNC', '', 2, 'pc'], ['LMTH4CNC', '', 3, 'pc'],

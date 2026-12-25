@@ -103,14 +103,13 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
   <h1>Lights quotation check: what we asked vs what was quoted</h1>
   <p class="lead">Our list (<a href="lights.html">Lights list</a>) against the shop's quotation <b>SQ-1, 22-Dec-26</b>. Photos: left what we asked, right what was quoted. <span class="pc">Rates are the quoted rate including 18% GST; MRP is from the Luker price list of May 2026.</span></p>
   <div class="ask" style="border:2px solid #e0b400;margin-bottom:14px">
-    <b>Since this quote: Luker's Dec 2026 price lists change 4 codes on our list.</b> Ask the shop to quote these instead (full list: <a id="decLink" href="lights-dec2026.html">Quotation (Dec 2026)</a>):
+    <b>Since this quote: Luker's Dec 2026 price lists change 3 codes on our list.</b> Ask the shop to quote these instead (full list: <a id="decLink" href="lights-dec2026.html">Quotation (Dec 2026)</a>):
     <ul style="margin:6px 0 2px;padding-left:20px">
-      <li><b>LEPR12DN</b> NW ×7 → <b>LEPR12D</b> NW (LEPR12DN is WW only now; hole Ø 125)</li>
       <li><b>LSD12</b> ×6 → <b>LESD10V1</b> (Volto 120 W; keep LSD12 for the 2 hall drivers if the price is close)</li>
       <li><b>LSD02</b> ×1 → <b>LESD02V1</b> ×3 (2 added for the hall exhaust vent rings)</li>
       <li><b>LMTDR100</b> ×3 → <b>LMTDR100N</b> (if it suits the fixed LMTCHRC2MBK track)</li>
     </ul>
-    If the shop has no Energy Series panels: LEPR05D → LDR05 MTL WW, LEPR08DN → LVR08D NW, LEPR12D → LNPR12N NW. Questions for the call are on the Dec 2026 page (with ?price).
+    Our list now uses LVR08D NW (toilets) and LNPR12N NW (kitchen, work area, dressing; fallback LVR12D). Bedrooms now LDR05 MTL WW (Duro 5 W, hole Ø 65). Questions for the call are on the Dec 2026 page (with ?price).
   </div>
   <script>document.getElementById('decLink').href += location.search;</script>
   <div class="cards" id="cards"></div>
@@ -130,7 +129,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
   <ul class="foot">
     <li>The arithmetic of the quotation is correct: every quantity × rate matches the amount, and the tax is added correctly.</li>
     <li class="pc">"Estimate for missing items" uses the same discount the shop gave on the rest (their rate as a share of MRP), so it is only a guide.</li>
-    <li>Quantities already include the spares (LEPR05D +2, LEPR08DN +1, LEPR12DN +1, LCOB602SQ +1).</li>
+    <li>Quantities already include the spares (LDR05 MTL +2, LVR08D +1, LNPR12N +1, LCOB602SQ +1).</li>
   </ul>
 </main>
 <script src="lights-data.js"></script>
@@ -160,9 +159,9 @@ const QUOTED = [
 // ---- our line → their line, the verdict and the advice ----
 // st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
 const MAP = {
-  'LEPR05D|WW': [1, 'bad', '<b>Not suitable.</b> The Vesta 6 W is Ø 120 (cut-out Ø 100), ours is Ø 80. Our bedroom groups have 3 panels 12 cm apart centre to centre, so Ø 120 panels would touch. <b>Ask for LEPR05D WW.</b> If they do not have it, the closest that fits is the Vesta <b>LEPR03</b> (3 W, Ø 83, cut-out Ø 69).'],
-  'LEPR08DN|NW': [2, 'alt', '<b>Works, but costs more and needs a bigger hole.</b> Vesta 9 W is brighter (fine for toilets) but Ø 145 with a Ø 130 cut-out (ours Ø 93). <b>Ask the rate for LEPR08DN NW;</b> take LEPR09 only if the rate is close and the ceiling is not cut yet.'],
-  'LEPR12DN|NW': [3, 'alt', '<b>Works, but costs more and needs a bigger hole.</b> Vesta 12 W, Ø 169, cut-out Ø 150 (ours Ø 115). <b>Ask the rate for LEPR12DN NW</b> first.'],
+  'LDR05 MTL|WW': [1, 'bad', '<b>Not suitable.</b> The Vesta 6 W is Ø 120 (cut-out Ø 100). Our bedroom groups have 3 lights 14 cm apart centre to centre, so Ø 120 lights would touch. <b>Ask for LDR05 MTL WW</b> (Duro 5 W, Ø 98, cut-out Ø 65).'],
+  'LVR08D|NW': [2, 'alt', '<b>Different product.</b> Quoted Vesta 9 W, Ø 145 with a Ø 130 cut-out. Our list is now <b>LVR08D NW</b> (Vito 8 W, cut-out Ø 75): ask the rate for it.'],
+  'LNPR12N|NW': [3, 'alt', '<b>Different product.</b> Quoted Vesta 12 W, Ø 169, cut-out Ø 150. Our list is now <b>LNPR12N NW</b> (Elegant Neo 12 W, cut-out Ø 130; fallback LVR12D, cut-out Ø 100): ask the rate.'],
   'LCOB602SQ|NW': [4, 'col', 'Right product. <b>Change the colour to NW</b> (the hall is neutral white).'],
   'LAGCOB12|NW': [5, 'bad', '<b>Reject.</b> A small tilting spot (the quote says 01 W) is far too weak for the staircase, 5.7 m up. <b>Ask for LAGCOB12 NW</b> (12 W anti-glare COB, 25° narrow beam, white body, cut-out Ø 69).'],
   'LMR14|3-in-1': [6, 'ok', 'Correct.'],

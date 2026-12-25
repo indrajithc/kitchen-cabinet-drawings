@@ -1,15 +1,19 @@
 {
- "LEPR05D": {
-  "mrp": 195,
-  "dlp": 175
- },
- "LEPR08DN": {
-  "mrp": 250,
-  "dlp": 240
- },
- "LEPR12DN": {
-  "mrp": 320,
+ "LDR05 MTL": {
+  "mrp": 330,
   "dlp": 320
+ },
+ "LVR08D": {
+  "mrp": 260,
+  "dlp": 210
+ },
+ "LNPR12N": {
+  "mrp": 590,
+  "dlp": 520
+ },
+ "LVR12D": {
+  "mrp": 360,
+  "dlp": 310
  },
  "LCOB602SQ": {
   "mrp": 1090,
