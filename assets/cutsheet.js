@@ -1,7 +1,8 @@
 // Cutting sheets for tile / stone workers: one SVG per tile or slab, with every piece, its size,
 // the cut-outs (sink, hob, basin hole) with their distances from the piece edges, the edges to mitre 45°,
 // and which edge goes to the wall / the front. Used by misc/index.html (basin boxes) and kitchen/index.html (slab).
-// cutSheets(el, { L, W, s, what }, sheets)
+// cutSheets(el, { L, W, s, what, pieces }, sheets)
+//   pieces: true → draw only the cut pieces (no sheet outline / offcut, no sheet size), for tiles whose size is not fixed yet
 //   L × W: sheet size in cm (drawn with L across); s: px per cm; what: 'Tile' or 'Slab'
 //   sheets: [{ name, pieces: [{ x, y, w, h, t, m: 'tlbr' (mitred edges), e: { t: 'wall', b: 'front', ... },
 //            holes: [{ x, y, w, h, t, outer: [ox, oy, ow, oh] (basin / sink rim, dashed), bowl: [bx, by, bw, bh] (bowl edge, dotted: the stone/tile overhangs it), r }] }] }]
@@ -10,9 +11,10 @@ window.cutSheets = function (el, o, sheets) {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let h = '';
   sheets.forEach((sh, i) => {
-    const vw = o.L * s + 2 * P, vh = o.W * s + 2 * P + 10, X = x => P + x * s, Y = y => P + 6 + y * s;
-    let g = `<rect x="${X(0)}" y="${Y(0)}" width="${o.L * s}" height="${o.W * s}" fill="var(--wallfill, #eef1f1)" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
-    g += `<text x="${X(0)}" y="${P - 10}" style="font-weight:600;font-size:12px">${esc(o.what)} ${i + 1} · ${o.L} × ${o.W}${sh.name ? ' · ' + esc(sh.name) : ''}</text>`;
+    const L = o.pieces ? Math.max(...sh.pieces.map(p => p.x + p.w)) : o.L, Wd = o.pieces ? Math.max(...sh.pieces.map(p => p.y + p.h)) : o.W;
+    const vw = L * s + 2 * P, vh = Wd * s + 2 * P + 10, X = x => P + x * s, Y = y => P + 6 + y * s;
+    let g = o.pieces ? '' : `<rect x="${X(0)}" y="${Y(0)}" width="${o.L * s}" height="${o.W * s}" fill="var(--wallfill, #eef1f1)" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
+    g += `<text x="${X(0)}" y="${P - 10}" style="font-weight:600;font-size:12px">${o.pieces ? esc(sh.name || '') : `${esc(o.what)} ${i + 1} · ${o.L} × ${o.W}${sh.name ? ' · ' + esc(sh.name) : ''}`}</text>`;
     sh.pieces.forEach(p => {
       g += `<rect x="${X(p.x)}" y="${Y(p.y)}" width="${p.w * s}" height="${p.h * s}" fill="${p.fill || '#f6efe9'}" stroke="var(--ink)" stroke-width="1.2"/>`;
       const big = p.h * s > 34 && p.w * s > 90, cx = X(p.x + p.w / 2), cy = Y(p.y + p.h / 2);
@@ -45,7 +47,7 @@ window.cutSheets = function (el, o, sheets) {
         const bot = p.h - q.y - q.h; if (bot > 0) g += `<line class="dim" x1="${mx}" y1="${Y(hy + q.h)}" x2="${mx}" y2="${Y(p.y + p.h)}"/><text x="${mx + 4}" y="${(Y(hy + q.h) + Y(p.y + p.h)) / 2 + 4}" class="dimt" style="font-size:9.5px">${f(bot)}</text>`;
       });
     });
-    h += `<figure class="cutsheet"><svg viewBox="0 0 ${vw} ${vh}" role="img" aria-label="${esc(o.what)} ${i + 1} cutting layout">${g}</svg></figure>`;
+    h += `<figure class="cutsheet"><svg viewBox="0 0 ${vw} ${vh}"${o.pieces ? ` style="max-width:${vw * 1.15}px"` : ''} role="img" aria-label="${esc(o.what)} ${i + 1} cutting layout">${g}</svg></figure>`;
   });
   if (o.note !== false) h += `<p class="note"><span style="display:inline-block;width:22px;height:4px;background:#e07a1f;vertical-align:middle"></span> = edge cut at 45° (mitre). Dashed outline = the ${esc(o.what.toLowerCase())} itself; the rest is offcut. Distances to each cut-out are from the piece edges.</p>`;
   el.innerHTML = h;

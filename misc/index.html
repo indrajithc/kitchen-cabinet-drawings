@@ -296,7 +296,7 @@ svg .lbl { fill: var(--muted); }
       </table>
     </div>
 
-    <h3>Tile requirement (60 × 120 tiles)</h3>
+    <h3>Tile requirement (counted for 60 × 120 tiles; recount if another size is chosen)</h3>
     <div class="tbl">
       <table>
         <thead><tr><th>Box</th><th>Pieces (cm)</th><th class="num">Tiles</th></tr></thead>
@@ -310,18 +310,18 @@ svg .lbl { fill: var(--muted); }
         <tfoot><tr><td colspan="2">Total</td><td class="num">12 tiles (about 8.6 m²)</td></tr></tfoot>
       </table>
     </div>
-    <p class="note">Each top fits in one 60 × 120 tile, so there is no joint on the top. Tile not chosen yet: the Frame 84 drawing shows the counters in a darker brown. Options: Statuario Luxe 60 × 120 glossy, the same as the toilet walls, so the box blends in; or a contrast tile (brown, wood-look or the Onyx Terquoise of the shower walls). Order from one batch.</p>
+    <p class="note">Each top must be one piece (no joint), so the tile must be at least as big as the largest top: 85 × 55 (wash area). Tile not chosen yet: the Frame 84 drawing shows the counters in a darker brown. Options: Statuario Luxe 60 × 120 glossy, the same as the toilet walls, so the box blends in; or a contrast tile (brown, wood-look or the Onyx Terquoise of the shower walls). Order from one batch.</p>
 
 
-    <h3>Tile cutting sheets (give these to the tile worker)</h3>
-    <p class="note">Each sheet is one 60 × 120 tile seen from its face. The top is one piece with the basin hole cut in it. The solid hole is the cut-out; the dotted line is the bowl edge; the dashed line is the basin's outer rim, which sits under the tile. The hole is <b>6 mm smaller than the bowl all round</b>, so the tile overhangs the bowl edge by 6 mm (negative reveal): the rim joint and silicone are hidden and water drips straight into the bowl. <b>Bowl sizes are assumed</b> (rim about 3 all round): mark the bowl edge from the paper template in the Jaquar basin box, cut 6 mm inside it, and polish and round the hole edge (a 1 mm chamfer), because it shows. "Wall" marks the edge that goes to the wall; "front" is the edge you stand at.</p>
+    <h3>Tile cut pieces (give these to the tile worker)</h3>
+    <p class="note">Each drawing shows the pieces to cut, seen from the face, with their sizes. The tile is not chosen yet, so only the cut sizes are given: cut them from whatever tile size comes. The top is one piece with the basin hole cut in it. The solid hole is the cut-out; the dotted line is the bowl edge; the dashed line is the basin's outer rim, which sits under the tile. The hole is <b>6 mm smaller than the bowl all round</b>, so the tile overhangs the bowl edge by 6 mm (negative reveal): the rim joint and silicone are hidden and water drips straight into the bowl. <b>Bowl sizes are assumed</b> (rim about 3 all round): mark the bowl edge from the paper template in the Jaquar basin box, cut 6 mm inside it, and polish and round the hole edge (a 1 mm chamfer), because it shows. "Wall" marks the edge that goes to the wall; "front" is the edge you stand at.</p>
     <h4 class="cuth">GF and FF master toilet (make 2) · box 75 × 50 × 30 · Jaquar Continental (48.5 × 37) · only the top is tile (front, side, bottom in WPC)</h4>
     <div class="cuts" id="cutM"></div>
     <h4 class="cuth">FF toilet 1 · box 70 × 50 × 30 · Jaquar Continental (48.5 × 37)</h4>
     <div class="cuts" id="cutT"></div>
     <h4 class="cuth">GF wash area · box 85 × 55 × 30 · Jaquar Fonte (60.5 × 41), long side along the wall</h4>
     <div class="cuts" id="cutW"></div>
-    <p class="note"><span style="display:inline-block;width:22px;height:4px;background:#e07a1f;vertical-align:middle"></span> = edge cut at 45° (mitre), where two tiles meet at an outside corner. Grey = offcut. Distances to the hole are from the piece edges. Cut the pieces to exact size; the mitre goes on the back face, so the face size stays as drawn.</p>
+    <p class="note"><span style="display:inline-block;width:22px;height:4px;background:#e07a1f;vertical-align:middle"></span> = edge cut at 45° (mitre), where two tiles meet at an outside corner. Distances to the hole are from the piece edges. Cut the pieces to exact size; the mitre goes on the back face, so the face size stays as drawn.</p>
 
     <h3>Option: open WPC shelf under the box (no hinges, no hardware)</h3>
     <p>Yes, possible. Under the tiled box the space is free (the waste trap is inside the box), so a simple <b>open shelf box</b> can hang under it for towels and soap: open at the front, nothing to open or close, floor still clear below for mopping.</p>
@@ -484,10 +484,10 @@ svg .lbl { fill: var(--muted); }
   document.getElementById('vplans').insertAdjacentHTML('beforeend', h);
 })();
 </script>
-<script src="../assets/cutsheet.js?v=20261225b"></script>
+<script src="../assets/cutsheet.js?v=20261225d"></script>
 <script>
 (function () {   // basin box tile cutting sheets (60 × 120 tiles, cm)
-  const T = { L: 120, W: 60, s: 4, what: 'Tile', note: false }, k = 0.4;
+  const T = { L: 120, W: 60, s: 4, what: 'Tile', note: false, pieces: true }, k = 0.4;
   const LIP = 0.6;   // tile overhangs the bowl edge by 6 mm (negative reveal): hole = bowl opening − 6 mm each side
   const BACK = 3;   // basin rim 3 from the wall: the spout is on the wall, so no space is needed behind; the rest goes to the front
   // box(width, depth, open side, bowl opening, basin outside, side name, extra sheets, wpc: only the top is tile (front, side, bottom in WPC))
@@ -495,17 +495,17 @@ svg .lbl { fill: var(--muted); }
     const hole = [bowl[0] - 2 * LIP, bowl[1] - 2 * LIP], ry = (outer[1] - bowl[1]) / 2;   // ry: rim width
     const m = open === 'l' ? 'l' : 'r', ow = open === 'l' ? 'r' : 'l', E = { t: 'wall', b: wpc ? 'front (polished)' : 'front' }; E[ow] = 'side wall'; if (wpc) E[m] = 'open side (polished)';
     const sh = [
-      { name: 'top', pieces: [{ x: 0, y: 0, w, h: d, t: 'TOP', m: wpc ? '' : 'b' + m, e: E, holes: [{ x: (w - hole[0]) / 2, y: BACK + ry + LIP, w: hole[0], h: hole[1], t: 'basin hole (6 mm lip)', r: 1.5, bowl: [(w - bowl[0]) / 2, BACK + ry, bowl[0], bowl[1]], outer: [(w - outer[0]) / 2, BACK, outer[0], outer[1]] }] }] },
-      { name: 'bottom (screwed, comes off)', pieces: [{ x: 0, y: 0, w, h: d, t: 'BOTTOM', m: 'b' + m, e: E }] },
-      { name: 'front and ' + side, pieces: [{ x: 0, y: 0, w, h: 30, t: 'FRONT', m: 'tb' + m }, { x: 0, y: 30 + k, w: d, h: 30, t: side.toUpperCase(), m: 'tbl', e: { l: 'front' } }] },
+      { name: 'Top (one piece)', pieces: [{ x: 0, y: 0, w, h: d, t: 'TOP', m: wpc ? '' : 'b' + m, e: E, holes: [{ x: (w - hole[0]) / 2, y: BACK + ry + LIP, w: hole[0], h: hole[1], t: 'basin hole (6 mm lip)', r: 1.5, bowl: [(w - bowl[0]) / 2, BACK + ry, bowl[0], bowl[1]], outer: [(w - outer[0]) / 2, BACK, outer[0], outer[1]] }] }] },
+      { name: 'Bottom (screwed, comes off)', pieces: [{ x: 0, y: 0, w, h: d, t: 'BOTTOM', m: 'b' + m, e: E }] },
+      { name: 'Front and ' + side, pieces: [{ x: 0, y: 0, w, h: 30, t: 'FRONT', m: 'tb' + m }, { x: 0, y: 30 + k, w: d, h: 30, t: side.toUpperCase(), m: 'tbl', e: { l: 'front' } }] },
     ];
     return wpc ? sh.slice(0, 1) : sh.concat(extra || []);
   };
   cutSheets(document.getElementById('cutM'), T, box(75, 50, 'l', [42.5, 31], [48.5, 37], 'open side', null, true));
   cutSheets(document.getElementById('cutT'), T, box(70, 50, 'r', [42.5, 31], [48.5, 37], 'glass side'));
   cutSheets(document.getElementById('cutW'), T, box(85, 55, 'l', [54.5, 35], [60.5, 41], 'open end', [
-    { name: 'splash on the 892 wall', pieces: [{ x: 0, y: 0, w: 85, h: 60, t: 'SPLASH, back wall', e: { b: 'counter top (85)', t: 'top (145)' } }] },
-    { name: 'splash on the front wall', pieces: [{ x: 0, y: 0, w: 55, h: 60, t: 'SPLASH, end wall', e: { b: 'top (85)' } }] }]));
+    { name: 'Splash on the 892 wall', pieces: [{ x: 0, y: 0, w: 85, h: 60, t: 'SPLASH, back wall', e: { b: 'counter top (85)', t: 'top (145)' } }] },
+    { name: 'Splash on the front wall', pieces: [{ x: 0, y: 0, w: 55, h: 60, t: 'SPLASH, end wall', e: { b: 'top (85)' } }] }]));
 })();
 </script>
 </body>
