@@ -1397,7 +1397,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     && (level === 'all' || (t.kind === 'EL' ? (level === 'gf' ? t.z < FF - 8 : t.z >= FF - 8)   // electrical codes sit at their fitting: split by floor
       : (level === 'gf' ? t.z < 150 : t.z > FF - 60 && t.z < FF + 150)));
   function refreshTags() { const all = tagsBtn.getAttribute('aria-pressed') === 'true', elOnly = elTagsBtn.getAttribute('aria-pressed') === 'true';
-    G.tags.visible = all || elOnly; TAGS.forEach(t => { if (t.colMap) { const m = elOnly ? t.colMap : t.baseMap; if (t.sp.material.map !== m) { t.sp.material.map = m; t.sp.material.needsUpdate = true; } } t.sp.visible = (tagOK(t) && (all || t.kind === 'EL') && (!HI || HI.has(t))) || t === selTag; }); if (HIG) { HIG.visible = G.tags.visible; HIG.children.forEach(m => m.position.y = Math.min(m.userData.t.z, cut.constant - 12)); } }
+    G.tags.visible = all || elOnly; TAGS.forEach(t => { if (t.colMap) { const m = elOnly ? t.colMap : t.baseMap; if (t.sp.material.map !== m) { t.sp.material.map = m; t.sp.material.needsUpdate = true; } } t.sp.visible = (tagOK(t) && (all || t.kind === 'EL') && (!HI || HI.has(t))) || t === selTag; }); if (HIG) { HIG.visible = G.tags.visible; if (level !== 'all') { const zs = [...HI].filter(tagOK).map(t => t.z); if (zs.length) cut.constant = Math.max(level === 'gf' ? 150 : FF + 150, Math.max(...zs) + 4.5); } } }   // one floor with a light picked: cut just above its lights, so the rings sit on them
   let HI = null, HIG = null;   // ?light=CODE: the points of one product, highlighted
   let selTag = null;
   const info = document.getElementById('tagInfo');
