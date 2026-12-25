@@ -100,6 +100,16 @@ tr.hide { display: none; }
 
 table { min-width: 1080px; }
 col.c-chg { width: 96px; } col.c-prem { width: 190px; }
+.qs { background: var(--sheet); border: 2px solid #e0b400; border-radius: 10px; padding: 10px 16px 12px; }
+.qs h3 { font-size: .95rem; margin: 12px 0 4px; }
+.qs h3:first-child { margin-top: 2px; }
+.qs ul { list-style: none; margin: 0; padding: 0; }
+.qs li { display: flex; gap: 8px; align-items: flex-start; margin: 5px 0; font-size: .9rem; }
+.qs li input { margin-top: 4px; width: 18px; height: 18px; flex: 0 0 auto; }
+.qs .tag { font-size: .7rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: #ffe9a8; color: #5a4000; margin-left: 4px; white-space: nowrap; }
+.qs .est { font-family: var(--mono); }
+@media print { .qs { display: none !important; } }
+
 .itm { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; break-inside: avoid; }
 .ihead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .ihead .n { font-family: var(--mono); color: var(--muted); }
@@ -186,6 +196,43 @@ body.priced .cmpt { display: block; }
   <h2>What changed from our earlier list</h2>
   <div class="swaps" id="swaps"></div>
   <div class="cmpt" id="cmpt"></div>
+
+  <section class="pc" aria-label="Questions for the call">
+  <h2>Questions for the call with the shop <small style="font-weight:400;color:var(--muted)">(only with ?price; not printed)</small></h2>
+  <div class="qs" id="qs">
+    <h3>Price</h3>
+    <ul>
+      <li><input type="checkbox" aria-label="done"><span>On SQ-1 their rate came to <b>about 54 % of MRP</b> (incl. GST). Will they give the same on this list? At 54 % it would be about <b class="est" id="est54"></b>.</span></li>
+      <li><input type="checkbox" aria-label="done"><span>The new prices start <b>28.12.2026</b>. If we confirm before that, do they bill at the old (May) prices?</span></li>
+      <li><input type="checkbox" aria-label="done"><span>GST included in the rate? Delivery to site included? How long is the quote valid?</span></li>
+      <li><input type="checkbox" aria-label="done"><span>Warranty on each type (panels, COB lights, strips, drivers, magnetic heads). Who handles a failed light?</span></li>
+      <li><input type="checkbox" aria-label="done"><span>Can unused pieces be returned (strip rolls, connectors)? Spares must be from the <b>same batch</b> so the colour matches.</span></li>
+    </ul>
+    <h3>Magnetic track (already fixed: LMTCHRC2MBK, 3 circuits)</h3>
+    <ul>
+      <li><input type="checkbox" aria-label="done"><span><b>LMTDR100N</b> (new driver) works with our track and with LMTLN18 / LMTLN20 heads? If not, keep LMTDR100.</span></li>
+      <li><input type="checkbox" aria-label="done"><span>The list now has <b>N versions</b> (LMTLN18N, LMTHCNC N, LMTICNC N, LMTH4CNC N). Which ones fit our <b>existing track</b>: the plain ones or the N ones? Do not mix them.</span></li>
+      <li><input type="checkbox" aria-label="done"><span>LMTLN18 (lens) ×4 and LMTLN20 (diffuser) ×2 in <b>NW</b>, black, in stock? One LMTDR100(N) per circuit = 3.</span></li>
+    </ul>
+    <h3>Panels and downlights</h3>
+    <ul>
+      <li><input type="checkbox" aria-label="done"><span>Do they stock the Energy Series panels <b>LEPR05D WW, LEPR08DN NW, LEPR12D NW</b>? If not: LDR05 MTL WW (or LIPR03 N), LVR08D NW, LNPR12N NW.<span class="tag">size + hole change</span></span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LEPR12DN</b> is WW only now: confirm, and that <b>LEPR12D</b> comes in NW (hole Ø 125).</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LCOB602SQ</b> in white body and NW ×9 (dealer price went up in Dec).</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LECOBB07 RG</b> NW ×13 and <b>LAGBCOB07 BK</b> (black, not RG) NW ×3: both were missing or wrong on SQ-1.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LT5-24P</b> (1100 mm) in <b>NW</b>, not LT524P (no NW). LT520P WW ×4, LT510P NW ×1.</span></li>
+    </ul>
+    <h3>Strips, drivers and outdoor channel</h3>
+    <ul>
+      <li><input type="checkbox" aria-label="done"><span><b>Volto LESD10V1</b> (120 W): quality and warranty against Ampio LSD12. Hall cove uses 77 % of it: take <b>LSD12 for the 2 hall drivers</b> if the price is close.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LS2835</b> in both WW (55 m) and NW (40 m), 5 m rolls.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LSO2835N</b> outdoor strip 46 m: black or orange packing? The connector changes with it: <b>LSOC2835 ECN 220V</b> for black, LSOC2835 220V for orange, ECN2 220V for the N2 strip.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>End caps</b>: code and price for the LSO2835N strip (×5) and the LPL2414E BK profile (×10). Are mounting clips (LSOCL2835) needed?</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LPL2414E BK</b> must be black with white diffuser (SQ-1 gave aluminium), 23 lengths of 2 m.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LPL1807</b> is 2 m only (1 length), not 2 lengths.</span></li>
+    </ul>
+  </div>
+  </section>
 
   <h2>Premium panel option</h2>
   <p class="lead">The shop may not stock the Energy Series panels. For each panel line the table below also shows the closest panel from the main price list, matched on size and light colour first. Choose one per line; the ceiling hole changes with the choice.</p>
@@ -316,6 +363,7 @@ body.priced .cmpt { display: block; }
     let premSum = sum; Q2.forEach(L => { const x = (PREM[L.old] || [])[0]; if (x && N[x.code] && N[L.code]) premSum += L.qty * (N[x.code][KIND] - N[L.code][KIND]); });
     document.querySelectorAll('[data-prem]').forEach(d => { const pr = N[d.dataset.prem]; if (pr) d.textContent = `${KIND.toUpperCase()} ${inr(pr[KIND])} each`; });
     panelCards(N);
+    { const mrp = Q2.reduce((t, L) => t + (N[L.code] ? L.qty * N[L.code].mrp : 0), 0); document.getElementById('est54').textContent = inr(mrp * 0.54); }
     document.getElementById('cmpt').querySelector('.meta').insertAdjacentHTML('beforeend', `<div><b>With the premium panels (first option)</b>${inr(premSum)}</div>`);
     document.body.classList.add('priced'); }).catch(() => alert('Could not load the price files'));
   // find box and #L-CODE
