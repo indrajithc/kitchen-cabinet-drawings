@@ -109,7 +109,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
       <li><b>LSD02</b> ×1 → <b>LESD02V1</b> ×2 (1 added for both hall exhaust vent rings, at the fan panel)</li>
       <li><b>LMTDR100</b> ×3 → <b>LMTDR100N</b> (if it suits the fixed LMTCHRC2MBK track)</li>
     </ul>
-    Our list now uses LVR08D NW (toilets), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms now LDR05 MTL WW (Duro 5 W, hole Ø 65). Questions for the call are on the Dec 2026 page (with ?price).
+    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms now LDR05 MTL WW (Duro 5 W, hole Ø 65). Questions for the call are on the Dec 2026 page (with ?price).
   </div>
   <script>document.getElementById('decLink').href += location.search;</script>
   <div class="cards" id="cards"></div>
@@ -160,12 +160,13 @@ const QUOTED = [
 // st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
 const MAP = {
   'LDR05 MTL|WW': [1, 'bad', '<b>Not suitable.</b> The Vesta 6 W is Ø 120 (cut-out Ø 100). Our bedroom groups have 3 lights 14 cm apart centre to centre, so Ø 120 lights would touch. <b>Ask for LDR05 MTL WW</b> (Duro 5 W, Ø 98, cut-out Ø 65).'],
-  'LVR08D|NW': [2, 'alt', '<b>Different product.</b> Quoted Vesta 9 W, Ø 145 with a Ø 130 cut-out. Our list is now <b>LVR08D NW</b> ×9 (Vito 8 W, cut-out Ø 75; toilets only, the dressing areas moved to 12 W): ask the rate for it.'],
+  'LVR08D|NW': [2, 'alt', '<b>Different product.</b> Quoted Vesta 9 W, Ø 145 with a Ø 130 cut-out. Our list is now <b>LVR08D NW</b> ×5 (Vito 8 W, cut-out Ø 75; 1 per toilet dry area + 1 spare; the dressing areas moved to 12 W): ask the rate for it.'],
   'LNPR12N|NW': [3, 'alt', '<b>Different product.</b> Quoted Vesta 12 W, Ø 169, cut-out Ø 150. Our list is now <b>LNPR12N NW</b> ×9 (Elegant Neo 12 W, cut-out Ø 130; fallback LVR12D, cut-out Ø 100; kitchen 4, dressing 4, spare 1): ask the rate.'],
   'LCOB602SQ|NW': [4, 'col', 'Right product. <b>Change the colour to NW</b> (the hall is neutral white) and <b>make it 10</b> (FF family living now has 3).'],
   'LAGCOB12|NW': [5, 'bad', '<b>Reject.</b> A small tilting spot (the quote says 01 W) is far too weak for the staircase, 5.7 m up. <b>Ask for LAGCOB12 NW</b> (12 W anti-glare COB, 25° narrow beam, white body, cut-out Ø 69).'],
   'LMR14|3-in-1': [6, 'ok', 'Correct.'],
   'LT520P|WW': [7, 'col', 'Right product. <b>Change to WW and make it 2</b>: only the bed-head bars now (the under-bed glow moved to the 10 W LT510P WW).'],
+  'LBKRDSL10|WH': [0, 'mis', '<b>Missing (new).</b> LBKRDSL10 WH ×4, Gesto IP65 round surface panel 10 W: one over each toilet shower (sealed; no NW in this model).'],
   'LT510P|WW': [0, 'mis', '<b>Missing (new).</b> LT510P WW ×2, 2 ft 10 W: the under-bed glow, a soft night light (in place of 2 of the LT520P).'],
   'LT5-24P|NW': [8, 'col', 'LT524P is made only in WH and WW. <b>Ask for LT5-24P NW ×2</b> (same Ecco family, 1100 mm, 24 W, made in NW): the TV foot light and the work area ceiling.'],
   'LT510P|NW': [9, 'col', 'Right product. <b>Change to NW</b> (work area).'],

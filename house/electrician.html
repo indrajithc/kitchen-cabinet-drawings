@@ -120,6 +120,7 @@ td.num { text-align: right; font-family: var(--mono); }
       <li><b>Warm white (WW, 3000 K)</b> for everything in the 4 bedrooms: ceiling panels, bay window, cove strip, bed-head bar and under-bed tube.</li>
       <li><b>Neutral white (NW, 4000 K)</b> everywhere else: hall, kitchen, toilets, dressing areas, stair, TV foot light and all outdoor lights.</li>
       <li>The outdoor wall lights <code>LBKOVD12</code> are cool white (WH): there is no neutral in that model.</li>
+      <li>The toilet shower lights <code>LBKRDSL10</code> are cool white (WH) too: no neutral in that model.</li>
       <li>Mirror lights <code>LMR14</code> are 3-in-1: switch off and on to change colour. Leave them on neutral.</li>
       <li>Check the colour on every box before fitting. Keep the spares in their boxes for later.</li>
     </ul>
@@ -129,6 +130,7 @@ td.num { text-align: right; font-family: var(--mono); }
     <h2><span class="n">2</span> Ceiling cut-outs</h2>
     <p style="margin:0 0 4px">Cut the false ceiling to these sizes (from the Luker catalogue; check one fitting first). <b>LDR05 MTL</b> (52 bedroom lights) is listed as a junction-box downlight: confirm it has spring clips for a gypsum ceiling before cutting the holes. A group of 3 at 14 centres spans about 38: set out the ceiling channels around the groups.</p>
     <table><thead><tr><th>Code</th><th>Light</th><th>Cut-out</th><th class="num">Qty bought</th></tr></thead><tbody id="cuts"></tbody></table>
+    <p class="warn" style="margin:8px 0 0"><b>Toilets:</b> 1 <code>LVR08D</code> (cut-out Ø 75) in the dry area, and 1 <code>LBKRDSL10</code> (Gesto IP65, surface fitted, no cut-out, Ø 154) <b>inside the shower area, in the corner farthest from the overhead shower</b>, about 8 cm from the walls / glass, as in the 3D view: steam rises straight up from the spray. Bring its wire through a small hole behind the fitting and seal that hole; joints in a sealed junction box above the ceiling, not over the shower. Both on the toilet light switch, on the RCBO circuit.</p>
   </section>
 
   <section>
@@ -231,14 +233,14 @@ td.num { text-align: right; font-family: var(--mono); }
     ['Switch board D3', 'pdf', [/(downlights|panels).*ground floor bedroom/, /^Ceiling fan, ground floor bedroom/], 'Switch board D4'],
     ['Switch board D3', 'new', [/cove strip.*ground floor bedroom/]],
     ['Switch board D4', 'pdf', [/^Under-bed.*ground floor bedroom/]],
-    ['Switch board D2', 'pdf', [/(downlight|panel).*ground floor toilet 1/, /exhaust fan, ground floor toilet 1/]],
+    ['Switch board D2', 'pdf', [/(downlight|panel).*ground floor toilet 1/, /^Shower ceiling light.*ground floor toilet 1/, /exhaust fan, ground floor toilet 1/]],
     ['Switch board D1', 'pdf', [/(downlight|panel).*wash \/ dressing/, /^Mirror light bar.*wash area/]],
     ['Switch board B1', 'pdf', [/(downlights|panels).*\), 4 apart in a row.*master bedroom/, /^Ceiling fan, master bedroom/], 'Switch board B2'],
     ['Switch board B1', 'new', [/cove strip.*ground floor master bedroom/]],
     ['Switch board B2', 'pdf', [/^Under-bed.*master bedroom/, /^Bed-head.*, master bedroom/]],
     ['Switch board B3', 'pdf', [/bay window/]],
     ['Switch board B4', 'pdf', [/(downlight|panel).*ground floor dress/]],
-    ['Switch board B6', 'pdf', [/(downlight|panel).*ground floor master toilet/, /exhaust fan, ground floor toilet 2/]],
+    ['Switch board B6', 'pdf', [/(downlight|panel).*ground floor master toilet/, /^Shower ceiling light.*ground floor master toilet/, /exhaust fan, ground floor toilet 2/]],
     ['Switch board T1', 'pdf', [/^Mirror light bar.*\), master toilet/]],
     ['Switch board 3', 'pdf', [/circuit M1,/, /circuit M2,/, /^Wall fan/], 'Switch board 1'],
     ['Switch board 1', 'pdf', [/circuit M3,/, /open verandah/, /verandah ceiling/, /^LED channel light.*under the (side|front) balcony/]],
@@ -248,15 +250,15 @@ td.num { text-align: right; font-family: var(--mono); }
     ['Switch board 5', 'new', [/^TV unit foot light/]],
     ['Switch board 7', 'pdf', [], 'Switch board 8'],
     ['Switch / socket board, FF hall, east wall', 'pdf', [/staircase, one over each flight/]],
-    ['Switch / socket board, FF bedroom 1, east wall', 'pdf', [/panels.*first floor bedroom 1/, /^Ceiling fan, first floor bedroom 1/], 'Switch / socket board, FF bedroom 1, west wall'],
+    ['Switch / socket board, FF bedroom 1, east wall', 'pdf', [/downlights.*first floor bedroom 1/, /^Ceiling fan, first floor bedroom 1/], 'Switch / socket board, FF bedroom 1, west wall'],
     ['Switch / socket board, FF bedroom 1, east wall', 'new', [/cove strip.*first floor bedroom 1/]],
-    ['Switch / socket board, FF bedroom 2, east wall', 'pdf', [/panels.*first floor bedroom 2/, /^Ceiling fan, first floor bedroom 2/], 'Switch / socket board, FF bedroom 2, by the bed'],
+    ['Switch / socket board, FF bedroom 2, east wall', 'pdf', [/downlights.*first floor bedroom 2/, /^Ceiling fan, first floor bedroom 2/], 'Switch / socket board, FF bedroom 2, by the bed'],
     ['Switch / socket board, FF bedroom 2, east wall', 'new', [/cove strip.*first floor bedroom 2/]],
     ['Switch / socket board, FF bedroom 2, above the right bedside', 'pdf', [/^Bed-head.*first floor bedroom 2/]],
-    ['Switch / socket board, FF dress 1', 'pdf', [/downlight.*first floor dress 1/]],
-    ['Switch / socket board, FF dress 2', 'pdf', [/downlight.*first floor dress 2/]],
-    ['Switch / socket board, FF dress 1, basin', 'new', [/downlight.*first floor toilet 1/, /exhaust fan, first floor toilet 1/, /^Mirror light bar.*first floor toilet 1/]],
-    ['Switch / socket board, FF master toilet, basin', 'new', [/downlight.*first floor master toilet/, /exhaust fan, first floor toilet 2/, /^Mirror light bar.*first floor master toilet/]],
+    ['Switch / socket board, FF dress 1', 'pdf', [/(downlight|panel).*first floor dress 1/]],
+    ['Switch / socket board, FF dress 2', 'pdf', [/(downlight|panel).*first floor dress 2/]],
+    ['Switch / socket board, FF dress 1, basin', 'new', [/downlight.*first floor toilet 1/, /^Shower ceiling light.*first floor toilet 1/, /exhaust fan, first floor toilet 1/, /^Mirror light bar.*first floor toilet 1/]],
+    ['Switch / socket board, FF master toilet, basin', 'new', [/downlight.*first floor master toilet/, /^Shower ceiling light.*first floor master toilet/, /exhaust fan, first floor toilet 2/, /^Mirror light bar.*first floor master toilet/]],
     ['Switch / socket board, FF hall, by the terrace door', 'pdf', [/^Outside wall light.*open terrace/]],
     ['Switch / socket board, FF hall, by the balcony slider', 'pdf', [/side balcony, in the ceiling/, /front balcony, in the ceiling/, /^LED channel light.*over the side balcony/]],
     ['Switch / socket board, FF hall, by the balcony slider', 'new', [/^Mini linear COB light/, /cove strip.*first floor hall/], 'Switch / socket board, FF hall, east wall'],

@@ -16,7 +16,8 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | 4 dress / wash areas, one light each (12 W, so the wardrobe fronts are lit) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 3 over the FF family living (one at each end, one in the middle), + 1 spare) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
 | Staircase (1 over each flight, ceiling at 570) | LAGCOB12 Corvus anti-glare COB 12 W, 25° narrow beam, Ø79 × 80, cut Ø69 | **white** | 2 | 970 / 920 | 1,940 |
-| Toilets, dry-area ceiling, 2 per toilet, 40 apart (4 toilets: GF / FF toilet 1, GF / FF master) | LVR08D Vito round downlight 8 W, Ø100, cut Ø75 | **white** | 8 | 260 / 210 | 2,080 |
+| Toilets, dry-area ceiling, 1 per toilet (4 toilets: GF / FF toilet 1, GF / FF master) | LVR08D Vito round downlight 8 W, Ø100, cut Ø75 | **white** | 4 | 260 / 210 | 1,040 |
+| Toilet showers, 1 per toilet, in the shower corner farthest from the overhead shower (away from the steam) | LBKRDSL10 Gesto IP65 round surface panel 10 W, Ø154 × 57, no cut-out, **cool white (WH: no NW in it)** | white | 4 | 680 / 680 | 2,720 |
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
 | Kitchen ceiling (false ceiling 268) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Work area ceiling (tube, surface clips, no cut-out) | LT5-24P Lumos Ecco T5 1100 mm 24 W, **neutral white 4000 K** | white | 1 | 480 | 480 |

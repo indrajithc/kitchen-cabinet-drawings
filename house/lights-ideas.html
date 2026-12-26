@@ -71,12 +71,12 @@ body:not(.priced) .pc { display: none; }
   </div>
 
   <h2>Toilets: ceiling light instead of 2 panels</h2>
-  <p class="lead">Now: 2 × round downlights (LVR08D, 8 W) in the dry area, plus the LMR14 mirror light. Toilet walls are tiled floor to ceiling, so every option below takes its power from the ceiling, not the walls.</p>
+  <p class="lead">Chosen: 1 round downlight (LVR08D, 8 W) in the dry area + 1 sealed IP65 surface panel (LBKRDSL10, 10 W, cool white) in the shower corner farthest from the overhead shower, plus the LMR14 mirror light. Toilet walls are tiled floor to ceiling, so every option below takes its power from the ceiling, not the walls.</p>
   <div class="tbl"><table class="opts">
     <thead><tr><th>Option</th><th>What it looks like</th><th>Power</th><th>Good</th><th>Watch out</th><th class="pc">≈ per toilet</th></tr></thead>
     <tbody id="toiletOpts"></tbody>
   </table></div>
-  <p class="lead" style="margin-top:8px"><b>Pick:</b> the <b>top-corner glow</b> along the long dry wall. The light washes down the tiles (glossy tiles shine with it), there is no glare and no hole in the ceiling, and with the mirror light it is enough for a toilet. If the toilet has no space above the ceiling for the driver, use the <b>T5 batten</b> instead: no driver box at all.</p>
+  <p class="lead" style="margin-top:8px"><b>Chosen:</b> 1 LVR08D in the dry area + 1 LBKRDSL10 over the shower: the shower end is no longer dim, and the light there is sealed against steam. <b>Earlier pick</b> (kept for reference): the <b>top-corner glow</b> along the long dry wall. The light washes down the tiles (glossy tiles shine with it), there is no glare and no hole in the ceiling, and with the mirror light it is enough for a toilet. If the toilet has no space above the ceiling for the driver, use the <b>T5 batten</b> instead: no driver box at all.</p>
 
   <h2>All ideas</h2>
   <div id="ideas"></div>
@@ -95,8 +95,9 @@ body:not(.priced) .pc { display: none; }
   const T = { easy: 'Easy', plan: 'Plan first', hard: 'Hard after tiling' };
   // toilet ceiling options: parts are [code, qty] per toilet
   const TOPT = [
-    { name: 'Keep 2 round panels (now)', look: 'two round lights in the ceiling', power: 'ceiling point (already planned)', good: 'simple, even light', watch: 'plain look; needs 2 ceiling holes', parts: [['LVR08D', 2]] },
-    { best: 1, name: 'Top-corner glow: LED strip in a corner profile at the wall–ceiling corner of the long dry wall', look: 'a soft line of light along the top of the wall', power: 'ceiling point; small 12 V driver (LESD02V1) above the ceiling next to the exhaust, or in the loft', good: 'premium look, no glare, no hole; light on the tiles', watch: 'driver must sit where it can be reached; not over the shower', parts: [['LPL2115', 2], ['LS2835', 2], ['LESD02V1', 1]] },
+    { best: 1, name: 'Chosen: 1 round downlight in the dry area + 1 sealed IP65 surface panel in the shower corner farthest from the overhead shower', look: 'one round light in the ceiling, one slim round light over the shower', power: 'ceiling points (already planned); joints in a sealed box', good: 'lights the shower end too; the shower light is sealed (IP65)', watch: 'the shower light comes only in cool white or warm white (no NW)', parts: [['LVR08D', 1], ['LBKRDSL10', 1]] },
+    { name: 'Old plan: 2 round panels in the dry area', look: 'two round lights in the ceiling', power: 'ceiling point', good: 'simple, even light', watch: 'the shower end is dim; needs 2 ceiling holes', parts: [['LVR08D', 2]] },
+    { name: 'Top-corner glow: LED strip in a corner profile at the wall–ceiling corner of the long dry wall', look: 'a soft line of light along the top of the wall', power: 'ceiling point; small 12 V driver (LESD02V1) above the ceiling next to the exhaust, or in the loft', good: 'premium look, no glare, no hole; light on the tiles', watch: 'driver must sit where it can be reached; not over the shower', parts: [['LPL2115', 2], ['LS2835', 2], ['LESD02V1', 1]] },
     { name: 'T5 batten at the top of the long dry wall (LT520P, 4 ft), behind a small pelmet', look: 'like a cove: glow on the ceiling and the wall', power: 'ceiling point, 230 V; no driver box', good: 'cheapest premium look; unplug and swap if it fails', watch: 'needs a 4 ft clear wall top; carpenter or tile edge to hide it', parts: [['LT520P', 1]] },
     { name: 'One surface ceiling light (LECL12P, 12 W, Energy)', look: 'one round light on the ceiling', power: 'ceiling point', good: 'no hole: fine if there is no false ceiling', watch: 'plain look', parts: [['LECL12P', 1]] },
   ];
