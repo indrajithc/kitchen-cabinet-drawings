@@ -57,7 +57,7 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
 </div>
 <main class="wrap">
   <h1>House fans: what goes where (Luker)</h1>
-  <p class="lead">The 7 fan points in the house (no exhaust fans): 6 ceiling fans and 1 wall fan, from the electrical drawings, as in the 3D view. All ceiling fans BLDC with remote; <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track).</p>
+  <p class="lead">The 7 fan points in the house (no exhaust fans): 6 ceiling fans and 1 wall fan, from the electrical drawings, as in the 3D view. All Luker. BLDC with remote everywhere except the ground floor bedroom (a normal fan with a wall regulator: no remote needed); <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track).</p>
   <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="3d.html?ui=t-elec,t-eltags">See the fan points in 3D</a></div>
   <p class="note">Models, colours and photos are from Luker's online store (lukerindia.com, read 26 Dec 2026). Most showed <b>out of stock online</b>: ask the dealer for the same model and colour code (SKU below), or the nearest one.</p>
 
@@ -87,11 +87,12 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
 <script>
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const tag = t => ({ bldc: '<span class="tag bldc">BLDC</span>', rem: '<span class="tag rem">remote</span>', hs: '<span class="tag hs">high speed</span>', osc: '<span class="tag ind">swings</span>', star: '<span class="tag bldc">5 star</span>' })[t];
+  const tag = t => ({ reg: '<span class="tag ind">normal, wall regulator</span>', bldc: '<span class="tag bldc">BLDC</span>', rem: '<span class="tag rem">remote</span>', hs: '<span class="tag hs">high speed</span>', osc: '<span class="tag ind">swings</span>', star: '<span class="tag bldc">5 star</span>' })[t];
   const IMG = '../misc/img/luker/fans/';
   // Luker models (lukerindia.com): name → [photo, sweep mm, type tags, colours made, details, SKU of the chosen colour]
   const M = {
     'Nano XL': ['nano-xl-white.png', 1200, ['bldc', 'rem'], 'white, ivory, brown', '2-year warranty; the lowest-price Luker BLDC', 'LECFBNXL01200RWHT'],
+    'Nano XL Standard': ['nano-xl-standard-white.jpg', 1200, ['reg'], 'white, ivory, brown', 'normal motor, regulator in the box, 2-year warranty; same look as the Nano XL BLDC', 'LECFNANXL1S1200WHT'],
     'Size Zero Neo': ['size-zero-neo-black.png', 1200, ['bldc', 'rem'], 'black, ivory, brown, black-white, coral red', '3-year warranty', 'LECFSZN1200RBBB'],
     'Size Zero Crown': ['size-zero-crown-white.jpg', 1200, ['bldc', 'rem', 'star'], 'white or ivory, with chrome, copper or gold trim', '3-year warranty', 'LECFSZC1200WCR'],
     'Tornado Neo': ['tornado-neo-black.png', 400, ['rem', 'osc'], 'black, black-orange', 'wall fan, 2-year warranty; the only Luker wall fan with a remote', 'LFWFTRNEO0400BK'],
@@ -104,10 +105,10 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
   const ph = m => M[m][0] ? `<img src="${IMG}${M[m][0]}" alt="${esc(m)}" loading="lazy" style="width:84px;height:56px;object-fit:contain;background:#fff;border-radius:4px">` : '<small>no photo</small>';
   // fan points (house/3d.html, Electrical): [where, 3D code, fan, colour (Luker name), note]
   const FANS = [
-    ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'Tornado Neo', 'Black Finish', 'Luker makes <b>no BLDC wall fan</b>; this is its only wall fan with a remote (400 mm, swings). OK with a normal motor here?'],
+    ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'Tornado Neo', 'Black Finish', 'Luker makes <b>no BLDC wall fan</b>; this is its only wall fan with a remote (400 mm, swings). Kept: all fans Luker.'],
     ['Dining, hall false ceiling', 'EL68', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the hall. The cheaper Nano XL is not made in black.'],
     ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Size Zero Neo', 'Black Black Black Finish', 'Keep it <b>over the walkway, about 1.6 m from the hob</b>, not over the island top: near the hob it bends the gas flame and blows the fumes past the chimney; over the island it blows on food. OK?'],
-    ['Ground floor bedroom', 'EL29', 'Nano XL', 'White Finish', ''],
+    ['Ground floor bedroom (secondary)', 'EL29', 'Nano XL Standard', 'White Finish', 'No remote needed: normal fan, speed from the regulator on switch board D3.'],
     ['Ground floor master bedroom', 'EL42', 'Nano XL', 'White Finish', ''],
     ['First floor bedroom 1 (left)', 'EL122', 'Nano XL', 'White Finish', ''],
     ['First floor bedroom 2 (right): <b>main bedroom</b>', 'EL127', 'Size Zero Crown', 'White White White Chrome Finish', 'Better finish, 5 star. Or Radial in white (same price class).'],
@@ -120,7 +121,6 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
   const ALTS = [['Panther', 'Nano XL (bedrooms)'], ['Radial', 'Size Zero Crown (main bedroom), in white'], ['Radial Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Lanza Neo W5 HS', 'Tornado Neo (wall), if remote is not needed']];
   document.getElementById('alts').innerHTML = ALTS.map(([m, f]) => `<tr data-m="${esc(m)}"><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small> ${M[m][2].map(tag).join('')}</td><td>${esc(M[m][3])}</td><td>${esc(M[m][4])}</td><td>${esc(f)}</td><td class="pc"></td></tr>`).join('');
   const QS = [
-    'Main hall wall fan: Luker has <b>no BLDC wall fan</b>. Take the Tornado Neo (normal motor, remote, black), or another brand\'s BLDC wall fan for this one?',
     'Kitchen: keep the fan over the walkway (where it is), not over the island top?',
     'Main bedroom: Size Zero Crown (white with chrome trim) or Radial (plain white)?',
   ];
