@@ -1340,10 +1340,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
     { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
       // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Each circuit: its own 48 V driver (LMTDR100) and feed connector (LMTHCNC);
-      // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 2 / 2: LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living.
+      // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 4 / 2 (family living has 4: the seating under the void was dim with 2; 80 W on its 100 W driver): LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living.
       const z = FF - 50, CIRC = [
         ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]], 2],
-        ['M2', 'family living', [[674, 494], [1260, 494]], 2, 'LMTLN20'],
+        ['M2', 'family living', [[674, 494], [1260, 494]], 4, 'LMTLN20'],
         ['M3', 'drawing', [[1260, 494], [1397, 494], [1397, 708]], 2]];   // split at X 1260
       CIRC.forEach(([code, zone, pts, heads, type = 'LMTLN18']) => {
         const seg = []; let tot = 0;
