@@ -20,11 +20,11 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Mirror light over the basin (FF toilet 1, GF / FF master, GF wash area) | LMR14 3-IN-1 Lita T10 14 W bar | white | 4 | 970 / 780 | 3,880 |
 | Kitchen ceiling (false ceiling 268) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Work area ceiling (tube, surface clips, no cut-out) | LT5-24P Lumos Ecco T5 1100 mm 24 W, **neutral white 4000 K** | white | 1 | 480 | 480 |
-| Under-bed glow (GF master, GF bedroom) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
+| Under-bed glow (GF master, GF bedroom): a soft night light | LT510P Lumos Ecco T5 2 ft 10 W, **warm white** | white | 2 | 290 | 580 |
 | Bed-head light bar (GF master, FF bedroom 2): hidden behind a WPC bar 130 × 5, 6 off the wall, bottom at 145 (drawing: misc/index.html) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
 | Bay window (B3), in the top slab underside | LDR05 MTL Duro 5 W, Ø98, cut Ø65 (same as the bedrooms), **warm white 3000 K** | **white** | 2 | 330 / 320 | 660 |
 | Cove strip, 4 bedrooms (12.6 / 13.2 m each ≈ 51.6 m; the same rolls also give the 2.1 m for the hall exhaust vent rings), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **warm white 3000 K** | — | 60 m (12 × 5 m, 1 roll spare) | 90 / 80 per m | 5,400 |
-| Cove strip, FF hall (30.8 m), same fixing | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **neutral white 4000 K** | — | 35 m (7 × 5 m) | 90 / 80 per m | 3,150 |
+| Cove strip, FF hall (30.8 m), same fixing | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **neutral white 4000 K** | — | 35 m (7 × 5 m; with the kitchen roll below, 40 m NW in all) | 90 / 80 per m | 3,150 |
 | Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |
 | TV unit foot light (TV unit H7): under the floating box, centred, 10 back from the front edge, own switch | LT5-24P Lumos Ecco T5 1100 mm 24 W, **neutral white 4000 K** (LT520P has no NW) | white | 1 | 480 | 480 |
 | Work area, over the counter (K6) | LT510P Lumos Ecco T5 2 ft 10 W | white | 1 | 290 | 290 |

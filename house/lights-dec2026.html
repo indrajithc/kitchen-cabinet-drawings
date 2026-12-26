@@ -220,11 +220,11 @@ body.priced .cmpt { display: block; }
       <li><input type="checkbox" aria-label="done"><span>Bedrooms now <b>LDR05 MTL WW</b> (Duro 5 W, metal body, hole Ø 65) ×52: <b>does it have spring clips for gypsum?</b> (it is listed as a junction-box downlight). Toilets now <b>LVR08D NW</b>; kitchen and dressing areas now <b>LNPR12N NW</b> ×9; work area ceiling <b>LT5-24P NW</b> tube (fallback LVR12D NW).<span class="tag">size + hole change</span></span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LCOB602SQ</b> in white body and NW ×10 (dealer price went up in Dec).</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LECOBB07 RG</b> NW ×13 and <b>LAGBCOB07 BK</b> (black, not RG) NW ×3: both were missing or wrong on SQ-1.</span></li>
-      <li><input type="checkbox" aria-label="done"><span><b>LT5-24P</b> (1100 mm) in <b>NW</b>, not LT524P (no NW). LT520P WW ×4, LT510P NW ×1.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>LT5-24P</b> (1100 mm) in <b>NW</b>, not LT524P (no NW). LT520P WW ×2 (bed-head bars), LT510P NW ×1 (work area) and WW ×2 (under-bed).</span></li>
     </ul>
     <h3>Strips, drivers and outdoor channel</h3>
     <ul>
-      <li><input type="checkbox" aria-label="done"><span><b>Volto LESD10V1</b> (120 W): quality and warranty against Ampio LSD12. Hall cove uses 77 % of it: take <b>LSD12 for the 2 hall drivers</b> if the price is close.</span></li>
+      <li><input type="checkbox" aria-label="done"><span><b>Volto LESD10V1</b> (120 W): quality and warranty against Ampio LSD12. Decided: <b>LESD10V1 ×4 for the bedrooms</b> (about 66 %) and <b>LSD12 ×2 for the hall</b> (92 W is 77 % of a LESD10V1, but only 61 % of the 150 W LSD12: cooler, longer life). Rule: no driver over 80 %.</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LS2835</b> in both WW (60 m, includes 2.1 m for the 2 hall exhaust vent rings and 1 spare roll) and NW (40 m), 5 m rolls.</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LSO2835N</b> outdoor strip 48 m (2 m spare): black or orange packing? The connector changes with it: <b>LSOC2835 ECN 220V</b> for black, LSOC2835 220V for orange, ECN2 220V for the N2 strip.</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>End caps</b>: code and price for the LSO2835N strip (×5) and the LPL2414E BK profile (×10). Are mounting clips (LSOCL2835) needed?</span></li>
@@ -274,7 +274,7 @@ body.priced .cmpt { display: block; }
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // the swaps made for the Dec 2026 lists: earlier code -> new code
   const SWAP = {
-    'LSD12': { code: 'LESD10V1', why: 'Volto Energy 12 V driver, 120 W. The biggest cove run (hall, 15.4 m at 6 W/m ≈ 92 W) uses 77 % of it; the bedrooms use about 66 %. Smaller and much cheaper than the 150 W LSD12.', dif: '138 × 50 × 23 mm (was 217 × 52 × 30 mm).' },
+    'LSD12': { code: 'LESD10V1', why: 'Volto Energy 12 V driver, 120 W. For the 4 bedrooms (about 80 W, 66 %). Keep the 150 W LSD12 for the 2 hall halves (about 92 W: 61 % instead of 77 %). Smaller and much cheaper than LSD12.', dif: '138 × 50 × 23 mm (was 217 × 52 × 30 mm).' },
     'LSD02': { code: 'LESD02V1', why: 'Volto Energy 12 V driver, 24 W: 2 pcs, one for the 2 m kitchen strip (about 12 W) and one for both hall exhaust vent rings (about 12 W), at the inline fan service panel. Same rating as LSD02, cheaper.', dif: '95 × 35 × 23 mm.' },
     'LMTDR100': { code: 'LMTDR100N', why: 'The new Fuoco magnetic driver: same 48 V, 100 W, black. Cheaper than LMTDR100.', dif: '219 × 22 × 44 mm. Confirm with the dealer it suits the LMTCHRC2MBK track.' },
   };
@@ -285,7 +285,7 @@ body.priced .cmpt { display: block; }
   };
   // panels: the closest panel from the main (premium) Dec 2026 list, size and colour first
   const PREM = {
-    'LDR05 MTL': [{ code: 'LEPR05D', img: 'lepr05d', name: 'Esso Energy panel, round, concealed', w: '5 W', size: 'Ø 80 × 36 mm', cut: 'Ø 65 mm', avail: 'WH, WW, NW', note: 'The earlier choice (Energy Series): same 5 W, cheaper, smaller Ø 80 rim', body: 'White' },
+    'LDR05 MTL': [{ code: 'LEPR05D', img: 'lepr05d', name: 'Esso Energy panel, round, concealed', w: '5 W', size: 'Ø 80 × 36 mm', cut: 'Ø 60 mm', avail: 'WH, WW, NW', note: 'The earlier choice (Energy Series): same 5 W, cheaper, smaller Ø 80 rim', body: 'White' },
                 { code: 'LIPR03 N', img: 'lipr-n', name: 'Liviano slim panel', w: '3 W', size: 'Ø 82 × 22 mm', cut: 'Ø 66 mm', avail: 'WH, NW, WW', note: '3 W, so about 40 % less light than 5 W', lo: 1, body: 'White' }],
     'LNPR12N': [{ code: 'LVR12D', img: 'lvr12d', name: 'Vito downlight, round, concealed', w: '12 W', size: 'Ø 130 × 30 mm', cut: 'Ø 100 mm', avail: 'WH, NW, WW', note: 'Fallback if LNPR12N is not in stock: same 12 W, NW, cheaper, smaller hole (Ø 100). Decide before the ceiling is cut', body: 'White' }],
   };
