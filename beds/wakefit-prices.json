@@ -1,0 +1,10 @@
+{
+  "_note": "Amazon.in selling price and MRP (incl. GST), read 26 Dec 2026. Shown on beds/wakefit.html only with ?price. Queen: 78x66 not listed online; the 78x60 6-inch price is used until Wakefit quotes 78x66.",
+  "king8": { "price": 17160, "mrp": 24998, "asin": "B00RAEXNIK" },
+  "king6": { "price": 14762, "mrp": 21665, "asin": "B07PVW6FB4" },
+  "queen6": { "price": 12792, "mrp": 18832, "asin": "B00RAEWIEU (78x60)" },
+  "pillow2": { "price": 846, "mrp": 1141, "asin": "B07L6GZYDV" },
+  "protK": { "price": 798, "mrp": 1132, "asin": "B0H1M1J4CD" },
+  "protQ": { "price": 778, "mrp": 1132, "asin": "B0H1LRSM5V" },
+  "memfoam2": { "price": 1497, "mrp": 2498, "asin": "B0DGGPNRM3" }
+}

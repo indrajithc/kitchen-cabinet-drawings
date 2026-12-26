@@ -41,6 +41,9 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
   .bar, .site-header, .noprint { display: none !important; } .tbl { border: 0; } table { min-width: 0; font-size: 8.6pt; } th, td { padding: 4px 5px; } tr { break-inside: avoid; }
   .tag, td.ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 td.ok span { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 3px; }
+img.ph { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; display: block; background: #fff; }
+td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.pcf { display: none; } body.priced .pcf { display: table-footer-group; }
 td.q { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
 </style>
 <script src="../assets/analytics.js"></script>
@@ -64,17 +67,17 @@ td.q { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
 
   <h2>1. Summary: what to supply</h2>
   <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Item</th><th>Size</th><th>Thickness</th><th>Qty</th><th>For</th><th>OK</th></tr></thead>
-    <tbody>
-      <tr><td class="n">1</td><td><b>Wakefit ShapeSense Orthopedic</b> memory foam mattress, King</td><td>78 × 72 in (198 × 183 cm)</td><td>8″</td><td class="q">1</td><td>Ground floor main bedroom</td><td class="ok"><span></span></td></tr>
-      <tr><td class="n">2</td><td><b>Wakefit ShapeSense Orthopedic</b> memory foam mattress, King</td><td>78 × 72 in (198 × 183 cm)</td><td>6″</td><td class="q">1</td><td>First floor main bedroom</td><td class="ok"><span></span></td></tr>
-      <tr><td class="n">3</td><td><b>Wakefit ShapeSense Orthopedic</b> memory foam mattress, Queen</td><td>78 × 66 in (198 × 168 cm)</td><td>6″</td><td class="q">2</td><td>Ground floor + first floor secondary bedrooms</td><td class="ok"><span></span></td></tr>
-      <tr><td class="n">4</td><td><b>Wakefit sleeping pillow</b> (standard size)</td><td>standard</td><td>—</td><td class="q">8</td><td>2 per bed</td><td class="ok"><span></span></td></tr>
-      <tr><td class="n">5</td><td><b>Wakefit waterproof mattress protector</b>, King</td><td>78 × 72 in</td><td>—</td><td class="q">2</td><td>both main bedrooms</td><td class="ok"><span></span></td></tr>
-      <tr><td class="n">6</td><td><b>Wakefit waterproof mattress protector</b>, Queen</td><td>78 × 66 in</td><td>—</td><td class="q">2</td><td>both secondary bedrooms</td><td class="ok"><span></span></td></tr>
-    </tbody>
+    <thead><tr><th>#</th><th>Photo</th><th>Item</th><th>Size</th><th>Thickness</th><th>Qty</th><th>For</th><th class="pc num">Price each</th><th class="pc num">Total</th><th>OK</th></tr></thead>
+    <tbody id="rows"><tr data-k="king8" data-q="1"><td class="n">1</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, King</td><td>78 × 72 in (198 × 183 cm)</td><td>8″</td><td class="q">1</td><td>Ground floor main bedroom</td><td class="pc num"></td><td class="pc num"></td><td class="ok"><span></span></td></tr><tr data-k="king6" data-q="1"><td class="n">2</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, King</td><td>78 × 72 in (198 × 183 cm)</td><td>6″</td><td class="q">1</td><td>First floor main bedroom</td><td class="pc num"></td><td class="pc num"></td><td class="ok"><span></span></td></tr><tr data-k="queen6" data-q="2"><td class="n">3</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, Queen</td><td>78 × 66 in (198 × 168 cm)</td><td>6″</td><td class="q">2</td><td>Ground floor + first floor secondary bedrooms</td><td class="pc num"></td><td class="pc num"></td><td class="ok"><span></span></td></tr><tr data-k="pillow2" data-q="4"><td class="n">4</td><td><img src="img/wakefit/pillow-sleeping-2.jpg" alt="" class="ph"></td><td><b>Wakefit Standard Sleeping Pillow, set of 2</b> (adjustable height, hollow fibre)</td><td>27 × 16 in</td><td>—</td><td class="q">4</td><td>4 sets = 8 pillows, 2 per bed</td><td class="pc num"></td><td class="pc num"></td><td class="ok"><span></span></td></tr><tr data-k="protK" data-q="2"><td class="n">5</td><td><img src="img/wakefit/protector.jpg" alt="" class="ph"></td><td><b>Wakefit 100% waterproof mattress protector</b>, terry cotton feel, King</td><td>78 × 72 in</td><td>fits up to 10″</td><td class="q">2</td><td>both main bedrooms</td><td class="pc num"></td><td class="pc num"></td><td class="ok"><span></span></td></tr><tr data-k="protQ" data-q="2"><td class="n">6</td><td><img src="img/wakefit/protector.jpg" alt="" class="ph"></td><td><b>Wakefit 100% waterproof mattress protector</b>, terry cotton feel, Queen</td><td>78 × 66 in</td><td>fits up to 10″</td><td class="q">2</td><td>both secondary bedrooms</td><td class="pc num"></td><td class="pc num"></td><td class="ok"><span></span></td></tr></tbody>
+    <tfoot class="pcf"><tr><td colspan="8">Total (online price; MRP <span id="mrp"></span>)</td><td class="num" id="tot"></td><td></td></tr></tfoot>
   </table></div>
-  <p class="note" style="margin-top:10px"><b>Totals:</b> 2 King mattresses (one 8″, one 6″), 2 Queen 6″ mattresses, 8 sleeping pillows, 4 protectors (2 King, 2 Queen).</p>
+  <p class="note" style="margin-top:10px"><b>Totals:</b> 2 King mattresses (one 8″, one 6″), 2 Queen 6″ mattresses, 8 sleeping pillows (4 sets of 2), 4 protectors (2 King, 2 Queen).</p>
+
+  <h2>Option: memory foam pillows instead</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Photo</th><th>Item</th><th>Size</th><th>Qty</th><th>Instead of</th><th class="pc num">Price each</th></tr></thead>
+    <tbody><tr data-k="memfoam2"><td><img src="img/wakefit/pillow-memory-foam-2.jpg" alt="" class="ph"></td><td><b>Wakefit Memory Foam Pillow, set of 2</b>, Medium (orthopedic, holds the neck, firmer)</td><td>23 × 15 × 2.5 in</td><td class="q">4 sets</td><td>the sleeping pillows (row 4)</td><td class="pc num"></td></tr></tbody>
+  </table></div>
 
   <h2>2. By room</h2>
   <div class="tbl"><table>
@@ -97,11 +100,24 @@ td.q { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
 
   <h2>4. Still to decide</h2>
   <ol class="qs">
-    <li><b>ShapeSense Orthopedic: Classic or Plus (Luxury)?</b> Both come in King and Queen, 6″ and 8″. Ask the salesperson for both prices.</li>
+    <li><b>ShapeSense Orthopedic: Classic or Plus (Luxury)?</b> The list says Classic (the one on the beds page); ask the price of Plus too.</li>
+    <li><b>Queen 78 × 66 in:</b> the bed frames are drawn for 66 wide. Online the Queen is listed in 78 × 60 and 78 × 64; ask Wakefit to confirm they make <b>78 × 66</b> (or tell us the size, and the welder makes the frame to it).</li>
     <li><b>Pillow type:</b> normal fibre sleeping pillow (soft, cheapest) or memory foam pillow (firmer, holds the neck). 2 per bed assumed; add 2 more for guests?</li>
     <li><b>Protectors:</b> recommended (keeps the 10-year warranty claim clean of stains). Keep or drop?</li>
   </ol>
-  <p class="src">Mattress names and sizes from the Wakefit range as listed online, Dec 2026. Prices: ask the Wakefit salesperson (their site could not be read here).</p>
+  <p class="src">Product names, sizes and photos from Wakefit's listings on Amazon.in, read 26 Dec 2026.</p>
 </main>
+<script>
+if (new URLSearchParams(location.search).has('price')) {
+  document.body.classList.add('priced');
+  fetch('wakefit-prices.json').then(r => r.json()).then(j => {
+    const f = n => '₹' + n.toLocaleString('en-IN'); let t = 0, m = 0;
+    document.querySelectorAll('tr[data-k]').forEach(tr => { const p = j[tr.dataset.k]; if (!p) return; const c = tr.querySelectorAll('td.pc');
+      c[0].innerHTML = f(p.price) + `<br><small>MRP ${f(p.mrp)}</small>`;
+      if (tr.dataset.q) { const q = +tr.dataset.q; t += p.price * q; m += p.mrp * q; c[1].textContent = f(p.price * q); } });
+    document.getElementById('tot').textContent = f(t); document.getElementById('mrp').textContent = f(m);
+  }).catch(() => {});
+}
+</script>
 </body>
 </html>

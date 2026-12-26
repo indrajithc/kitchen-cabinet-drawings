@@ -64,7 +64,7 @@ kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works o
 kitchen/kitchen-plan.pdf   68-page A4 print set for workers (Download PDF button)
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, cost
 beds/3d.html            Bed 3D model: room picker, lift slider (0–45°, mattress off), dimensions, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
-beds/wakefit.html       Mattresses + pillows list for the Wakefit salesperson (summary with OK boxes, by room, notes on exact size, open questions). PDF: beds/wakefit-list.pdf.
+beds/wakefit.html       Mattresses + pillows list for the Wakefit salesperson: summary with photos (beds/img/wakefit/) and OK boxes, memory-foam pillow option, by room, notes on exact size, open questions. Prices (Amazon.in, 26 Dec 2026) in beds/wakefit-prices.json, shown only with ?price. PDF (no prices): beds/wakefit-list.pdf.
 tv/index.html           TV unit: wall elevation, side section, mitre detail, sheet cutting layout, cut list, hardware
 tv/3d.html              TV unit 3D: TV 55″/65″, colours, see-through, cables. Link options ?view=front|corner|side|top&tv=65&full-screen=true
 tv/tv-unit-plan.pdf     8-page A4 print set for the carpenter
