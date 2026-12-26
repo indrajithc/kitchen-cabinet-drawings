@@ -275,12 +275,12 @@ body.priced .cmpt { display: block; }
   // the swaps made for the Dec 2026 lists: earlier code -> new code
   const SWAP = {
     'LSD12': { code: 'LESD10V1', why: 'Volto Energy 12 V driver, 120 W. The biggest cove run (hall, 15.4 m at 6 W/m ≈ 92 W) uses 77 % of it; the bedrooms use about 66 %. Smaller and much cheaper than the 150 W LSD12.', dif: '138 × 50 × 23 mm (was 217 × 52 × 30 mm).' },
-    'LSD02': { code: 'LESD02V1', why: 'Volto Energy 12 V driver, 24 W: 3 pcs, one for the 2 m kitchen strip (about 12 W) and one for each hall exhaust vent ring (about 6 W). Same rating as LSD02, cheaper.', dif: '95 × 35 × 23 mm.' },
+    'LSD02': { code: 'LESD02V1', why: 'Volto Energy 12 V driver, 24 W: 2 pcs, one for the 2 m kitchen strip (about 12 W) and one for both hall exhaust vent rings (about 12 W), at the inline fan service panel. Same rating as LSD02, cheaper.', dif: '95 × 35 × 23 mm.' },
     'LMTDR100': { code: 'LMTDR100N', why: 'The new Fuoco magnetic driver: same 48 V, 100 W, black. Cheaper than LMTDR100.', dif: '219 × 22 × 44 mm. Confirm with the dealer it suits the LMTCHRC2MBK track.' },
   };
   const NEWP = {
     'LESD10V1': { code: 'LESD10V1', img: 'lesd10v1', name: 'Volto Energy strip driver 12 V, 10 A (120 W)', pg: 'Energy 6', w: '120 W', size: '138 × 50 × 23 mm', cut: 'above the false ceiling, reachable', body: '—', unit: 'pc' },
-    'LESD02V1': { code: 'LESD02V1', img: 'lesd02v1', name: 'Volto Energy strip driver 12 V, 2 A (24 W)', pg: 'Energy 6', w: '24 W', size: '95 × 35 × 23 mm', cut: 'inside the cabinet (kitchen); beside each hall exhaust vent, above the floating ceiling', body: '—', unit: 'pc' },
+    'LESD02V1': { code: 'LESD02V1', img: 'lesd02v1', name: 'Volto Energy strip driver 12 V, 2 A (24 W)', pg: 'Energy 6', w: '24 W', size: '95 × 35 × 23 mm', cut: 'inside the cabinet (kitchen); at the hall exhaust inline fan service panel (first floor master toilet ceiling)', body: '—', unit: 'pc' },
     'LMTDR100N': { code: 'LMTDR100N', img: 'lmtdr100', name: 'Fuoco magnetic track driver 48 V (new)', w: '100 W', size: '219 × 22 × 44 mm', cut: 'above the false ceiling, behind an access panel', body: 'Black', unit: 'pc' },
   };
   // panels: the closest panel from the main (premium) Dec 2026 list, size and colour first
