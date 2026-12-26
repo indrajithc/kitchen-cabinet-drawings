@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>House Fans List (draft)</title>
+<title>House Fans List</title>
 <link rel="stylesheet" href="../assets/site.css?v=20261212c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -56,66 +56,81 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
   </div>
 </div>
 <main class="wrap">
-  <h1>House fans: what goes where (Luker, draft)</h1>
-  <p class="lead">The 7 fan points in the house (no exhaust fans): 6 ceiling fans and 1 wall fan, from the electrical drawings, as in the 3D view. For each one: your choice, my suggestion and what is still to decide (red).</p>
+  <h1>House fans: what goes where (Luker)</h1>
+  <p class="lead">The 7 fan points in the house (no exhaust fans): 6 ceiling fans and 1 wall fan, from the electrical drawings, as in the 3D view. All ceiling fans BLDC with remote; <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track).</p>
   <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="3d.html?ui=t-elec,t-eltags">See the fan points in 3D</a></div>
-  <p class="note"><b>Models are not final.</b> We do not have Luker's fan price list yet, and Luker's website blocked automatic reading. The models below are from Luker's listings found online (Luker site and shops); ask the dealer for the current <b>Luker fan price list</b> and confirm each model, sweep and remote before ordering.</p>
+  <p class="note">Models, colours and photos are from Luker's online store (lukerindia.com, read 26 Dec 2026). Most showed <b>out of stock online</b>: ask the dealer for the same model and colour code (SKU below), or the nearest one.</p>
 
   <h2>1. Where each fan goes</h2>
   <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Where (3D code)</th><th>Your choice</th><th>Suggested type</th><th>Suggested Luker model (confirm)</th><th>To decide</th></tr></thead>
+    <thead><tr><th>#</th><th>Where (3D code)</th><th>Photo</th><th>Fan</th><th>Colour</th><th>Type</th><th>Note / to decide</th><th class="pc">Price (MRP)</th></tr></thead>
     <tbody id="rows"></tbody>
+    <tfoot id="tot"></tfoot>
   </table></div>
 
-  <h2>2. Luker fans seen online (to confirm with the dealer)</h2>
-  <p class="lead">All 1200 mm sweep unless noted. BLDC fans use about 28 – 35 W against about 75 W for a normal (induction) fan, and most Luker BLDC fans come with a remote even in the low-price range.</p>
+  <h2>2. Order list</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Model</th><th>Type</th><th>Sweep</th><th>Details seen</th><th>Fits</th><th class="pc">Online price seen</th></tr></thead>
-    <tbody id="models"></tbody>
+    <thead><tr><th>Fan</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Qty</th><th>Where</th></tr></thead>
+    <tbody id="order"></tbody>
   </table></div>
-  <p class="src">Sources: lukerindia.com BLDC collection (seen in search results), Amazon.in, Flipkart, Moglix, MyG, Smartprix (some 2024 data). Online prices are not dealer prices; prices show only with <code>?price</code>.</p>
 
-  <h2>3. Questions for you</h2>
+  <h2>3. Other Luker options (if the first choice is not in stock)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Photo</th><th>Fan</th><th>Colours made</th><th>Details</th><th>Instead of</th><th class="pc">Price (MRP)</th></tr></thead>
+    <tbody id="alts"></tbody>
+  </table></div>
+  <p class="src">BLDC fans use about 28 – 35 W against about 75 W for a normal fan: run 8 hours a night, about 130 units a year less per room. Prices (Luker online store, not dealer prices) show only with <code>?price</code>.</p>
+
+  <h2>4. Still to decide</h2>
   <ol class="qs" id="qs"></ol>
 </main>
 <script>
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const tag = t => ({ bldc: '<span class="tag bldc">BLDC</span>', ind: '<span class="tag ind">normal (induction)</span>', rem: '<span class="tag rem">remote</span>', hs: '<span class="tag hs">high speed</span>' })[t];
-  // fan points: from house/3d.html (Electrical): [where, 3D code, your choice, suggested tags, suggested model, to decide]
+  const tag = t => ({ bldc: '<span class="tag bldc">BLDC</span>', rem: '<span class="tag rem">remote</span>', hs: '<span class="tag hs">high speed</span>', osc: '<span class="tag ind">swings</span>', star: '<span class="tag bldc">5 star</span>' })[t];
+  const IMG = '../misc/img/luker/fans/';
+  // Luker models (lukerindia.com): name → [photo, sweep mm, type tags, colours made, details, SKU of the chosen colour]
+  const M = {
+    'Nano XL': ['nano-xl-white.png', 1200, ['bldc', 'rem'], 'white, ivory, brown', '2-year warranty; the lowest-price Luker BLDC', 'LECFBNXL01200RWHT'],
+    'Size Zero Neo': ['size-zero-neo-black.png', 1200, ['bldc', 'rem'], 'black, ivory, brown, black-white, coral red', '3-year warranty', 'LECFSZN1200RBBB'],
+    'Size Zero Crown': ['size-zero-crown-white.jpg', 1200, ['bldc', 'rem', 'star'], 'white or ivory, with chrome, copper or gold trim', '3-year warranty', 'LECFSZC1200WCR'],
+    'Tornado Neo': ['tornado-neo-black.png', 400, ['rem', 'osc'], 'black, black-orange', 'wall fan, 2-year warranty; the only Luker wall fan with a remote', 'LFWFTRNEO0400BK'],
+    'Panther': ['', 1200, ['bldc', 'rem'], 'white, ivory, brown (no black)', '2-year warranty', ''],
+    'Radial': ['radial-white.jpg', 1200, ['bldc', 'rem', 'star'], 'white, black, brown, sandstone, mixes', '3-year warranty', ''],
+    'Radial Plus': ['radial-plus-black.jpg', 1200, ['bldc', 'rem', 'star'], 'white, black', '3-year warranty', ''],
+    'Size Zero Crown Plus': ['size-zero-crown-plus-black.jpg', 1200, ['bldc', 'rem', 'star'], 'white, ivory, black', '3-year warranty', ''],
+    'Lanza Neo W5 HS': ['', 300, ['hs', 'osc'], 'white', 'wall fan, high speed, smaller (300 mm), no remote', ''],
+  };
+  const ph = m => M[m][0] ? `<img src="${IMG}${M[m][0]}" alt="${esc(m)}" loading="lazy" style="width:84px;height:56px;object-fit:contain;background:#fff;border-radius:4px">` : '<small>no photo</small>';
+  // fan points (house/3d.html, Electrical): [where, 3D code, fan, colour (Luker name), note]
   const FANS = [
-    ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'High speed, remote, low budget; BLDC best', ['hs', 'rem'], 'Luker high-speed wall fan: <b>Bonito-HS</b> 400 mm, or <b>Lanza Neo W5 HS</b> 300 mm. No Luker BLDC wall fan found online.', 'Ask the dealer for a <b>Luker BLDC wall fan with remote</b>. If there is none: a normal high-speed one with remote (check Bonito-HS has a remote), or another brand for this one fan.'],
-    ['Dining, hall false ceiling (sweep 120 marked)', 'EL68', 'Normal BLDC (you wrote "tiling area": read as dining)', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b> (low price, remote included)', 'Is "tiling area" the dining? If not, which room?'],
-    ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Small fan: over the island top, or in the centre?', ['bldc', 'rem'], '<b>Nano XL</b>, or a smaller sweep (900 mm) if Luker has one', 'Keep it where it is: <b>over the walkway, about 1.6 m from the hob</b>, not over the island top. A fan near the hob bends the gas flame and blows the fumes past the chimney; over the island it blows on food and flour. Small sweep or 1200 mm on low speed?'],
-    ['Ground floor bedroom', 'EL29', 'Normal fan', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b>', 'Normal (induction) or basic BLDC? See question 3.'],
-    ['Ground floor master bedroom', 'EL42', 'Normal fan', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b>', 'Same as above.'],
-    ['First floor bedroom 1 (left)', 'EL122', 'Normal fan', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b>', 'Same as above.'],
-    ['First floor bedroom 2 (right): main bedroom?', 'EL127', 'Remote BLDC fan', ['bldc', 'rem'], '<b>Size Zero Neo</b> / <b>Size Zero Crown</b> or <b>Radial</b> (better finish, 5 star)', 'Is bedroom 2 (right, over the GF master) the first floor main bedroom?'],
+    ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'Tornado Neo', 'Black Finish', 'Luker makes <b>no BLDC wall fan</b>; this is its only wall fan with a remote (400 mm, swings). OK with a normal motor here?'],
+    ['Dining, hall false ceiling', 'EL68', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the hall. The cheaper Nano XL is not made in black.'],
+    ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Size Zero Neo', 'Black Black Black Finish', 'Keep it <b>over the walkway, about 1.6 m from the hob</b>, not over the island top: near the hob it bends the gas flame and blows the fumes past the chimney; over the island it blows on food. OK?'],
+    ['Ground floor bedroom', 'EL29', 'Nano XL', 'White Finish', ''],
+    ['Ground floor master bedroom', 'EL42', 'Nano XL', 'White Finish', ''],
+    ['First floor bedroom 1 (left)', 'EL122', 'Nano XL', 'White Finish', ''],
+    ['First floor bedroom 2 (right): <b>main bedroom</b>', 'EL127', 'Size Zero Crown', 'White White White Chrome Finish', 'Better finish, 5 star. Or Radial in white (same price class).'],
   ];
-  const ask = t => /\?|Ask|If there/.test(t);
-  document.getElementById('rows').innerHTML = FANS.map(([w, c, you, tg, m, d], i) => `<tr><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${esc(you)}</td><td>${tg.map(tag).join('')}</td><td>${m}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td></tr>`).join('');
-  // Luker fans seen online: [model, type tags, sweep, details, fits, online price]
-  const MODELS = [
-    ['Nano XL', ['bldc', 'rem'], '1200', '2-year warranty', 'bedrooms, dining, kitchen (budget)'],
-    ['Panther', ['bldc', 'rem'], '1200', 'white', 'bedrooms, dining (budget)'],
-    ['Size Zero Neo', ['bldc', 'rem'], '1200', '32 W, 350 rpm, 3-year warranty', 'main bedroom'],
-    ['Size Zero Crown', ['bldc', 'rem'], '1200', '5 star', 'main bedroom'],
-    ['Radial', ['bldc', 'rem'], '1200', '32 W, 340 rpm, 5 star, 3-year warranty; wood-look version too', 'main bedroom'],
-    ['Eco 30', ['bldc', 'rem'], '1200', '5-year warranty', 'any room'],
-    ['Bonito-HS (wall)', ['hs'], '400', 'high speed, 3 blades, about 3,700 cfm, 1-year warranty; remote not confirmed', 'main hall wall'],
-    ['Lanza Neo W5 HS (wall)', ['hs'], '300', 'high speed, quiet, 2-year warranty, white', 'main hall wall (smaller)'],
-  ];
-  document.getElementById('models').innerHTML = MODELS.map(([m, tg, s, d, f]) => `<tr data-m="${esc(m)}"><td><b>${esc(m)}</b></td><td>${tg.map(tag).join('')}</td><td>${s} mm</td><td>${esc(d)}</td><td>${esc(f)}</td><td class="pc"></td></tr>`).join('');
+  const ask = t => /\?/.test(t);
+  document.getElementById('rows').innerHTML = FANS.map(([w, c, m, col, d], i) => `<tr data-m="${esc(m)}"><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small></td><td>${esc(col)}</td><td>${M[m][2].map(tag).join('')}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td><td class="pc"></td></tr>`).join('');
+  // order list: one line per model and colour
+  const O = {}; FANS.forEach(([w, c, m, col]) => { const k = m + '|' + col; (O[k] = O[k] || { m, col, n: 0, at: [] }).n++; O[k].at.push(w.replace(/<[^>]+>/g, '').split(',')[0].replace(/:.*$/, '')); });
+  document.getElementById('order').innerHTML = Object.values(O).map(o => `<tr><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td><b>${o.n}</b></td><td>${esc(o.at.join(', '))}</td></tr>`).join('');
+  const ALTS = [['Panther', 'Nano XL (bedrooms)'], ['Radial', 'Size Zero Crown (main bedroom), in white'], ['Radial Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Lanza Neo W5 HS', 'Tornado Neo (wall), if remote is not needed']];
+  document.getElementById('alts').innerHTML = ALTS.map(([m, f]) => `<tr data-m="${esc(m)}"><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small> ${M[m][2].map(tag).join('')}</td><td>${esc(M[m][3])}</td><td>${esc(M[m][4])}</td><td>${esc(f)}</td><td class="pc"></td></tr>`).join('');
   const QS = [
-    'Main hall wall fan: if Luker has <b>no BLDC wall fan</b>, take a normal high-speed one with remote (Bonito-HS class), or another brand for this one fan?',
-    '"Tiling area" = the <b>dining</b> (the only other ceiling fan in the hall)?',
-    'Bedrooms "normal fan": a plain induction fan, or a <b>basic BLDC</b> (Nano XL / Panther, remote included)? A BLDC uses about 45 W less; run 8 hours a night, that is about 130 units a year per room, so it pays back the small price difference in 1 – 2 years. My pick: BLDC in all bedrooms.',
-    'First floor <b>main bedroom</b> = bedroom 2 (right, over the GF master)?',
-    'Kitchen: keep the fan over the walkway (where it is), not over the island top? And small sweep (900 mm, if Luker has one) or 1200 mm?',
-    'Colour / finish of the fans (white, black, wood-look)?',
+    'Main hall wall fan: Luker has <b>no BLDC wall fan</b>. Take the Tornado Neo (normal motor, remote, black), or another brand\'s BLDC wall fan for this one?',
+    'Kitchen: keep the fan over the walkway (where it is), not over the island top?',
+    'Main bedroom: Size Zero Crown (white with chrome trim) or Radial (plain white)?',
   ];
   document.getElementById('qs').innerHTML = QS.map(q => `<li>${q}</li>`).join('');
-  if (new URLSearchParams(location.search).has('price')) fetch('fans-prices.json').then(r => r.json()).then(J => { document.querySelectorAll('#models tr[data-m]').forEach(tr => { tr.querySelector('.pc').textContent = J[tr.dataset.m] || ''; }); document.body.classList.add('priced'); });
+  if (new URLSearchParams(location.search).has('price')) fetch('fans-prices.json').then(r => r.json()).then(J => {
+    const inr = n => '₹' + n.toLocaleString('en-IN'), cell = m => J[m] ? `${inr(J[m].price)}${J[m].mrp > J[m].price ? `<br><small>MRP ${inr(J[m].mrp)}</small>` : ''}` : '';
+    document.querySelectorAll('tr[data-m] .pc').forEach(td => { td.innerHTML = cell(td.closest('tr').dataset.m); });
+    const sum = FANS.reduce((a, f) => a + (J[f[2]] ? J[f[2]].price : 0), 0), mrp = FANS.reduce((a, f) => a + (J[f[2]] ? J[f[2]].mrp : 0), 0);
+    document.getElementById('tot').innerHTML = `<tr><td colspan="7" style="text-align:right"><b>Total, 7 fans</b> (Luker online price)</td><td><b>${inr(sum)}</b><br><small>MRP ${inr(mrp)}</small></td></tr>`;
+    document.body.classList.add('priced'); });
 })();
 </script>
 </body>

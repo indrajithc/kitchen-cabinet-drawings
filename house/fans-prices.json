@@ -1,10 +1,12 @@
 {
- "Nano XL": "₹2,249 (MRP ₹3,980), Amazon",
- "Panther": "₹2,290, MyG",
- "Size Zero Neo": "₹3,249 (MRP ₹5,580), Luker site",
- "Size Zero Crown": "₹3,483 (MRP ₹5,880), Luker site",
- "Radial": "₹3,365, Moglix",
- "Eco 30": "₹4,217 – 4,240, Flipkart / Bestomart",
- "Bonito-HS (wall)": "₹2,999, Smartprix (2024)",
- "Lanza Neo W5 HS (wall)": "not seen"
+ "_note": "Luker online store (lukerindia.com), read 26 Dec 2026: price = selling price, mrp = MRP (compare-at). Not dealer prices; most showed out of stock online.",
+ "Nano XL": { "price": 2249, "mrp": 3980 },
+ "Panther": { "price": 3084, "mrp": 3980 },
+ "Size Zero Neo": { "price": 3249, "mrp": 5580 },
+ "Size Zero Crown": { "price": 3483, "mrp": 5880 },
+ "Size Zero Crown Plus": { "price": 3549, "mrp": 5990 },
+ "Radial": { "price": 3495, "mrp": 5880 },
+ "Radial Plus": { "price": 3600, "mrp": 5990 },
+ "Tornado Neo": { "price": 4990, "mrp": 4990 },
+ "Lanza Neo W5 HS": { "price": 3430, "mrp": 3430 }
 }
