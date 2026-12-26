@@ -77,6 +77,7 @@ tr.hide { display: none; }
 .sumh small { font-weight: 400; color: var(--muted); font-size: .8rem; }
 table.sum { min-width: 0; width: 100%; table-layout: fixed; } table.sum td { vertical-align: middle; }
 table.sum td.code { font-weight: 700; white-space: normal; font-size: .92rem; }
+table.sum small.kv { font-size: .78em; color: var(--muted); white-space: nowrap; margin-left: 4px; }
 table.sum td.q, table.sum th.q { text-align: right; white-space: nowrap; }
  table.sum td.ok span { display: inline-block; width: 13px; height: 13px; border: 1px solid #777; border-radius: 2px; }
 .dethd { margin: 22px 0 6px; font-size: 1.05rem; }
@@ -101,7 +102,7 @@ table.sum td.q, table.sum th.q { text-align: right; white-space: nowrap; }
   td.use summary::after { content: none; }
   td.use ul, tr.places { display: none !important; }
   col.c-ph { width: 68px; } col.c-b { width: 60px; } col.c-col { width: 70px; } col.c-q { width: 48px; } col.c-n { width: 24px; } col.c-use { width: 70px; } col.c-body { width: 70px; }
-  table.sum { font-size: 8.4pt; } table.sum td, table.sum th { padding: 1px 5px; line-height: 1.2; } table.sum .cc { padding: 0 4px; } .sumh { margin-top: 10px; }
+  table.sum { font-size: 8.1pt; } table.sum td.bd, table.sum .cc { white-space: nowrap; } table.sum td, table.sum th { padding: 1px 5px; line-height: 1.2; } table.sum .cc { padding: 0 4px; } .sumh { margin-top: 10px; }
   .sw { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .dethd { break-before: page; margin-top: 0; }
   .sign { display: flex; justify-content: space-between; margin-top: 18px; font-size: 9pt; }
@@ -141,7 +142,7 @@ table.sum td.q, table.sum th.q { text-align: right; white-space: nowrap; }
   <h2 class="sumh">Summary: what to supply <small>· please check each code, colour and quantity against your quotation</small></h2>
   <div class="tbl">
     <table class="sum">
-      <colgroup><col style="width:5%"><col style="width:36%"><col style="width:13%"><col style="width:11%"><col style="width:22%"><col style="width:8%"><col style="width:5%"></colgroup>
+      <colgroup><col style="width:4%"><col style="width:35%"><col style="width:12%"><col style="width:15%"><col style="width:21%"><col style="width:8%"><col style="width:5%"></colgroup>
       <thead><tr><th>#</th><th>Light name</th><th>Body colour</th><th>Light colour</th><th>Code</th><th class="q">Qty</th><th>OK</th></tr></thead>
       <tbody id="sumRows"></tbody>
     </table>
@@ -176,8 +177,9 @@ table.sum td.q, table.sum th.q { text-align: right; white-space: nowrap; }
   const bodyCell = b => { if (!b || b === '—') return '<span style="color:var(--muted)">—</span>';
     const m = b.match(/^([^(,]+)[,(]?\s*(.*?)\)?$/), main = m[1].trim(), rest = m[2];
     return `<span class="sw" style="background:${SW[main.toLowerCase()] || '#ccc'}"></span>${esc(main)}${rest ? `<small>${esc(rest)}</small>` : ''}`; };
+  const K = { WW: 'warm 3000 K', NW: 'neutral 4000 K', WH: 'cool 6500 K', '3-in-1': 'switchable' };
   document.getElementById('sumRows').innerHTML = QUOTE.map(([code, col, qty, unit], i) => { const p = P[code] || {};
-    return `<tr data-code="${esc(code)}"><td class="n">${i + 1}</td><td class="nm2">${esc(p.name || '')}</td><td class="bd">${bodyCell((p.body || '').replace(/\s*[,(].*$/, ''))}</td><td>${cc(col)}</td><td class="code">${esc(code)}</td><td class="q">${qty} ${unit === 'm' ? 'm' : 'pc'}</td><td class="ok"><span></span></td></tr>`; }).join('');
+    return `<tr data-code="${esc(code)}"><td class="n">${i + 1}</td><td class="nm2">${esc(p.name || '')}</td><td class="bd">${bodyCell((p.body || '').replace(/\s*[,(].*$/, ''))}</td><td>${cc(col)}${K[col] ? `<small class="kv">${K[col]}</small>` : ''}</td><td class="code">${esc(code)}</td><td class="q">${qty} ${unit === 'm' ? 'm' : 'pc'}</td><td class="ok"><span></span></td></tr>`; }).join('');
   const seen = {};
   const qp = new URLSearchParams(location.search), PRICED = qp.has('price'), KIND = (qp.get('price') || 'mrp').toLowerCase() === 'dlp' ? 'dlp' : 'mrp';
   document.getElementById('rows').innerHTML = QUOTE.map(([code, col, qty, unit, note], i) => {
