@@ -84,6 +84,14 @@ svg .lbl { fill: var(--muted); }
 .card .warn { grid-column: 1 / -1; font-size: .84rem; color: #8a4b00; background: #fff3e0; border-radius: 4px; padding: 5px 8px; }
 @media print { .tabs { display: none; } .pan[hidden] { display: grid !important; } .ptitle { display: block; margin-top: 10px; } .card { break-inside: avoid; } .card .ph { background: #222; } }
 @media print { .site-header { display: none; } body { background: #fff; } .sheet { break-inside: avoid; border-color: #999; } }
+.bt img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 4px; display: block; }
+.bt td.ph { width: 72px; } .bt .lab { font-family: var(--mono); font-weight: 600; color: var(--dim); white-space: nowrap; }
+.bt td:nth-child(3) code { white-space: nowrap; }
+.bt small { display: block; color: var(--muted); font-size: .8rem; }
+.bt .pc, .bt tfoot { display: none; } body.price .bt .pc { display: table-cell; } body.price .bt tfoot { display: table-footer-group; }
+.tl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.tl div { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: .86rem; } .tl h4 { margin: 0 0 4px; font-size: .95rem; }
+@media print { .bt img { width: 48px; height: 48px; } .bt tr { break-inside: avoid; } }
 </style>
 <script src="../assets/analytics.js"></script>
 </head>
@@ -95,6 +103,7 @@ svg .lbl { fill: var(--muted); }
       <span class="crumb">Miscellaneous</span>
       <a href="#bar">Bed-head light bar</a>
       <a href="#vanity">Basin boxes</a>
+      <a href="#bath">Bathroom fittings</a>
       <a href="#templates">Cut-out templates</a>
       <a href="#lights">Lights</a>
       <a href="../house/3d.html">House 3D</a>
@@ -230,7 +239,7 @@ svg .lbl { fill: var(--muted); }
   <!-- ===== Floating basin boxes ===== -->
   <section class="sheet" id="vanity">
     <div class="sheet-head"><h2>Floating basin boxes</h2><span class="tag">GF master toilet · FF master toilet · FF toilet 1 · GF wash area · 4 boxes</span></div>
-    <p>Every wash basin is a <b>Jaquar under-counter basin</b>: the bowl hangs under the top, so only the tiled top and the bowl opening show. Each one sits in a box fixed to the wall, <b>only the top tiled</b>, front, sides and bottom in 17 mm WPC: top at <b>85</b>; the toilet boxes are <b>45</b> high (Z 40 – 85) so the basin's waste coupling and bottle trap fit inside (the bowl bottom is at about Z 62); the wash area box is 30 high over its cabinet. Nothing stands on the floor, so it stays clear for mopping. The tap is the wall spout (Jaquar Aria concealed stop cock with basin spout, <code>ARI-CHR-39441K</code>) and the waste goes back into the wall inside the box, so no pipe shows below.</p>
+    <p>Every wash basin is a <b>Jaquar under-counter basin</b>: the bowl hangs under the top, so only the tiled top and the bowl opening show. Each one sits in a box fixed to the wall, <b>only the top tiled</b>, front, sides and bottom in 17 mm WPC: top at <b>85</b>; the toilet boxes are <b>45</b> high (Z 40 – 85) so the basin's waste coupling and bottle trap fit inside (the bowl bottom is at about Z 62); the wash area box is 30 high over its cabinet. Nothing stands on the floor, so it stays clear for mopping. The tap is on the wall: in the 3 toilets a Jaquar Aria bib cock with wall flange (<code>ARI-CHR-39037</code>, reach 16.5), in the wash area the Aria wall spout (<code>ARI-CHR-39441K</code> on its concealed body ALD-441, spout 18.2; see Bathroom fittings) and the waste goes back into the wall inside the box, so no pipe shows below.</p>
     <p><b>Depth = only what the basin needs.</b> With the tap on the wall nothing has to sit behind the basin, so its rim is <b>3 from the wall</b> and <b>10 in front</b> (enough to lean on and keep soap): 3 + 37 + 10 = <b>50</b> for the Continental boxes, 55 for the Fonte in the wash area. The spout then has to reach the bowl: the drain is about 21.5 from the wall (wash area 23.5), and the stream lands well inside the bowl for any reach from about 12 to 30. <b>Measure the spout reach when it arrives</b> (wall to spout tip) and tell the plumber before the wall point is fixed.</p>
 
     <div class="tbl">
@@ -400,7 +409,7 @@ svg .lbl { fill: var(--muted); }
         <tbody>
           <tr><td>Basin</td><td>Jaquar Continental <code>CNS-WHT-701</code>, under-counter, with fixing brackets</td><td class="num">3</td><td>GF master, FF master, FF toilet 1</td></tr>
           <tr><td>Basin</td><td>Jaquar Fonte <code>FNS-WHT-40701</code>, under-counter, with fixing brackets</td><td class="num">1</td><td>GF wash area</td></tr>
-          <tr><td>Wall spout</td><td>Jaquar Aria <code>ARI-CHR-39441K</code> (measure the reach: 12 – 30 works)</td><td class="num">4</td><td>one per basin, Z about 100</td></tr>
+          <tr><td>Tap</td><td>Jaquar Aria bib cock <code>ARI-CHR-39037</code> (toilets, reach 16.5) and Aria wall spout <code>ARI-CHR-39441K</code> + concealed body ALD-441 (wash area, reach about 20); 12 – 30 works</td><td class="num">3 + 1</td><td>one per basin, Z about 100</td></tr>
           <tr><td>Waste + trap</td><td>32 mm full-thread waste coupling, short bottle trap to the wall</td><td class="num">4 sets</td><td>trap inside the box; waste point in the wall, Z about 50</td></tr>
           <tr><td>Steel tube</td><td>SS 304 (or GI, painted) square tube 25 × 25 × 1.2 mm, 6 m lengths</td><td class="num">6 lengths</td><td>frames, about 31 m for the 4 boxes (with the 2 basin bearers per box and the taller toilet boxes)</td></tr>
           <tr><td>L-brackets</td><td>SS, for the frame to the wall</td><td class="num">16</td><td>4 per box</td></tr>
@@ -427,6 +436,29 @@ svg .lbl { fill: var(--muted); }
       <li>Screw on the WPC front and open sides, then tile the top; seal the basin rim with silicone.</li>
       <li>Connect the trap and test for leaks, then screw on the WPC bottom (wash area: hang the cabinet doors).</li>
     </ol>
+  </section>
+
+  <!-- ===== Bathroom fittings (Jaquar) ===== -->
+  <section class="sheet" id="bath">
+    <div class="sheet-head"><h2>Bathroom fittings</h2><span class="tag">Jaquar · 4 toilets + GF wash area</span></div>
+    <p>Everything from the Jaquar parts list. The <b>Qty</b> column uses the same marks as that list: <b>4</b> = all 4 toilets; <b>2P</b> = the 2 primary (master) toilets, GF and FF; <b>2S</b> = the 2 secondary-bedroom toilets (GF toilet 1, FF toilet 1); <b>3</b> = the 3 toilets that have their own basin; <b>1C</b> = the common wash counter outside GF toilet 1 (that toilet's basin); <b>1PG / 1PF</b> = the primary toilet on the ground / first floor.</p>
+    <div class="tbl">
+      <table class="bt">
+        <thead><tr><th></th><th>Part</th><th>Code</th><th>Qty</th><th>Where</th><th class="num pc">MRP each</th><th class="num pc">Total</th></tr></thead>
+        <tbody id="bathRows"></tbody>
+        <tfoot><tr><td></td><td colspan="5">Total (MRP; the missing parts below not counted)</td><td class="num" id="bathTot"></td></tr></tfoot>
+      </table>
+    </div>
+    <h3>What goes in each toilet</h3>
+    <div class="tl" id="bathRooms"></div>
+    <h3>Check with the dealer before ordering</h3>
+    <ul>
+      <li><b>Diverter body vs. exposed kits:</b> both exposed kits (<code>ALI-CHR-85065MK</code>, <code>COP-CHR-065MKPM</code>) say “compatible with ALD-065M”, but the concealed body on the list is <code>ALD-CHR-079N</code> (high flow). Either change the 4 bodies to ALD-065M or get the exposed kits made for the 079N. The body goes into the wall before tiling, so settle this first.</li>
+      <li><b>Wash area spout needs its concealed body:</b> <code>ARI-CHR-39441K</code> is only the exposed part; add the concealed stop cock body <code>ALD-441</code> (1 pc).</li>
+      <li><b>Not on the list</b> (ask whether the plumber supplies them): basin waste couplings + short bottle traps (4 sets), angle valves for the 4 cisterns and 4 health faucets, floor traps / shower drains, the WC connection sets if not in the cistern kit.</li>
+      <li>The concealed diverter body is marked “4S” in the list; it is needed in all 4 toilets (4 pc).</li>
+      <li>In the list the Laguna flush plate row is titled “Hand Shower (Health Faucet)”: only the title is wrong, the code <code>JCP-CHR-912415</code> is the plate.</li>
+    </ul>
   </section>
 
   <!-- ===== Ceiling cut-out templates (print 1:1) ===== -->
@@ -665,6 +697,51 @@ svg .lbl { fill: var(--muted); }
     g += dimH(X(892), X(889), zY(85) - 20, '3') + dimH(X(889), X(848), zY(85) - 20, '41 basin') + dimH(X(848), X(837), zY(85) - 20, '11');
     g += dimH(X(892), X(838), zY(0) + 22, '54 body') + dimV(X(838) + 130, 0, 20, '20 clear') + dimV(X(838) + 130, 20, 52, '32') + dimV(X(838) + 130, 52, 55, '3') + dimV(X(838) + 130, 55, 85, '30');
     svgEl('washSide', `0 0 ${X(838) + 185} ${zY(0) + 34}`, `<defs><pattern id="hatch3" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--wall)"/></pattern></defs>` + g.replace('url(#hatch2)', 'url(#hatch3)'));
+  }
+})();
+</script>
+<script>
+// Bathroom fittings (Jaquar). Prices in bath-prices.json, shown only with ?price.
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const B = [   // [code, name, detail, img, mark, qty, where]
+    ['ARS-WHT-39951UFSM', 'Wall-hung WC, Aria', 'with UF soft-close slim seat, hinges, accessories; 36 × 58 × 36', 'wc-aria', '4', 4, 'all 4 toilets'],
+    ['JCS-WHT-2400FS', 'Slim concealed cistern with floor frame', 'with installation kit and S-type drain set; no flush plate', 'cistern-frame', '4', 4, 'all 4 toilets, behind the WC (goes in before the wall is closed)'],
+    ['JCP-CHR-912415', 'Flush plate Laguna', '24 × 15.5', 'plate-laguna', '2P', 2, 'GF + FF master toilets'],
+    ['JCP-CHR-292415', 'Flush plate Fusion', '23.6 × 15.2', 'plate-fusion', '2S', 2, 'GF toilet 1 + FF toilet 1'],
+    ['ALD-CHR-579', 'Health faucet, Allied', '1 m easy-flex tube, wall hook, back-flow preventer (NRV)', 'health-faucet', '4', 4, 'all 4 toilets, beside the WC'],
+    ['CNS-WHT-701', 'Under-counter basin, Continental', '48.5 × 37 × 20.5, with fixing brackets', 'basin-continental', '3', 3, 'GF master, FF master, FF toilet 1 (basin boxes above)'],
+    ['ARI-CHR-39037', 'Bib cock, Aria, with wall flange', 'reach 16.5 from the wall (14 + 2.5 flange), stream 20° outward', 'bib-cock-aria', '3', 3, 'over the 3 toilet basins, Z about 100'],
+    ['FNS-WHT-40701', 'Under-counter basin, Fonte', '60.5 × 41 × 20, with fixing brackets', 'basin-fonte', '1C', 1, 'GF wash area (long side along the wall)'],
+    ['ARI-CHR-39441K', 'Wall spout kit, Aria (exposed part of a concealed stop cock)', 'lever, sleeve, flange 16 × 6.2, spout 18.2; needs body ALD-441', 'wall-spout-aria', '1C', 1, 'GF wash area, Z about 100'],
+    ['OHS-CHR-1639', 'Overhead shower Maze, 30 × 30 square', 'single flow, stainless body and face, Rubit cleaning', 'shower-300', '2P', 2, 'GF + FF master toilets'],
+    ['OHS-CHR-1629', 'Overhead shower Maze, 24 × 24 square', 'single flow, stainless body and face, Rubit cleaning', 'shower-240', '2S', 2, 'GF toilet 1 + FF toilet 1'],
+    ['SHA-CHR-457L200', 'Ceiling shower arm, square 20 cm', '20 × 2.5 × 2.5, with flange', 'shower-arm-ceiling', '4', 4, 'all 4 showers, from the ceiling'],
+    ['ALD-CHR-079N', 'Concealed body, single-lever high-flow diverter', 'with button assembly; goes in the wall before tiling', 'diverter-body', '4', 4, 'all 4 showers (check the kit match below)'],
+    ['ALI-CHR-85065MK', 'Diverter exposed kit, Alive', 'lever, sleeve, flange, button', 'diverter-alive', '2P', 2, 'GF + FF master toilets'],
+    ['COP-CHR-065MKPM', 'Diverter exposed kit, Continental Prime', 'lever, sleeve, flange, button', 'diverter-continental-prime', '2S', 2, 'GF toilet 1 + FF toilet 1'],
+    ['SPJ-CHR-35463PM', 'Spout with hand-shower button, Laguna', 'reach 18.3 + 2.5 flange', 'spout-hand-shower', '2P', 2, 'GF + FF master showers, under the diverter'],
+    ['SPJ-CHR-35429PM', 'Spout, Kubix Prime', 'reach 18.3 + 2.5 flange', 'spout-plain', '2S', 2, 'GF toilet 1 + FF toilet 1 showers'],
+    ['SHA-CHR-549D8', 'Flexible tube 1.5 m', '8 mm, with nuts', 'flexible-tube', '2P', 2, 'master showers: spout to hand shower'],
+    ['SHA-CHR-555', 'Wall bracket for the hand shower, round', 'Ø 3.5 × 10', 'wall-bracket', '2P', 2, 'master showers'],
+    ['HSH-CHR-1797', 'Hand shower, cylindrical 7.5 cm, multi-flow', 'rain, massage, mist', 'hand-shower-75', '1PG', 1, 'GF master toilet'],
+    ['HSH-CHR-1731', 'Hand shower, round 12 cm, multi-flow', 'rain, soft, massage, cascade', 'hand-shower-120', '1PF', 1, 'FF master toilet'],
+  ];
+  document.getElementById('bathRows').innerHTML = B.map(([c, n, d, img, m, q, w]) =>
+    `<tr data-code="${c}"><td class="ph"><img src="img/jaquar/${img}.jpg" alt="" loading="lazy"></td><td><b>${esc(n)}</b><small>${esc(d)}</small></td><td><code>${c}</code></td><td><span class="lab">${m}</span><small>${q} pc</small></td><td>${esc(w)}</td><td class="num pc"></td><td class="num pc"></td></tr>`).join('');
+  const has = (mk, t) => mk === '4' || (mk === '2P' && t.p) || (mk === '2S' && !t.p) || (mk === '3' && t.basin) || mk === t.hs;
+  const T = [
+    { n: 'GF master toilet', p: true, basin: true, hs: '1PG' }, { n: 'FF master toilet', p: true, basin: true, hs: '1PF' },
+    { n: 'FF toilet 1', p: false, basin: true }, { n: 'GF toilet 1 (common)', p: false, basin: false, x: 'Basin: the GF wash area outside (Fonte + wall spout, 1C).' },
+  ];
+  document.getElementById('bathRooms').innerHTML = T.map(t => `<div><h4>${t.n}</h4>${B.filter(b => has(b[4], t)).map(b => esc(b[1].replace(/,.*$/, ''))).join(' · ')}${t.x ? `<br><i>${t.x}</i>` : ''}</div>`).join('');
+  if (new URLSearchParams(location.search).has('price')) {
+    document.body.classList.add('price');
+    fetch('bath-prices.json').then(r => r.json()).then(j => {
+      let tot = 0;
+      document.querySelectorAll('#bathRows tr').forEach((tr, i) => { const m = j[tr.dataset.code] || 0, q = B[i][5]; tot += m * q; tr.cells[5].textContent = m.toLocaleString('en-IN'); tr.cells[6].textContent = (m * q).toLocaleString('en-IN'); });
+      document.getElementById('bathTot').textContent = '₹' + tot.toLocaleString('en-IN');
+    }).catch(() => {});
   }
 })();
 </script>
