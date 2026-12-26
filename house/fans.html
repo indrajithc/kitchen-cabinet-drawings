@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House Fans List (draft)</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root { --paper: #f4f6f5; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78; --hi: #fff4cf; --ask: #fde8e6; --askline: #e3a29b;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #111819; --sheet: #182224; --ink: #e8eeee; --muted: #9fb0b2; --line: #33444a; --accent: #5fc0c9; --hi: #3a3418; --ask: #3a2220; --askline: #8a4a44; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 6px 0 4px; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 26px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 12px; max-width: 80ch; }
+.note { background: var(--hi); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .92rem; max-width: 90ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.bar button, .bar a { font: inherit; font-size: .92rem; min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; cursor: pointer; }
+.bar .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tbl { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 860px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+thead th { background: var(--sheet); font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+td.n { color: var(--muted); font-family: var(--mono); width: 30px; }
+code, .code { font-family: var(--mono); font-weight: 600; color: var(--accent); }
+.tag { display: inline-block; font-size: .74rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); margin: 1px 2px 1px 0; white-space: nowrap; }
+.tag.bldc { background: #dff3e4; border-color: #8fc79c; color: #1d5a2b; }
+.tag.ind { background: #eee; color: #444; }
+.tag.rem { background: #e3ecfb; border-color: #93acd9; color: #1d3f7a; }
+.tag.hs { background: #fff0d6; border-color: #e0b56a; color: #7a4a00; }
+td.ask { background: var(--ask); border-left: 3px solid var(--askline); }
+small { color: var(--muted); }
+.pc { display: none; } body.priced .pc { display: table-cell; }
+ol.qs li { margin: 6px 0; max-width: 90ch; }
+.src { font-size: .82rem; color: var(--muted); }
+@page { size: A4; margin: 11mm 9mm; }
+@media print { :root { --paper: #fff; --sheet: #fff; --ink: #000; --muted: #444; } body { font-size: 10pt; } .wrap { max-width: none; padding: 0; }
+  .bar, .site-header, .noprint { display: none !important; } .tbl { border: 0; } table { min-width: 0; font-size: 8.6pt; } th, td { padding: 4px 5px; } tr { break-inside: avoid; }
+  .tag, td.ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="House pages">
+      <span class="crumb">House</span>
+      <a href="3d.html">3D view</a>
+      <a href="lights.html">Lights list</a>
+      <a href="fans.html" aria-current="page">Fans list</a>
+      <a href="electrician.html">Electrician notes</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1>House fans: what goes where (Luker, draft)</h1>
+  <p class="lead">The 7 fan points in the house (no exhaust fans): 6 ceiling fans and 1 wall fan, from the electrical drawings, as in the 3D view. For each one: your choice, my suggestion and what is still to decide (red).</p>
+  <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="3d.html?ui=t-elec,t-eltags">See the fan points in 3D</a></div>
+  <p class="note"><b>Models are not final.</b> We do not have Luker's fan price list yet, and Luker's website blocked automatic reading. The models below are from Luker's listings found online (Luker site and shops); ask the dealer for the current <b>Luker fan price list</b> and confirm each model, sweep and remote before ordering.</p>
+
+  <h2>1. Where each fan goes</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Where (3D code)</th><th>Your choice</th><th>Suggested type</th><th>Suggested Luker model (confirm)</th><th>To decide</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <h2>2. Luker fans seen online (to confirm with the dealer)</h2>
+  <p class="lead">All 1200 mm sweep unless noted. BLDC fans use about 28 – 35 W against about 75 W for a normal (induction) fan, and most Luker BLDC fans come with a remote even in the low-price range.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Model</th><th>Type</th><th>Sweep</th><th>Details seen</th><th>Fits</th><th class="pc">Online price seen</th></tr></thead>
+    <tbody id="models"></tbody>
+  </table></div>
+  <p class="src">Sources: lukerindia.com BLDC collection (seen in search results), Amazon.in, Flipkart, Moglix, MyG, Smartprix (some 2024 data). Online prices are not dealer prices; prices show only with <code>?price</code>.</p>
+
+  <h2>3. Questions for you</h2>
+  <ol class="qs" id="qs"></ol>
+</main>
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const tag = t => ({ bldc: '<span class="tag bldc">BLDC</span>', ind: '<span class="tag ind">normal (induction)</span>', rem: '<span class="tag rem">remote</span>', hs: '<span class="tag hs">high speed</span>' })[t];
+  // fan points: from house/3d.html (Electrical): [where, 3D code, your choice, suggested tags, suggested model, to decide]
+  const FANS = [
+    ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'High speed, remote, low budget; BLDC best', ['hs', 'rem'], 'Luker high-speed wall fan: <b>Bonito-HS</b> 400 mm, or <b>Lanza Neo W5 HS</b> 300 mm. No Luker BLDC wall fan found online.', 'Ask the dealer for a <b>Luker BLDC wall fan with remote</b>. If there is none: a normal high-speed one with remote (check Bonito-HS has a remote), or another brand for this one fan.'],
+    ['Dining, hall false ceiling (sweep 120 marked)', 'EL68', 'Normal BLDC (you wrote "tiling area": read as dining)', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b> (low price, remote included)', 'Is "tiling area" the dining? If not, which room?'],
+    ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Small fan: over the island top, or in the centre?', ['bldc', 'rem'], '<b>Nano XL</b>, or a smaller sweep (900 mm) if Luker has one', 'Keep it where it is: <b>over the walkway, about 1.6 m from the hob</b>, not over the island top. A fan near the hob bends the gas flame and blows the fumes past the chimney; over the island it blows on food and flour. Small sweep or 1200 mm on low speed?'],
+    ['Ground floor bedroom', 'EL29', 'Normal fan', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b>', 'Normal (induction) or basic BLDC? See question 3.'],
+    ['Ground floor master bedroom', 'EL42', 'Normal fan', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b>', 'Same as above.'],
+    ['First floor bedroom 1 (left)', 'EL122', 'Normal fan', ['bldc', 'rem'], '<b>Nano XL</b> or <b>Panther</b>', 'Same as above.'],
+    ['First floor bedroom 2 (right): main bedroom?', 'EL127', 'Remote BLDC fan', ['bldc', 'rem'], '<b>Size Zero Neo</b> / <b>Size Zero Crown</b> or <b>Radial</b> (better finish, 5 star)', 'Is bedroom 2 (right, over the GF master) the first floor main bedroom?'],
+  ];
+  const ask = t => /\?|Ask|If there/.test(t);
+  document.getElementById('rows').innerHTML = FANS.map(([w, c, you, tg, m, d], i) => `<tr><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${esc(you)}</td><td>${tg.map(tag).join('')}</td><td>${m}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td></tr>`).join('');
+  // Luker fans seen online: [model, type tags, sweep, details, fits, online price]
+  const MODELS = [
+    ['Nano XL', ['bldc', 'rem'], '1200', '2-year warranty', 'bedrooms, dining, kitchen (budget)'],
+    ['Panther', ['bldc', 'rem'], '1200', 'white', 'bedrooms, dining (budget)'],
+    ['Size Zero Neo', ['bldc', 'rem'], '1200', '32 W, 350 rpm, 3-year warranty', 'main bedroom'],
+    ['Size Zero Crown', ['bldc', 'rem'], '1200', '5 star', 'main bedroom'],
+    ['Radial', ['bldc', 'rem'], '1200', '32 W, 340 rpm, 5 star, 3-year warranty; wood-look version too', 'main bedroom'],
+    ['Eco 30', ['bldc', 'rem'], '1200', '5-year warranty', 'any room'],
+    ['Bonito-HS (wall)', ['hs'], '400', 'high speed, 3 blades, about 3,700 cfm, 1-year warranty; remote not confirmed', 'main hall wall'],
+    ['Lanza Neo W5 HS (wall)', ['hs'], '300', 'high speed, quiet, 2-year warranty, white', 'main hall wall (smaller)'],
+  ];
+  document.getElementById('models').innerHTML = MODELS.map(([m, tg, s, d, f]) => `<tr data-m="${esc(m)}"><td><b>${esc(m)}</b></td><td>${tg.map(tag).join('')}</td><td>${s} mm</td><td>${esc(d)}</td><td>${esc(f)}</td><td class="pc"></td></tr>`).join('');
+  const QS = [
+    'Main hall wall fan: if Luker has <b>no BLDC wall fan</b>, take a normal high-speed one with remote (Bonito-HS class), or another brand for this one fan?',
+    '"Tiling area" = the <b>dining</b> (the only other ceiling fan in the hall)?',
+    'Bedrooms "normal fan": a plain induction fan, or a <b>basic BLDC</b> (Nano XL / Panther, remote included)? A BLDC uses about 45 W less; run 8 hours a night, that is about 130 units a year per room, so it pays back the small price difference in 1 – 2 years. My pick: BLDC in all bedrooms.',
+    'First floor <b>main bedroom</b> = bedroom 2 (right, over the GF master)?',
+    'Kitchen: keep the fan over the walkway (where it is), not over the island top? And small sweep (900 mm, if Luker has one) or 1200 mm?',
+    'Colour / finish of the fans (white, black, wood-look)?',
+  ];
+  document.getElementById('qs').innerHTML = QS.map(q => `<li>${q}</li>`).join('');
+  if (new URLSearchParams(location.search).has('price')) fetch('fans-prices.json').then(r => r.json()).then(J => { document.querySelectorAll('#models tr[data-m]').forEach(tr => { tr.querySelector('.pc').textContent = J[tr.dataset.m] || ''; }); document.body.classList.add('priced'); });
+})();
+</script>
+</body>
+</html>
