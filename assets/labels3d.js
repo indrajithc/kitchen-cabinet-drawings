@@ -117,6 +117,7 @@ window.Labels3D = function (o) {
       ? ` <a href="parts.html#${encodeURIComponent(link(code, piece || ''))}" target="_blank" rel="noopener">Parts finder →</a><button type="button" aria-label="Close">×</button>`
       : ' <i>· click to keep</i>');
     if (pinned) tip.querySelector('button').addEventListener('click', () => hilite(null));
+    if (pinned && window.track) window.track('three_d_piece_open', { piece: `${code} ${piece || ''}`.trim(), page_area: location.pathname.split('/').slice(-2, -1)[0] });
     tip.hidden = false;
     const r = stage.getBoundingClientRect();
     tip.style.left = Math.min(Math.max(8, px - r.left + 14), r.width - tip.offsetWidth - 8) + 'px';

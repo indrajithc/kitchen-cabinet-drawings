@@ -65,6 +65,7 @@ details.assume summary { cursor: pointer; font-weight: 600; }
 details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: .88rem; line-height: 1.45; }
 @media (max-width: 640px) { h1 { font-size: 1.25rem; } button { min-height: 38px; } #stage { height: max(400px, calc(100svh - 300px)); } }
 </style>
+<script src="../assets/analytics.js"></script>
 </head>
 <body>
 <div class="site-header">
@@ -1534,6 +1535,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     selTag = t || null;
     document.querySelectorAll('#tagRows tr').forEach(r => r.classList.toggle('sel', !!t && r.dataset.code === t.code));
     if (!t) { info.hidden = true; refreshTags(); return; }
+    window.track && window.track('three_d_tag_open', { tag: t.code, label: String(t.desc || '').slice(0, 100) });
     t.sp.material.color.set(0xffe08a); t.sp.scale.multiplyScalar(1.7);
     const lc = lightCode(t);
     info.innerHTML = `<button type="button" aria-label="Close">✕</button><b>${t.code}</b> · ${KIND[t.kind]}<br>${t.desc}<br><span style="font-family:var(--mono);font-size:.82rem">${t.size}</span>` + (lc ? `<br><a class="llink" href="lights.html#${lightId(lc)}" target="_blank" rel="noopener">${lc} in the Lights list →</a>` : '');
