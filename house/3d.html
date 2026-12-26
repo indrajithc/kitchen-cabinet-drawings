@@ -105,6 +105,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       <button id="t-cctv" type="button" aria-pressed="false" title="CCTV cameras with their view cones, from the electrical drawings">CCTV</button>
       <button id="t-vent" type="button" aria-pressed="false" title="Exhaust and chimney ducts, the toilets' fresh-air inlets and the hall exhaust (vents with fan-on LED rings, inline fan), above the false ceilings">Ventilation</button>
       <button id="t-beam" type="button" aria-pressed="false" title="Beam and light colour of every light: cones for spots and downlights, wedges for linear lights, cove and bed-head glow; cream = neutral white 4000 K, orange = warm white 3000 K">Light beams</button>
+      <button id="t-space" type="button" aria-pressed="false" title="For the worker marking the false ceiling: from each ceiling light, a red line to the nearest wall along each direction, with the distance in cm (to the light's centre; a group of 3 is measured to its middle light)">Light spacing</button>
       <button id="t-site" type="button" aria-pressed="true" title="Plot, road, well, septic tank, rain water tank">Site</button>
       <button id="t-found" type="button" aria-pressed="false" title="Footings and plinth below ground (ground turns see-through)">Foundation</button>
     </div>
@@ -142,6 +143,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <summary>Electrical: what the drawings (Frame 29 ground floor, Frame 30 first floor) show</summary>
     <p class="note">Turn on <b>Electrical</b> above (best with Level: Ground floor or First floor, View: Plan). Positions are scaled off the Figma drawings (about ±10) and set on this model's walls; switch board heights are assumed (120 centre, the two “new” boards 6" = 15). With Part labels on, every fitting has an EL code.</p>
     <ul>
+      <li><b>Light spacing</b> (button, for the worker): from each ceiling light a red line to the nearest wall along each direction, with the distance in cm to the light's centre (a group of 3 is measured to its middle light; cut it with the template on the Miscellaneous page). Pick Ground floor or First floor to see the ceilings from above. The shower heads and the shower glass always show, up to the ceiling; the glass is drawn full height (it may go up to the ceiling), and every ceiling light keeps its edge 8 clear of it.</li>
       <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light inside (yellow-green), outside light (amber), group of 3 small round panels (bedrooms), single round downlight (dressing areas, toilets), outside wall light (oval bulkhead, dark body with an amber face), tube light (pale cyan bar), LED strip / cove (mint), LED channel light outside (black profile, white diffuser; Luker LSO2835N 220 V strip in LPL2414E BK), light beams (amber cones / wedges, <b>Light beams</b> button, off at start), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame; its drawing code, e.g. K1, in its Electrical code), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
       <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
       <li><b>Kitchen and work area:</b> K1: kitchen light, kitchen fan, kitchen exhaust fan · K2, K3, K4, K8: socket switch, socket · K5: electric chimney, socket switch, socket · K6, K7: light.</li>
@@ -360,6 +362,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   G.cctv = new THREE.Group(); G.cctv.visible = false; elecScene.add(G.cctv);
   G.vent = new THREE.Group(); G.vent.visible = false; elecScene.add(G.vent);   // ducts above the false ceilings, air-in grilles (Ventilation button)
   G.beam = new THREE.Group(); G.beam.visible = false; elecScene.add(G.beam);   // light beam cones / wedges: own toggle, hidden at start
+  G.shower = new THREE.Group(); elecScene.add(G.shower);   // shower heads and shower glass: always shown, up to the ceiling even with one floor picked, so the worker sees where the shower is when placing lights
+  G.space = new THREE.Group(); G.space.visible = false; elecScene.add(G.space);   // light spacing lines and distances (Light spacing button)
   elecScene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a78, 0.9)); { const d = new THREE.DirectionalLight(0xffffff, 0.5); d.position.set(500, 1500, 800); elecScene.add(d); }
   const elecCut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5), elecFloor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e5);   // top cut, and the floor cut for First floor
 
@@ -954,8 +958,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       if (wpc) { const [a1, a2, b1, b2] = wpc; B(a1, a2, b1, b2, z0 + zb, z0 + 84, M.woodLight, F); B(x1, x2, y1, y2, z0 + 84, z0 + 85, ctr, F); } else B(x1, x2, y1, y2, z0 + 55, z0 + 85, ctr, F);
       const mx = c.x ?? (x1 + x2) / 2, my = c.y ?? (y1 + y2) / 2; B(mx - bw / 2, mx + bw / 2, my - bd / 2, my + bd / 2, z0 + 64.5, z0 + 85.3, cer, F); };
     // Jaquar Maze overhead shower 30 × 30 on a 20 ceiling arm, from the false ceiling at 260
-    const shower = (x, y, z0) => { B(x - 1.2, x + 1.2, y - 1.2, y + 1.2, z0 + 240, z0 + 260, M.frame, F); B(x - 15, x + 15, y - 15, y + 15, z0 + 238.5, z0 + 240, M.frame, F); };
-    const glass = (x1, x2, y1, y2, z0) => B(x1, x2, y1, y2, z0, z0 + 200, gl, F);
+    // shower head and glass go in G.shower (always shown, to the ceiling); the glass is drawn full height to the false ceiling (259), the worst case for placing lights: keep every ceiling light 8 clear of it
+    const shower = (x, y, z0) => { B(x - 1.2, x + 1.2, y - 1.2, y + 1.2, z0 + 240, z0 + 259, M.frame, G.shower); B(x - 15, x + 15, y - 15, y + 15, z0 + 238.5, z0 + 240, M.frame, G.shower); };
+    const glass = (x1, x2, y1, y2, z0) => { B(x1, x2, y1, y2, z0, z0 + 259, gl, G.shower); B(x1 - 0.8, x2 + 0.8, y1 - 0.8, y2 + 0.8, z0 + 256, z0 + 259, M.frame, G.shower); B(x1 - 0.8, x2 + 0.8, y1 - 0.8, y2 + 0.8, z0, z0 + 3, M.frame, G.shower); };   // with a dark channel top and bottom, so the glass line reads from above
     [0, FF].forEach(z0 => {   // master toilet (X 916 – 1096, Y 24 – 244): WC back-left, basin back-right, shower front-left with an L of glass and a bench
       wc(934, 970, 24, 82, z0, '+y'); basin(1021, 1096, 24, 74, z0, 48.5, 37, { y: 24 + 3 + 18.5 }, [1022, 1096, 24, 73], 40); shower(975, 195, z0);   // floating basin box 75 × 50 (basin + 13 each side; 3 behind the basin, 10 in front), back-right corner; tiled top, WPC front / side / bottom
       glass(916, 978, 130.5, 131.5, z0); glass(1014.5, 1015.5, 166, 244, z0); B(918, 946, 135, 185, z0, z0 + 45, ctr, F);
@@ -1330,12 +1335,12 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     mirrorBar(1058.5, 24, '+y', 200, 'master toilet, over the mirror above the basin (T1)');
     board('T1', 1096, 55, '-x', 120, 2, 'socket switch, socket, toilet mirror light', 'master toilet, by the basin');
     // toilets: one damp-proof ceiling light each, in the false ceiling (only mirror lights before)
-    // toilets (toilet drawing, Frame 84): 1 round downlight (LVR08D) in the dry zone + 1 sealed IP65 surface panel (LBKRDSL10) inside the shower area but in its corner farthest from the overhead shower (steam rises straight up from the spray), 8 from the walls / glass; its 110° beam still covers the whole 90 × 90 shower; plus the mirror light over the basin
-    [[0, ZGB, 'ground floor', [812, 158], [812, 102]], [FF, ZF, 'first floor', [785, 172], [812, 34]]].forEach(([z0, z, f, dry, wet]) => {
+    // toilets (toilet drawing, Frame 84): 1 round downlight (LVR08D) in the dry zone + 1 sealed IP65 surface panel (LBKRDSL10) inside the shower area but in its corner farthest from the overhead shower (steam rises straight up from the spray), its edge 8 clear of the walls and of the shower glass (drawn full height: it may go up to the ceiling); its 110° beam still covers the whole 90 × 90 shower; plus the mirror light over the basin
+    [[0, ZGB, 'ground floor', [812, 158], [810, 98]], [FF, ZF, 'first floor', [785, 172], [821, 40]]].forEach(([z0, z, f, dry, wet]) => {
       neo8(dry[0], dry[1], z, f + ' toilet 1, dry zone, in the false ceiling');
       gesto(wet[0], wet[1], z, f + ' toilet 1, shower area, in the corner farthest from the overhead shower (away from the steam), on the false ceiling');
       neo8(1045, 105, z, f + ' master toilet, dry zone (WC / basin), in the false ceiling');
-      gesto(926, 234, z, f + ' master toilet, shower area (front-left), in the corner farthest from the overhead shower (away from the steam), on the false ceiling'); });
+      gesto(932, 228, z, f + ' master toilet, shower area (front-left), in the corner farthest from the overhead shower (away from the steam), on the false ceiling'); });
     box(134, 244, 127.5, 130.5, ZG - 2.5, ZG, E.tube); beamWedge(134, 129, 244, 129, ZG - 2.5, flo(ZG), 150, 'N');   // work area: ceiling tube (in place of a round panel; the room is not on view)
     el('Ceiling tube light (Luker Lumos Ecco LT5-24P T5 set, 1100 mm, 24 W, neutral white 4000 K), work area, on the ceiling with surface clips (in place of a round panel: no cut-out)', `${fl(ZG)}, X 134 – 244, Y 129, ceiling`, 189, 129, ZG);
     // TV unit foot light (TV unit H7): T5 tube 1100 mm under the floating box (bottom at 30), centred (X 903), about 10 back from its front edge
@@ -1472,6 +1477,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   toggle('t-elec', on => { G.elec.visible = on; refreshTags(); });
   toggle('t-cctv', on => { G.cctv.visible = on; refreshTags(); });
   toggle('t-vent', on => { G.vent.visible = on; refreshTags(); });
+  toggle('t-space', on => { G.space.visible = on; if (on && !G.elec.visible) document.getElementById('t-elec').click(); });
   toggle('t-beam', on => { G.beam.visible = on; document.getElementById('beamLegend').hidden = !on; });
   // light beams stop at the walls: from each light, find the nearest wall in the 4 plan directions and clip its beam there (only while Walls is on)
   { scene.updateMatrixWorld(true); const W = [...WALLS], ray = new THREE.Raycaster(); ray.far = 3000;
@@ -1480,6 +1486,24 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       dirs.forEach(d => { ray.set(o, d); const h = ray.intersectObjects(W, false)[0]; if (!h) return;
         P.push(new THREE.Plane(d.clone().negate(), d.x ? d.x * h.point.x : d.z * h.point.z)); });
       m.userData.planes = P; m.material = m.material.clone(); m.material.clippingPlanes = P; }); }
+  // light spacing (Light spacing button): from each ceiling light, a red line to the nearest wall along X and along Y, with the distance in cm (wall or tile face to the light's centre)
+  { const W = [...WALLS], ray = new THREE.Raycaster(); ray.far = 400;
+    const LIGHT = /^(Round concealed|Group of 3|Small round concealed|Shower ceiling light|Ceiling tube light|Concealed (narrow-beam )?COB|Mini linear COB|Anti-glare COB)/;
+    const lm = new THREE.LineBasicMaterial({ color: 0xe0201a });
+    const line = (pts) => { const g = new THREE.BufferGeometry().setFromPoints(pts.map(([x, y, z]) => new THREE.Vector3(x, z, y))); const l = new THREE.Line(g, lm); l.renderOrder = 12; G.space.add(l); };
+    const label = (txt, x, y, z) => { const cv = document.createElement('canvas'), ctx = cv.getContext('2d'), fs = 34, f = `700 ${fs}px IBM Plex Mono, monospace`;
+      ctx.font = f; cv.width = Math.ceil(ctx.measureText(txt).width) + 16; cv.height = fs + 12; ctx.font = f;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.strokeStyle = '#e0201a'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, cv.width - 4, cv.height - 4);
+      ctx.fillStyle = '#a3100a'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 8, cv.height / 2 + 2);
+      const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, sizeAttenuation: false }));
+      const h = 0.022; sp.scale.set(h * cv.width / cv.height, h, 1); sp.position.set(x, z, y); sp.renderOrder = 13; G.space.add(sp); };
+    TAGS.filter(t => t.kind === 'EL' && LIGHT.test(t.desc)).forEach(t => { const zc = t.z + 4, z = zc - 1.5, o = new THREE.Vector3(t.x, zc - 8, t.y);
+      line([[t.x - 5, t.y, z], [t.x + 5, t.y, z]]); line([[t.x, t.y - 5, z], [t.x, t.y + 5, z]]);   // centre cross
+      [[1, 0], [0, 1]].forEach(([a, b]) => {
+        const h = [1, -1].map(sg => { ray.set(o, new THREE.Vector3(a * sg, 0, b * sg)); return ray.intersectObjects(W, false)[0]; }).filter(Boolean).sort((p, q) => p.distance - q.distance)[0];
+        if (!h) return; const ex = a ? h.point.x : t.x, ey = a ? t.y : h.point.z;
+        line([[t.x, t.y, z], [ex, ey, z]]); line(a ? [[ex, ey - 4, z], [ex, ey + 4, z]] : [[ex - 4, ey, z], [ex + 4, ey, z]]);   // tick at the wall
+        label(String(Math.round(h.distance)), (t.x + ex) / 2, (t.y + ey) / 2, z - 1); }); }); }
   // walls: hide them, or make them see-through (a faint copy of each material)
   { const ghost = new Map(), orig = new Map(); WALLS.forEach(w => orig.set(w, w.material));
     const ghostOf = m => { if (!ghost.has(m)) { const c = m.clone(); c.transparent = true; c.opacity = 0.14; c.depthWrite = false; ghost.set(m, c); } return ghost.get(m); };
@@ -1625,13 +1649,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       refreshTags();
     }
   }
-  window.PAGE3D = { scene, TAGS, elec: G.elec };   // for checks
+  window.PAGE3D = { scene, TAGS, elec: G.elec, camera, controls };   // for checks
   (function loop(now) {
     now = now || performance.now();
     if (tween) { const u = Math.min(1, (now - tween.start) / tween.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.t0, tween.t1, e); if (u >= 1) tween = null; }
     controls.update(); renderer.render(scene, camera);
-    if (G.elec.visible || G.cctv.visible || G.beam.visible || G.vent.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
+    if (G.elec.visible || G.cctv.visible || G.beam.visible || G.vent.visible || G.shower.visible || G.space.visible) {   // the fittings of the cut floor stay visible up to its ceiling; the house's depth still hides what is behind walls
       elecCut.constant = level === 'gf' ? FF - 2 : level === 'ff' ? (G.vent.visible ? RF - SL - 1 : RF - 45) : 1e5;   // Ventilation: up to the roof slab, for the ducts above the first floor false ceilings
       elecFloor.constant = level === 'ff' ? -(FF - 8) : 1e5;   // First floor: nothing of the ground floor below
       G.beam.children.forEach(m => { m.visible = level !== 'gf' || !m.userData.ff; });   // Ground floor: no first floor light beams reaching down
