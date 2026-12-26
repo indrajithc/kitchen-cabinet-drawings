@@ -33,7 +33,7 @@ const PROD = [
 ];
 // rooms: [floor, room, [[code, qty, colour, what / where]]]
 const ROOMS = [
-  ['Ground floor', 'Bedroom (D4)', [['LDR05 MTL', 12, 'WW', '4 groups of 3 (4 apart, centres 14), 50 from the walls, in the floating ceiling'], ['LS2835', '≈ 12.6 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver, reachable'], ['LT510P', 1, 'WW', 'under-bed glow, 2 ft 10 W under the bed frame (soft night light)']]],
+  ['Ground floor', 'Bedroom (D4)', [['LDR05 MTL', 12, 'WW', '4 groups of 3 (1.2 apart, centres 11: as close as they fit), 50 from the walls, in the floating ceiling'], ['LS2835', '≈ 12.6 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver, reachable'], ['LT510P', 1, 'WW', 'under-bed glow, 2 ft 10 W under the bed frame (soft night light)']]],
   ['Ground floor', 'Master bedroom (B2)', [['LDR05 MTL', 12, 'WW', '4 groups of 3, in the floating ceiling'], ['LDR05 MTL', 2, 'WW', 'bay window (B3), in the bay top slab'], ['LS2835', '≈ 13.2 m', 'WW', 'cove round the floating ceiling'], ['LSD12', 1, '', 'cove driver'], ['LT520P', 1, 'WW', 'bed-head bar, hidden behind the WPC bar (see Bed-head light bar)'], ['LT510P', 1, 'WW', 'under-bed glow, 2 ft 10 W (soft night light)']]],
   ['Ground floor', 'Wash / dressing area (D1)', [['LNPR12N', 1, 'NW', 'ceiling (268); 12 W so the wardrobe fronts are lit'], ['LMR14', 1, '3in1', 'over the mirror (basin of toilet 1 is here)']]],
   ['Ground floor', 'Master dress (B6)', [['LNPR12N', 1, 'NW', 'ceiling (268); 12 W so the wardrobe fronts are lit']]],

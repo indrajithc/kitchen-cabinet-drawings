@@ -12,7 +12,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Where | Light | Body | Qty | MRP / DLP each | Total MRP |
 |---|---|---|---|---|---|
-| 4 bedrooms (4 groups of 3 each, 4 apart) | LDR05 MTL Duro 5 W, metal body, Ø98, cut Ø65, **warm white 3000 K** | **white** | 48 | 330 / 320 | 15,840 |
+| 4 bedrooms (4 groups of 3 each, 1.2 apart, centres 11) | LDR05 MTL Duro 5 W, metal body, Ø98, cut Ø65, **warm white 3000 K** | **white** | 48 | 330 / 320 | 15,840 |
 | 4 dress / wash areas, one light each (12 W, so the wardrobe fronts are lit) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 3 over the FF family living (one at each end, one in the middle), + 1 spare) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
 | Staircase (1 over each flight, ceiling at 570) | LAGCOB12 Corvus anti-glare COB 12 W, 25° narrow beam, Ø79 × 80, cut Ø69 | **white** | 2 | 970 / 920 | 1,940 |
