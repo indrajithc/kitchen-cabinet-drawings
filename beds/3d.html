@@ -97,6 +97,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       <button id="t-matt" type="button" aria-pressed="true">Mattress</button>
       <button id="t-ply" type="button" aria-pressed="true">Plywood</button>
       <button id="t-wall" type="button" aria-pressed="true" title="Wood-look WPC panel on the bed wall and floating side tables">Wall panel + side tables</button>
+      <button id="t-skirt" type="button" aria-pressed="true" title="Slim 6 mm WPC strip on the 2 sides and the foot, frame depth only: hides the steel rails, lifts with the bed">Side cover</button>
       <button id="t-labels" type="button" aria-pressed="false" title="Print each part's code and name on it (F1 Side rail, W2 Wall plate …). Point at or tap a part to highlight it">Labels</button>
     </div>
     <div class="group" role="group" aria-label="Camera view">
@@ -138,9 +139,11 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     'FF-S': { name: 'First floor secondary', w: 360, d: 330, bed: 'Q', mt: 6 },
   };
   const H = 268;
-  // Bed wall (beds/index.html#wall): 17 mm prelaminated WPC panel Z 42 – 132, 57 past the frame each side, in 3 pieces with 6 mm shadow grooves at the bed frame edges (no padded headboard);
+  // Bed wall (beds/index.html#wall): 17 mm prelaminated WPC panel Z 26 – 116 (bottom level with the frame bottom; 2 cut-outs for the hinge wall plates), 57 past the frame each side, in 3 pieces with 6 mm shadow grooves at the bed frame edges (no padded headboard);
   // floating side tables 40 × 30 × 15, Z 42 – 57, 12 from the frame, on a hidden steel bracket (wall plate + 2 arms) through a window in the panel
-  const WP = { z1: 42, z2: 132, t: 1.7, ext: 57, tw: 40, td: 30, tz1: 42, tz2: 57, gap: 12 };
+  const WP = { z1: 26, z2: 116, t: 1.7, ext: 57, tw: 40, td: 30, tz1: 42, tz2: 57, gap: 12 };
+  // Side cover: slim 6 mm WPC strip on left, right and foot, only the frame depth (rail bottom to ply top), screwed to the rails, lifts with the bed
+  const SK = { t: 0.6, lip: 0, floor: FR.bot, z0: 5.5 };   // side boards start 5.5 from the head, clear of the barrel hinges
   const fmt = n => String(Math.round(n * 10) / 10);
 
   const scene = new THREE.Scene();
@@ -204,7 +207,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   let labels = null;   // part stickers + highlight (assets/labels3d.js)
   // tag: code and part name from the steel cut list, for the Labels stickers and highlight
   const tag = (mesh, code, piece, face, more) => { Object.assign(mesh.userData, { code, piece, grp: 'frame' }, face ? { face } : {}, more || {}); return mesh; };
-  let wallG = null, wallDims = null, inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
+  let skirtG = null, wallG = null, wallDims = null, inner = null, world = null, bedGroup = null, dims = null, bedDims = null, mattMesh = [], plyMesh = [], stay = null, cur = null;
 
   function build(key) {
     if (world) scene.remove(world);
@@ -253,8 +256,8 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     dimLine(V(pL, WP.z2 - 6, zw), V(bx, WP.z2 - 6, zw), '57 side', wallDims);
     dimLine(V(bx, WP.z2 - 6, zw), V(hasR ? bx + W : pR, WP.z2 - 6, zw), `${fmt(W)} centre`, wallDims);
     if (hasR) dimLine(V(bx + W, WP.z2 - 6, zw), V(pR, WP.z2 - 6, zw), '57 side', wallDims);
-    dimLine(V(pL - 5, WP.z1, zw), V(pL - 5, WP.z2, zw), '90 high', wallDims);
-    dimLine(V(pL - 5, 0, zw), V(pL - 5, WP.z1, zw), '42', wallDims);
+    dimLine(V(pL - 5, WP.z1, zw), V(pL - 5, WP.z2, zw), `${WP.z2 - WP.z1} high`, wallDims);
+    dimLine(V(pL - 5, 0, zw), V(pL - 5, WP.z1, zw), `${WP.z1}`, wallDims);
     { const R = hasR, x1 = R ? bx + W + WP.gap : bx - WP.gap - WP.tw, x2 = x1 + WP.tw, zt = WP.t + WP.td, xo = R ? x2 + 4 : x1 - 4, xi = R ? x1 : x2, xb = R ? bx + W : bx;   // the near (right) table when there is one
       dimLine(V(x1, WP.tz2 + 3, zt), V(x2, WP.tz2 + 3, zt), '40 table', wallDims);
       dimLine(V(xo, WP.tz2, WP.t), V(xo, WP.tz2, zt), '30 deep', wallDims);
@@ -291,6 +294,19 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     [bx, bx + W - 5].forEach(x => tag(box(x, x + 5, -2.5, FR.ply + 1.5, L, L + 0.3, MT.steel, B), 'F9', 'Foot corner stop', [0, 0, 1]));   // foot corner stops on the outer face of the foot rail
     pz[0] = 2;                                                                     // ply starts 2 cm in, clear of the hinges
     for (let i = 0; i < 3; i++) plyMesh.push(tag(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B), 'H5', `Plywood panel ${i + 1}`, [0, 1, 0], { max: 14 }));
+    // side cover on 3 sides (lifts with the bed)
+    skirtG = new THREE.Group(); B.add(skirtG);
+    { const yT = FR.ply + SK.lip, yB = SK.floor - FR.top, t = SK.t;
+      tag(box(bx - t, bx, yB, yT, SK.z0, L, MT.lam, skirtG), 'S1', 'Side cover board, left', [-1, 0, 0]);
+      tag(box(bx + W, bx + W + t, yB, yT, SK.z0, L, MT.lam, skirtG), 'S1', 'Side cover board, right', [1, 0, 0]);
+      tag(box(bx - t, bx + W + t, yB, yT, L + 0.3, L + 0.3 + t, MT.lam, skirtG), 'S2', 'Foot cover board', [0, 0, 1]);
+      const sd = new THREE.Group(); skirtG.add(sd); skirtG.userData.dims = sd;
+      const xd = bx + W + t + 4, zd = L + 0.3 + t;
+      dimLine(V(xd, yB, zd), V(xd, yT, zd), `${fmt(yT - yB)} cover`, sd);
+      dimLine(V(bx - t, yT + 3, zd), V(bx + W + t, yT + 3, zd), `${fmt(W + 2 * t)} foot board`, sd);
+      dimLine(V(bx - t - 3, yT + 3, SK.z0), V(bx - t - 3, yT + 3, zd), `${fmt(zd - SK.z0)} side board`, sd);
+      sd.visible = document.getElementById('t-dims').getAttribute('aria-pressed') === 'true'; }
+    skirtG.visible = document.getElementById('t-skirt').getAttribute('aria-pressed') === 'true';
     // mattress
     const mm = new THREE.Mesh(new THREE.BoxGeometry(mw, mt, ml), [MT.mattSide, MT.mattSide, MT.matt, MT.mattSide, MT.mattSide, MT.mattSide]);
     mm.position.set(bx + MS + mw / 2, FR.ply + mt / 2, MH + ml / 2); mm.castShadow = true; mm.receiveShadow = true; B.add(mm); mattMesh.push(mm);
@@ -378,7 +394,8 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     anim = { up, start: performance.now(), l0: Number(liftIn.value) };
   });
   const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); fn(on); }); };
-  toggle('t-dims', on => { dims.visible = bedDims.visible = on; if (wallDims) wallDims.visible = on; });
+  toggle('t-dims', on => { dims.visible = bedDims.visible = on; if (wallDims) wallDims.visible = on; if (skirtG) skirtG.userData.dims.visible = on; });
+  toggle('t-skirt', on => { skirtG.visible = on; if (labels) labels.refresh(); });
   toggle('t-matt', () => setState());
   toggle('t-ply', on => plyMesh.forEach(m => m.visible = on));
   toggle('t-wall', on => { wallG.visible = on; });

@@ -1047,10 +1047,10 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // kitchen: x from side D (X 380) to wall B (the window wall, X 24); z from wall A (Y 540) to wall C (Y 258, the hob wall with the 113 opening)
     { k: 'kitchen', url: '../kitchen/3d.html', rot: Math.PI, at: [380, 0, 540] },
     // floating beds: head wall at z = 0; the bed wall panel + side tables (t-wall) stay off here until confirmed, x across the 360 wall
-    { k: 'bed-GF-M', url: '../beds/3d.html?room=GF-M&ui=-t-wall,-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, 0, 24] },
-    { k: 'bed-FF-M', url: '../beds/3d.html?room=FF-M&ui=-t-wall,-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, FF, 24] },
-    { k: 'bed-GF-S', url: '../beds/3d.html?room=GF-S&ui=-t-wall,-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, 0, 384] },
-    { k: 'bed-FF-S', url: '../beds/3d.html?room=FF-S&ui=-t-wall,-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, FF, 384] },
+    { k: 'bed-GF-M', url: '../beds/3d.html?room=GF-M&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, 0, 24] },
+    { k: 'bed-FF-M', url: '../beds/3d.html?room=FF-M&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, FF, 24] },
+    { k: 'bed-GF-S', url: '../beds/3d.html?room=GF-S&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, 0, 384] },
+    { k: 'bed-FF-S', url: '../beds/3d.html?room=FF-S&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, FF, 384] },
     // pocket wardrobes: back wall at z = 0, x across the pocket (left → right facing the back wall); only the unit, not the room or the toilet door
     { k: 'ward-GF-W1', url: '../wardrobes/3d.html?w=W1', rot: Math.PI / 2, at: [916, 0, 384], unit: true },
     { k: 'ward-FF-W1', url: '../wardrobes/3d.html?w=W1', rot: Math.PI / 2, at: [916, FF, 384], unit: true },
