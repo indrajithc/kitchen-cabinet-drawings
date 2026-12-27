@@ -172,7 +172,7 @@ svg .lbl { fill: var(--muted); }
       <figure class="draw">
         <!-- Side section through the middle of the bar. Scale 8 px per cm. Wall face at x 60 (x px = 60 + 8·cm out from the wall). y px = 20 + 8·(160 − z). -->
         <svg viewBox="0 0 300 300" role="img" aria-labelledby="ss-t">
-          <title id="ss-t">Side section: tube on the wall, bar 6 cm off the wall, 5 high and 1.8 thick, bottom at 145; light leaves above and below the bar</title>
+          <title id="ss-t">Side section: tube on the wall, bar 6 cm off the wall, 5 high and 1.7 thick, bottom at 145; light leaves above and below the bar</title>
           <defs>
             <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--wall)" stroke-width="1"/></pattern>
             <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--glow)"/></marker>
@@ -184,8 +184,8 @@ svg .lbl { fill: var(--muted); }
           <!-- tube: 3.4 out from the wall, 2.3 high, centred on z 147.5 -->
           <rect x="60" y="109.2" width="27.2" height="18.4" fill="var(--tube)" stroke="var(--ink)"/>
           <text x="73" y="122" text-anchor="middle" class="lbl" style="font-size:9px">T5</text>
-          <!-- bar: 6 – 7.8 from the wall, z 145 – 150 -->
-          <rect x="108" y="100" width="14.4" height="40" fill="var(--wood)" stroke="var(--woodline)"/>
+          <!-- bar: 6 – 7.7 from the wall, z 145 – 150 -->
+          <rect x="108" y="100" width="13.6" height="40" fill="var(--wood)" stroke="var(--woodline)"/>
           <line x1="108" y1="100" x2="108" y2="140" stroke="#fff" stroke-width="2"/>
           <!-- light -->
           <path d="M92 108 L100 50" stroke="var(--glow)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
@@ -195,8 +195,8 @@ svg .lbl { fill: var(--muted); }
           <!-- dims -->
           <line class="dim" x1="60" y1="160" x2="108" y2="160"/><line class="dim" x1="60" y1="154" x2="60" y2="166"/><line class="dim" x1="108" y1="154" x2="108" y2="166"/>
           <text x="84" y="176" text-anchor="middle" class="dimt">6</text>
-          <line class="dim" x1="108" y1="86" x2="122.4" y2="86"/>
-          <text x="134" y="84" class="dimt">1.8</text>
+          <line class="dim" x1="108" y1="86" x2="121.6" y2="86"/>
+          <text x="134" y="84" class="dimt">1.7</text>
           <line class="dim" x1="140" y1="100" x2="140" y2="140"/><line class="dim" x1="134" y1="100" x2="146" y2="100"/><line class="dim" x1="134" y1="140" x2="146" y2="140"/>
           <text x="150" y="124" class="dimt">5</text>
           <text x="150" y="144" class="dimt">bottom 145</text>
@@ -216,8 +216,8 @@ svg .lbl { fill: var(--muted); }
       <table>
         <thead><tr><th>Part</th><th>Material</th><th class="num">Size (cm)</th><th class="num">Qty</th><th>Note</th></tr></thead>
         <tbody>
-          <tr><td>Light bar</td><td>WPC board, 18 mm</td><td class="num">130 × 5 × 1.8</td><td class="num">1</td><td>Front and edges: wood-finish paint or laminate (matte). Back face: white, so the light bounces off it.</td></tr>
-          <tr><td>End blocks (spacers)</td><td>WPC, 18 mm, glued in 3 layers or a solid offcut</td><td class="num">4 × 5 × 6 deep</td><td class="num">2</td><td>One at each end of the bar, flush with its ends; they also close the ends so the tube can't be seen from the side.</td></tr>
+          <tr><td>Light bar</td><td>17 mm WPC (offcut from the bed wall sheets)</td><td class="num">130 × 5 × 1.7</td><td class="num">1</td><td>Front and edges: wood-finish paint or laminate (matte). Back face: white, so the light bounces off it.</td></tr>
+          <tr><td>End blocks (spacers)</td><td>17 mm WPC, glued in 3 layers or a solid offcut</td><td class="num">4 × 5 × 6 deep</td><td class="num">2</td><td>One at each end of the bar, flush with its ends; they also close the ends so the tube can't be seen from the side.</td></tr>
           <tr><td>LED tube</td><td>Luker Lumos Ecco T5 <code>LT520P</code>, 20 W, <b>warm white</b></td><td class="num">about 112 long</td><td class="num">1</td><td>Fixed to the wall on its clips, centred behind the bar (about 9 clear at each end). Check the length in the shop; the bar must be at least 15 longer than the tube.</td></tr>
           <tr><td>Fixing</td><td>Plugs and screws</td><td class="num">—</td><td class="num">4</td><td>Two through each end block into the wall; screw the bar to the blocks from the back before fixing.</td></tr>
           <tr><td>Wiring</td><td>Concealed in the wall</td><td class="num">—</td><td class="num">1</td><td>Wire comes out of the wall behind the bar at one end of the tube. Switch at the bedside.</td></tr>

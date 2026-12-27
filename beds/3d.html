@@ -135,14 +135,14 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   const ROOMS = {
     'GF-M': { name: 'Ground floor main', w: 360, d: 360, bed: 'K', mt: 8 },
     'FF-M': { name: 'First floor main', w: 360, d: 360, bed: 'K', mt: 6 },
-    'GF-S': { name: 'Ground floor secondary', w: 360, d: 330, bed: 'Q', mt: 6, sides: ['L'] },   // the work area door is right beside the bed head: panel and table on the left only
+    'GF-S': { name: 'Ground floor secondary', w: 360, d: 330, bed: 'Q', mt: 6, sides: ['L'], shift: -12 },   // the work area door is right beside the bed head: panel and table on the left only; bed 12 off centre so the right hinge plate clears the door (opening from 270)
     'FF-S': { name: 'First floor secondary', w: 360, d: 330, bed: 'Q', mt: 6 },
   };
   const H = 268;
   // Bed wall (beds/index.html#wall): 17 mm prelaminated WPC panel Z 26 – 116 (bottom level with the frame bottom; 2 cut-outs for the hinge wall plates), 57 past the frame each side, in 3 pieces with 6 mm shadow grooves at the bed frame edges (no padded headboard);
-  // floating side tables 40 × 30 × 15, Z 42 – 57, 12 from the frame, on a hidden steel bracket (wall plate + 2 arms) through a window in the panel
+  // floating side tables 40 × 30 × 15 with a back, Z 42 – 57, 12 from the frame, on a hidden steel bracket (wall plate 30 × 13 with 4 M8 anchors + 2 arms 28 long) through a 32 × 14 window in the panel
   const WP = { z1: 26, z2: 116, t: 1.7, ext: 57, tw: 40, td: 30, tz1: 42, tz2: 57, gap: 12 };
-  // Side cover: 17 mm prelaminated WPC board (same as the wall panel), 7.4 high on the 2 sides (frame bottom to ply top) and 8.9 at the foot (stands 15 mm above the ply:
+  // Side cover: 17 mm prelaminated WPC board (same as the wall panel), 7.2 high on the 2 sides (frame bottom to ply top) and 8.7 at the foot (stands 15 mm above the ply:
   // the mattress stop along the whole foot edge), 45° mitres at the 2 foot corners, screwed from inside through the rails (no screws on the face), lifts with the bed
   const SK = { t: 1.7, lip: 0, footLip: 1.5, floor: FR.bot, z0: 5.5 };   // side boards start 5.5 from the head, clear of the barrel hinges
   const fmt = n => String(Math.round(n * 10) / 10);
@@ -215,7 +215,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     world = new THREE.Group(); scene.add(world);
     mattMesh = []; plyMesh = [];
     const r = ROOMS[key], mw = MATT[r.bed].w, ml = MATT[r.bed].l, W = mw + 2 * MS, L = ml + MH + MF, mt = r.mt * IN;
-    const bx = (r.w - W) / 2;
+    const bx = (r.w - W) / 2 + (r.shift || 0);
     cur = { r, W, L, mt, bx };
 
     // Room: floor + one-sided walls (head wall at z = 0)
@@ -236,8 +236,8 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     // Bed wall panel + floating side tables
     wallG = new THREE.Group(); world.add(wallG);
     const sides = r.sides || ['L', 'R'], hasR = sides.includes('R');
-    const pL = bx - WP.ext, pR = hasR ? bx + W + WP.ext : bx + W, G2 = 0.3, grooveM = mat(0x222222, { roughness: 0.9 });
-    // each piece with its hinge notch (12 × 16, Z 26 – 42) at the bed edges: 9 in the side piece, 3 in the centre piece
+    const pL = bx - WP.ext, pR = hasR ? bx + W + WP.ext : bx + W + SK.t, G2 = 0.3, grooveM = mat(0x222222, { roughness: 0.9 });
+    // each piece with its hinge notch (16 × 16, Z 26 – 42) at the bed edges: 9 in the side piece, 7 in the centre piece (clears the hinge pipe too)
     const NZ = 42, piece = (x1, x2, nL, nR, code, name) => {   // one mesh per piece: outline with the notch cut out, extruded 17 mm
       const sh = new THREE.Shape(), z1 = WP.z1, z2 = WP.z2;
       sh.moveTo(x1 + nL, z1); sh.lineTo(x2 - nR, z1);
@@ -249,7 +249,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       m.castShadow = m.receiveShadow = true; wallG.add(m); tag(m, code, name, [0, 0, 1], { flatBoard: true });
     };
     piece(pL, bx - G2, 0, 9 - G2, 'P2', 'Wall panel, left piece');
-    piece(bx + G2, hasR ? bx + W - G2 : pR, 3 - G2, hasR ? 3 - G2 : 3, 'P1', 'Wall panel, centre piece (bed width)');
+    piece(bx + G2, hasR ? bx + W - G2 : pR, 7 - G2, hasR ? 7 - G2 : 7 + SK.t, 'P1', 'Wall panel, centre piece (bed width)');
     if (hasR) piece(bx + W + G2, pR, 9 - G2, 0, 'P2', 'Wall panel, right piece');
     [bx, ...(hasR ? [bx + W] : [])].forEach(x => tag(box(x - G2, x + G2, 42, WP.z2, 0, 0.5, grooveM, wallG), 'P3', 'Shadow groove insert (black U-channel)'));
     sides.forEach(sd => {
@@ -258,15 +258,16 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       tag(box(x1, x2, WP.tz1, WP.tz1 + T, z0, z3, MT.lam, wallG), 'T1', `Side table bottom, ${nm}`, [0, -1, 0]);
       tag(box(x1, x1 + T, WP.tz1 + T, WP.tz2 - T, z0, z3, MT.lamEdge, wallG), 'T2', `Side table side, ${nm}`, [-1, 0, 0]);
       tag(box(x2 - T, x2, WP.tz1 + T, WP.tz2 - T, z0, z3, MT.lamEdge, wallG), 'T2', `Side table side, ${nm}`, [1, 0, 0]);
-      tag(box(x1 + 5, x1 + WP.tw - 5, WP.tz1 + 1.7, WP.tz1 + 11.7, 0, 0.6, MT.steel, wallG), 'T4', `Table bracket wall plate, ${nm}`);
-      [x1 + 4, x1 + WP.tw - 6.5].forEach(x => tag(box(x, x + 2.5, WP.tz1 + T, WP.tz1 + T + 2.5, 0.6, z3 - 2, MT.steel, wallG), 'T3', `Table bracket arm, ${nm}`));
+      tag(box(x1 + 5, x1 + WP.tw - 5, 43, 56, 0, 0.6, MT.steel, wallG), 'T4', `Table bracket wall plate, ${nm}`);
+      [x1 + 5, x1 + WP.tw - 7.5].forEach(x => tag(box(x, x + 2.5, WP.tz1 + T, WP.tz1 + T + 2.5, 0.6, 28.6, MT.steel, wallG), 'T3', `Table bracket arm, ${nm}`));   // 28 long, flush with the plate ends
+      tag(box(x1 + T, x2 - T, WP.tz1 + T, WP.tz2 - T, z0, z0 + T, MT.lamEdge, wallG), 'T5', `Side table back, ${nm}`, [0, 0, 1]);
     });
     // board sizes (shown with Dimensions)
     wallDims = new THREE.Group(); wallG.add(wallDims);
     const zw = WP.t + 1;
     dimLine(V(pL, WP.z2 + 6, zw), V(pR, WP.z2 + 6, zw), `${fmt(pR - pL)} panel · 17 mm WPC`, wallDims);
     dimLine(V(pL, WP.z2 - 6, zw), V(bx, WP.z2 - 6, zw), '57 side', wallDims);
-    dimLine(V(bx, WP.z2 - 6, zw), V(hasR ? bx + W : pR, WP.z2 - 6, zw), `${fmt(W)} centre`, wallDims);
+    dimLine(V(bx, WP.z2 - 6, zw), V(hasR ? bx + W : pR, WP.z2 - 6, zw), `${fmt((hasR ? bx + W : pR) - bx)} centre`, wallDims);
     if (hasR) dimLine(V(bx + W, WP.z2 - 6, zw), V(pR, WP.z2 - 6, zw), '57 side', wallDims);
     dimLine(V(pL - 5, WP.z1, zw), V(pL - 5, WP.z2, zw), `${WP.z2 - WP.z1} high`, wallDims);
     dimLine(V(pL - 5, 0, zw), V(pL - 5, WP.z1, zw), `${WP.z1}`, wallDims);
@@ -349,7 +350,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       ['Frame', `${fmt(W)} × ${fmt(L)}`, 'mattress + 1 wide, + 2.5 long'],
       ['Mattress top', `${fmt(FR.top + FR.ply + mt)} cm`, 'from the floor'],
       ['Under the frame', `${FR.bot} cm clear`, '2 legs, 25 in, about 40 from foot'],
-      ['Side gaps', `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)}`],
+      ['Side gaps', r.shift ? `${fmt(bx)} left · ${fmt(r.w - bx - W)} right` : `${fmt(bx)} each side`, `foot gap ${fmt(r.d - LEDGE - L)}${r.shift ? ' · 12 off centre, away from the door' : ''}`],
       ['Head', `${WG} cm from the wall`, '2 mirrored barrel hinges'],
     ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
     if (labels) labels.refresh();   // while the bed is still down
@@ -366,7 +367,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     if (deg < 8) { stay.visible = false; return; }
     stay.visible = true;
     bedGroup.updateMatrixWorld(true);
-    const top = inner.localToWorld(V(cur.bx + cur.W - 2, -RH, 100)), bot = V(top.x, 0, top.z + 25);
+    const top = inner.localToWorld(V(cur.bx + cur.W - 2, -RH, 95)), bot = V(top.x, 0, top.z + 25);
     stay.scale.set(1, top.distanceTo(bot), 1);
     stay.position.copy(top.clone().add(bot).multiplyScalar(0.5));
     stay.quaternion.setFromUnitVectors(V(0, 1, 0), top.clone().sub(bot).normalize());
