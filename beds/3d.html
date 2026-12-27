@@ -303,7 +303,6 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     });
     // plywood: 3 panels
     const pz = [0, L / 3, 2 * L / 3, L];
-    [bx, bx + W - 5].forEach(x => tag(box(x, x + 5, -2.5, FR.ply + 1.5, L, L + 0.3, MT.steel, B), 'F9', 'Foot corner stop', [0, 0, 1]));   // foot corner stops on the outer face of the foot rail
     pz[0] = 2;                                                                     // ply starts 2 cm in, clear of the hinges
     for (let i = 0; i < 3; i++) plyMesh.push(tag(box(bx, bx + W, 0, FR.ply, pz[i] + (i ? 0.15 : 0), pz[i + 1] - (i < 2 ? 0.15 : 0), MT.ply, B), 'H5', `Plywood panel ${i + 1}`, [0, 1, 0], { max: 14 }));
     // side cover on 3 sides (lifts with the bed)

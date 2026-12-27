@@ -25,12 +25,12 @@
 <main class="wrap"></main>
 <script src="../assets/parts.js?v=20261213a"></script>
 <script>
-// Beds: steel parts F1–F9 and wall brackets W1–W2 (King and Queen lengths), rooms, hardware H1–H6. Data read from index.html.
+// Beds: steel parts F1–F7 and wall brackets W1–W2 (King and Queen lengths), rooms, hardware H1–H6. Data read from index.html.
 initParts({
   title: { en: 'Beds · Parts finder', ml: 'Beds · Parts finder (ഭാഗം കണ്ടെത്തുക)' },
   lead: {
-    en: 'Type a code from the drawing: a steel part (F1 – F9), a wall bracket part (W1, W2), a room (GF-M, FF-S …) or hardware (H1 – H6). Every part shows the King and the Queen size.',
-    ml: 'Drawing-ലെ code type ചെയ്യുക: steel part (F1 – F9), wall bracket part (W1, W2), room (GF-M, FF-S …), അല്ലെങ്കിൽ hardware (H1 – H6). ഓരോ part-നും King, Queen അളവുകൾ കാണിക്കും.',
+    en: 'Type a code from the drawing: a steel part (F1 – F7), a wall bracket part (W1, W2), a room (GF-M, FF-S …) or hardware (H1 – H6). Every part shows the King and the Queen size.',
+    ml: 'Drawing-ലെ code type ചെയ്യുക: steel part (F1 – F7), wall bracket part (W1, W2), room (GF-M, FF-S …), അല്ലെങ്കിൽ hardware (H1 – H6). ഓരോ part-നും King, Queen അളവുകൾ കാണിക്കും.',
   },
   ph: { en: 'Code, e.g. F1, F5, W2, GF-M, H1', ml: 'Code, ഉദാ: F1, F5, W2, GF-M, H1' },
   groups: [
@@ -50,8 +50,8 @@ initParts({
     const JOIN = {
       F1: ['The two long sides of the frame, on edge (60 high, 40 wide). Both ends mitred 45° and welded to the head and foot rails F2. The cross rails F3 are welded between them, tops flush. The stay rod F6 hinges under one of them.',
         'Frame-ന്റെ രണ്ട് നീളമുള്ള വശങ്ങൾ, on edge (60 ഉയരം, 40 വീതി). രണ്ട് അറ്റവും 45° mitre ചെയ്ത് head, foot rails F2-നോട് weld ചെയ്യുക. Cross rails F3 ഇവയുടെ ഇടയിൽ weld ചെയ്യുക, മുകൾ flush. Stay rod F6 ഒന്നിന്റെ അടിയിൽ hinge ചെയ്യും.'],
-      F2: ['Head and foot ends, on edge. Mitred 45° and welded to the side rails F1. The hinge lugs F7 are welded on the back face of the head rail, and the foot corner stops F9 on the outer face of the foot rail. The centre rail F4 starts and ends on them.',
-        'Head, foot അറ്റങ്ങൾ, on edge. 45° mitre ചെയ്ത് side rails F1-നോട് weld ചെയ്യുക. Hinge lugs F7 head rail-ന്റെ പിൻ face-ൽ, foot corner stops F9 foot rail-ന്റെ പുറം face-ൽ weld ചെയ്യുക. Centre rail F4 ഇവയിൽ തുടങ്ങി ഇവയിൽ അവസാനിക്കും.'],
+      F2: ['Head and foot ends, on edge. Mitred 45° and welded to the side rails F1. The hinge lugs F7 are welded on the back face of the head rail (the foot rail carries the 17 mm foot cover board, screwed from inside). The centre rail F4 starts and ends on them.',
+        'Head, foot അറ്റങ്ങൾ, on edge. 45° mitre ചെയ്ത് side rails F1-നോട് weld ചെയ്യുക. Hinge lugs F7 head rail-ന്റെ പിൻ face-ൽ weld ചെയ്യുക (foot rail-ൽ 17 mm foot cover board ഉള്ളിൽ നിന്ന് screw ചെയ്യും). Centre rail F4 ഇവയിൽ തുടങ്ങി ഇവയിൽ അവസാനിക്കും.'],
       F3: [`Welded between the two side rails F1, top flush with F1, centres every ${span} along the length. The plywood joints fall on the middle of cross rails ${PLY_J.join(' and ')}. The legs F5 are under the 4th.`,
         `രണ്ട് side rails F1-ന്റെ ഇടയിൽ weld ചെയ്യുക, മുകൾ F1-നോട് flush, നീളത്തിൽ ${span} ഇടവിട്ട് centres. Plywood joints cross rails ${PLY_J.join(', ')}-ന്റെ നടുവിൽ വരും. Legs F5 നാലാമത്തേതിന്റെ അടിയിൽ.`],
       F4: ['Short pieces on the centre line, welded between the head rail, each cross rail and the foot rail, tops flush. They carry the middle of the plywood.',
@@ -60,8 +60,6 @@ initParts({
         `നാലാമത്തെ cross rail-ന്റെ അടിയിൽ, ഓരോ side-ൽ നിന്നും ${LEG.inSide} അകത്ത്, ഓരോന്നിനും 2 gussets വെച്ച് weld ചെയ്യുക. നീളം ${FR.bot}: frame-ന്റെ അടിഭാഗം floor-ൽ നിന്ന് ${FR.bot}. അടിയിൽ base plate 70 × 70 × 4 weld ചെയ്യുക, അതിന് താഴെ rubber pad (H3).`],
       F6: [`Hinged on a lug under one side rail, ${STAY.at} from the head. Lift the bed and swing the rod down to hold it open. Rubber cap on the end; a hook clip holds it folded under the rail (H4).`,
         `ഒരു side rail-ന്റെ അടിയിൽ head-ൽ നിന്ന് ${STAY.at}-ൽ ഉള്ള lug-ൽ hinge ചെയ്യുക. Bed ഉയർത്തി rod താഴേക്ക് ഇട്ട് തുറന്ന് നിർത്താം. അറ്റത്ത് rubber cap; മടക്കി വെക്കുമ്പോൾ hook clip rail-ന്റെ അടിയിൽ പിടിക്കും (H4).`],
-      F9: ['Welded on the outer face of the foot rail at both corners: one leg of the angle flat on the rail face, the other standing 15 mm above the plywood. It stops the mattress sliding off the foot end.',
-        'Foot rail-ന്റെ പുറം face-ൽ രണ്ട് corner-ലും weld ചെയ്യുക: angle-ന്റെ ഒരു leg rail face-ൽ പരന്ന്, മറ്റേത് plywood-ന് 15 mm മുകളിൽ നിൽക്കും. Mattress foot അറ്റത്ത് തെന്നി പോകാതെ തടയും.'],
       F7: ['Welded on the back face of the head rail F2 at each corner. The pipe half of the barrel hinge (H1) is welded on its top edge.',
         'Head rail F2-ന്റെ പിൻ face-ൽ ഓരോ corner-ലും weld ചെയ്യുക. Barrel hinge (H1)-ന്റെ pipe half ഇതിന്റെ മുകൾ അരികിൽ weld ചെയ്യുക.'],
       W1: ['Welded square to the wall plate W2. The rod half of the barrel hinge (H1) is welded on its top edge, rod pointing to the bed centre, and goes into the pipe half on F7.',
