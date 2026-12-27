@@ -287,7 +287,8 @@ body.priced .cmpt { display: block; }
   // panels: the closest panel from the main (premium) Dec 2026 list, size and colour first
   const PREM = {
     'LDR05 MTL': [{ code: 'LEPR05D', img: 'lepr05d', name: 'Esso Energy panel, round, concealed', w: '5 W', size: 'Ø 80 × 36 mm', cut: 'Ø 60 mm', avail: 'WH, WW, NW', note: 'The earlier choice (Energy Series): same 5 W, cheaper, smaller Ø 80 rim', body: 'White' },
-                { code: 'LIPR03 N', img: 'lipr-n', name: 'Liviano slim panel', w: '3 W', size: 'Ø 82 × 22 mm', cut: 'Ø 66 mm', avail: 'WH, NW, WW', note: '3 W, so about 40 % less light than 5 W', lo: 1, body: 'White' }],
+                { code: 'LIPR03 N', img: 'lipr-n', name: 'Liviano slim panel', w: '3 W', size: 'Ø 82 × 22 mm', cut: 'Ø 66 mm', avail: 'WH, NW, WW', note: '3 W, so about 40 % less light than 5 W', lo: 1, body: 'White' },
+                { code: 'LAGDR05', img: 'lagdr05', src: 'Energy Series', name: 'Luna anti-glare downlight, round, concealed', w: '5 W', size: 'Ø 90 × 40 mm', cut: 'Ø 71 mm', avail: 'WH, WW, NW', note: 'Same 5 W, anti-glare: the LED sits deep inside, so no glare lying in bed. A little dearer, and a bigger hole (Ø 71, not the Ø 65 on the ceiling templates): change the templates before the ceiling is cut', lo: 1, body: 'White' }],
     'LNPR12N': [{ code: 'LVR12D', img: 'lvr12d', name: 'Vito downlight, round, concealed', w: '12 W', size: 'Ø 130 × 30 mm', cut: 'Ø 100 mm', avail: 'WH, NW, WW', note: 'Fallback if LNPR12N is not in stock: same 12 W, NW, cheaper, smaller hole (Ø 100). Decide before the ceiling is cut', body: 'White' }],
   };
   const premCell = (old, col) => { const L = PREM[old]; if (!L) return '<td class="none">—</td>';
@@ -303,7 +304,7 @@ body.priced .cmpt { display: block; }
       const pr = x => N && N[x.code] ? N[x.code] : null;
       const priceRows = N ? row('MRP each', x => pr(x) ? inr(pr(x).mrp) : 'ask', false, 'pc') + row('DLP each', x => pr(x) ? inr(pr(x).dlp) : 'ask', false, 'pc') + row(`Amount (${KIND.toUpperCase()} × ${L.qty})`, x => pr(x) ? inr(L.qty * pr(x)[KIND]) : 'ask', false, 'pc') : '';
       return `<article class="itm"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(L.code)} · ${esc(L.col)} × ${L.qty} ${u}</span><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(old)}&col=${L.col}">Show in 3D ↗</a></div>
-        <table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">This list</th>${opts.map((x, k) => `<th scope="col">Option ${opts.length > 1 ? k + 1 : ''}<small>main list</small></th>`).join('')}</tr></thead><tbody>
+        <table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">This list</th>${opts.map((x, k) => `<th scope="col">Option ${opts.length > 1 ? k + 1 : ''}<small>${x.src || 'main list'}</small></th>`).join('')}</tr></thead><tbody>
         ${row('Photo', ph, false)}
         ${row('Code', x => `<span class="code">${esc(x.code)}</span>`)}
         ${row('Product', x => esc(x.name), false)}
