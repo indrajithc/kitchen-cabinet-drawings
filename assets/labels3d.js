@@ -13,7 +13,7 @@
    Mesh tags: userData = { code, piece, face: [x, y, z] (optional face to print on, world axes), front (true: shutter or
    drawer front, white sticker with the code only), max (largest sticker height, cm), grp (optional:
    pieces sharing a grp face into the middle of that group; default the code) }. Stickers go on the face toward the
-   middle of the group, or on the face given. Box geometry only; other shapes are named by the highlight. */
+   middle of the group, or on the face given. Box geometry only (or an extruded flat board tagged flatBoard: true); other shapes are named by the highlight. */
 window.Labels3D = function (o) {
   const { THREE, scene, camera, renderer, stage, button } = o;
   const link = o.link || (code => code);
@@ -44,7 +44,7 @@ window.Labels3D = function (o) {
   }
   function sticker(mesh, centres, room) {
     const g = mesh.geometry;
-    if (!g || g.type !== 'BoxGeometry') return;
+    if (!g || (g.type !== 'BoxGeometry' && !(g.type === 'ExtrudeGeometry' && mesh.userData.flatBoard))) return;   // extruded flat boards opt in with userData.flatBoard
     g.computeBoundingBox();
     const lb = g.boundingBox, size = lb.getSize(new THREE.Vector3()), c = lb.getCenter(new THREE.Vector3());
     const qi = mesh.getWorldQuaternion(new THREE.Quaternion()).invert();
