@@ -676,7 +676,7 @@ framePlan('K', 'planK'); framePlan('Q', 'planQ');
     `<tr class="tot"><td colspan="4">Total steel weight</td><td class="num">${fmt(steelKg('K'))} kg</td><td class="num">${fmt(steelKg('Q'))} kg</td></tr></tbody>`;
 })();
 
-// ---- Wall panel, edge cover, mattress grip (side view at the head, cm) ----
+// ---- Wall panel, side cover, mattress grip (side view at the head, cm) ----
 (function () {
   const mt = 8 * IN, H = 120, Y = v => H - v, SHOW = 70;
   const sv = svgIn(document.getElementById('addons'), [-34, -6, SHOW + 162, H + 22]);
