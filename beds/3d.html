@@ -236,10 +236,17 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
     wallG = new THREE.Group(); world.add(wallG);
     const sides = r.sides || ['L', 'R'], hasR = sides.includes('R');
     const pL = bx - WP.ext, pR = hasR ? bx + W + WP.ext : bx + W, G2 = 0.3, grooveM = mat(0x222222, { roughness: 0.9 });
-    tag(box(pL, bx - G2, WP.z1, WP.z2, 0, WP.t, MT.lam, wallG), 'P2', 'Wall panel, left piece', [0, 0, 1]);
-    tag(box(bx + G2, hasR ? bx + W - G2 : pR, WP.z1, WP.z2, 0, WP.t, MT.lam, wallG), 'P1', 'Wall panel, centre piece (bed width)', [0, 0, 1]);
-    if (hasR) tag(box(bx + W + G2, pR, WP.z1, WP.z2, 0, WP.t, MT.lam, wallG), 'P2', 'Wall panel, right piece', [0, 0, 1]);
-    [bx, ...(hasR ? [bx + W] : [])].forEach(x => tag(box(x - G2, x + G2, WP.z1, WP.z2, 0, 0.5, grooveM, wallG), 'P3', 'Shadow groove insert (black U-channel)'));
+    // each piece with its hinge notch (12 × 16, Z 26 – 42) at the bed edges: 9 in the side piece, 3 in the centre piece
+    const NZ = 42, piece = (x1, x2, nL, nR, code, name) => {
+      const a = x1 + nL, b = x2 - nR;
+      tag(box(a, b, WP.z1, WP.z2, 0, WP.t, MT.lam, wallG), code, name, [0, 0, 1]);
+      if (nL) tag(box(x1, a, NZ, WP.z2, 0, WP.t, MT.lam, wallG), code, name, [0, 0, 1]);
+      if (nR) tag(box(b, x2, NZ, WP.z2, 0, WP.t, MT.lam, wallG), code, name, [0, 0, 1]);
+    };
+    piece(pL, bx - G2, 0, 9 - G2, 'P2', 'Wall panel, left piece');
+    piece(bx + G2, hasR ? bx + W - G2 : pR, 3 - G2, hasR ? 3 - G2 : 3, 'P1', 'Wall panel, centre piece (bed width)');
+    if (hasR) piece(bx + W + G2, pR, 9 - G2, 0, 'P2', 'Wall panel, right piece');
+    [bx, ...(hasR ? [bx + W] : [])].forEach(x => tag(box(x - G2, x + G2, 42, WP.z2, 0, 0.5, grooveM, wallG), 'P3', 'Shadow groove insert (black U-channel)'));
     sides.forEach(sd => {
       const x1 = sd === 'L' ? bx - WP.gap - WP.tw : bx + W + WP.gap, x2 = x1 + WP.tw, z0 = WP.t, z3 = WP.t + WP.td, T = 1.7, nm = sd === 'L' ? 'left' : 'right';
       tag(box(x1, x2, WP.tz2 - T, WP.tz2, z0, z3, MT.lam, wallG), 'T1', `Side table top, ${nm}`, [0, 1, 0]);

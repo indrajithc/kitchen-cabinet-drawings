@@ -1028,14 +1028,14 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   // ground floor
   B(W, 265, W, 84, 0, 85, M.cab, F); B(W, 84, 84, 234, 0, 85, M.cab, F); B(W, 265, W, 84, 85, 88, M.counter, F); B(W, 84, 84, 234, 85, 88, M.counter, F);   // work area L counter
   ph('kitchen', () => { B(W, 84, 258, 544, 0, 85, M.cab, F); B(84, 264, 258, 318, 0, 85, M.cab, F); B(W, 84, 258, 544, 85, 88, M.counter, F); B(84, 264, 258, 318, 85, 88, M.counter, F); B(145, 205, 377, 497, 0, 88, M.counter, F); B(W, 84, 258, 544, 145, 210, M.cab, F); });   // kitchen
-  ph('bed-GF-S', () => bedX(378, 117, 0, 180, 200)); sideTable(381, 421, 293, 338); B(648, 708, 110, 290, 0, 210, M.wood, F);   // bedroom: bed head on the east wall (switch board side, not the window); bedside table on the front side only (the work area door swings on the back side); wardrobe
-  ph('bed-GF-M', () => bed(1210, 30)); sideTable(1160, 1203, 34, 74); sideTable(1397, 1440, 34, 74); ph('ward-GF-W1', () => B(917, 962, 258, 382, 0, 210, M.wood, F));   // master bed, dress wardrobe
+  ph('bed-GF-S', () => { bedX(378, 117, 0, 180, 200); sideTable(381, 421, 293, 338); }); B(648, 708, 110, 290, 0, 210, M.wood, F);   // bedroom: bed head on the east wall (switch board side, not the window); bedside table on the front side only (the work area door swings on the back side); wardrobe
+  ph('bed-GF-M', () => { bed(1210, 30); sideTable(1160, 1203, 34, 74); sideTable(1397, 1440, 34, 74); }); ph('ward-GF-W1', () => B(917, 962, 258, 382, 0, 210, M.wood, F));   // master bed, dress wardrobe
   // toilet fittings: see the toilet drawing block above (Frame 84)
   table(450, 580, 630, 670); for (let i = 0; i < 3; i++) { B(460 + i * 60, 500 + i * 60, 545, 575, 0, 45, M.wood, F); B(460 + i * 60, 500 + i * 60, 675, 705, 0, 45, M.wood, F); }   // dining for 6
   sofa(760, 575, 1000, 640); sofa(760, 640, 820, 740); table(860, 660, 980, 720, 0, 40);   // family living
   sofa(1160, 430, 1420, 500); sofa(1400, 500, 1470, 680); table(1220, 560, 1360, 630, 0, 40);          // drawing
   // first floor
-  ph('bed-FF-S', () => bedX(378, 117, FF)); sideTable(381, 421, 70, 115, FF); sideTable(381, 421, 293, 338, FF); ph('bed-FF-M', () => bed(1210, 30, 180, 200, FF)); sideTable(1160, 1203, 34, 74, FF); sideTable(1397, 1440, 34, 74, FF);   // first floor bedroom 1: bed head on the east wall (switch board side), as in Frame 30
+  ph('bed-FF-S', () => { bedX(378, 117, FF); sideTable(381, 421, 70, 115, FF); sideTable(381, 421, 293, 338, FF); }); ph('bed-FF-M', () => { bed(1210, 30, 180, 200, FF); sideTable(1160, 1203, 34, 74, FF); sideTable(1397, 1440, 34, 74, FF); });   // first floor bedroom 1: bed head on the east wall (switch board side), as in Frame 30
   ph('ward-FF-W2', () => B(871, 916, 231, 382, FF, FF + 210, M.wood, F)); ph('ward-FF-W1', () => B(917, 962, 258, 382, FF, FF + 210, M.wood, F));    // dress wardrobes
   sofa(400, 600, 640, 665, FF); table(450, 690, 600, 740, FF, 40);                                    // FF family living
   B(1550, 1600, 300, 360, FF, FF + 45, M.woodLight, F); B(1550, 1600, 420, 480, FF, FF + 45, M.woodLight, F);   // side balcony chairs
@@ -1046,11 +1046,11 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
   const SRC = [
     // kitchen: x from side D (X 380) to wall B (the window wall, X 24); z from wall A (Y 540) to wall C (Y 258, the hob wall with the 113 opening)
     { k: 'kitchen', url: '../kitchen/3d.html', rot: Math.PI, at: [380, 0, 540] },
-    // floating beds: head wall at z = 0; the bed wall panel + side tables (t-wall) stay off here until confirmed, x across the 360 wall
-    { k: 'bed-GF-M', url: '../beds/3d.html?room=GF-M&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, 0, 24] },
-    { k: 'bed-FF-M', url: '../beds/3d.html?room=FF-M&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, FF, 24] },
-    { k: 'bed-GF-S', url: '../beds/3d.html?room=GF-S&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, 0, 384] },
-    { k: 'bed-FF-S', url: '../beds/3d.html?room=FF-S&ui=-t-wall,-t-skirt,-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, FF, 384] },
+    // floating beds with the bed wall panel, floating side tables and side cover (stand-in boxes hide once loaded): head wall at z = 0, x across the 360 wall
+    { k: 'bed-GF-M', url: '../beds/3d.html?room=GF-M&ui=-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, 0, 24] },
+    { k: 'bed-FF-M', url: '../beds/3d.html?room=FF-M&ui=-t-dims,-t-cable,-t-labels', rot: 0, at: [1120, FF, 24] },
+    { k: 'bed-GF-S', url: '../beds/3d.html?room=GF-S&ui=-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, 0, 384] },
+    { k: 'bed-FF-S', url: '../beds/3d.html?room=FF-S&ui=-t-dims,-t-cable,-t-labels', rot: Math.PI / 2, at: [378, FF, 384] },
     // pocket wardrobes: back wall at z = 0, x across the pocket (left → right facing the back wall); only the unit, not the room or the toilet door
     { k: 'ward-GF-W1', url: '../wardrobes/3d.html?w=W1', rot: Math.PI / 2, at: [916, 0, 384], unit: true },
     { k: 'ward-FF-W1', url: '../wardrobes/3d.html?w=W1', rot: Math.PI / 2, at: [916, FF, 384], unit: true },
@@ -1345,7 +1345,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // bedroom (left, D) and its toilet / wash
     [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'ground floor bedroom (50 from the walls), in the floating false ceiling'));
     fan(543, 204, ZGB, 'ground floor bedroom');
-    board('D4', 378, 316, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, beside the bed (front side, clear of the headboard)');
+    board('D4', 378, 316, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, beside the bed (front side; bed wall panel top is 116, see the beds page)');
     board('', 378, 316, '+x', 65, 1, 'bed-side socket (drawn in the D4 group)', 'bedroom, above the bedside table');
     board('D3', 708, 300, '-x', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'bedroom, by the door');
     board('4', 403, 408, '+y', 120, 1, 'ceiling fan (dining)', 'hall, back wall by the bedroom');
@@ -1488,9 +1488,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     FLOAT.gf.forEach(([pts, nm]) => cove(pts, FF - 50 + FTH, nm)); FLOAT.ff.forEach(([pts, nm]) => cove(pts, FF + CEIL + FTH, nm));
     ltrack(-90, 792, -90, 932, ZF, 'under the roof overhang, 60 in from the edge'); ltrack(-90, 935, 1704, 935, ZF, 'under the roof front overhang, 60 in from the edge'); ltrack(1704, 10, 1704, 935, ZF, 'under the roof over the side balcony, 60 in from the edge');
     // first floor boards (the drawing gives them no codes)
-    board('', 378, 92, '+x', FF + 75, 2, 'bed-side', 'FF bedroom 1, above the back bedside table (clear of the headboard)'); board('', 708, 210, '-x', FF + 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', FF + 120, 2, '', 'FF bedroom 1, east wall');
+    board('', 378, 92, '+x', FF + 75, 2, 'bed-side', 'FF bedroom 1, above the back bedside table (on the bed wall panel)'); board('', 708, 210, '-x', FF + 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', FF + 120, 2, '', 'FF bedroom 1, east wall');
     board('', 745, 384, '-y', FF + 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', FF + 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', FF + 120, 2, '', 'FF hall, east wall');
-    board('', 422, 768, '-y', FF + 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', FF + 120, 2, '', 'FF bedroom 2, by the bed (clear of the headboard)'); board('', 1418, 24, '+y', FF + 75, 1, 'bed-head light bar', 'FF bedroom 2, above the right bedside table');
+    board('', 422, 768, '-y', FF + 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', FF + 120, 2, '', 'FF bedroom 2, by the bed (bed wall panel top is 116, see the beds page)'); board('', 1418, 24, '+y', FF + 75, 1, 'bed-head light bar', 'FF bedroom 2, above the right bedside table');
     board('', 1120, 251, '+x', FF + 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', FF + 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', FF + 120, 2, '', 'FF bedroom 2, by the hall slider');
     board('', 1096, 46, '-x', FF + 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', FF + 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', FF + 120, 2, '', 'FF hall, by the balcony slider'); board('', 814, 408, '+y', FF + 120, 1, '(the "?" in the drawing)', 'FF hall back wall, between the bedroom sliders');
     cctv(1687, -90, FF + 240, -1, 0.05, 'first floor, side balcony back corner, looking along the back'); cctv(-75, 495, FF + 240, 0.6, -1, 'first floor, over the terrace'); cctv(1644, 990, FF + 240, -1, 0.05, 'first floor, front balcony west corner, looking along the front');
