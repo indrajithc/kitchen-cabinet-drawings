@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bed Wall · Carpenter Guide</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Printed guide for the carpenter: pictures and numbers first, A4 landscape, one topic per page.
+   Same sizes as beds/index.html#wall (bed wall panel, side tables, side cover). Step pictures: tools/carpenter-steps.mjs */
+:root { --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --dim: #1f6f78; --wpc: #c49a6c; --wpcd: #8a6440; --band: #e07b00; --steel: #2b2f31; --warn: #b42318;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9eded; color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.4; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.page { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.ph { display: flex; align-items: baseline; gap: 12px; border-bottom: 3px solid var(--ink); padding-bottom: 4px; }
+.ph .n { font: 700 1.6rem var(--mono); background: var(--ink); color: #fff; padding: 0 10px; border-radius: 4px; }
+.ph h2 { margin: 0; font-size: 1.45rem; }
+.ph .u { margin-left: auto; font: 600 .95rem var(--mono); color: var(--dim); }
+h1 { margin: 0; font-size: 2rem; }
+.big { font-size: 1.15rem; }
+.row { display: grid; gap: 12px; }
+.c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c21 { grid-template-columns: 2fr 1fr; } .c12 { grid-template-columns: 1fr 1.3fr; }
+svg { width: 100%; height: auto; display: block; font-family: var(--mono); }
+img { width: 100%; display: block; border-radius: 4px; border: 1px solid var(--line); }
+figure { margin: 0; display: grid; gap: 4px; align-content: start; }
+figcaption { font-size: .95rem; }
+figcaption b { font-size: 1.05rem; }
+.step { position: relative; }
+.step .no { position: absolute; left: 6px; top: 6px; font: 700 1.5rem var(--mono); background: var(--ink); color: #fff; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { border: 1px solid var(--line); padding: 3px 6px; text-align: left; vertical-align: middle; }
+th { background: #eef2f2; font-size: .85rem; }
+td.code { font: 700 1.05rem var(--mono); }
+td.sz { font: 600 1rem var(--mono); white-space: nowrap; }
+td.q { font: 700 1.05rem var(--mono); text-align: center; }
+.sw { display: inline-block; width: 16px; height: 12px; border: 1px solid #5c3d20; vertical-align: middle; border-radius: 2px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; align-items: center; }
+.key i { display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--band); vertical-align: middle; margin-right: 4px; }
+.key i.d { border-top: 2px dashed var(--warn); }
+.key i.c { border: 1px solid #000; background: #333; height: 8px; width: 14px; }
+.warn { color: var(--warn); font-weight: 600; }
+.chk { margin: 0; padding-left: 1.3rem; font-size: 1rem; display: grid; gap: 2px; }
+.chk li::marker { content: '☐  '; font-size: 1.1rem; }
+.noprint { }
+@page { size: A4 landscape; margin: 7mm; }
+@media print {
+  body { background: #fff; font-size: 10pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .site-header, .noprint { display: none !important; }
+  .wrap { padding: 0; max-width: none; gap: 0; }
+  .page { border: none; border-radius: 0; padding: 0; break-after: page; height: 195mm; overflow: hidden; gap: 2.5mm; }
+  .page:last-child { break-after: auto; }
+  img { border: none; }
+  .steps img { max-height: 70mm; object-fit: cover; }
+}
+/* drawing heights so each topic fits one A4 landscape page */
+#wK svg { max-height: 84mm; } #wQ svg, #wS svg { max-height: 54mm; }
+#pP1 svg, #pP2 svg { max-height: 88mm; } #clip svg { max-height: 42mm; }
+#tExp svg, #tFront svg, #tSide svg { max-height: 46mm; } #tPieces svg { max-height: 38mm; } #tBr svg { max-height: 30mm; }
+#sTop svg { max-height: 120mm; } #sPieces svg { max-height: 62mm; } #sSec svg { max-height: 56mm; }
+</style>
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Bed pages">
+      <span class="crumb">Beds</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="carpenter.html" aria-current="page">Carpenter guide</a>
+      <a class="btn-dl" href="carpenter-guide.pdf" download="Bed-Wall-Carpenter-Guide.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 1 · What we make -->
+  <section class="page">
+    <div class="ph"><span class="n">1</span><h2>Bed wall · what we make</h2><span class="u">ALL SIZES IN CM · 17 mm WPC board</span></div>
+    <div class="row c12">
+      <figure><img src="img/carpenter/done.jpg" alt="Finished bed wall: wall panel, 2 floating tables, bed with wood cover on 3 sides"></figure>
+      <div style="display:grid;gap:8px;align-content:start">
+        <h1>4 rooms · 4 beds</h1>
+        <div class="big">Wall panel + floating tables + cover on 3 sides of the bed.<br>All boards: <b>17 mm prelaminated WPC</b>, 8 × 4 ft sheets. <b>6 sheets.</b></div>
+        <table id="rooms"></table>
+        <div class="key"><span><i></i>edge band</span><span><i class="d"></i>cut out</span><span><i class="c"></i>Z-clip</span></div>
+      </div>
+    </div>
+    <table id="parts"></table>
+  </section>
+
+  <!-- 2 · Steps -->
+  <section class="page">
+    <div class="ph"><span class="n">2</span><h2>Fitting order · 6 steps</h2><span class="u">PICTURE = Ground floor main room</span></div>
+    <div class="row c3 steps">
+      <figure class="step"><span class="no">1</span><img src="img/carpenter/step1.jpg" alt="Step 1: centre panel on the wall"><figcaption><b>P1 centre panel</b> on Z-clips + glue. Bottom at <b>26</b>. Centre on the bed centre line.</figcaption></figure>
+      <figure class="step"><span class="no">2</span><img src="img/carpenter/step2.jpg" alt="Step 2: side panels and black grooves"><figcaption><b>P2 side panels</b> left + right. <b>6 mm gap</b> at each bed edge, black U-channel <b>P3</b> behind.</figcaption></figure>
+      <figure class="step"><span class="no">3</span><img src="img/carpenter/step3.jpg" alt="Step 3: steel table bracket through the panel window"><figcaption><b>T4 steel plate</b> (from the welder) through the panel window: <b>4 anchors M8</b>. Arms <b>T3</b> stick out.</figcaption></figure>
+      <figure class="step"><span class="no">4</span><img src="img/carpenter/step4.jpg" alt="Step 4: table box slid over the arms"><figcaption><b>Table box</b> T1 + T2 + T5 made first, slide over the arms, <b>4 screws</b> up through the bottom.</figcaption></figure>
+      <figure class="step"><span class="no">5</span><img src="img/carpenter/step5.jpg" alt="Step 5: bed lifted, side boards screwed from inside"><figcaption>Bed fitted by the welder. <b>Lift the bed</b> (stay rod in). <b>S1 side boards</b> screwed from inside.</figcaption></figure>
+      <figure class="step"><span class="no">6</span><img src="img/carpenter/step6.jpg" alt="Step 6: foot board"><figcaption><b>S2 foot board</b>, 45° corners. Stands <b>1.5 above the plywood</b>. Lower the bed, lift once to check.</figcaption></figure>
+    </div>
+    <ol class="chk">
+      <li>Before step 1: electrician boxes done, wall plastered + primed, walls dry.</li>
+      <li>Panel face <b>not more than 2.0 from the wall</b> (bed head rail is 3.0 from the wall).</li>
+    </ol>
+  </section>
+
+  <!-- 3 · Wall marking -->
+  <section class="page">
+    <div class="ph"><span class="n">3</span><h2>Mark the wall · front view</h2><span class="u">FROM THE BED CENTRE LINE · height from the floor tile</span></div>
+    <figure><div id="wK"></div><figcaption><b>Ground floor main + first floor main</b> (King bed 183.9). Bed centre line = middle of the wall.</figcaption></figure>
+    <div class="row c2">
+      <figure><div id="wQ"></div><figcaption><b>First floor secondary</b> (Queen bed 168.6). Bed centre line = middle of the wall.</figcaption></figure>
+      <figure><div id="wS"></div><figcaption><b>Ground floor secondary</b> (Queen). Bed centre line <b class="warn">12 left of the wall middle</b> (away from the door). Panel + table on the left only.</figcaption></figure>
+    </div>
+    <div class="key"><span><i class="d"></i>cut in the panel</span><span>▭ grey dashed = steel plate (welder), behind the panel</span><span class="warn">Socket box: cut round the real box on site · switch board: Z 100 (cut in panel) or above 125</span></div>
+  </section>
+
+  <!-- 4 · Panel pieces -->
+  <section class="page">
+    <div class="ph"><span class="n">4</span><h2>Wall panel pieces P1, P2</h2><span class="u">BACK FACE UP = mirror · 90 high</span></div>
+    <div class="row c21">
+      <figure><div id="pP1"></div></figure>
+      <figure><div id="pP2"></div></figure>
+    </div>
+    <div class="row c21">
+      <table id="p1t"></table>
+      <figure><div id="clip"></div><figcaption><b>Side cut</b> through a Z-clip.</figcaption></figure>
+    </div>
+    <ol class="chk">
+      <li>Cut notches + window <b>before</b> fixing. Edge band both sides of each 6 mm gap, the top and the 2 outer ends.</li>
+      <li>4 Z-clip pairs per piece. Glue beads up and down (PU adhesive) on 2 mm packers. No screws on the face.</li>
+    </ol>
+  </section>
+
+  <!-- 5 · Table -->
+  <section class="page">
+    <div class="ph"><span class="n">5</span><h2>Floating table · 7 tables</h2><span class="u">BOX 40 × 30 × 15 · front open</span></div>
+    <div class="row c3">
+      <figure><div id="tExp"></div><figcaption><b>Make the box first</b> (glue + screws, no screw heads on the top).</figcaption></figure>
+      <figure><div id="tFront"></div><figcaption><b>Front view</b> · arms sit on the bottom board.</figcaption></figure>
+      <figure><div id="tSide"></div><figcaption><b>Side cut</b> · 4 screws up into the arms.</figcaption></figure>
+    </div>
+    <div class="row c3" id="tPieces"></div>
+    <div class="row c2">
+      <figure><div id="tBr"></div><figcaption><b>T3 + T4 steel bracket: the welder makes it</b> · 6 mm plate, 25×25 tube.</figcaption></figure>
+      <ol class="chk" style="align-content:start">
+        <li>Table top at <b>57</b> from the floor, bottom at <b>42</b>.</li>
+        <li>Table inner side <b>12</b> from the black groove (bed edge).</li>
+        <li>Plate: 4 holes, drill 90 deep, M8 anchors (resin anchor if hollow block).</li>
+        <li>Socket board above the table: <b>25 mm box extender</b>, cut panel round it.</li>
+        <li>Front corners + front edges: <b>3 mm round</b> (sand). No big round.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6 · Side cover -->
+  <section class="page">
+    <div class="ph"><span class="n">6</span><h2>Bed side cover S1, S2 · 3 boards per bed</h2><span class="u">LIFT THE BED TO FIX · screws from inside</span></div>
+    <div class="row c2">
+      <figure><div id="sTop"></div><figcaption><b>Top view</b> (mattress + plywood off) · King shown, Queen is 15.3 narrower.</figcaption></figure>
+      <div style="display:grid;gap:8px;align-content:start">
+        <figure><div id="sPieces"></div></figure>
+        <figure><div id="sSec"></div><figcaption><b>Side cut</b> through the side rail.</figcaption></figure>
+      </div>
+    </div>
+    <ol class="chk">
+      <li>Dry-fit 3 boards, cut the 45° corners to suit, then edge band (top, bottom, S1 head end).</li>
+      <li>Screw <b>4 × 16 pan-head</b> through the holes the welder drilled (every 30, 2 per gap). Long bit 75 mm+. A 25 screw comes through the face!</li>
+      <li>Round the 2 foot corners a little (3 mm). Lift the bed to 45°: boards must not touch the panel or tables.</li>
+    </ol>
+  </section>
+
+  <!-- 7 · Sheets -->
+  <section class="page">
+    <div class="ph"><span class="n">7</span><h2>Sheet cutting · 6 sheets 244 × 122 (8 × 4 ft)</h2><span class="u">SAW CUT 4 mm · write room + code on the back</span></div>
+    <div class="row c3" id="sheets"></div>
+    <ol class="chk">
+      <li>Cut the long 90 line first, then cross cut. Sizes are finished sizes.</li>
+      <li>Check the bed and wall on site before cutting S1, S2 and P1 (mattress may differ by 1 – 2 cm).</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+// ---- Sizes (cm), same as beds/index.html ----
+const IN = 2.54, T = 1.7, G = 0.3;   // board, half shadow gap (6 mm gap)
+const FW = { K: 72 * IN + 1, Q: 66 * IN + 1 }, FL = 78 * IN + 2.5;   // bed frame width, length
+const WP = { z1: 26, z2: 116, ext: 57, tw: 40, td: 30, tz1: 42, tz2: 57, gap: 12 };
+const SC = { h: 7.2, hf: 8.7, z0: 5.5 }, SIDE = FL + T - SC.z0;
+const ROOMS = [
+  { id: 'GF-M', name: 'Ground floor main', bed: 'K', tables: 2, sock: 65 },
+  { id: 'FF-M', name: 'First floor main', bed: 'K', tables: 2, sock: 75 },
+  { id: 'GF-S', name: 'Ground floor secondary', bed: 'Q', tables: 1, door: true, sock: 65 },
+  { id: 'FF-S', name: 'First floor secondary', bed: 'Q', tables: 2, sock: 75 },
+];
+const f1 = n => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const P1len = r => r.door ? FW[r.bed] - G + T : FW[r.bed] - 2 * G, P2len = WP.ext - G;
+const C = { P1: '#c49a6c', P2: '#d8b48c', T1: '#a77d55', T2: '#8a6440', T5: '#9b7048', S1: '#b88a5c', S2: '#7a5530' };
+
+// ---- tiny SVG kit ----
+const NS = 'http://www.w3.org/2000/svg';
+function el(t, a, p, txt) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; if (p) p.appendChild(e); return e; }
+function svg(id, vb) { const s = el('svg', { viewBox: vb.join(' '), role: 'img' }); document.getElementById(id).appendChild(s); return s; }
+const rect = (s, x, y, w, h, a = {}) => el('rect', { x, y, width: w, height: h, ...a }, s);
+const line = (s, x1, y1, x2, y2, a = {}) => el('line', { x1, y1, x2, y2, stroke: '#1d2a2e', 'stroke-width': 0.3, ...a }, s);
+const text = (s, x, y, t, fs, a = {}) => el('text', { x, y, 'font-size': fs, 'text-anchor': 'middle', fill: '#1d2a2e', ...a }, s, t);
+const poly = (s, pts, a = {}) => el('polygon', { points: pts.map(p => p.join(',')).join(' '), ...a }, s);
+// dimension lines: ticks at both ends, number in the middle (dim colour)
+function dH(s, x1, x2, y, t, fs, ext) {
+  const sw = fs / 14; line(s, x1, y, x2, y, { stroke: '#1f6f78', 'stroke-width': sw });
+  [x1, x2].forEach(x => { line(s, x, y - fs * .35, x, y + fs * .35, { stroke: '#1f6f78', 'stroke-width': sw * 1.6 }); if (ext != null) line(s, x, ext, x, y, { stroke: '#1f6f78', 'stroke-width': sw * .5, 'stroke-dasharray': `${fs * .2} ${fs * .2}` }); });
+  const lab = text(s, (x1 + x2) / 2, y - fs * .3, t, fs, { fill: '#1f6f78', 'font-weight': 600 });
+  return lab;
+}
+function dV(s, y1, y2, x, t, fs, ext) {
+  const sw = fs / 14; line(s, x, y1, x, y2, { stroke: '#1f6f78', 'stroke-width': sw });
+  [y1, y2].forEach(y => { line(s, x - fs * .35, y, x + fs * .35, y, { stroke: '#1f6f78', 'stroke-width': sw * 1.6 }); if (ext != null) line(s, ext, y, x, y, { stroke: '#1f6f78', 'stroke-width': sw * .5, 'stroke-dasharray': `${fs * .2} ${fs * .2}` }); });
+  const cx = x - fs * .3, cy = (y1 + y2) / 2; text(s, cx, cy, t, fs, { fill: '#1f6f78', 'font-weight': 600, transform: `rotate(-90 ${cx} ${cy})` });
+}
+const band = (s, x1, y1, x2, y2, w) => line(s, x1, y1, x2, y2, { stroke: '#e07b00', 'stroke-width': w, 'stroke-linecap': 'butt' });
+const cut = (s, x, y, w, h, sw) => rect(s, x, y, w, h, { fill: '#fff', stroke: '#b42318', 'stroke-width': sw, 'stroke-dasharray': `${sw * 4} ${sw * 2}` });
+
+// ---- Page 1: rooms and parts ----
+(function () {
+  document.getElementById('rooms').innerHTML = '<thead><tr><th>Room</th><th>Bed</th><th>Tables</th><th>Sheet</th></tr></thead><tbody>' + ROOMS.map((r, i) =>
+    `<tr><td><b>${r.name}</b></td><td class="sz">${r.bed === 'K' ? 'King' : 'Queen'} ${f1(FW[r.bed])}</td><td class="q">${r.tables}</td><td class="q">${i + 1}${r.door ? '' : ' + 5'} + 6</td></tr>`).join('') + '</tbody>';
+  const tb = ROOMS.reduce((a, r) => a + r.tables, 0), p2 = ROOMS.reduce((a, r) => a + (r.door ? 1 : 2), 0);
+  const P = [
+    ['P1', 'Wall panel, centre', 'King ' + f1(P1len(ROOMS[0])) + ' (2) · Queen ' + f1(P1len(ROOMS[3])) + ' (1) · GF-S ' + f1(P1len(ROOMS[2])) + ' (1)', '× 90', 4, 'page 4'],
+    ['P2', 'Wall panel, side', f1(P2len), '× 90', p2, 'page 4'],
+    ['P3', 'Black U-channel 6 mm (aluminium)', '90 long', '', p2, 'page 4'],
+    ['T1', 'Table top / bottom', '40', '× 30', 2 * tb, 'page 5'],
+    ['T2', 'Table side', '30', '× 11.6', 2 * tb, 'page 5'],
+    ['T5', 'Table back', '36.6', '× 11.6', tb, 'page 5'],
+    ['S1', 'Bed side board', f1(SIDE), '× ' + SC.h, 8, 'page 6'],
+    ['S2', 'Bed foot board', 'King ' + f1(FW.K + 2 * T) + ' (2) · Queen ' + f1(FW.Q + 2 * T) + ' (2)', '× ' + SC.hf, 4, 'page 6'],
+  ];
+  document.getElementById('parts').innerHTML = '<thead><tr><th></th><th>Code</th><th>Piece</th><th>Length</th><th>Width</th><th>Qty</th><th>Drawing</th></tr></thead><tbody>' + P.map(([c, n, l, w, q, pg]) =>
+    `<tr><td><span class="sw" style="background:${C[c] || '#222'}"></span></td><td class="code">${c}</td><td>${n}</td><td class="sz">${l}</td><td class="sz">${w}</td><td class="q">${q}</td><td>${pg}</td></tr>`).join('') +
+    `<tr><td></td><td class="code">+</td><td colspan="5">Edge band 22 mm ~100 m · Z-clips ${4 * (4 + p2)} pairs · PU adhesive · 2 mm packers · 4 × 16 pan-head screws ~104 · box extenders 25 mm · M8 anchors ${4 * tb}</td></tr></tbody>`;
+})();
+
+// ---- Page 3: wall front views, x from the bed centre line ----
+function wall(id, r, fs) {
+  const W = FW[r.bed], h = W / 2, hasR = !r.door, xL = -h - WP.ext, xR = hasR ? h + WP.ext : h + T;
+  const span = WP.ext + h + 20, top = 140, Y = z => top - z;
+  const s = svg(id, [-span - 14, -2, 2 * span + 28, top + 40]);
+  rect(s, -span - 14, 0, 2 * span + 28, top, { fill: '#f3f5f5' });
+  line(s, -span - 14, Y(0), span + 14, Y(0), { 'stroke-width': 1 });
+  text(s, span - 4, Y(0) + fs * 1.1, 'FLOOR TILE', fs * .7, { 'text-anchor': 'end' });
+  if (r.door) { rect(s, h + 22, 2, span - h - 10, top - 2, { fill: 'none', stroke: '#b7791f', 'stroke-dasharray': '3 2', 'stroke-width': .6 }); text(s, h + 22 + (span - h - 10) / 2, Y(90), 'DOOR SIDE', fs * .8, { fill: '#b7791f' }); }
+  // panel pieces with notches
+  const pc = (x1, x2, nL, nR, c) => poly(s, [[x1 + nL, Y(26)], [x2 - nR, Y(26)], [x2 - nR, Y(42)], [x2, Y(42)], [x2, Y(116)], [x1, Y(116)], [x1, Y(42)], [x1 + nL, Y(42)]].filter((p, i) => !((i === 2 || i === 3) && !nR) && !((i === 6 || i === 7) && !nL)), { fill: C[c], stroke: '#5c3d20', 'stroke-width': .4 });
+  pc(xL, -h - G, 0, 9 - G, 'P2');
+  pc(-h + G, hasR ? h - G : xR, 7 - G, hasR ? 7 - G : 7 + T, 'P1');
+  if (hasR) pc(h + G, xR, 9 - G, 0, 'P2');
+  [-h, ...(hasR ? [h] : [])].forEach(x => rect(s, x - G, Y(116), 2 * G, 90 - 16, { fill: '#111' }));
+  text(s, 0, Y(80), 'P1', fs * 1.6, { fill: '#fff', 'font-weight': 700 });
+  // hinge plates (welder), behind the notches
+  [-h - 8, h - 2].forEach(x => rect(s, x, Y(41), 10, 15, { fill: 'none', stroke: '#555', 'stroke-dasharray': '1.5 1', 'stroke-width': .4 }));
+  // tables, windows, sockets
+  const sides = hasR ? [-1, 1] : [-1];
+  sides.forEach(sd => {
+    const xi = sd * (h + WP.gap), xo = sd * (h + WP.gap + WP.tw), x1 = Math.min(xi, xo);
+    text(s, x1 + 20, Y(98), 'P2', fs * 1.3, { fill: '#fff', 'font-weight': 700 });
+    cut(s, x1 + 4, Y(56.5), 32, 14, .4);
+    rect(s, x1, Y(57), 40, 15, { fill: 'none', stroke: '#1d2a2e', 'stroke-width': .5, 'stroke-dasharray': '2 1' });
+    text(s, x1 + 20, Y(48), 'TABLE', fs * .75);
+    cut(s, x1 + 14, Y(r.sock + 4.5), 12, 9, .4); text(s, x1 + 20, Y(r.sock + 5.5), 'socket', fs * .65, { fill: '#b42318' });
+    // dims along the bottom
+    dH(s, Math.min(xi, sd * h), Math.max(xi, sd * h), Y(-8), '12', fs, Y(42));
+    dH(s, x1, x1 + 40, Y(-8), '40', fs, Y(42));
+  });
+  // centre line
+  line(s, 0, Y(-22), 0, 4, { stroke: '#b42318', 'stroke-width': .5, 'stroke-dasharray': '4 1.5 1 1.5' });
+  text(s, 0, 4 + fs * .2, 'BED CENTRE', fs * .75, { fill: '#b42318', 'font-weight': 700, dy: fs * .5 });
+  // horizontal positions from the centre line
+  dH(s, 0, h, Y(124), f1(h), fs, Y(116)); dH(s, -h, 0, Y(124), f1(h), fs, Y(116));
+  dH(s, xL, -h, Y(124), '57', fs, Y(116)); dH(s, xL, 0, Y(133), f1(-xL), fs, Y(116));
+  if (hasR) dH(s, h, xR, Y(124), '57', fs, Y(116)); else dH(s, h, xR, Y(124), '1.7', fs * .8, Y(116));
+  dH(s, 0, xR, Y(133), f1(xR), fs, Y(116));
+  // heights
+  const xh = xL - 6;
+  dV(s, Y(116), Y(26), xh, '90', fs, xL); dV(s, Y(26), Y(0), xh, '26', fs, xL);
+  dV(s, Y(57), Y(0), xR + 6, '57 table top', fs, xR); dV(s, Y(42), Y(0), xR + 14, '42', fs * .85, xR);
+  text(s, -h - 4, Y(30), '16', fs * .7, { 'font-weight': 600 });
+}
+wall('wK', ROOMS[0], 6); wall('wQ', ROOMS[3], 8.5); wall('wS', ROOMS[2], 8.5);
+
+// ---- Page 4: panel pieces ----
+function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x - 3, Y(z) - .7, 6, 1.4, { fill: '#333' }))); }
+(function () {
+  const fs = 5.2, L = P1len(ROOMS[0]), s = svg('pP1', [-22, -24, L + 40, 140]), Y = z => 90 - z;
+  poly(s, [[6.7, Y(0)], [L - 6.7, Y(0)], [L - 6.7, Y(16)], [L, Y(16)], [L, Y(90)], [0, Y(90)], [0, Y(16)], [6.7, Y(16)]], { fill: C.P1, stroke: '#5c3d20', 'stroke-width': .5 });
+  band(s, 0, Y(90), L, Y(90), 1.2); band(s, 0, Y(90), 0, Y(16), 1.2); band(s, L, Y(90), L, Y(16), 1.2);
+  clips(s, [15, L - 15], Y, fs);
+  text(s, L / 2, Y(50), 'P1 · FRONT', fs * 2, { fill: '#fff', 'font-weight': 700 });
+  text(s, L / 2, Y(38), 'King ' + f1(L) + ' · Queen ' + f1(P1len(ROOMS[3])) + ' · GF-S ' + f1(P1len(ROOMS[2])), fs, { fill: '#fff' });
+  dH(s, 0, L, Y(90) - 8, f1(L) + ' (King)', fs, Y(90));
+  dH(s, 0, 6.7, Y(0) + 10, '6.7', fs * .8, Y(0)); dH(s, L - 6.7, L, Y(0) + 10, '6.7', fs * .8, Y(0));
+  dH(s, 0, 15, Y(82) - 3, '15', fs * .8); dH(s, L - 15, L, Y(82) - 3, '15', fs * .8);
+  dV(s, Y(90), Y(0), -8, '90', fs, 0); dV(s, Y(16), Y(0), L + 8, '16', fs, L);
+  dV(s, Y(90), Y(82), L + 16, '8', fs * .8, L); dV(s, Y(19), Y(0), L + 24, '19', fs * .8, L);
+  text(s, L / 2, Y(0) + 18, 'GF-S: right notch 8.7 (no groove on the door side)', fs * .85, { fill: '#b42318' });
+})();
+(function () {
+  const fs = 4, L = P2len, s = svg('pP2', [-18, -22, L + 40, 138]), Y = z => 90 - z;
+  poly(s, [[0, Y(0)], [L - 8.7, Y(0)], [L - 8.7, Y(16)], [L, Y(16)], [L, Y(90)], [0, Y(90)]], { fill: C.P2, stroke: '#5c3d20', 'stroke-width': .5 });
+  band(s, 0, Y(90), L, Y(90), 1); band(s, 0, Y(90), 0, Y(0), 1); band(s, L, Y(90), L, Y(16), 1);
+  cut(s, 9, Y(30.5), 32, 14, .4); text(s, 25, Y(22), 'WINDOW', fs * .8, { fill: '#b42318' });
+  cut(s, 19, Y(48), 12, 9, .3); text(s, 25, Y(51), 'socket: on site', fs * .7, { fill: '#b42318' });
+  clips(s, [5, L - 5], Y, fs);
+  text(s, L / 2, Y(70), 'P2 LEFT', fs * 1.6, { fill: '#fff', 'font-weight': 700 });
+  text(s, L / 2, Y(63), 'right = mirror', fs * .9, { fill: '#fff' });
+  text(s, 3, Y(92), 'wall end', fs * .75, { 'text-anchor': 'start' }); text(s, L, Y(92), 'bed side', fs * .75, { 'text-anchor': 'end' });
+  dH(s, 0, L, Y(90) - 8, f1(L), fs, Y(90));
+  dH(s, 0, 9, Y(0) + 7, '9', fs * .8, Y(0)); dH(s, 9, 41, Y(0) + 7, '32', fs * .8, Y(0)); dH(s, L - 8.7, L, Y(0) + 7, '8.7', fs * .8, Y(0));
+  dV(s, Y(90), Y(0), -7, '90', fs, 0);
+  dV(s, Y(30.5), Y(16.5), L + 6, '14', fs * .8); dV(s, Y(16.5), Y(0), L + 6, '16.5', fs * .8);
+  dV(s, Y(16), Y(0), L + 13, '16', fs * .8, L);
+})();
+(function () {
+  const rows = ROOMS.map(r => `<tr><td><b>${r.name}</b></td><td class="sz">${f1(P1len(r))}</td><td class="q">1</td><td class="sz">${f1(P2len)}</td><td class="q">${r.door ? '1 (left)' : '2 (L + R)'}</td><td class="sz">${r.door ? '6.7 left · 8.7 right' : '6.7 both'}</td></tr>`);
+  document.getElementById('p1t').innerHTML = '<thead><tr><th>Room</th><th>P1 length</th><th>Qty</th><th>P2 length</th><th>Qty</th><th>P1 notches (16 high)</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+  const s = svg('clip', [-14, -8, 50, 38]), fs = 2.6;
+  rect(s, -14, -4, 6, 34, { fill: '#ddd' }); line(s, -8, -4, -8, 30, { 'stroke-width': .5 }); text(s, -11, 14, 'WALL', fs * .8, { transform: 'rotate(-90 -11 14)' });
+  rect(s, -8, 6, 2, 12, { fill: '#bbb' }); rect(s, -6, -2, 17, 30, { fill: C.P2, stroke: '#5c3d20', 'stroke-width': .2 });
+  rect(s, -6, 9, 3, 5, { fill: '#333' }); rect(s, -8, 13, 3, 5, { fill: '#555' });
+  text(s, 2.5, 26, '17 mm', fs, { 'font-weight': 600 });
+  text(s, 26, 4, '2 mm packer', fs * .85, { 'text-anchor': 'start' }); line(s, 25, 3, -7, 8, { 'stroke-width': .15 });
+  text(s, 26, 12, 'Z-clip, rebated', fs * .85, { 'text-anchor': 'start' }); line(s, 25, 11, -4.5, 11, { 'stroke-width': .15 });
+  dH(s, -8, 11, -4, 'max 2.0 cm', fs, null);
+})();
+
+// ---- Page 5: table ----
+(function () {
+  // exploded view (simple oblique), boards in their colours
+  const s = svg('tExp', [-8, -14, 90, 70]), fs = 3, ob = (x, y, z) => [x + z * .45, y - z * .3];
+  const bx = (x, y, z, w, h, d, c, lab, dx = 0, dy = 0) => {
+    const p = (a, b, cc) => ob(x + a + dx, y + b + dy, z + cc);
+    poly(s, [p(0, 0, 0), p(w, 0, 0), p(w, -h, 0), p(0, -h, 0)], { fill: c, stroke: '#3a2818', 'stroke-width': .2 });
+    poly(s, [p(0, -h, 0), p(w, -h, 0), p(w, -h, d), p(0, -h, d)], { fill: c, stroke: '#3a2818', 'stroke-width': .2, 'fill-opacity': .8 });
+    poly(s, [p(w, 0, 0), p(w, 0, d), p(w, -h, d), p(w, -h, 0)], { fill: c, stroke: '#3a2818', 'stroke-width': .2, 'fill-opacity': .65 });
+    if (lab) { const [lx, ly] = p(w / 2, -h / 2, 0); text(s, lx, ly + 1, lab, fs, { fill: '#fff', 'font-weight': 700 }); }
+  };
+  bx(0, 54, 0, 40, 1.7, 30, C.T1, 'T1 bottom');
+  bx(1.7, 46, 28.3, 36.6, 11.6, 1.7, C.T5, 'T5 back', 0, 0);
+  bx(-6, 44, 0, 1.7, 11.6, 30, C.T2, '');
+  bx(44, 44, 0, 1.7, 11.6, 30, C.T2, '');
+  bx(0, 22, 0, 40, 1.7, 30, C.T1, 'T1 top');
+  text(s, -5, 50, 'T2', fs, { 'font-weight': 700 }); text(s, 50, 50, 'T2', fs, { 'font-weight': 700 });
+  text(s, 50, 2, 'back (to wall)', fs * .8);
+})();
+(function () {
+  const s = svg('tFront', [-10, -10, 62, 34]), fs = 3, Y = z => 15 - z;
+  rect(s, 0, Y(15), 40, 1.7, { fill: C.T1 }); rect(s, 0, Y(1.7), 40, 1.7, { fill: C.T1 });
+  rect(s, 0, Y(13.3), 1.7, 11.6, { fill: C.T2 }); rect(s, 38.3, Y(13.3), 1.7, 11.6, { fill: C.T2 });
+  rect(s, 1.7, Y(13.3), 36.6, 11.6, { fill: C.T5, opacity: .55 });
+  [5, 32.5].forEach(x => rect(s, x, Y(4.2), 2.5, 2.5, { fill: '#2b2f31' }));
+  band(s, 0, Y(15), 40, Y(15), .5); band(s, 0, Y(0), 40, Y(0), .5);
+  dH(s, 0, 40, Y(15) - 3, '40', fs, Y(15)); dV(s, Y(15), Y(0), -3, '15', fs, 0);
+  dH(s, 0, 5, Y(0) + 5, '5', fs * .8, Y(0)); dH(s, 35, 40, Y(0) + 5, '5', fs * .8, Y(0));
+  text(s, 20, Y(8), 'T5 back (behind)', fs * .8);
+  text(s, 46, Y(3), 'arm', fs * .8, { 'text-anchor': 'start' });
+})();
+(function () {
+  const s = svg('tSide', [-12, -10, 56, 34]), fs = 3, Y = z => 15 - z;
+  rect(s, -10, -10, 4, 34, { fill: '#ddd' }); rect(s, -6, -6, 1.7, 30, { fill: C.P2 });   // wall + panel
+  rect(s, -4.3, Y(15), 30, 1.7, { fill: C.T1 }); rect(s, -4.3, Y(1.7), 30, 1.7, { fill: C.T1 });
+  rect(s, -4.3, Y(13.3), 1.7, 11.6, { fill: C.T5 }); rect(s, -4.3, Y(13.3), 30, 11.6, { fill: C.T2, opacity: .25 });
+  rect(s, -6.6, Y(14), .6, 13, { fill: '#2b2f31' }); rect(s, -6, Y(4.2), 27.4, 2.5, { fill: '#2b2f31' });
+  [2, 16].forEach(x => line(s, x, Y(-1), x, Y(3.2), { stroke: '#b42318', 'stroke-width': .5 }));
+  band(s, 25.7, Y(15), 25.7, Y(13.3), .6); band(s, 25.7, Y(1.7), 25.7, Y(0), .6);
+  dH(s, -4.3, 25.7, Y(15) - 3, '30', fs, Y(15)); dV(s, Y(15), Y(0), 30, '15', fs, 25.7);
+  dH(s, -4.3, 2, Y(0) + 5, '6.3', fs * .8, Y(0)); dH(s, 2, 16, Y(0) + 5, '14', fs * .8, Y(0));
+  text(s, 9, Y(5.5), 'arm 28', fs * .8, { fill: '#fff' }); text(s, -8, Y(17), 'wall', fs * .7);
+  text(s, 26, Y(-3), 'front', fs * .8, { 'text-anchor': 'start' });
+})();
+(function () {
+  const host = document.getElementById('tPieces');
+  const piece = (code, w, h, qty, cap, draw) => {
+    const fig = document.createElement('figure'); host.appendChild(fig); fig.id = 'tp' + code;
+    const s = svg(fig.id, [-8, -9, w + 16, h + 16]), fs = 3.2;
+    rect(s, 0, 0, w, h, { fill: C[code], stroke: '#3a2818', 'stroke-width': .2 });
+    text(s, w / 2, h / 2 + 1.2, code, fs * 1.3, { fill: '#fff', 'font-weight': 700 });
+    dH(s, 0, w, -2.5, f1(w), fs, 0); dV(s, 0, h, -2.5, f1(h), fs, 0);
+    if (draw) draw(s, fs);
+    const c = document.createElement('figcaption'); c.innerHTML = `<b>${code} × ${qty}</b> · ${cap}`; fig.appendChild(c);
+  };
+  piece('T1', 40, 30, 14, 'top + bottom · band front + 2 ends · 3 mm round on front corners', (s) => { band(s, 0, 30, 40, 30, .7); band(s, 0, 0, 0, 30, .7); band(s, 40, 0, 40, 30, .7); text(s, 20, 34.5, 'FRONT', 2.6); [6.3, 33.7].forEach(x => [6.3, 20.3].forEach(y => el('circle', { cx: x, cy: y, r: .6, fill: '#b42318' }, s))); text(s, 20, 9, 'bottom: 4 screw holes', 2.2, { fill: '#fff' }); });
+  piece('T2', 30, 11.6, 14, 'side · band the front edge', (s) => { band(s, 30, 0, 30, 11.6, .7); text(s, 33, 6, 'front', 2.4, { 'text-anchor': 'start' }); });
+  piece('T5', 36.6, 11.6, 7, 'back · 2 slots 3 × 3 for the arms', (s, fs) => { [4.55, 32.05].forEach(x => rect(s, x - 1.5, 11.6 - 3, 3, 3, { fill: '#fff', stroke: '#b42318', 'stroke-width': .2 })); dH(s, 0, 4.55, 11.6 + 4, '4.6', fs * .8, 11.6); dH(s, 32.05, 36.6, 11.6 + 4, '4.6', fs * .8, 11.6); });
+})();
+(function () {
+  const s = svg('tBr', [-8, -8, 110, 36]), fs = 3.8;
+  rect(s, 0, 0, 30, 13, { fill: '#9aa3a6', stroke: '#2b2f31', 'stroke-width': .3 });
+  [[5, 1.5], [25, 1.5], [5, 11.5], [25, 11.5]].forEach(([x, y]) => el('circle', { cx: x, cy: y < 6 ? 1.5 + 0 : 11.5, r: 0.5, fill: '#fff', stroke: '#000', 'stroke-width': .15 }, s));
+  [0, 27.5].forEach(x => rect(s, x, 5, 2.5, 2.5, { fill: '#2b2f31' }));
+  text(s, 15, 8, 'T4', fs * 1.2, { 'font-weight': 700 });
+  dH(s, 0, 30, -2.5, '30', fs, 0); dV(s, 0, 13, -2.5, '13', fs, 0);
+  text(s, 15, 19, 'Z 43 – 56 on the wall', fs * .85);
+  // side view arm
+  rect(s, 45, 0, .9, 13, { fill: '#2b2f31' }); rect(s, 45.9, 5, 28, 2.5, { fill: '#2b2f31' });
+  dH(s, 45.9, 73.9, -2.5, '28', fs, null); text(s, 60, 12, 'T3 arm 25×25 (2 per table)', fs * .85);
+  text(s, 80, 4, '4 holes Ø10', fs * .85, { 'text-anchor': 'start' }); text(s, 80, 9, '2 rows 10 apart', fs * .85, { 'text-anchor': 'start' }); text(s, 80, 14, 'M8 anchors', fs * .85, { 'text-anchor': 'start' });
+})();
+
+// ---- Page 6: side cover ----
+(function () {
+  const W = FW.K, L = FL, fs = 8.5;
+  const s = svg('sTop', [-30, -28, L + 66, W + 52]);
+  // view: head (wall) at the left, bed along x; y across the bed
+  rect(s, -30, -22, 5, W + 46, { fill: '#ddd' }); text(s, -27.5, W / 2, 'WALL', fs * .9, { transform: `rotate(-90 -27.5 ${W / 2})` });
+  rect(s, 3, 0, L, W, { fill: '#f1f1f1', stroke: '#2b2f31', 'stroke-width': 1.2 });   // frame
+  text(s, 3 + L / 2, W / 2 + 14, 'BED FRAME (steel)', fs, { fill: '#555' }); text(s, 3 + L / 2, W / 2 + 26, 'King ' + f1(W) + ' × ' + f1(L), fs, { fill: '#555' });
+  const x0 = 3 + SC.z0, xe = 3 + L + T;
+  poly(s, [[x0, -T], [xe, -T], [xe - T, 0], [x0, 0]], { fill: C.S1, stroke: '#3a2818', 'stroke-width': .3 });   // S1 left (top in view)
+  poly(s, [[x0, W], [xe - T, W], [xe, W + T], [x0, W + T]], { fill: C.S1, stroke: '#3a2818', 'stroke-width': .3 });
+  poly(s, [[3 + L, 0], [xe, -T], [xe, W + T], [3 + L, W]], { fill: C.S2, stroke: '#3a2818', 'stroke-width': .3 });
+  text(s, 3 + L / 4, -T - 2, 'S1', fs * 1.2, { 'font-weight': 700 }); text(s, 3 + L / 2, W + T + 10, 'S1', fs * 1.2, { 'font-weight': 700 });
+  text(s, xe + 4, W / 2 - 30, 'S2', fs * 1.2, { 'font-weight': 700, 'text-anchor': 'start' });
+  dH(s, x0, xe, -T - 14, f1(SIDE) + ' S1', fs, -T);
+  dH(s, 3, x0, -T - 14, '', fs * .8, 0);
+  dV(s, -T, W + T, xe + 26, f1(W + 2 * T) + ' S2', fs, xe);
+  text(s, x0 + 2, W / 2 - 22, '← S1 starts 5.5 from', fs * .8, { 'text-anchor': 'start' }); text(s, x0 + 2, W / 2 - 12, 'the head end (hinges)', fs * .8, { 'text-anchor': 'start' });
+  text(s, xe - 4, W / 2 + 20, '45°', fs, { 'text-anchor': 'end', fill: '#b42318', 'font-weight': 700 });
+  // screw marks: about every 30
+  for (let x = x0 + 15; x < xe - 10; x += 30) [[x, 2.5], [x, W - 2.5]].forEach(([a, b]) => line(s, a, b, a, b + (b < W / 2 ? -3 : 3), { stroke: '#b42318', 'stroke-width': .8 }));
+  text(s, x0 + 8, 16, 'red = screw from inside, ~every 30', fs * .8, { fill: '#b42318', 'text-anchor': 'start' });
+})();
+(function () {
+  const s = svg('sPieces', [-6, -12, 214, 76]), fs = 6;
+  // S1 front (outer face), mitre shown by the inner line at the foot end
+  rect(s, 0, 0, SIDE, SC.h, { fill: C.S1, stroke: '#3a2818', 'stroke-width': .3 });
+  band(s, 0, 0, SIDE, 0, .7); band(s, 0, SC.h, SIDE, SC.h, .7); band(s, 0, 0, 0, SC.h, .7);
+  text(s, SIDE / 2, SC.h / 2 + 1.4, 'S1 × 8 · outer face', fs, { fill: '#fff', 'font-weight': 700 });
+  dH(s, 0, SIDE, -2.5, f1(SIDE) + ' (long point)', fs, 0); dV(s, 0, SC.h, SIDE + 4, String(SC.h), fs, SIDE);
+  text(s, 0, SC.h + 7, 'head end: square', fs * .8, { 'text-anchor': 'start' }); text(s, SIDE, SC.h + 7, 'foot end: 45°', fs * .8, { 'text-anchor': 'end', fill: '#b42318' });
+  // S2
+  const y2 = 32, L2 = FW.K + 2 * T;
+  rect(s, 0, y2, L2, SC.hf, { fill: C.S2, stroke: '#3a2818', 'stroke-width': .3 });
+  band(s, 0, y2, L2, y2, .7); band(s, 0, y2 + SC.hf, L2, y2 + SC.hf, .7);
+  text(s, L2 / 2, y2 + SC.hf / 2 + 1.4, 'S2 × 4 · outer face', fs, { fill: '#fff', 'font-weight': 700 });
+  dH(s, 0, L2, y2 - 3, 'King ' + f1(L2) + ' · Queen ' + f1(FW.Q + 2 * T), fs, y2); dV(s, y2, y2 + SC.hf, L2 + 4, String(SC.hf), fs, L2);
+  text(s, L2 / 2, y2 + SC.hf + 7, 'both ends 45° · long point on the outer face', fs * .8, { fill: '#b42318' });
+  // mitre top view
+  const my = 62; poly(s, [[100, my - 3.4], [140, my - 3.4], [136.6, my], [100, my]], { fill: C.S1, stroke: '#3a2818', 'stroke-width': .2 });
+  text(s, 96, my - .5, 'corner, from above:', fs * .8, { 'text-anchor': 'end' }); text(s, 142, my - .5, '45° through 17 mm', fs * .8, { 'text-anchor': 'start', fill: '#b42318' });
+})();
+(function () {
+  const s = svg('sSec', [-20, -8, 72, 50]), fs = 3.4, Y = z => 36 - z;   // z from the floor 0 … 36
+  rect(s, 0, Y(32), 4, 6, { fill: 'none', stroke: '#2b2f31', 'stroke-width': .6 });   // side rail 60 high × 40 wide
+  rect(s, 0, Y(33.2), 30, 1.2, { fill: '#e7d3b0', stroke: '#a7834e', 'stroke-width': .2 });   // ply
+  rect(s, -1.7, Y(33.2), 1.7, SC.h, { fill: C.S1, stroke: '#3a2818', 'stroke-width': .2 });
+  rect(s, 0, Y(42), 30, 8.8, { fill: '#eef2f6', stroke: '#8a9bb0', 'stroke-width': .2 }); text(s, 18, Y(38), 'mattress', fs * .8);
+  line(s, -1.2, Y(29), 6, Y(29), { stroke: '#b42318', 'stroke-width': .6 }); rect(s, 4, Y(29) - .6, 1.5, 1.2, { fill: '#b42318' });
+  text(s, 8, Y(29) + 1, 'screw 4 × 16 from inside', fs * .8, { 'text-anchor': 'start', fill: '#b42318' });
+  text(s, 8, Y(26) + 1.5, 'rail 60 × 40 (holes by welder)', fs * .75, { 'text-anchor': 'start' });
+  line(s, -10, Y(0), 40, Y(0), { 'stroke-width': .6 }); text(s, 30, Y(0) - 1, 'floor', fs * .8);
+  dV(s, Y(33.2), Y(26), -5, '7.2', fs, -1.7); dV(s, Y(26), Y(0), -5, '26', fs, -1.7); dV(s, Y(29), Y(26), -12, '3', fs * .8, -1.7);
+  text(s, -1, Y(34.5), 'top = plywood top', fs * .75, { 'text-anchor': 'end' });
+})();
+
+// ---- Page 7: sheets (finished sizes, saw cut 0.4) ----
+(function () {
+  const host = document.getElementById('sheets'), K = 0.4, SW = 244, SH = 122;
+  const tables = n => { const a = []; for (let i = 0; i < n; i++) a.push(['T1', 40, 30], ['T1', 40, 30]); for (let i = 0; i < n; i++) a.push(['T2', 11.6, 30], ['T2', 11.6, 30]); return a; };
+  const sheets = ROOMS.map((r, i) => ({ t: `Sheet ${i + 1} · ${r.name}`, top: [['P1', P1len(r), 90], ['P2', P2len, 90, 'left']], bot: tables(r.tables) }));
+  sheets.push({ t: 'Sheet 5 · right side pieces', top: ROOMS.filter(r => !r.door).map(r => ['P2', P2len, 90, r.id + ' R']), bot: [] });
+  sheets.push({ t: 'Sheet 6 · bed covers + table backs', strips: [...Array(8).fill(['S1', SIDE, SC.h]), ...ROOMS.map(r => ['S2', FW[r.bed] + 2 * T, SC.hf, r.id])], after: Array(7).fill(['T5', 36.6, 11.6]) });
+  sheets.forEach((sh, i) => {
+    const fig = document.createElement('figure'); fig.id = 'sh' + i; host.appendChild(fig);
+    const s = svg(fig.id, [-12, -13, SW + 16, SH + 23]), fs = 8;
+    rect(s, 0, 0, SW, SH, { fill: '#f6f2ea', stroke: '#1d2a2e', 'stroke-width': .6 });
+    text(s, SW - 3, SH - 3, 'spare', fs * .7, { 'text-anchor': 'end', fill: '#999' });
+    const pc = (c, x, y, w, h, tag, small) => { rect(s, x, y, w, h, { fill: C[c], stroke: '#3a2818', 'stroke-width': .3 });
+      if (w > 30 && h > 20) { const tt = c + (tag ? ' ' + tag : ''); text(s, x + w / 2, y + h / 2 - 3, tt, Math.min(fs * 1.4, w * 1.45 / tt.length), { fill: '#fff', 'font-weight': 700 }); text(s, x + w / 2, y + h / 2 + 9, `${f1(w)} × ${f1(h)}`, Math.min(fs * 1.2, w * 1.45 / 11), { fill: '#fff', 'font-weight': 700 }); }
+      else { const t = small || c, f = Math.min(h < 10 ? h * .8 : fs * .85, w * 1.4 / t.length); text(s, x + w / 2, y + h / 2 + f * .36, t, f, { fill: '#fff', 'font-weight': 700 }); } };
+    if (sh.top) { let x = 0; sh.top.forEach(([c, w, h, tg]) => { pc(c, x, 0, w, h, tg); x += w + K; }); dV(s, 0, 90, -3, '90', fs, 0); }
+    if (sh.bot && sh.bot.length) { let x = 0; sh.bot.forEach(([c, w, h]) => { pc(c, x, 90 + K, w, h, null, c === 'T1' ? 'T1 40×30' : 'T2'); x += w + K; }); dV(s, 90.4, 120.4, -3, '30', fs * .8, 0); text(s, 2, 128, 'T2 = 11.6 × 30', fs * .8, { 'text-anchor': 'start' }); }
+    if (sh.strips) { let y = 0; sh.strips.forEach(([c, w, h, tg]) => { pc(c, 0, y, w, h, null, `${c}${tg ? ' ' + tg : ''} · ${f1(w)} × ${f1(h)}`); y += h + K; });
+      text(s, 2, SH + 7, 'T5 = 36.6 × 11.6', fs * .8, { 'text-anchor': 'start' });
+      let x = 0; sh.after.forEach(([c, w, h]) => { if (x + w > SW) { x = 0; y += h + K; } pc(c, x, y, w, h, null, 'T5'); x += w + K; }); }
+    dH(s, 0, SW, -3, '244', fs, null);
+    const cap = document.createElement('figcaption'); cap.innerHTML = `<b>${sh.t}</b>`; fig.appendChild(cap);
+  });
+})();
+</script>
+</body>
+</html>

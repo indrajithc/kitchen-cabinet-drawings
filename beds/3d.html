@@ -61,6 +61,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       <span class="crumb">Beds</span>
       <a href="index.html">Drawings</a>
       <a href="3d.html" aria-current="page">3D view</a>
+      <a href="carpenter.html">Carpenter guide</a>
       <a href="parts.html">Parts finder</a>
       <a class="btn-dl" href="beds-plan.pdf" download="Floating-Bed-Frames.pdf">Download PDF</a>
     </nav>
@@ -441,7 +442,7 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
   resize(); build(roomSel.value); setView(['side', 'low', 'top', 'hinge'].includes(String(qs.get('view'))) ? String(qs.get('view')) : 'corner', true);
   if (window.Nav3D) Nav3D({ THREE, camera, controls, scene, stage, canvas: renderer.domElement, stop: () => { tween = null; } });
   if (yes(qs.get('full-screen')) || yes(qs.get('fullscreen'))) setFull(true);
-  window.PAGE3D = { scene };   // for checks
+  window.PAGE3D = { scene, camera, controls, setState, lift: liftIn };   // for checks and the carpenter guide step pictures (tools/carpenter-steps.mjs)
   if (window.UrlState3D) UrlState3D({ camera, controls, labels, skip: ['t-full'] });   // toggles, camera and pinned piece live in the link
 
   (function loop(now) {
