@@ -5,7 +5,9 @@
      data-figs="selector"     every <figure> matching the selector, drawing + caption
      data-table="selector"    a table (data-drop="where,bought": drop the columns whose heading contains these words)
      data-sheets="selector"   every .nsheet (sheet cutting layout): title, drawing, cutting order, piece table without "Where"
-     data-text="selector"     the text of an element; data-count="selector": how many match
+     data-text="selector"     the text of an element (data-drop-words="click|tap": leave out sentences with these words); data-count="selector": how many match
+     data-html="selector"     a copy of an element (lists, notes)
+   window.CARP_EXTRA(win, doc), if the guide defines it, runs last with the drawing page's window (for drawings made from its data).
    SVG styles come from the drawing page's CSS, so they are copied onto each element (light theme).
    Usage: <script src="../assets/carpenter.js" data-src="index.html"></script> at the end of the body. Sets <html data-ready="1"> when done. */
 (function () {
@@ -62,13 +64,16 @@
         h.appendChild(o);
       });
     });
-    document.querySelectorAll('[data-text]').forEach(h => { const e = q(h.dataset.text); h.textContent = e ? e.textContent.trim() : ''; });
+    document.querySelectorAll('[data-text]').forEach(h => { const e = q(h.dataset.text); let t = e ? e.textContent.trim() : '';
+      if (h.dataset.dropWords) { const re = new RegExp(h.dataset.dropWords, 'i'); t = t.split(/(?<=\.)\s+/).filter(x => !re.test(x)).join(' '); }
+      h.textContent = t; });
+    document.querySelectorAll('[data-html]').forEach(h => { const e = q(h.dataset.html); h.textContent = ''; if (e) { const c = e.cloneNode(true); c.querySelectorAll('a').forEach(x => x.replaceWith(...x.childNodes)); c.removeAttribute('id'); h.appendChild(c); } });
     document.querySelectorAll('[data-count]').forEach(h => { h.textContent = String(qa(h.dataset.count).length); });
   }
   const f = document.createElement('iframe'); f.className = 'carp-src'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.src = src;
   f.addEventListener('load', () => {
     const d = f.contentDocument; d.documentElement.setAttribute('data-theme', 'light');
-    setTimeout(() => { try { fill(d); } catch (e) { console.error(e); } f.remove(); document.documentElement.dataset.ready = '1'; }, 400);
+    setTimeout(() => { try { fill(d); if (window.CARP_EXTRA) window.CARP_EXTRA(f.contentWindow, d); } catch (e) { console.error(e); } f.remove(); document.documentElement.dataset.ready = '1'; }, 400);
   });
   document.body.appendChild(f);
 })();

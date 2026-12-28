@@ -58,11 +58,13 @@ td.q { font: 700 1.05rem var(--mono); text-align: center; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .site-header, .noprint, .carp-src { display: none !important; }
   .wrap { padding: 0; max-width: none; gap: 0; }
-  .page { border: none; border-radius: 0; padding: 0; break-after: page; height: 195mm; overflow: hidden; gap: 2.5mm; }
-  .page.flow { height: auto; overflow: visible; }
+  .page { border: none; border-radius: 0; padding: 0; break-after: page; min-height: 195mm; gap: 2.5mm; }   /* never clipped: a long table runs on to the next page */
   .page:last-child { break-after: auto; }
   img { border: none; }
-  .steps img { max-height: 70mm; object-fit: cover; }
-  .src.t table { font-size: 7.4pt; } .nsheet table { font-size: 6.4pt; } .nsheet ol { font-size: 6.6pt; }
+  .steps img { max-height: 58mm; object-fit: cover; }
+  .pics2 img { max-height: 76mm; object-fit: cover; } .pics4 img { max-height: 44mm; object-fit: cover; }
+  .src.t table { font-size: 8pt; } .nsheet table { font-size: 7.4pt; } .nsheet ol { font-size: 7.6pt; }
   thead { display: table-header-group; } tr { break-inside: avoid; }
 }
+/* words used: a small glossary table on the last page */
+.words td:first-child { font-weight: 700; white-space: nowrap; }

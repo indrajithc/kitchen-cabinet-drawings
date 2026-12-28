@@ -10,6 +10,7 @@
 <style>
 /* Kitchen carpenter guide: every drawing and table is copied live from index.html (assets/carpenter.js); step pictures from tools/carpenter-steps.mjs */
 .mh80 svg { max-height: 80mm; } .mh95 svg { max-height: 95mm; } .mh110 svg { max-height: 110mm; } .mh130 svg { max-height: 130mm; } .mh60 svg { max-height: 60mm; } .mh70 svg { max-height: 70mm; }
+#lpieces svg { max-height: 50mm; } #lpieces figcaption { font-size: .8rem; }
 #codes table { font-size: .78rem; } #codes td { padding: 1px 4px; }
 .figs3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .figs3 figcaption { font-size: .78rem; }
 .figs5 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .figs5 svg { max-height: 62mm; } .figs5 figcaption { font-size: .7rem; line-height: 1.25; }
@@ -35,12 +36,13 @@
 <main class="wrap">
 
   <section class="page">
-    <div class="ph"><span class="n">1</span><h2>Kitchen · what we make</h2><span class="u">ALL SIZES IN CM · 17 mm 3-layer prelam WPC · handle-free</span></div>
+    <div class="ph"><span class="n">1</span><h2>Kitchen · what we make</h2><span class="u">ALL SIZES IN CM (grip + overlay details in MM) · 17 mm 3-layer prelam WPC · handle-free</span></div>
     <div class="row c12">
       <figure><img src="img/carpenter/done.jpg" alt="Finished kitchen: base cabinets, island, upper cabinets, stone top"></figure>
       <div style="display:grid;gap:6px;align-content:start">
         <div class="big"><b>No handles.</b> Grip gap 3 cm under the stone and between drawers. Soft-close hinges. <b>3 mm gap</b> between shutters.</div>
-        <div class="big" data-text="#nest > p.note"></div>
+        <div class="big" data-text="#nest > p.note" data-drop-words="click"></div>
+        <div class="big">Edge band: <b>PVC 0.8 – 1 mm × 22 mm</b>, board colour, after cutting.</div>
         <div class="src t" id="codes" data-table="#context table"><span class="loading">loading…</span></div>
       </div>
     </div>
@@ -52,7 +54,7 @@
       <figure class="step"><span class="no">1</span><img src="img/carpenter/step1.jpg" alt="Step 1: base frame and skirting on the floor"><figcaption><b>Base frame</b> (17 mm on edge, 10 high, no legs): skirting, back rails, cross rails. Pack level, silicone to the tile. Page 5.</figcaption></figure>
       <figure class="step"><span class="no">2</span><img src="img/carpenter/step2.jpg" alt="Step 2: base boxes on the frame"><figcaption><b>Base boxes</b> BC1, BC2, CC1 + island IC1–IC3, screwed down into the rails. Every top at <b>83.5</b> (BC1 <b>81.8</b>). Screw neighbours together.</figcaption></figure>
       <figure class="step"><span class="no">3</span><img src="img/carpenter/step3.jpg" alt="Step 3: stone top, sink and hob"><figcaption>Sink sub-top on BC1 first. Then <b>stone worker</b>: slab, sink, hob. Wait 24 h.</figcaption></figure>
-      <figure class="step"><span class="no">4</span><img src="img/carpenter/step4.jpg" alt="Step 4: upper boxes on the wall"><figcaption><b>Upper boxes</b> UB1, UB2, UB3, then CU2 (round the hood), CU3. Bottom line <b>164</b>, top <b>264</b>. Then C1.</figcaption></figure>
+      <figure class="step"><span class="no">4</span><img src="img/carpenter/step4.jpg" alt="Step 4: upper boxes on the wall"><figcaption><b>Upper boxes</b> UB1, UB2, UB3, then CU2 (round the hood), CU3. Hang every box from the <b>264</b> top line. Box bottoms: wall B <b>166.5</b> (UB1 <b>195.5</b>), wall C <b>164</b>. Then C1.</figcaption></figure>
       <figure class="step"><span class="no">5</span><img src="img/carpenter/step5.jpg" alt="Step 5: shutters and drawer fronts"><figcaption><b>Shutters, drawers, oil pull-out.</b> 3 mm gaps. Every shutter closes fully (soft-close).</figcaption></figure>
       <figure class="step"><span class="no">6</span><img src="img/carpenter/step6.jpg" alt="Step 6: top fillers to the false ceiling"><figcaption><b>Top fillers</b> F-B, F-C, scribed to the false ceiling (268). Silicone along slab and walls.</figcaption></figure>
     </div>
@@ -63,7 +65,7 @@
 
   <section class="page">
     <div class="ph"><span class="n">3</span><h2>The idea · doors off, doors on</h2><span class="u">same boxes, fronts added last</span></div>
-    <div class="row c2">
+    <div class="row c2 pics2">
       <figure><img src="img/carpenter/off-corner.jpg" alt="Kitchen with all shutters and drawers off: open boxes"><figcaption><b>Doors off.</b> Plain boxes: sides, bottom, shelves, back, grip backs.</figcaption></figure>
       <figure><img src="img/carpenter/on-corner.jpg" alt="Kitchen with all shutters and drawers on"><figcaption><b>Doors on.</b> Flat fronts, no handles, 3 mm gaps. Edges line up top to bottom.</figcaption></figure>
       <figure><img src="img/carpenter/off-island.jpg" alt="Island and wall C base without fronts"><figcaption><b>Island, doors off:</b> IC1 corner, IC2 drawers (grip backs between), IC3 oil pull-out.</figcaption></figure>
@@ -72,14 +74,15 @@
   </section>
 
   <section class="page">
-    <div class="ph"><span class="n">4</span><h2>Handle-free · how the doors open</h2><span class="u">no handles · no push latches · soft-close</span></div>
-    <div class="row" style="grid-template-columns:repeat(4,1fr)">
+    <div class="ph"><span class="n">4</span><h2>Handle-free · how the doors open</h2><span class="u">DRAWINGS BELOW IN MM · no handles · no push latches</span></div>
+    <div class="row pics4" style="grid-template-columns:repeat(4,1fr)">
       <figure><img src="img/carpenter/grip.jpg" alt="Close-up: grip gap under the stone above a base shutter"><figcaption><b>Base:</b> 3 cm gap under the stone. Fingers in, pull the shutter top.</figcaption></figure>
       <figure><img src="img/carpenter/grip-open.jpg" alt="Close-up: base shutter opened"><figcaption>Opens on a <b>soft-close hinge</b>, closes fully by itself.</figcaption></figure>
       <figure><img src="img/carpenter/under.jpg" alt="Looking up at the upper shutters: their bottom edge drops below the box"><figcaption><b>Upper:</b> shutter drops <b>2.5 below</b> the box. Pull from below.</figcaption></figure>
       <figure><img src="img/carpenter/open.jpg" alt="All shutters and drawers open"><figcaption><b>Drawers:</b> 3 cm gap between fronts, grip back behind each gap.</figcaption></figure>
     </div>
     <div class="figs3 src mh80" data-figs="#sec-handle-free-details figure"></div>
+    <ol class="chk"><li>Grip back set back <b>3</b> from the box front (mm drawing: 30). Except: sink BC1 <b>1.6</b>; hob CC1, CB0, CB3 <b>2</b>. Cut list has each one.</li></ol>
   </section>
 
   <section class="page">
@@ -113,7 +116,10 @@
       <figure><h3>Boxes</h3><div class="src mh80" data-svg="carI"></div></figure>
       <figure><h3>Fronts</h3><div class="src mh80" data-svg="elevI"></div></figure>
     </div>
-    <figure><h3>Shutter closing and overlay · top view (mm)</h3><div class="src mh70" data-svg="detOverlay"></div></figure>
+    <div class="row c2">
+      <figure><h3>Shutter closing and overlay · top view (MM)</h3><div class="src mh70" data-svg="detOverlay"></div></figure>
+      <div class="src" data-html="#secOverlay ul"></div>
+    </div>
   </section>
 
   <section class="page">
@@ -133,7 +139,13 @@
   </section>
 
   <section class="page">
-    <div class="ph"><span class="n">12</span><h2>Sink cabinet BC1</h2><span class="u">sub-top under the stone</span></div>
+    <div class="ph"><span class="n">12</span><h2>L-shaped boards · top view</h2><span class="u">notch at the door end · tab runs on behind the corner filler</span></div>
+    <div class="row" id="lpieces" style="grid-template-columns:repeat(4,1fr)"><span class="loading">loading…</span></div>
+    <div class="key"><span><i></i>edge band (front edges)</span><span>Top of each drawing = <b>back (wall)</b>. Bottom = <b>front</b>.</span></div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">13</span><h2>Sink cabinet BC1</h2><span class="u">sub-top under the stone</span></div>
     <div class="row c3">
       <figure><h3>Side cut</h3><div class="src mh130" data-svg="detSink"></div></figure>
       <figure><h3>Top view</h3><div class="src mh110" data-svg="sinkTop"></div></figure>
@@ -142,7 +154,7 @@
   </section>
 
   <section class="page">
-    <div class="ph"><span class="n">13</span><h2>Drawers IC2 · oil pull-out IC3</h2><span class="u">front on the right</span></div>
+    <div class="ph"><span class="n">14</span><h2>Drawers IC2 · oil pull-out IC3</h2><span class="u">front on the right</span></div>
     <div class="row c2">
       <figure><h3>Drawer cabinet IC2 · side cut</h3><div class="src mh130" data-svg="detDrawer"></div></figure>
       <figure><h3>Oil pull-out IC3 · front and side</h3><div class="src mh130" data-svg="detPull"></div></figure>
@@ -150,7 +162,7 @@
   </section>
 
   <section class="page">
-    <div class="ph"><span class="n">14</span><h2>Hardware: where it goes</h2><span class="u">H1 – H8</span></div>
+    <div class="ph"><span class="n">15</span><h2>Hardware: where it goes</h2><span class="u">H1 – H8</span></div>
     <div class="row c12">
       <div class="src mh110" data-svg="hwPlan"></div>
       <div class="src t" data-table="#hwKey"></div>
@@ -158,19 +170,54 @@
   </section>
 
   <section class="page">
-    <div class="ph"><span class="n">15</span><h2>Fixing details</h2><span class="u">F1 – F5</span></div>
+    <div class="ph"><span class="n">16</span><h2>Fixing details</h2><span class="u">F1 – F5</span></div>
     <div class="figs5 src" data-figs="#hwFix figure"></div>
   </section>
 
   <section class="page flow">
-    <div class="ph"><span class="n">16</span><h2>Sheet cutting · every sheet</h2><span class="u">8 × 4 ft · 4 mm saw cut · 5 mm edge trim · write sheet + number + code on the back</span></div>
+    <div class="ph"><span class="n">17</span><h2>Sheet cutting · every sheet</h2><span class="u">8 × 4 ft · 4 mm saw cut · 5 mm edge trim · write sheet + number + code on the back</span></div>
     <ol class="chk">
       <li>Check the real sheet size first. Rip each strip along the full length, then crosscut. Edge band after cutting.</li>
       <li>Shutters and drawer fronts (dark fill) keep their height along the sheet length.</li>
     </ol>
     <div class="nsheets" data-sheets="#nest .nsheet"></div>
   </section>
+  <section class="page">
+    <div class="ph"><span class="n">18</span><h2>Words used in this guide</h2><span class="u">ask the owner if anything is not clear</span></div>
+    <table class="words"><tbody><tr><td>Box / carcass</td><td>the cabinet body without doors</td></tr><tr><td>Shutter</td><td>door</td></tr><tr><td>Grip gap</td><td>3 cm space to put fingers in and pull (no handle)</td></tr><tr><td>Grip back</td><td>board standing behind the grip gap, closes it</td></tr><tr><td>Pocket floor</td><td>small strip under the grip back, closes the finger pocket</td></tr><tr><td>Overlay</td><td>how much the shutter covers the box side</td></tr><tr><td>Blind corner</td><td>corner box reached through the next shutter</td></tr><tr><td>Scribe</td><td>shave a filler to fit an uneven wall or ceiling</td></tr><tr><td>Rout</td><td>cut a shallow pocket with a router</td></tr><tr><td>On edge</td><td>board standing on its narrow edge</td></tr><tr><td>Set back</td><td>distance behind the front</td></tr><tr><td>From tile</td><td>height from the finished floor tile</td></tr><tr><td>Drip groove</td><td>groove under the stone so water drips off</td></tr><tr><td>Sub-top</td><td>board on top of the sink box, under the stone</td></tr><tr><td>PU glue</td><td>strong polyurethane wood glue</td></tr><tr><td>Long point</td><td>longest side of a 45° cut</td></tr></tbody></table>
+  </section>
 </main>
+<script>
+// L-shaped boards drawn from the drawing page's cut list data (cabPieces: notch = [along the box, into the depth]); the tab is at the corner (wall C) end
+window.CARP_EXTRA = (win) => {
+  const host = document.getElementById('lpieces'); host.textContent = '';
+  const K = win.KITCHEN, fmt = K.fmt, NS = 'http://www.w3.org/2000/svg';
+  const TAB = { BC2: 'R', UB3: 'R', IC1: 'L' };   // seen from the front: BC2 and UB3 run into the wall C corner on the right, IC1 on the left (wall C end of the island)
+  const DOOR = { BC2: 'BB3', UB3: 'B5', IC1: 'IB1' };
+  const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.appendChild(e); return e; };
+  K.CABS.forEach(c => K.cabPieces(c).filter(p => p.notch).forEach(p => {
+    const L = p.L, W = p.W, [nx, ny] = p.notch, R = TAB[c.id] === 'R', behind = (p.name.match(/behind ([A-Z0-9]+)/) || [])[1] || '';
+    const fig = document.createElement('figure'); host.appendChild(fig);
+    const fs = Math.max(L, W) / 22, sv = el('svg', { viewBox: `${-fs * 4} ${-fs * 4} ${L + fs * 8} ${W + fs * 8}`, role: 'img' }, fig);
+    const pts = R ? [[0, 0], [L, 0], [L, W], [nx, W], [nx, W - ny], [0, W - ny]] : [[0, 0], [L, 0], [L, W - ny], [L - nx, W - ny], [L - nx, W], [0, W]];
+    el('polygon', { points: pts.map(q => q.join(',')).join(' '), fill: '#c9cfd2', stroke: '#1d2a2e', 'stroke-width': fs / 8 }, sv);
+    const band = (x1, y1, x2, y2) => el('line', { x1, y1, x2, y2, stroke: '#e07b00', 'stroke-width': fs / 2.5 }, sv);
+    if (R) { band(0, W - ny, nx, W - ny); band(nx, W, L, W); } else { band(L - nx, W - ny, L, W - ny); band(0, W, L - nx, W); }
+    const tx = (x, y, t, o = {}) => el('text', { x, y, 'font-size': fs, 'text-anchor': 'middle', 'font-family': 'IBM Plex Mono, monospace', 'font-weight': 600, fill: '#1d2a2e', ...o }, sv, t);
+    const dim = (x1, y1, x2, y2, t) => { el('line', { x1, y1, x2, y2, stroke: '#1f6f78', 'stroke-width': fs / 10 }, sv); const v = x1 === x2;
+      tx((x1 + x2) / 2 + (v ? -fs * .4 : 0), (y1 + y2) / 2 - (v ? 0 : fs * .35), t, { fill: '#1f6f78', ...(v ? { transform: `rotate(-90 ${(x1 + x2) / 2 - fs * .4} ${(y1 + y2) / 2})` } : {}) }); };
+    tx(L / 2, -fs * 2.2, `${fmt(L)} · BACK (wall)`);
+    dim(-fs * 1.5, 0, -fs * 1.5, W, fmt(W));
+    const xn1 = R ? 0 : L - nx, xn2 = R ? nx : L, xt1 = R ? nx : 0, xt2 = R ? L : L - nx;
+    dim(xn1, W + fs * 1.6, xn2, W + fs * 1.6, `notch ${fmt(nx)}`); dim(xt1, W + fs * 3, xt2, W + fs * 3, `tab ${fmt(L - nx)}`);
+    dim(R ? nx - fs * .8 : L - nx + fs * .8 + fs, W - ny, R ? nx - fs * .8 : L - nx + fs * .8 + fs, W, fmt(ny));
+    tx((xn1 + xn2) / 2, W - ny - fs * .6, `box front · ${DOOR[c.id]} end`, { 'font-size': fs * .8 });
+    tx((xt1 + xt2) / 2, W - fs * .6, `tab behind ${behind}`, { 'font-size': fs * .8 });
+    tx(R ? L - fs * .5 : fs * .5, W / 2, 'WALL C END', { 'font-size': fs * .8, transform: `rotate(-90 ${R ? L - fs * .5 : fs * .5} ${W / 2})` });
+    const cap = document.createElement('figcaption'); cap.innerHTML = `<b>${c.id} · ${p.name.replace(/\s*\(.*\)/, '')}</b> × ${p.qty} · cut ${fmt(L)} × ${fmt(W)} first, then the notch`; fig.appendChild(cap);
+  }));
+};
+</script>
 <script src="../assets/carpenter.js?v=20261228a" data-src="index.html"></script>
 </body>
 </html>

@@ -1085,8 +1085,8 @@ const CABS = [
 ];
 // Shelf heights (bottom face, cm from tile). Uppers: daily zone below 205, stool zone above.
 const SHELF_H = { BC2: [45], CC1: [40], IC1: [45], UB1: [230], UB2: [205, 235], UB3: [205, 235], CU3: [222] };
-const DRAWERS = [ // IC2 drawer boxes for 500 mm side-mount channels (12.7 mm each side)
-  { code: 'IB2', front: 15, h: 7.5 }, { code: 'IB3', front: 22, h: 16 }, { code: 'IB4', front: 27, h: 20 },
+const DRAWERS = [ // IC2 drawer boxes for 500 mm side-mount channels (12.7 mm each side); at = box underside (8 mm bottom) from tile
+  { code: 'IB2', front: 15, h: 7.5, at: 66.7 }, { code: 'IB3', front: 22, h: 15, at: 43.1 }, { code: 'IB4', front: 27, h: 20, at: 11.7 },   // IB3 15 high: 6 mm clear of the grip backs above (59.5) and below (42.5)
 ];
 function cabPieces(c) {
   const bk = c.backT || BK, iw = c.W - 2 * T, sd = c.D - bk, P = [];
@@ -1128,12 +1128,12 @@ function cabPieces(c) {
       add('Top rail, back', 1, iw, 10, 17, '—');
       if (run) {   // one L-shaped shelf: full depth, and over the corner part it runs on behind CB3 / CB0 to the CC1 side
         const t2 = tab - 0.2;
-        add(`Shelf, fixed at 45, L-shaped (runs on behind ${behind})`, 1, iw - 0.2, sd + run - 0.2, 17, 'Front',
-          `Cut ${fmt(iw - 0.2)} × ${fmt(sd + run - 0.2)}, then notch out ${fmt(iw - 0.2 - t2)} × ${fmt(run)} at the ${door}-end front corner, so it is L-shaped: full depth to the box front (0.2 short) in front of ${door}, and over the ${corner} part a ${fmt(run)} tab runs on past the box front, behind ${behind}, to the CC1 side. Bottom at 45, screwed through both sides (the wall C side runs on behind ${behind} too); the tab end sits on a 3 × 3 batten on the outer face of the CC1 side. Fit it while building the box, before the top rails, and set the box in place before ${behind}`, { notch: [iw - 0.2 - t2, run] });
+        add(`Shelf, fixed at 45 from tile, L-shaped (runs on behind ${behind})`, 1, iw - 0.2, sd + run - 0.2, 17, 'Front',
+          `Cut ${fmt(iw - 0.2)} × ${fmt(sd + run - 0.2)}, then notch out ${fmt(iw - 0.2 - t2)} × ${fmt(run)} at the ${door}-end front corner, so it is L-shaped: full depth to the box front (0.2 short) in front of ${door}, and over the ${corner} part a ${fmt(run)} tab runs on past the box front, behind ${behind}, to the CC1 side. Its bottom face 45 from tile, screwed through both sides (the wall C side runs on behind ${behind} too); the tab end sits on a 3 × 3 batten on the outer face of the CC1 side. Fit it while building the box, before the top rails, and set the box in place before ${behind}`, { notch: [iw - 0.2 - t2, run] });
       }
       else if (c.kind === 'base') add('Shelf, adjustable', 1, iw - 0.2, sd - 3, 17, 'Front');
     }
-    add(c.backT ? 'Back panel (down to the floor)' : 'Back panel', 1, c.W, c.backT ? c.H + PLINTH : c.H, c.backT ? 17 : 8, '—', c.backT ? 'Runs down to the floor. Backing for the island back stone' : c.kind === 'sink' ? 'Cut-outs for waste (Ø5 at 40) and water (at 55)' : c.kind === 'hob' ? 'Hole Ø5 for the gas hose' : '');
+    add(c.backT ? 'Back panel (down to the floor)' : 'Back panel', 1, c.W, c.backT ? c.H + PLINTH : c.H, c.backT ? 17 : 8, '—', c.backT ? 'Runs down to the floor. Backing for the island back stone' : c.kind === 'sink' ? 'Cut-outs for waste (Ø5 at 40 from the box bottom) and water (at 55). Side position: mark from the real pipes on site' : c.kind === 'hob' ? 'Hole Ø5 for the gas hose: mark from the real gas point on site' : '');
     if (isBase) {   // WPC base frame instead of legs: the skirting is the front rail
       if (!c.backT) add('Base frame, back rail, on edge', 1, c.W, PLINTH, 17, '—', 'Against the wall, under the back of the box. Packed level on the tile, silicone along the floor');
       add('Base frame, cross rail under each side, on edge', c.id === 'IC3' ? 1 : 2, c.D - (c.backT || T) - FRAME.front - T, PLINTH, 17, '—',
@@ -1145,7 +1145,7 @@ function cabPieces(c) {
       add('Grip pocket floor, between drawers', 2, iw, 3, 17, 'Front', `At ${GBACK.mid.map(m => fmt(m[0])).join(' and ')}, under each grip back, to the box front. Closes the pockets. Seal strip on the front edge`);
       const bw = Math.floor((iw - 2.54) * 10) / 10;
       DRAWERS.forEach(d => {
-        add(`${d.code} drawer box side`, 2, 50, d.h, 17, 'Top', `Box ${fmt(bw)} wide × 50 deep × ${d.h} high`);
+        add(`${d.code} drawer box side`, 2, 50, d.h, 17, 'Top', `Box ${fmt(bw)} wide × 50 deep × ${d.h} high. Box underside ${fmt(d.at)} from tile: set the channels to this`);
         add(`${d.code} drawer box front + back`, 2, bw - 2 * T, d.h, 17, 'Top');
         add(`${d.code} drawer box bottom`, 1, bw, 50, 8, '—', 'Screwed under the box');
       });
@@ -1872,7 +1872,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   box(-1.5, 83.5, FRONT + 4, 85, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });
   box(-1.5, 0, 0, 83.5, { fill: 'var(--top)', stroke: 'var(--cab)', 'stroke-width': 0.8 });   // back stone cladding
   el('rect', { x: X(FRONT + 2.5), y: Y(83.5), width: 0.5 * k, height: 0.4 * k, fill: 'var(--sheet)' }, s);
-  const D = [{ f: [10.5, 37.5], b: [12.5, 32.5], c: 'IB4' }, { f: [40.5, 62.5], b: [43, 59], c: 'IB3' }, { f: [65.5, 80.5], b: [67.5, 75], c: 'IB2' }];
+  const D = [{ f: [10.5, 37.5], b: [12.5, 32.5], c: 'IB4' }, { f: [40.5, 62.5], b: [43.9, 58.9], c: 'IB3' }, { f: [65.5, 80.5], b: [67.5, 75], c: 'IB2' }];
   GBACK.mid.forEach(([a, z]) => { box(B_D - 4.7, a, B_D - 3, z, board); box(B_D - 3, a, B_D, a + GBACK.floor, board); });   // grip backs + pocket floors between the drawers
   D.forEach(d => {
     box(B_D - 50, d.b[0], B_D, d.b[1], { fill: 'none', stroke: 'var(--cab)', 'stroke-width': 0.9 });
@@ -2026,7 +2026,7 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   dimH(s, xb, w, FRIDGE.w - 8, '5 + 1.7 + 47.6 + 1.7', FRIDGE.w);
   // piece list: one row per box, all 10 high × 17 mm on edge
   const cell = (c, k) => { const q = cabPieces(c).find(p => p.name.startsWith('Base frame') && p.name.includes(k)); return q ? `${q.qty} × ${fmt(q.L)}` : '—'; };
-  const n = sk.length + 1 + base.reduce((a, c) => a + cabPieces(c).filter(p => p.name.startsWith('Base frame')).reduce((m, p) => m + p.qty, 0), 0);
+  const n = sk.length + base.reduce((a, c) => a + cabPieces(c).filter(p => p.name.startsWith('Base frame')).reduce((m, p) => m + p.qty, 0), 0);
   document.getElementById('frameKey').innerHTML = '<thead><tr><th>Under</th><th>Back rail</th><th>Cross rails (under the sides)</th><th>Front rail</th></tr></thead><tbody>' +
     base.map(c => `<tr><td class="code">${c.id}</td><td class="num">${cell(c, 'back rail')}</td><td class="num">${cell(c, 'cross rail')}</td><td class="num">${c.hidTo ? cell(c, 'front rail') + ' (corner part)' : 'skirting'}</td></tr>`).join('') +
     `<tr><td class="code">SK</td><td colspan="3">Skirtings = front rails: ${sk.map(p => `${p.code} ${fmt(p.L)}`).join(', ')}</td></tr>` +
@@ -2301,7 +2301,9 @@ carcassView('carI', 'I', ISL.len, 100, (s, Y) => {
   const tb = document.createElement('tbody');
   rows.forEach(u => {
     const h = u.y2 - u.y1;
-    const cut = ['door', 'drawer', 'pullout'].includes(u.kind) ? `${fmt(u.w - GAP)} × ${fmt(h - (u.exactH ? 0 : GAP))}` : '—';
+    const lp = LOOSE.find(p => p.code === u.code);   // fixed panels and fillers: the cut piece is larger than the space (runs on behind the next front)
+    const cut = ['door', 'drawer', 'pullout'].includes(u.kind) ? `${fmt(u.w - GAP)} × ${fmt(h - (u.exactH ? 0 : GAP))}`
+      : lp ? (Math.abs(lp.L - u.w) < Math.abs(lp.W - u.w) ? `${fmt(lp.L)} × ${fmt(lp.W)}` : `${fmt(lp.W)} × ${fmt(lp.L)}`) + ' (loose piece)' : '—';
     const edge = u.bevel ? 'Top 45°, back half' : u.push ? 'Push-to-open latch' : u.lip ? `Drops ${u.lip} below carcass` : '—';
     const tr = document.createElement('tr');
     tr.innerHTML = `<td class="code">${u.code}</td><td>${u.wall}</td><td>${u.part}</td>

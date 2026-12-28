@@ -74,12 +74,12 @@
       <figure><div id="wQ"></div><figcaption><b>First floor secondary</b> (Queen bed 168.6). Bed centre line = middle of the wall.</figcaption></figure>
       <figure><div id="wS"></div><figcaption><b>Ground floor secondary</b> (Queen). Bed centre line <b class="warn">12 left of the wall middle</b> (away from the door). Panel + table on the left only.</figcaption></figure>
     </div>
-    <div class="key"><span><i class="d"></i>cut in the panel</span><span>▭ grey dashed = steel plate (welder), behind the panel</span><span class="warn">Socket box: cut round the real box on site · switch board: Z 100 (cut in panel) or above 125</span></div>
+    <div class="key"><span><i class="d"></i>cut in the panel</span><span>▭ grey dashed = steel plate (welder), behind the panel</span><span class="warn">Socket box: cut round the real box on site · switch board: 100 from the floor (cut in panel) or above 125</span></div>
   </section>
 
   <!-- 4 · Panel pieces -->
   <section class="page">
-    <div class="ph"><span class="n">4</span><h2>Wall panel pieces P1, P2</h2><span class="u">BACK FACE UP = mirror · 90 high</span></div>
+    <div class="ph"><span class="n">4</span><h2>Wall panel pieces P1, P2</h2><span class="u">FRONT FACE shown · right piece = mirror · 90 high</span></div>
     <div class="row c21">
       <figure><div id="pP1"></div></figure>
       <figure><div id="pP2"></div></figure>
@@ -90,7 +90,8 @@
     </div>
     <ol class="chk">
       <li>Cut notches + window <b>before</b> fixing. Edge band both sides of each 6 mm gap, the top and the 2 outer ends.</li>
-      <li>4 Z-clip pairs per piece. Glue beads up and down (PU adhesive) on 2 mm packers. No screws on the face.</li>
+      <li>4 Z-clip pairs per piece (black marks). Glue beads up and down (PU adhesive) on 2 mm packers. No screws on the face.</li>
+      <li><b>Front face</b> of the panel max <b>2.0 from the wall</b>. Rebate (cut a pocket in the panel back) for each clip: depth = clip pair thickness less 2 mm, so the panel back sits on the packers.</li>
     </ol>
   </section>
 
@@ -98,7 +99,7 @@
   <section class="page">
     <div class="ph"><span class="n">5</span><h2>Floating table · 7 tables</h2><span class="u">BOX 40 × 30 × 15 · front open</span></div>
     <div class="row c3">
-      <figure><div id="tExp"></div><figcaption><b>Make the box first</b> (glue + screws, no screw heads on the top).</figcaption></figure>
+      <figure><div id="tExp"></div><figcaption><b>Make the box first.</b> Bottom: glue + screws up through the bottom into the sides and back. Top: glue + 2 small L-brackets inside each side (no screw heads on the top).</figcaption></figure>
       <figure><div id="tFront"></div><figcaption><b>Front view</b> · arms sit on the bottom board.</figcaption></figure>
       <figure><div id="tSide"></div><figcaption><b>Side cut</b> · 4 screws up into the arms.</figcaption></figure>
     </div>
@@ -127,7 +128,8 @@
     </div>
     <ol class="chk">
       <li>Dry-fit 3 boards, cut the 45° corners to suit, then edge band (top, bottom, S1 head end).</li>
-      <li>Screw <b>4 × 16 pan-head</b> through the holes the welder drilled (every 30, 2 per gap). Long bit 75 mm+. A 25 screw comes through the face!</li>
+      <li>Bottoms of S1 and S2 level (frame bottom). S2 is 1.5 taller: mitre its full height, its top 1.5 stands above S1 (mattress stop).</li>
+      <li>Screw <b>4 × 16 pan-head</b> through the holes the welder drilled (a screw about every 30 cm: 2 between each pair of cross rails). Long bit 75 mm+. A 25 screw comes through the face!</li>
       <li>Round the 2 foot corners a little (3 mm). Lift the bed to 45°: boards must not touch the panel or tables.</li>
     </ol>
   </section>
@@ -140,6 +142,10 @@
       <li>Cut the long 90 line first, then cross cut. Sizes are finished sizes.</li>
       <li>Check the bed and wall on site before cutting S1, S2 and P1 (mattress may differ by 1 – 2 cm).</li>
     </ol>
+  </section>
+  <section class="page">
+    <div class="ph"><span class="n">8</span><h2>Words used in this guide</h2><span class="u">ask the owner if anything is not clear</span></div>
+    <table class="words"><tbody><tr><td>Z-clip</td><td>pair of aluminium hooks: one on the wall, one on the panel back</td></tr><tr><td>Rebate</td><td>shallow pocket cut in the board back</td></tr><tr><td>Packer</td><td>thin 2 mm spacer between wall and panel</td></tr><tr><td>Shadow groove</td><td>6 mm gap between panels, black strip behind</td></tr><tr><td>Notch</td><td>corner piece cut out of a board</td></tr><tr><td>Mitre / 45°</td><td>45° cut so two boards meet with no edge showing</td></tr><tr><td>Long point</td><td>longest side of a 45° cut</td></tr><tr><td>Edge band</td><td>PVC strip glued on cut edges</td></tr><tr><td>PU adhesive</td><td>strong glue for boards to the wall</td></tr><tr><td>From the floor</td><td>height measured from the floor tile</td></tr></tbody></table>
   </section>
 </main>
 
@@ -261,12 +267,12 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   dH(s, 0, L, Y(90) - 8, f1(L) + ' (King)', fs, Y(90));
   dH(s, 0, 6.7, Y(0) + 10, '6.7', fs * .8, Y(0)); dH(s, L - 6.7, L, Y(0) + 10, '6.7', fs * .8, Y(0));
   dH(s, 0, 15, Y(82) - 3, '15', fs * .8); dH(s, L - 15, L, Y(82) - 3, '15', fs * .8);
-  dV(s, Y(90), Y(0), -8, '90', fs, 0); dV(s, Y(16), Y(0), L + 8, '16', fs, L);
-  dV(s, Y(90), Y(82), L + 16, '8', fs * .8, L); dV(s, Y(19), Y(0), L + 24, '19', fs * .8, L);
+  dV(s, Y(90), Y(0), -8, '90', fs, 0); dV(s, Y(16), Y(0), L + 8, '16 notch', fs, L);
+  dV(s, Y(90), Y(82), L + 16, '8 clip', fs * .8, L); dV(s, Y(19), Y(0), L + 24, '19 clip', fs * .8, L);
   text(s, L / 2, Y(0) + 18, 'GF-S: right notch 8.7 (no groove on the door side)', fs * .85, { fill: '#b42318' });
 })();
 (function () {
-  const fs = 4, L = P2len, s = svg('pP2', [-18, -22, L + 40, 138]), Y = z => 90 - z;
+  const fs = 4, L = P2len, s = svg('pP2', [-26, -22, L + 48, 138]), Y = z => 90 - z;
   poly(s, [[0, Y(0)], [L - 8.7, Y(0)], [L - 8.7, Y(16)], [L, Y(16)], [L, Y(90)], [0, Y(90)]], { fill: C.P2, stroke: '#5c3d20', 'stroke-width': .5 });
   band(s, 0, Y(90), L, Y(90), 1); band(s, 0, Y(90), 0, Y(0), 1); band(s, L, Y(90), L, Y(16), 1);
   cut(s, 9, Y(30.5), 32, 14, .4); text(s, 25, Y(22), 'WINDOW', fs * .8, { fill: '#b42318' });
@@ -278,8 +284,9 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   dH(s, 0, L, Y(90) - 8, f1(L), fs, Y(90));
   dH(s, 0, 9, Y(0) + 7, '9', fs * .8, Y(0)); dH(s, 9, 41, Y(0) + 7, '32', fs * .8, Y(0)); dH(s, L - 8.7, L, Y(0) + 7, '8.7', fs * .8, Y(0));
   dV(s, Y(90), Y(0), -7, '90', fs, 0);
-  dV(s, Y(30.5), Y(16.5), L + 6, '14', fs * .8); dV(s, Y(16.5), Y(0), L + 6, '16.5', fs * .8);
-  dV(s, Y(16), Y(0), L + 13, '16', fs * .8, L);
+  dV(s, Y(30.5), Y(16.5), L + 6, '14 window', fs * .8); dV(s, Y(16.5), Y(0), L + 6, '16.5', fs * .8);
+  dV(s, Y(16), Y(0), L + 13, '16 notch', fs * .8, L);
+  dH(s, 0, 5, Y(82) - 3, '5', fs * .8); dH(s, L - 5, L, Y(82) - 3, '5', fs * .8); dV(s, Y(90), Y(82), -14, '8 clip', fs * .75, 0); dV(s, Y(19), Y(0), -14, '19 clip', fs * .75, 0);
 })();
 (function () {
   const rows = ROOMS.map(r => `<tr><td><b>${r.name}</b></td><td class="sz">${f1(P1len(r))}</td><td class="q">1</td><td class="sz">${f1(P2len)}</td><td class="q">${r.door ? '1 (left)' : '2 (L + R)'}</td><td class="sz">${r.door ? '6.7 left · 8.7 right' : '6.7 both'}</td></tr>`);
@@ -291,7 +298,7 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   text(s, 2.5, 26, '17 mm', fs, { 'font-weight': 600 });
   text(s, 26, 4, '2 mm packer', fs * .85, { 'text-anchor': 'start' }); line(s, 25, 3, -7, 8, { 'stroke-width': .15 });
   text(s, 26, 12, 'Z-clip, rebated', fs * .85, { 'text-anchor': 'start' }); line(s, 25, 11, -4.5, 11, { 'stroke-width': .15 });
-  dH(s, -8, 11, -4, 'max 2.0 cm', fs, null);
+  dH(s, -8, 11, -4, 'face max 2.0 cm', fs, null);
 })();
 
 // ---- Page 5: table ----
@@ -314,14 +321,14 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   text(s, 50, 2, 'back (to wall)', fs * .8);
 })();
 (function () {
-  const s = svg('tFront', [-10, -10, 62, 34]), fs = 3, Y = z => 15 - z;
+  const s = svg('tFront', [-10, -10, 62, 38]), fs = 3, Y = z => 15 - z;
   rect(s, 0, Y(15), 40, 1.7, { fill: C.T1 }); rect(s, 0, Y(1.7), 40, 1.7, { fill: C.T1 });
   rect(s, 0, Y(13.3), 1.7, 11.6, { fill: C.T2 }); rect(s, 38.3, Y(13.3), 1.7, 11.6, { fill: C.T2 });
   rect(s, 1.7, Y(13.3), 36.6, 11.6, { fill: C.T5, opacity: .55 });
   [5, 32.5].forEach(x => rect(s, x, Y(4.2), 2.5, 2.5, { fill: '#2b2f31' }));
   band(s, 0, Y(15), 40, Y(15), .5); band(s, 0, Y(0), 40, Y(0), .5);
   dH(s, 0, 40, Y(15) - 3, '40', fs, Y(15)); dV(s, Y(15), Y(0), -3, '15', fs, 0);
-  dH(s, 0, 5, Y(0) + 5, '5', fs * .8, Y(0)); dH(s, 35, 40, Y(0) + 5, '5', fs * .8, Y(0));
+  dH(s, 0, 6.25, Y(0) + 5, '6.3', fs * .8, Y(0)); dH(s, 33.75, 40, Y(0) + 5, '6.3', fs * .8, Y(0)); text(s, 20, Y(0) + 9, 'to arm centres', fs * .7);
   text(s, 20, Y(8), 'T5 back (behind)', fs * .8);
   text(s, 46, Y(3), 'arm', fs * .8, { 'text-anchor': 'start' });
 })();
@@ -351,15 +358,15 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   };
   piece('T1', 40, 30, 14, 'top + bottom · band front + 2 ends · 3 mm round on front corners', (s) => { band(s, 0, 30, 40, 30, .7); band(s, 0, 0, 0, 30, .7); band(s, 40, 0, 40, 30, .7); text(s, 20, 34.5, 'FRONT', 2.6); [6.3, 33.7].forEach(x => [6.3, 20.3].forEach(y => el('circle', { cx: x, cy: y, r: .6, fill: '#b42318' }, s))); text(s, 20, 9, 'bottom: 4 screw holes', 2.2, { fill: '#fff' }); });
   piece('T2', 30, 11.6, 14, 'side · band the front edge', (s) => { band(s, 30, 0, 30, 11.6, .7); text(s, 33, 6, 'front', 2.4, { 'text-anchor': 'start' }); });
-  piece('T5', 36.6, 11.6, 7, 'back · 2 slots 3 × 3 for the arms', (s, fs) => { [4.55, 32.05].forEach(x => rect(s, x - 1.5, 11.6 - 3, 3, 3, { fill: '#fff', stroke: '#b42318', 'stroke-width': .2 })); dH(s, 0, 4.55, 11.6 + 4, '4.6', fs * .8, 11.6); dH(s, 32.05, 36.6, 11.6 + 4, '4.6', fs * .8, 11.6); });
+  piece('T5', 36.6, 11.6, 7, 'back · 2 slots 3 × 3, centres 4.6 from each end (= 6.3 from the table outside)', (s, fs) => { [4.55, 32.05].forEach(x => rect(s, x - 1.5, 11.6 - 3, 3, 3, { fill: '#fff', stroke: '#b42318', 'stroke-width': .2 })); dH(s, 0, 4.55, 11.6 + 4, '4.6', fs * .8, 11.6); dH(s, 32.05, 36.6, 11.6 + 4, '4.6', fs * .8, 11.6); });
 })();
 (function () {
-  const s = svg('tBr', [-8, -8, 110, 36]), fs = 3.8;
+  const s = svg('tBr', [-8, -8, 110, 42]), fs = 3.8;
   rect(s, 0, 0, 30, 13, { fill: '#9aa3a6', stroke: '#2b2f31', 'stroke-width': .3 });
   [[5, 1.5], [25, 1.5], [5, 11.5], [25, 11.5]].forEach(([x, y]) => el('circle', { cx: x, cy: y < 6 ? 1.5 + 0 : 11.5, r: 0.5, fill: '#fff', stroke: '#000', 'stroke-width': .15 }, s));
   [0, 27.5].forEach(x => rect(s, x, 5, 2.5, 2.5, { fill: '#2b2f31' }));
   text(s, 15, 8, 'T4', fs * 1.2, { 'font-weight': 700 });
-  dH(s, 0, 30, -2.5, '30', fs, 0); dV(s, 0, 13, -2.5, '13', fs, 0);
+  dH(s, 0, 30, -2.5, '30', fs, 0); dV(s, 0, 13, -2.5, '13', fs, 0); dH(s, 1.25, 28.75, 27, '27.5 arm centres', fs * .8, 7.5);
   text(s, 15, 19, 'Z 43 – 56 on the wall', fs * .85);
   // side view arm
   rect(s, 45, 0, .9, 13, { fill: '#2b2f31' }); rect(s, 45.9, 5, 28, 2.5, { fill: '#2b2f31' });
@@ -428,8 +435,8 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   const host = document.getElementById('sheets'), K = 0.4, SW = 244, SH = 122;
   const tables = n => { const a = []; for (let i = 0; i < n; i++) a.push(['T1', 40, 30], ['T1', 40, 30]); for (let i = 0; i < n; i++) a.push(['T2', 11.6, 30], ['T2', 11.6, 30]); return a; };
   const sheets = ROOMS.map((r, i) => ({ t: `Sheet ${i + 1} · ${r.name}`, top: [['P1', P1len(r), 90], ['P2', P2len, 90, 'left']], bot: tables(r.tables) }));
-  sheets.push({ t: 'Sheet 5 · right side pieces', top: ROOMS.filter(r => !r.door).map(r => ['P2', P2len, 90, r.id + ' R']), bot: [] });
-  sheets.push({ t: 'Sheet 6 · bed covers + table backs', strips: [...Array(8).fill(['S1', SIDE, SC.h]), ...ROOMS.map(r => ['S2', FW[r.bed] + 2 * T, SC.hf, r.id])], after: Array(7).fill(['T5', 36.6, 11.6]) });
+  sheets.push({ t: 'Sheet 5 · right side pieces + table backs', top: ROOMS.filter(r => !r.door).map(r => ['P2', P2len, 90, r.id + ' R']), bot: Array(6).fill(['T5', 36.6, 11.6]), bot2: [['T5', 36.6, 11.6]] });
+  sheets.push({ t: 'Sheet 6 · bed side + foot boards', strips: [...Array(8).fill(['S1', SIDE, SC.h]), ...ROOMS.map(r => ['S2', FW[r.bed] + 2 * T, SC.hf, r.id])], after: [] });
   sheets.forEach((sh, i) => {
     const fig = document.createElement('figure'); fig.id = 'sh' + i; host.appendChild(fig);
     const s = svg(fig.id, [-12, -13, SW + 16, SH + 23]), fs = 8;
@@ -439,9 +446,12 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
       if (w > 30 && h > 20) { const tt = c + (tag ? ' ' + tag : ''); text(s, x + w / 2, y + h / 2 - 3, tt, Math.min(fs * 1.4, w * 1.45 / tt.length), { fill: '#fff', 'font-weight': 700 }); text(s, x + w / 2, y + h / 2 + 9, `${f1(w)} × ${f1(h)}`, Math.min(fs * 1.2, w * 1.45 / 11), { fill: '#fff', 'font-weight': 700 }); }
       else { const t = small || c, f = Math.min(h < 10 ? h * .8 : fs * .85, w * 1.4 / t.length); text(s, x + w / 2, y + h / 2 + f * .36, t, f, { fill: '#fff', 'font-weight': 700 }); } };
     if (sh.top) { let x = 0; sh.top.forEach(([c, w, h, tg]) => { pc(c, x, 0, w, h, tg); x += w + K; }); dV(s, 0, 90, -3, '90', fs, 0); }
-    if (sh.bot && sh.bot.length) { let x = 0; sh.bot.forEach(([c, w, h]) => { pc(c, x, 90 + K, w, h, null, c === 'T1' ? 'T1 40×30' : 'T2'); x += w + K; }); dV(s, 90.4, 120.4, -3, '30', fs * .8, 0); text(s, 2, 128, 'T2 = 11.6 × 30', fs * .8, { 'text-anchor': 'start' }); }
+    const lab = c => c === 'T1' ? 'T1 40×30' : c === 'T5' ? 'T5' : 'T2';
+    if (sh.bot && sh.bot.length) { let x = 0; sh.bot.forEach(([c, w, h]) => { pc(c, x, 90 + K, w, h, null, lab(c)); x += w + K; });
+      if (sh.bot[0][0] === 'T1') { dV(s, 90.4, 120.4, -3, '30', fs * .8, 0); text(s, 2, 128, 'T2 = 11.6 × 30', fs * .8, { 'text-anchor': 'start' }); } else text(s, 2, 128, 'T5 = 36.6 × 11.6 (table backs, 7)', fs * .8, { 'text-anchor': 'start' }); }
+    if (sh.bot2) { let x = 0; sh.bot2.forEach(([c, w, h]) => { pc(c, x, 90 + K + 11.6 + K, w, h, null, lab(c)); x += w + K; }); }
     if (sh.strips) { let y = 0; sh.strips.forEach(([c, w, h, tg]) => { pc(c, 0, y, w, h, null, `${c}${tg ? ' ' + tg : ''} · ${f1(w)} × ${f1(h)}`); y += h + K; });
-      text(s, 2, SH + 7, 'T5 = 36.6 × 11.6', fs * .8, { 'text-anchor': 'start' });
+      if (sh.after.length) text(s, 2, SH + 7, 'T5 = 36.6 × 11.6', fs * .8, { 'text-anchor': 'start' });
       let x = 0; sh.after.forEach(([c, w, h]) => { if (x + w > SW) { x = 0; y += h + K; } pc(c, x, y, w, h, null, 'T5'); x += w + K; }); }
     dH(s, 0, SW, -3, '244', fs, null);
     const cap = document.createElement('figcaption'); cap.innerHTML = `<b>${sh.t}</b>`; fig.appendChild(cap);

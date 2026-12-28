@@ -113,7 +113,7 @@ svg text.halo { paint-order: stroke; stroke: var(--wallfill); stroke-width: 0.35
     <div class="sheet-head"><h2>Side section and mitre detail</h2><span class="tag">Cut through the middle bay · cm</span></div>
     <div class="draw small-draw" id="section"></div>
     <ul class="verify">
-      <li><b>Cleat:</b> two 17 mm WPC strips, 8 wide, 220 long, each cut lengthwise at 45°. Wall strip: bevel up, facing the wall, screwed with 6 anchors with its top 1.7 below the box top. Box strip: bevel down, glued and screwed under the top panel at the back. Lift the box on and it locks down by its own weight.</li>
+      <li><b>Cleat:</b> two 17 mm WPC strips, 8 wide, 220 long, each with one long edge bevelled at 45° (the saw tilted, cut along the length). Wall strip: bevel up, facing the wall, screwed with 6 anchors with its top 1.7 below the box top. Box strip: bevel down, glued under the top panel at the back and screwed down through the top into its edge. Lift the box on and it locks down by its own weight.</li>
       <li><b>Anti-tilt:</b> 2 small L-brackets (50 × 50) inside the bottom bays at the back, screwed to the bottom panel and the wall.</li>
       <li><b>Mitres:</b> 45° on all 4 outer corners, PU glue, then one 25 × 25 L-bracket inside each corner at the back (hidden behind the dividers' cable gap).</li>
       <li><b>Dividers:</b> 26.6 deep, flush with the front, so 3.4 cm stays free at the back for cables and the cleat. Fixed with 2 small L-brackets each (top and bottom, at the back).</li>
@@ -160,9 +160,9 @@ svg text.halo { paint-order: stroke; stroke: var(--wallfill); stroke-width: 0.35
   <section class="sheet" id="hwFix">
     <div class="sheet-head"><h2>Fixing details</h2><span class="tag">F1–F4 · each detail has its own scale · cm</span></div>
     <div class="fixgrid">
-      <figure id="F1"><div id="fixCleat"></div><figcaption><b>F1 · French cleat and wall anchors (H1).</b> Wall strip bevel up, its top 1.7 below the box top line (53.3 from the floor). Drill 6 holes Ø8, nylon anchors, 50 mm screws through the strip. Box strip bevel down, glued and screwed up into the top panel with 35 mm screws every 20. Lift the box on and push it down.</figcaption></figure>
+      <figure id="F1"><div id="fixCleat"></div><figcaption><b>F1 · French cleat and wall anchors (H1).</b> Wall strip bevel up, its top 1.7 below the box top line (53.3 from the floor). Drill 6 holes Ø8, nylon anchors, 50 mm screws through the strip. Box strip bevel down, glued under the top panel and screwed down through the top into the strip's edge with 35 mm screws every 20 (heads sunk, then capped). Lift the box on and push it down.</figcaption></figure>
       <figure id="F2"><div id="fixTilt"></div><figcaption><b>F2 · Anti-tilt L-bracket 50 × 50 (H2).</b> In the middle of each end bay, tight in the back corner. 2 screws down into the bottom panel, 1 anchor and screw into the wall. Fit it after the box hangs on the cleat.</figcaption></figure>
-      <figure id="F3"><div id="fixCorner"></div><figcaption><b>F3 · Corner and divider brackets (H3, H4).</b> Corners: glue the 45° mitre, clamp, then one 25 × 25 bracket inside each corner at the back, 2 short screws each leg. Dividers: one 25 × 25 bracket at the top and one at the bottom, at the back edge, in the 3.4 cable gap so they stay hidden.</figcaption></figure>
+      <figure id="F3"><div id="fixCorner"></div><figcaption><b>F3 · Corner and divider brackets (H3, H4).</b> Corners: glue the 45° mitre, clamp, then one 25 × 25 bracket inside each corner at the back, 2 short screws each leg. Dividers: one 25 × 25 bracket at the top and one at the bottom, on the divider's side face right at its back edge (inside the bay, not in the 3.4 cable gap: at the top the 2 cleat strips fill that gap).</figcaption></figure>
       <figure id="F4"><div id="fixCable"></div><figcaption><b>F4 · Conduit and sockets (H5, H6).</b> Electrician's job, before the wall is painted. Also a short wire from the middle-bay box to the H7 foot-light tube under the box, on its own switch. 32 mm conduit recessed straight down the wall centre from the box behind the TV (105) to the box in the middle bay (40). Keep the cleat anchors at least 25 to each side of it.</figcaption></figure>
     </div>
   </section>
@@ -307,11 +307,11 @@ const board = { fill: 'var(--board)', stroke: 'var(--boardline)', 'stroke-width'
 
 // ---- Sheet cutting layout (244 × 122) ----
 const PARTS = [
-  { code: 'T1', name: 'Top', qty: 1, l: BOX.L, w: BOX.D, note: '45° mitre both ends. Edge-band the front edge' },
-  { code: 'T2', name: 'Bottom', qty: 1, l: BOX.L, w: BOX.D, note: '45° mitre both ends. Edge-band the front edge' },
-  { code: 'T3', name: 'Side', qty: 2, l: BOX.H, w: BOX.D, note: '45° mitre top and bottom ends. Edge-band the front edge' },
+  { code: 'T1', name: 'Top', qty: 1, l: BOX.L, w: BOX.D, note: '45° mitre both ends; length is the long point (outside face). Edge-band the front edge' },
+  { code: 'T2', name: 'Bottom', qty: 1, l: BOX.L, w: BOX.D, note: '45° mitre both ends; length is the long point (outside face). Edge-band the front edge' },
+  { code: 'T3', name: 'Side', qty: 2, l: BOX.H, w: BOX.D, note: '45° mitre top and bottom ends; length is the long point (outside face). Edge-band the front edge' },
   { code: 'T4', name: 'Divider', qty: 2, l: BOX.H - 2 * T, w: BOX.D - CLEAT, note: 'Flush with the front, 3.4 short of the wall. Edge-band the front edge' },
-  { code: 'T5', name: 'Cleat strip', qty: 2, l: 220, w: 8, note: 'Cut lengthwise at 45°: one for the wall, one under the box top' },
+  { code: 'T5', name: 'Cleat strip', qty: 2, l: 220, w: 8, note: 'One long edge bevelled 45° on each: one for the wall, one under the box top' },
 ];
 (function () {
   const s = svgIn('layout', [-14, -10, 274, 145]);
@@ -425,7 +425,7 @@ const HWP = (() => {
     { n: 1, mark: '<rect x="1" y="3" width="14" height="6" fill="#d9d4cc" stroke="#6f675c" stroke-dasharray="2 1"/><circle cx="8" cy="6" r="2" fill="#fff" stroke="#1d2a2e"/>', name: 'French cleat (2 strips T5) + 6 wall anchors', qty: '1 pair + 6', where: `Wall strip ${fmt(c.x1)} to ${fmt(c.x2)} from the box's left end, its top at ${fmt(c.top)} from the floor. Anchors at ${HWP.anchors.map(fmt).join(', ')}: the middle two are 25 each side of the conduit.`, fix: '#F1', fixT: 'F1' },
     { n: 2, mark: '<rect x="5" y="3" width="6" height="6" fill="#b7791f"/>', name: 'Anti-tilt L-bracket 50 × 50 + anchor', qty: 2, where: `Back corner of the bottom panel, in the middle of the two end bays (${fmt(HWP.tilt[0])} and ${fmt(HWP.tilt[1])} from the left end).`, fix: '#F2', fixT: 'F2' },
     { n: 3, mark: '<path d="M5 9V3h6" fill="none" stroke="#1f6f78" stroke-width="2"/>', name: 'L-bracket 25 × 25, corners', qty: 4, where: 'Inside each of the 4 mitred corners, at the back.', fix: '#F3', fixT: 'F3' },
-    { n: 4, mark: '<rect x="5" y="3" width="6" height="6" fill="#1f6f78"/>', name: 'L-bracket 25 × 25, dividers', qty: 4, where: `Top and bottom of each divider at its back edge (dividers at ${HWP.divs.map(x => fmt(x)).join(' and ')} from the left end).`, fix: '#F3', fixT: 'F3' },
+    { n: 4, mark: '<rect x="5" y="3" width="6" height="6" fill="#1f6f78"/>', name: 'L-bracket 25 × 25, dividers', qty: 4, where: `Top and bottom of each divider, on its side face at the back edge (divider left faces at ${HWP.divs.map(x => fmt(x)).join(' and ')} from the box's left end).`, fix: '#F3', fixT: 'F3' },
     { n: 5, mark: '<path d="M1 6h14" stroke="#1f6f78" stroke-width="2.4" stroke-dasharray="4 1.5"/>', name: '32 mm PVC conduit + 2 boxes', qty: '1 run', where: `In the wall on the centre line (${fmt(HWP.mid)} from the box's left end), from ${PIPE.topY} down to ${PIPE.botY}.`, fix: '#F4', fixT: 'F4' },
     { n: 6, mark: '<rect x="4" y="2" width="8" height="8" fill="#fff" stroke="#1f6f78"/>', name: 'Switch + socket board', qty: 2, where: `One behind the TV at ${PIPE.topY}, one inside the middle bay at ${PIPE.botY}.`, fix: '#F4', fixT: 'F4' },
     { n: 7, mark: '<rect x="1" y="5" width="14" height="3" fill="none" stroke="#1f6f78" stroke-dasharray="2 1"/>', name: 'LED T5 tube light 1100 mm (Luker LT5-24P, 24 W, neutral white), foot light', qty: 1, where: `Under the bottom panel, centred (${fmt(HWP.mid - 55)} to ${fmt(HWP.mid + 55)} from the box's left end), about 10 back from the front edge so it is not seen; lights the floor below. Own switch, wired from the middle-bay box (H6).`, fix: '#F4', fixT: 'F4' },

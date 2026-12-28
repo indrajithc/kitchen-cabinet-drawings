@@ -265,7 +265,7 @@ svg .warn { fill: var(--open); font-size: 7px; font-family: var(--sans); }
     <div class="tbl"><table id="wallCut"></table></div>
     <h3>Sheet cutting layouts · 6 sheets of 17 mm WPC, 8 × 4 ft (244 × 122)</h3>
     <div class="wsheets" id="wallSheets"></div>
-    <p class="note">Sheets (8 × 4 ft, 244 × 122): one sheet per room takes the centre piece + one side piece (King 183.9 + 57 = 240.9 fits the 244) and both tables from the 32 strip left over; a 5th sheet takes the other 3 side pieces (3 × 57). <b>Sheet 6</b> takes the 12 side cover boards (8 side boards 7.2 wide and 4 foot boards 8.7 wide, all cut along the 244) and the 7 table backs T5. <b>6 sheets</b> for all 4 rooms.</p>
+    <p class="note">Sheets (8 × 4 ft, 244 × 122): one sheet per room takes the centre piece + one side piece (King 183.9 + 57 = 240.9 fits the 244) and both tables from the 32 strip left over; a 5th sheet takes the other 3 side pieces (3 × 57) and the 7 table backs T5 from the strip below them. <b>Sheet 6</b> takes the 12 side cover boards (8 side boards 7.2 wide and 4 foot boards 8.7 wide, all cut along the 244), with about 1 cm to spare across the sheet. <b>6 sheets</b> for all 4 rooms.</p>
  </section>
 
   <section class="sheet" id="hwWhere">
@@ -799,8 +799,8 @@ function wallFront(host, r, big) {
   const tablePieces = n => { const a = []; for (let i = 0; i < n; i++) a.push(['T1', 40, 30, 'top'], ['T1', 40, 30, 'bottom']); for (let i = 0; i < n; i++) a.push(['T2', 11.6, 30, 'side'], ['T2', 11.6, 30, 'side']); return a; };
   const sheets = ROOMS.map(r => ({ title: `Sheet ${ROOMS.indexOf(r) + 1} · ${r.name}`, top: [['P1', fW[r.bed] + (WALLROOM[r.id].sides.includes('R') ? 0 : SC.t), 90, 'centre'], ['P2', 57, 90, 'left side']], bottom: tablePieces(WALLROOM[r.id].sides.length) }));
   const extra = ROOMS.filter(r => WALLROOM[r.id].sides.includes('R'));
-  sheets.push({ title: 'Sheet 5 · right side pieces', top: extra.map(r => ['P2', 57, 90, r.id + ' right']), bottom: [] });
-  sheets.push({ title: 'Sheet 6 · side cover boards (all 4 beds)', top: [], bottom: [], strips: [...Array.from({ length: 8 }, () => ['S1', SIDE_LEN, SC.h, 'side']), ...ROOMS.map(r => ['S2', fW[r.bed] + 2 * SC.t, SC.hf, r.id + ' foot'])], after: Array.from({ length: 7 }, () => ['T5', 36.6, 11.6, 'back']) });
+  sheets.push({ title: 'Sheet 5 · right side pieces + table backs', top: extra.map(r => ['P2', 57, 90, r.id + ' right']), bottom: Array.from({ length: 6 }, () => ['T5', 36.6, 11.6, 'back']), bottom2: [['T5', 36.6, 11.6, 'back']] });
+  sheets.push({ title: 'Sheet 6 · side cover boards (all 4 beds)', top: [], bottom: [], strips: [...Array.from({ length: 8 }, () => ['S1', SIDE_LEN, SC.h, 'side']), ...ROOMS.map(r => ['S2', fW[r.bed] + 2 * SC.t, SC.hf, r.id + ' foot'])] });
   const colors = { P1: '#c49a6c', P2: '#d8b48c', T1: '#a77d55', T2: '#8a6440', T5: '#9b7048', S1: '#b88a5c', S2: '#8a6440' };
   sheets.forEach(sh => {
     const fig = document.createElement('figure'); host.appendChild(fig);
@@ -815,6 +815,7 @@ function wallFront(host, r, big) {
       x += w + K; }); return x; };
     if (sh.top.length) put(sh.top, 0);
     if (sh.bottom.length) put(sh.bottom, 90 + K);
+    if (sh.bottom2) put(sh.bottom2, 90 + K + 11.6 + K);   // second row of table backs
     if (sh.strips) { let y = 0; sh.strips.forEach(([c, w, h, nm]) => {   // long strips along the 244, one per row
       el('rect', { x: 0, y, width: w, height: h, fill: colors[c], stroke: '#5c3d20', 'stroke-width': 0.4 }, sv); used += w * h;
       el('text', { x: w / 2, y: y + h / 2 + 1.5, 'text-anchor': 'middle', style: 'font-size:4px', fill: '#fff' }, sv, `${c} · ${fmt(w)} × ${fmt(h)} ${nm}`);
