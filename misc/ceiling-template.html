@@ -72,8 +72,8 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
        ['p2', 277, 190, 'Single cut-outs for the kitchen, dressing, hall and bay window lights, actual size'], ['p3', 277, 190, 'Single cut-outs for the toilet, stair and outdoor lights, actual size']];
   document.getElementById('pages').innerHTML = PAGES.map(([id, w, h, al]) => `<div class="page" style="aspect-ratio:${w}/${h};max-width:${w * 3.78}px"><svg id="${id}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${al}"></svg></div>`).join('');
 
-  // ---- bedroom group of 2 (LAGCOB07 S2): 2 holes in a straight row, centres 82 (1.2 cm between bodies: as close as they fit); the group centre is midway ----
-  { const c = 'LAGCOB07 S2', d = cut(c).d, bd = bodyD(c), cc = 82, gap = cc - bd, n = ROOMS.reduce((a, [, , it]) => a + it.filter(i => i[0] === c && /groups of 2/.test(i[3])).reduce((b, i) => b + i[1] / 2, 0), 0);
+  // ---- bedroom group of 2 (LEAGCOB07): 2 holes in a straight row, centres 76 (1.2 cm between bodies: as close as they fit); the group centre is midway ----
+  { const c = 'LEAGCOB07', d = cut(c).d, bd = bodyD(c), cc = 76, gap = cc - bd, n = ROOMS.reduce((a, [, , it]) => a + it.filter(i => i[0] === c && /groups of 2/.test(i[3])).reduce((b, i) => b + i[1] / 2, 0), 0);
     const red = t => t.replace('<text', '<text class="dimt"');
     const hole = (x, y, k) => `<circle class="body" cx="${x}" cy="${y}" r="${bd / 2}"/><circle class="cut" cx="${x}" cy="${y}" r="${d / 2}"/>` + cross(x, y, d / 2 + 6) + T(x, y + d / 2 + 6, 5, k, 'middle', 600);
     const y = 92, xm = 138.5, xa = xm - cc / 2, xb = xm + cc / 2, yd = y + bd / 2 + 14, yg = y + bd / 2 + 5, g1 = xa + bd / 2, g2 = xb - bd / 2;
@@ -99,7 +99,7 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
     const q = c => `${QTY[c]} pcs`;
     { document.getElementById('p2').innerHTML = head('Kitchen, dressing, hall and bay window: one cut-out each, actual size (1:1)')
       + circ(['LNPR12N'], 80, 102, `kitchen 4, dressing 4 · ${q('LNPR12N')} with spare`) + rect('LCOB602SQ', 212, 60, `hall · ${q('LCOB602SQ')} with spare`)
-      + circ(['LDR05 MTL'], 212, 132, 'single: master bedroom bay window, 2 pcs');
+      + circ(['LEAGCOB07'], 212, 132, 'single: master bedroom bay window, 2 pcs');
     document.getElementById('p3').innerHTML = head('Toilets, staircase and outdoor: one cut-out each, actual size (1:1)')
       + circ(['LVR08D', 'LECOBB07 RG'], 60, 95, 'toilet dry areas, outdoor ceilings') + circ(['LAGCOB12'], 145, 95, 'staircase') + circ(['LAGBCOB07 BK'], 225, 95, 'outdoor, over the stair window'); }
   }

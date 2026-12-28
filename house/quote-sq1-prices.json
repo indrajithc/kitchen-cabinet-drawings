@@ -127,6 +127,10 @@
   "LSD02|": "LESD02V1 MRP ₹470 vs ₹750: about ₹270 each at their discount, vs ₹357.",
   "LMTDR100|": "LMTDR100N MRP ₹2,950 vs ₹3,180: about ₹1,740 each at their discount, vs ₹1,890.",
   "LMR14|3-in-1": "₹454 → ₹515 each incl. GST.",
-  "LT510P|NW": "Amount ₹177.12 + GST for 1 × ₹88.56: about ₹104 too much incl. GST."
+  "LT510P|NW": "Amount ₹177.12 + GST for 1 × ₹88.56: about ₹104 too much incl. GST.",
+  "LEAGCOB07|WW": "Rate given by the shop after the quote: ₹384 each (incl. GST), 36 = ₹13,824."
+ },
+ "said": {
+  "LEAGCOB07": 384
  }
 }

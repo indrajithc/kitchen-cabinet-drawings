@@ -110,7 +110,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
       <li><b>LSD02</b> ×2 → <b>LESD02V1</b> ×2</li>
       <li><b>LMTDR100</b> ×3 → <b>LMTDR100N</b> (if it suits the fixed LMTCHRC2MBK track)</li>
     </ul>
-    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms now LDR05 MTL WW (Duro 5 W, hole Ø 65). Questions for the call are on the Dec 2026 page (with ?price).
+    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms and the bay window now LEAGCOB07 WW, white body (Luxen E1 anti-glare COB 7 W, hole Ø 55) ×36: LDR05 MTL is no longer on the list. Questions for the call are on the Dec 2026 page (with ?price).
   </div>
   <script>document.getElementById('decLink').href += location.search;</script>
   <div class="cards" id="cards"></div>
@@ -130,7 +130,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
   <ul class="foot">
     <li>The arithmetic is correct except one line: LT510P NW (quantity 1, amount for 2). The tax is added correctly.</li>
     <li class="pc">"Estimate for missing items" uses the same discount the shop gave on the rest (their rate as a share of MRP), so it is only a guide.</li>
-    <li>Quantities already include the spares (LDR05 MTL +2, LVR08D +1, LNPR12N +1, LCOB602SQ +1).</li>
+    <li>Quantities already include the spares (LEAGCOB07 +2, LVR08D +1, LNPR12N +1, LCOB602SQ +1).</li>
   </ul>
 </main>
 <script src="lights-data.js"></script>
@@ -169,8 +169,7 @@ const QUOTED = [
 // ---- our line → their line, the verdict and the advice ----
 // st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
 const MAP = {
-  'LDR05 MTL|WW': [1, 'qty', '<b>Make it 2</b> (bay window only). The bedrooms changed to LAGCOB07 S2 (below).'],
-  'LAGCOB07 S2|WW': [0, 'mis', '<b>Missing (new).</b> LAGCOB07 S2 WW ×34, white body: Corvus S2 anti-glare COB 7 W, hole Ø 55, for the 4 bedrooms (8 each, groups of 2) + 2 spare. Ask the beam angle (36° or wider) and the same rate as LAGBCOB07 S2.'],
+  'LEAGCOB07|WW': [0, 'mis', '<b>Missing (new), in place of LDR05 MTL ×52 (line 1).</b> LEAGCOB07 WW ×36, white body: Luxen E1 anti-glare COB 7 W (Energy Series), hole Ø 55, for the 4 bedrooms (8 each, groups of 2), the bay window 2 and 2 spare. Rate given by the shop (see Price). Ask the beam angle (36° or wider). All 36 from one batch.'],
   'LVR08D|NW': [2, 'ok', 'Correct.'],
   'LBKRDSL10|WH': [3, 'ok', 'Correct.'],
   'LNPR12N|NW': [4, 'ok', 'Correct.'],
@@ -226,7 +225,7 @@ const MAP = {
       const qs = q ? (q.w !== undefined ? q : (P[q.same || q.code] || P[code] || {})) : null;
       const mrpA = MRP[code] ? `${inr(MRP[code].mrp)} per ${u(unit)}` : 'ask';
       let body = '';
-      if (q) { if (PRICED && q.rate && !q.qtyText && u(q.unit) === u(unit)) adj += (qty - q.qty) * q.rate * 1.18;   // our quantity vs theirs (e.g. LDR05 MTL 52 → 2)
+      if (q) { if (PRICED && q.rate && !q.qtyText && u(q.unit) === u(unit)) adj += (qty - q.qty) * q.rate * 1.18;   // our quantity vs theirs
         const img = q.img ? `quote-img/${q.img}.jpg` : q.mine ? `../misc/img/luker/${q.mine}.jpg` : "";
         body = `<table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">We asked</th><th scope="col">They quoted (line ${q.n})</th></tr></thead><tbody>
           ${row('Photo', photo(p.img ? `../misc/img/luker/${p.img}.jpg` : ''), photo(img), false)}
@@ -243,7 +242,7 @@ const MAP = {
           ${row('Written in the quote', '—', '“' + esc(q.desc) + '”', false)}
         </tbody></table>`;
       } else {
-        const est = MRP[code] ? MRP[code].mrp * qty * share : 0; misEst += est;
+        const said = (QP.said || {})[code], est = said ? said * qty : MRP[code] ? MRP[code].mrp * qty * share : 0; misEst += est;   // said: a rate the shop gave since the quote (incl. GST)
         body = `<table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">We asked</th><th scope="col">They quoted</th></tr></thead><tbody>
           ${row('Photo', photo(p.img ? `../misc/img/luker/${p.img}.jpg` : ''), '<span class="none-q">Not quoted</span>', false)}
           ${row('Code', `<span class="code">${esc(code)}</span>`, '—', false)}
@@ -254,13 +253,13 @@ const MAP = {
           ${row('Body colour', esc(p.body), '—', false)}
           ${row('Light colour', col ? cc(col) : '—', '—', false)}
           ${row('Quantity', `${qty} ${u(unit)}`, '—', false)}
-          ${PRICED ? row('MRP', mrpA, '—', false) + row('Estimate at their discount', '—', est ? 'about ' + inr(est) : 'ask', false) : ''}
+          ${PRICED ? row('MRP', mrpA, '—', false) + row(said ? 'Rate they gave (incl. GST)' : 'Estimate at their discount', '—', said ? `${inr(said)} each · ${inr(est)}` : est ? 'about ' + inr(est) : 'ask', false) : ''}
         </tbody></table>`;
       }
       if (st !== 'ok' || m[3]) ask.push(`<b>${esc(code)}${col ? ' ' + esc(col) : ''} × ${qty}${unit === 'm' ? ' m' : ''}</b>: ${m[2].replace(/<[^>]+>/g, '')}`);
       html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(code)}${col ? '&col=' + encodeURIComponent(col) : ''}">Show in 3D ↗</a></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
     });
-    QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
+    QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; if (PRICED && q.rate) adj -= (q.amount ?? q.qty * q.rate) * 1.18; /* a quoted line not on our list comes off */ html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
     document.getElementById('rows').innerHTML = html;
     document.getElementById('ask').innerHTML = ask.map(a => `<li>${a}</li>`).join('');
     const total = QP.total || 0;
