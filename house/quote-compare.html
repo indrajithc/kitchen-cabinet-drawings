@@ -142,7 +142,7 @@ const QUOTED = [
   { n: 3, desc: 'LBKRDSL10 WH', code: 'LBKRDSL10', col: 'WH', qty: 4, unit: 'pc', mine: 'lbkrdsl10' },
   { n: 4, desc: 'LNPR12 N NW', code: 'LNPR12N', col: 'NW', qty: 9, unit: 'pc', mine: 'lnpr12n' },
   { n: 5, desc: 'LCOB602SQ NW', code: 'LCOB602SQ', col: 'NW', qty: 10, unit: 'pc', mine: 'lcob602sq' },
-  { n: 6, desc: 'LAGBCOB12 RG NW', code: 'LAGBCOB12RG', col: 'NW', qty: 2, unit: 'pc', name: 'Corvus anti-glare COB 12 W, black body, rose-gold reflector', w: '12 W', size: 'check with the shop', cut: 'check with the shop', body: 'Black, rose-gold reflector', avail: 'WH, WW, NW' },
+  { n: 6, desc: 'LAGBCOB12 RG NW', code: 'LAGBCOB12RG', img: 'lagbcob12rg', col: 'NW', qty: 2, unit: 'pc', name: 'Corvus COB downlight 38°, black body, rose-gold reflector', w: '12 W, 38° beam', size: 'Ø 85 × 79 mm', cut: 'Ø 74 mm', body: 'Black, rose-gold reflector', avail: 'WH, WW, NW' },   // Luker price list May + Dec 2026
   { n: 7, desc: 'LMR14 3IN1', code: 'LMR14', col: '3-in-1', qty: 4, unit: 'pc', mine: 'lmr14' },
   { n: 8, desc: 'LT520P WW', code: 'LT520P', col: 'WW', qty: 2, unit: 'pc', mine: 'lt520p' },
   { n: 9, desc: 'LT524 NW', code: 'LT524', same: 'LT5-24P', col: 'NW', qty: 2, unit: 'pc', mine: 'lt5-24p' },
@@ -169,12 +169,13 @@ const QUOTED = [
 // ---- our line → their line, the verdict and the advice ----
 // st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
 const MAP = {
-  'LDR05 MTL|WW': [1, 'ok', 'Correct.'],
+  'LDR05 MTL|WW': [1, 'qty', '<b>Make it 2</b> (bay window only). The bedrooms changed to LAGCOB07 S2 (below).'],
+  'LAGCOB07 S2|WW': [0, 'mis', '<b>Missing (new).</b> LAGCOB07 S2 WW ×34, white body: Corvus S2 anti-glare COB 7 W, hole Ø 55, for the 4 bedrooms (8 each, groups of 2) + 2 spare. Ask the beam angle (36° or wider) and the same rate as LAGBCOB07 S2.'],
   'LVR08D|NW': [2, 'ok', 'Correct.'],
   'LBKRDSL10|WH': [3, 'ok', 'Correct.'],
   'LNPR12N|NW': [4, 'ok', 'Correct.'],
   'LCOB602SQ|NW': [5, 'ok', 'Correct.'],
-  'LAGCOB12|NW': [6, 'alt', '<b>Wrong body.</b> They quoted LAGBCOB12RG (black body, rose-gold reflector, a dearer model). <b>Ask for LAGCOB12 NW</b>, white body: it matches the white ceiling and costs less.'],
+  'LAGCOB12|NW': [6, 'alt', '<b>Different model.</b> They quoted LAGBCOB12RG: black body with a rose-gold reflector, a <b>wider 38° beam</b> (ours is 25°, so the light reaches the steps from 5.7 m up) and a <b>bigger hole, Ø 74</b> (ours Ø 69). It is also a dearer model. <b>Ask for LAGCOB12 NW</b>, white body.'],
   'LMR14|3-in-1': [7, 'ok', 'Correct, but the rate went up from the first quote: ask why.', 1],
   'LT520P|WW': [8, 'ok', 'Correct.'],
   'LT5-24P|NW': [9, 'ok', 'Written “LT524 NW”. LT524P (4 ft) is not made in NW, so make sure it is <b>LT5-24P NW</b>, the 1100 mm tube.', 1],
@@ -212,7 +213,7 @@ const MAP = {
     if (PRICED) { QUOTED.forEach(q => Object.assign(q, (QP.lines || {})[q.n])); document.body.classList.add('priced'); }
     // the shop's discount: their rate incl. GST as a share of MRP, over all quoted lines
     const qInc = QUOTED.reduce((a, q) => a + q.qty * (q.rate || 0) * 1.18, 0), qMrp = QUOTED.reduce((a, q) => a + q.qty * (q.mrp || 0), 0), share = qMrp ? qInc / qMrp : 0;
-    const used = new Set(); let html = '', misEst = 0; const cnt = { ok: 0, col: 0, alt: 0, bad: 0, mis: 0, qty: 0 }; const ask = [];
+    const used = new Set(); let html = '', misEst = 0, adj = 0; const cnt = { ok: 0, col: 0, alt: 0, bad: 0, mis: 0, qty: 0 }; const ask = [];
     const u = un => un === 'm' ? 'm' : 'pc';
     const norm = v => String(v || '').replace(/\s+/g, '').toLowerCase();
     const row = (label, a, b, cmp = true) => `<tr><th scope="row">${label}</th><td>${a ?? '—'}</td><td class="${cmp && b !== undefined && norm(strip(a)) !== norm(strip(b)) ? 'd' : ''}">${b ?? '—'}</td></tr>`;
@@ -225,7 +226,7 @@ const MAP = {
       const qs = q ? (q.w !== undefined ? q : (P[q.same || q.code] || P[code] || {})) : null;
       const mrpA = MRP[code] ? `${inr(MRP[code].mrp)} per ${u(unit)}` : 'ask';
       let body = '';
-      if (q) {
+      if (q) { if (PRICED && q.rate && !q.qtyText && u(q.unit) === u(unit)) adj += (qty - q.qty) * q.rate * 1.18;   // our quantity vs theirs (e.g. LDR05 MTL 52 → 2)
         const img = q.img ? `quote-img/${q.img}.jpg` : q.mine ? `../misc/img/luker/${q.mine}.jpg` : "";
         body = `<table class="cmp"><thead><tr><th scope="col">Spec</th><th scope="col">We asked</th><th scope="col">They quoted (line ${q.n})</th></tr></thead><tbody>
           ${row('Photo', photo(p.img ? `../misc/img/luker/${p.img}.jpg` : ''), photo(img), false)}
@@ -265,7 +266,7 @@ const MAP = {
     const total = QP.total || 0;
     document.getElementById('cards').innerHTML = [
       [cnt.ok, 'correct'], [cnt.col, 'right product, wrong colour'], [cnt.alt + cnt.bad, `different product (${cnt.bad} to reject)`], [cnt.mis, 'missing'], [cnt.qty, 'quantity / extra'],
-      ...(!PRICED ? [] : [[inr(total), 'quotation total (incl. GST)'], [`${Math.round(share * 100)}%`, 'their rate as a share of MRP'], ['≈ ' + inr(misEst), 'estimate for missing items'], ['≈ ' + inr(total + misEst), 'likely total once complete']])
+      ...(!PRICED ? [] : [[inr(total), 'quotation total (incl. GST)'], [`${Math.round(share * 100)}%`, 'their rate as a share of MRP'], ['≈ ' + inr(misEst), 'estimate for missing items'], ['≈ ' + inr(total + misEst + adj), 'likely total once complete (quantities corrected)']])
     ].map(([v, t]) => `<div class="card"><b>${v}</b><span>${t}</span></div>`).join('');
     // filters
     const rows = [...document.querySelectorAll('#rows .itm')];
