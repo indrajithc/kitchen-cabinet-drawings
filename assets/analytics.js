@@ -24,7 +24,8 @@
   const viewer = ls('an_viewer') || '';
 
   const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
-  const on = !local && !ls('an_notrack') && !!(GA_ID || GTM_ID);
+  const framed = (() => { try { return window.top !== window; } catch { return true; } })();   // a drawing page loaded inside a carpenter guide (assets/carpenter.js) is not a visit
+  const on = !local && !framed && !ls('an_notrack') && !!(GA_ID || GTM_ID);
   const debug = q.has('andebug');   // logs every event to the console, even on localhost
 
   window.dataLayer = window.dataLayer || [];

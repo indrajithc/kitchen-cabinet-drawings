@@ -14,6 +14,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | Kitchen drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/ |
 | Kitchen 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/3d.html |
 | Kitchen PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/kitchen-plan.pdf |
+| Kitchen carpenter guide | https://indrajithc.github.io/kitchen-cabinet-drawings/kitchen/carpenter-guide.pdf |
 | Bed drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/ |
 | Bed 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/3d.html |
 | Bed PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/beds-plan.pdf |
@@ -21,6 +22,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | TV unit drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/ |
 | TV unit 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/3d.html |
 | TV unit PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/tv-unit-plan.pdf |
+| TV unit carpenter guide | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/carpenter-guide.pdf |
 
 Handy 3D links (add to the end of a 3D page link):
 
@@ -58,19 +60,25 @@ This folder is a **static website**. Upload the whole folder to any static host 
 index.html              Home page: list of projects (kitchen now, TV unit and wardrobes later)
 assets/site.css         Shared header and nav for every page
 assets/nav3d.js         Shared 3D controls: move pad, zoom + / −, double-click to set the centre
+assets/carpenter.css    Shared look of the 3 carpenter guides (A4 landscape pages, step pictures, tables)
+assets/carpenter.js     Fills the kitchen and TV carpenter guides: loads the drawing page in a hidden frame and copies its drawings (with their styles) and tables, so the guide never has its own numbers. Needs http (GitHub Pages or a local server), not file://
 assets/cutsheet.js      Shared cutting sheets for tile / stone workers (pieces, cut-outs with distances, mitred edges): basin boxes on misc/index.html, slab layout on kitchen/index.html
 kitchen/index.html      Kitchen drawings, schedule, cut list, hardware, install order (prints to PDF)
 kitchen/3d.html         Kitchen 3D model (rotate, walk, colour swatches, works on phones). Tap a shutter, drawer or the oil pull-out to open just that one; Open buttons for all shutters, all drawers, close all.
                         Link options: ?full-screen=true opens it filling the screen, ?view=corner|b|c|island|top picks the start view
 kitchen/kitchen-plan.pdf   68-page A4 print set for workers (Download PDF button)
+kitchen/carpenter.html  Carpenter guide: pictures + numbers, A4 landscape. 6 step pictures (kitchen/img/carpenter/: base frame + skirting, base boxes, stone top, upper boxes, fronts, top fillers; fridge hidden), a doors off / doors on page (corner + island pictures), a handle-free page (grip gap close-ups, open shutters, upper shutter drop, + grip details A–C), then copied live from kitchen/index.html: codes, plan, base frame, boxes, shutter fronts, island, shutter list, cut list, loose pieces + board totals, sink cabinet, drawers + oil pull-out, hardware plan, fixing details, every sheet layout with its cutting order and piece table
+kitchen/carpenter-guide.pdf 31-page print of the kitchen carpenter guide (no prices)
 beds/index.html         Floating bed frames: rooms, frame plan, side views, pivot detail, steel cut list, bed wall (panel, side tables, side cover) cut list + sheet layouts, buying list, cost
 beds/3d.html            Bed 3D model: room picker, lift slider (0–45°, mattress off), dimensions (incl. wall panel, table and side cover board sizes), toggles for wall panel + side tables and side cover, show frame without ply. Link options ?room=GF-M|FF-M|GF-S|FF-S&lift=45&full-screen=true
 beds/wakefit.html       Mattresses + pillows list for the Wakefit salesperson: summary with photos (beds/img/wakefit/) and OK boxes, memory-foam pillow option, by room, notes on exact size, open questions. Prices (Amazon.in, 26 Dec 2026) in beds/wakefit-prices.json, shown only with ?price. PDF (no prices): beds/wakefit-list.pdf.
 tv/index.html           TV unit: wall elevation, side section, mitre detail, sheet cutting layout, cut list, hardware
 tv/3d.html              TV unit 3D: TV 55″/65″, colours, see-through, cables. Link options ?view=front|corner|side|top&tv=65&full-screen=true
 tv/tv-unit-plan.pdf     8-page A4 print set for the carpenter
+tv/carpenter.html       Carpenter guide: pictures + numbers, A4 landscape. 5 step pictures + done (tv/img/carpenter/: wall cleat, box, top + corner brackets, hang + anti-tilt, LED tube), then copied live from tv/index.html: wall view, side cut, sheet layout, cut list, hardware plan, fixing details
+tv/carpenter-guide.pdf  6-page print of the TV unit carpenter guide
 beds/beds-plan.pdf      26-page A4 print set for the welder and carpenter (frame + bed wall + side cover)
-beds/carpenter.html     Carpenter guide for the bed wall: pictures + numbers, little text, A4 landscape. 6 step pictures (beds/img/carpenter/, made by tools/carpenter-steps.mjs from the bed 3D), wall marking from the bed centre line, P1/P2 with notches, window and Z-clips, table pieces T1/T2/T5 + bracket, side cover S1/S2 with mitres and fixing, 6 sheet layouts in finished sizes (P1 = frame − 0.6, GF-S frame + 1.4; P2 56.7)
+beds/carpenter.html     Carpenter guide for the bed wall: pictures + numbers, little text, A4 landscape. 6 step pictures (beds/img/carpenter/, made by tools/carpenter-steps.mjs from the bed 3D); its sizes are typed in the page (check it after a bed wall change), wall marking from the bed centre line, P1/P2 with notches, window and Z-clips, table pieces T1/T2/T5 + bracket, side cover S1/S2 with mitres and fixing, 6 sheet layouts in finished sizes (P1 = frame − 0.6, GF-S frame + 1.4; P2 56.7)
 beds/carpenter-guide.pdf 7-page print of the carpenter guide (no prices)
 wardrobes/index.html    Pocket wardrobes: front and inside elevations, side section, plan, front schedule, cut list, sheet cutting layout
 wardrobes/3d.html       Wardrobe 3D: W1 / W2 picker, open shutters, drawers and locker, shutter colours, clothes, see-through. Link options ?w=W1|W2&view=front|corner|close|top&open=true&full-screen=true
@@ -87,7 +95,7 @@ house/lights-data.js    The one lights list (products, rooms, quotation lines) u
 house/lights-prices.json   Luker MRP and DLP per code (May 2026); loaded only by house/lights.html?price and the misc Products tab
 house/lights-quotation-v2.pdf   A4 print of the Lights list v2 (no prices). Page 1 is a summary table for the salesperson to check (name, body colour, light colour, code, qty, tick box); detail pages with photos follow: bedrooms LDR05 MTL, toilets LVR08D (dry area) + LBKRDSL10 IP65 (shower, cool white), kitchen / dressing LNPR12N (fallback LVR12D), work area ceiling LT5-24P tube, strip spare (WW 60 m, outdoor 48 m, profile 24 × 2 m), staircase LAGCOB12, FF family living 3 × LCOB602SQ, GF family living 4 × LMTLN20, under-bed LT510P 10 W, kitchen panels over the counter edges, 1 vent-ring driver at the fan panel, hall drivers LSD12
 house/fans.html         Fans list (Luker, from lukerindia.com, 26 Dec 2026): the 7 fan points from the 3D view (6 ceiling, 1 wall; no exhausts) with photo, model, Luker colour name and SKU. All Luker. Bedrooms white: GF master and FF bedroom 1 Nano XL BLDC with remote, GF secondary bedroom Nano XL Standard (normal, regulator on board D3), FF bedroom 2 (main) Size Zero Crown, dining + kitchen black Size Zero Neo ×2, main hall wall fan black Tornado Neo (remote; Luker has no BLDC wall fan). Order list, other options, open questions. Photos misc/img/luker/fans/; online prices in house/fans-prices.json, shown only with ?price.
-assets/analytics.js     Visitor analytics on every page (not tools/). GA4 (+ optional Clarity / GTM): IDs at the top, empty = off. Off on localhost and with ?notrack. Per-person links with ?u=<code>. Events: section_view, ui_click, ui_change, search, scroll_depth, three_d_interact, three_d_tag_open, three_d_piece_open, file_download, print, copy_text, js_error, page_leave (engaged_sec, scroll_pct, sections_seen, three_d_sec). ?andebug logs events to the console.
+assets/analytics.js     Visitor analytics on every page (not tools/). GA4 (+ optional Clarity / GTM): IDs at the top, empty = off. Off on localhost, with ?notrack, and inside a frame (a carpenter guide loading its drawing page). Per-person links with ?u=<code>. Events: section_view, ui_click, ui_change, search, scroll_depth, three_d_interact, three_d_tag_open, three_d_piece_open, file_download, print, copy_text, js_error, page_leave (engaged_sec, scroll_pct, sections_seen, three_d_sec). ?andebug logs events to the console.
 house/lights-quotation.pdf   v1 (earlier) A4 print of the Lights list, kept for reference
 house/lights-dec2026.html   Quotation from the Luker Dec 2026 price lists (main + Energy Series, w.e.f. 28.12.2026): what changed from the Lights list (LSD12 → LESD10V1, LSD02 → LESD02V1, LMTDR100 → LMTDR100N) and the full list with the new codes, plus a Premium panel option column for the panel lines (LDR05 MTL → LEPR05D or LIPR03 N, or the Energy Series anti-glare LAGDR05, Luna 5 W, hole Ø 71, photo misc/img/luker/lagdr05.jpg; LNPR12N → fallback LVR12D); no prices unless ?price (MRP) or ?price=dlp, which load house/lights-prices-dec2026.json, compare with the May total and show a checklist of questions for the call with the shop (not printed)
 house/lights-prices-dec2026.json   Luker MRP and DLP per code, Dec 2026 lists (also the parts of the light ideas)
@@ -96,11 +104,11 @@ house/lights-quotation-dec2026.pdf   A4 print of house/lights-dec2026.html (no p
 luker-*-dec2026*.ignore.pdf   The Dec 2026 Luker price lists (git-ignored)
 C4100.ignore.pdf   Main door order (Cuirass PO C4100, 24.01.2026): painted GI single pivot door 147.5 × 239.5, frame 241 × 100 × 1.5 mm with sill and architrave, SS pivot hinges right, digital lock, 6 ft SS handle both sides, lens, Asian Paints Mineshaft 8285 matt (git-ignored; drawn in house/3d.html)
 readme.md               This file: full context, every decision and size
-tools/                  Helper scripts to sync the readme, tables and PDF; export-elec-plan.mjs writes house/elec-plan.json
+tools/                  Helper scripts to sync the readme, tables and PDF; export-elec-plan.mjs writes house/elec-plan.json; carpenter-steps.mjs makes the carpenter guide step pictures and PDFs
 .nojekyll               Tells GitHub Pages to serve files as they are
 ```
 
-Every kitchen page has a header with **Drawings**, **3D view**, **Download PDF** (saves the PDF to the phone or computer, for offline use) and **Print / Save as PDF** (the browser prints the live page using the same A4 layout).
+Every kitchen page has a header with **Drawings**, **3D view**, **Carpenter guide**, **Download PDF** (saves the PDF to the phone or computer, for offline use) and **Print / Save as PDF** (the browser prints the live page using the same A4 layout).
 
 ### Add the next project (TV unit, wardrobes)
 
@@ -192,8 +200,9 @@ Private preview copies exist at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEen
 
 - `tools/sync.py`: copies the project context, key decisions and decision log from this readme into `kitchen/index.html`, keeps the budget out of the site, refreshes the readme tables from the page, and regenerates `kitchen/kitchen-plan.pdf`. Needs Python 3, Chromium and `pdfinfo`.
 - `tools/preview.py`: makes stand-alone copies of the kitchen pages (no site header) for the Claude preview links.
+- `tools/carpenter-steps.mjs`: with the site on `http://localhost:8000` (`python3 -m http.server 8000`), renders the step pictures of the 3 carpenter guides from the 3D pages (`beds/`, `kitchen/`, `tv/` `img/carpenter/`) and prints `carpenter-guide.pdf` for each. `node tools/carpenter-steps.mjs [beds|kitchen|tv] [--no-pics] [--no-pdf]`. The 3D pages expose `PAGE3D` / `KITCHEN3D` (scene, camera, controls) for it.
 
-Run `python3 tools/sync.py` after any change to the kitchen data or this readme.
+Run `python3 tools/sync.py` after any change to the kitchen data or this readme, then `node tools/carpenter-steps.mjs` to refresh the carpenter guides.
 
 ### Make the PDF again
 

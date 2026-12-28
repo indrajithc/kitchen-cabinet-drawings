@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen · Carpenter Guide</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="../assets/carpenter.css?v=20261228a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Kitchen carpenter guide: every drawing and table is copied live from index.html (assets/carpenter.js); step pictures from tools/carpenter-steps.mjs */
+.mh80 svg { max-height: 80mm; } .mh95 svg { max-height: 95mm; } .mh110 svg { max-height: 110mm; } .mh130 svg { max-height: 130mm; } .mh60 svg { max-height: 60mm; } .mh70 svg { max-height: 70mm; }
+#codes table { font-size: .78rem; } #codes td { padding: 1px 4px; }
+.figs3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .figs3 figcaption { font-size: .78rem; }
+.figs5 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .figs5 svg { max-height: 62mm; } .figs5 figcaption { font-size: .7rem; line-height: 1.25; }
+@media print { #codes table { font-size: 7pt; } .figs3 figcaption { font-size: 7.4pt; } .figs5 figcaption { font-size: 6.4pt; } }
+</style>
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Kitchen pages">
+      <span class="crumb">Kitchen</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="carpenter.html" aria-current="page">Carpenter guide</a>
+      <a class="btn-dl" href="carpenter-guide.pdf" download="Kitchen-Carpenter-Guide.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="page">
+    <div class="ph"><span class="n">1</span><h2>Kitchen · what we make</h2><span class="u">ALL SIZES IN CM · 17 mm 3-layer prelam WPC · handle-free</span></div>
+    <div class="row c12">
+      <figure><img src="img/carpenter/done.jpg" alt="Finished kitchen: base cabinets, island, upper cabinets, stone top"></figure>
+      <div style="display:grid;gap:6px;align-content:start">
+        <div class="big"><b>No handles.</b> Grip gap 3 cm under the stone and between drawers. Soft-close hinges. <b>3 mm gap</b> between shutters.</div>
+        <div class="big" data-text="#nest > p.note"></div>
+        <div class="src t" id="codes" data-table="#context table"><span class="loading">loading…</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">2</span><h2>Fitting order · 6 steps</h2><span class="u">gas, water, waste, electrical done first</span></div>
+    <div class="row c3 steps">
+      <figure class="step"><span class="no">1</span><img src="img/carpenter/step1.jpg" alt="Step 1: base frame and skirting on the floor"><figcaption><b>Base frame</b> (17 mm on edge, 10 high, no legs): skirting, back rails, cross rails. Pack level, silicone to the tile. Page 5.</figcaption></figure>
+      <figure class="step"><span class="no">2</span><img src="img/carpenter/step2.jpg" alt="Step 2: base boxes on the frame"><figcaption><b>Base boxes</b> BC1, BC2, CC1 + island IC1–IC3, screwed down into the rails. Every top at <b>83.5</b> (BC1 <b>81.8</b>). Screw neighbours together.</figcaption></figure>
+      <figure class="step"><span class="no">3</span><img src="img/carpenter/step3.jpg" alt="Step 3: stone top, sink and hob"><figcaption>Sink sub-top on BC1 first. Then <b>stone worker</b>: slab, sink, hob. Wait 24 h.</figcaption></figure>
+      <figure class="step"><span class="no">4</span><img src="img/carpenter/step4.jpg" alt="Step 4: upper boxes on the wall"><figcaption><b>Upper boxes</b> UB1, UB2, UB3, then CU2 (round the hood), CU3. Bottom line <b>164</b>, top <b>264</b>. Then C1.</figcaption></figure>
+      <figure class="step"><span class="no">5</span><img src="img/carpenter/step5.jpg" alt="Step 5: shutters and drawer fronts"><figcaption><b>Shutters, drawers, oil pull-out.</b> 3 mm gaps. Every shutter closes fully (soft-close).</figcaption></figure>
+      <figure class="step"><span class="no">6</span><img src="img/carpenter/step6.jpg" alt="Step 6: top fillers to the false ceiling"><figcaption><b>Top fillers</b> F-B, F-C, scribed to the false ceiling (268). Silicone along slab and walls.</figcaption></figure>
+    </div>
+    <ol class="chk">
+      <li>Mark level lines on the walls: <b>10</b> (base box bottom), <b>83.5</b> (stone underside), <b>164</b> (upper line), <b>264</b> (upper top).</li>
+    </ol>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">3</span><h2>The idea · doors off, doors on</h2><span class="u">same boxes, fronts added last</span></div>
+    <div class="row c2">
+      <figure><img src="img/carpenter/off-corner.jpg" alt="Kitchen with all shutters and drawers off: open boxes"><figcaption><b>Doors off.</b> Plain boxes: sides, bottom, shelves, back, grip backs.</figcaption></figure>
+      <figure><img src="img/carpenter/on-corner.jpg" alt="Kitchen with all shutters and drawers on"><figcaption><b>Doors on.</b> Flat fronts, no handles, 3 mm gaps. Edges line up top to bottom.</figcaption></figure>
+      <figure><img src="img/carpenter/off-island.jpg" alt="Island and wall C base without fronts"><figcaption><b>Island, doors off:</b> IC1 corner, IC2 drawers (grip backs between), IC3 oil pull-out.</figcaption></figure>
+      <figure><img src="img/carpenter/on-island.jpg" alt="Island and wall C base with fronts"><figcaption><b>Island, doors on.</b> 3 cm grip gaps under the stone and between drawers.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">4</span><h2>Handle-free · how the doors open</h2><span class="u">no handles · no push latches · soft-close</span></div>
+    <div class="row" style="grid-template-columns:repeat(4,1fr)">
+      <figure><img src="img/carpenter/grip.jpg" alt="Close-up: grip gap under the stone above a base shutter"><figcaption><b>Base:</b> 3 cm gap under the stone. Fingers in, pull the shutter top.</figcaption></figure>
+      <figure><img src="img/carpenter/grip-open.jpg" alt="Close-up: base shutter opened"><figcaption>Opens on a <b>soft-close hinge</b>, closes fully by itself.</figcaption></figure>
+      <figure><img src="img/carpenter/under.jpg" alt="Looking up at the upper shutters: their bottom edge drops below the box"><figcaption><b>Upper:</b> shutter drops <b>2.5 below</b> the box. Pull from below.</figcaption></figure>
+      <figure><img src="img/carpenter/open.jpg" alt="All shutters and drawers open"><figcaption><b>Drawers:</b> 3 cm gap between fronts, grip back behind each gap.</figcaption></figure>
+    </div>
+    <div class="figs3 src mh80" data-figs="#sec-handle-free-details figure"></div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">5</span><h2>Plan + base frame</h2><span class="u">from above · walls A, B, C</span></div>
+    <div class="row c2">
+      <div class="src mh95" data-svg="plan"><span class="loading">loading…</span></div>
+      <div class="src mh95" data-svg="framePlan"></div>
+    </div>
+    <div class="src t" data-table="#frameKey"></div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">6</span><h2>Boxes · shutters removed</h2><span class="u">height from the tile</span></div>
+    <div class="row c2">
+      <figure><h3>Wall B</h3><div class="src mh130" data-svg="carB"></div></figure>
+      <figure><h3>Wall C</h3><div class="src mh130" data-svg="carC"></div></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">7</span><h2>Shutter fronts · walls B and C</h2><span class="u">B1… = shutter codes</span></div>
+    <div class="row c2">
+      <figure><h3>Wall B</h3><div class="src mh130" data-svg="elevB"></div></figure>
+      <figure><h3>Wall C</h3><div class="src mh130" data-svg="elevC"></div></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">8</span><h2>Island</h2><span class="u">working face</span></div>
+    <div class="row c2">
+      <figure><h3>Boxes</h3><div class="src mh80" data-svg="carI"></div></figure>
+      <figure><h3>Fronts</h3><div class="src mh80" data-svg="elevI"></div></figure>
+    </div>
+    <figure><h3>Shutter closing and overlay · top view (mm)</h3><div class="src mh70" data-svg="detOverlay"></div></figure>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">9</span><h2>Shutter list</h2><span class="u">cut size = space less 3 mm gap</span></div>
+    <div class="src t" data-table="#sched"></div>
+  </section>
+
+  <section class="page flow">
+    <div class="ph"><span class="n">10</span><h2>Cut list · box by box</h2><span class="u">length × width · edge band</span></div>
+    <div class="src t" data-table="#cut"></div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">11</span><h2>Panels, fillers, skirting · board totals</h2><span class="u">loose pieces</span></div>
+    <div class="src t" data-table="#loose"></div>
+    <div class="src t" data-table="#hw" data-drop="bought"></div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">12</span><h2>Sink cabinet BC1</h2><span class="u">sub-top under the stone</span></div>
+    <div class="row c3">
+      <figure><h3>Side cut</h3><div class="src mh130" data-svg="detSink"></div></figure>
+      <figure><h3>Top view</h3><div class="src mh110" data-svg="sinkTop"></div></figure>
+      <figure><h3>Front cut</h3><div class="src mh110" data-svg="sinkFront"></div></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">13</span><h2>Drawers IC2 · oil pull-out IC3</h2><span class="u">front on the right</span></div>
+    <div class="row c2">
+      <figure><h3>Drawer cabinet IC2 · side cut</h3><div class="src mh130" data-svg="detDrawer"></div></figure>
+      <figure><h3>Oil pull-out IC3 · front and side</h3><div class="src mh130" data-svg="detPull"></div></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">14</span><h2>Hardware: where it goes</h2><span class="u">H1 – H8</span></div>
+    <div class="row c12">
+      <div class="src mh110" data-svg="hwPlan"></div>
+      <div class="src t" data-table="#hwKey"></div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="ph"><span class="n">15</span><h2>Fixing details</h2><span class="u">F1 – F5</span></div>
+    <div class="figs5 src" data-figs="#hwFix figure"></div>
+  </section>
+
+  <section class="page flow">
+    <div class="ph"><span class="n">16</span><h2>Sheet cutting · every sheet</h2><span class="u">8 × 4 ft · 4 mm saw cut · 5 mm edge trim · write sheet + number + code on the back</span></div>
+    <ol class="chk">
+      <li>Check the real sheet size first. Rip each strip along the full length, then crosscut. Edge band after cutting.</li>
+      <li>Shutters and drawer fronts (dark fill) keep their height along the sheet length.</li>
+    </ol>
+    <div class="nsheets" data-sheets="#nest .nsheet"></div>
+  </section>
+</main>
+<script src="../assets/carpenter.js?v=20261228a" data-src="index.html"></script>
+</body>
+</html>
