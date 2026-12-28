@@ -6,7 +6,7 @@
 <title>Bed Wall · Carpenter Guide</title>
 <link rel="stylesheet" href="../assets/site.css?v=20261212c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/carpenter.css?v=20261228a">
+<link rel="stylesheet" href="../assets/carpenter.css?v=20261228b">
 <style>
 /* Bed wall carpenter guide: same sizes as beds/index.html#wall (typed here, check both after a change). Step pictures: tools/carpenter-steps.mjs */
 /* drawing heights so each topic fits one A4 landscape page */
@@ -395,7 +395,7 @@ function clips(s, xs, Y, fs) { xs.forEach(x => [19, 82].forEach(z => rect(s, x -
   text(s, xe - 4, W / 2 + 20, '45°', fs, { 'text-anchor': 'end', fill: '#b42318', 'font-weight': 700 });
   // screw marks: about every 30
   for (let x = x0 + 15; x < xe - 10; x += 30) [[x, 2.5], [x, W - 2.5]].forEach(([a, b]) => line(s, a, b, a, b + (b < W / 2 ? -3 : 3), { stroke: '#b42318', 'stroke-width': .8 }));
-  text(s, x0 + 8, 16, 'red = screw from inside, ~every 30', fs * .8, { fill: '#b42318', 'text-anchor': 'start' });
+  text(s, x0 + 8, 16, 'short marks = screw from inside, ~every 30', fs * .8, { fill: '#b42318', 'text-anchor': 'start' });
 })();
 (function () {
   const s = svg('sPieces', [-6, -12, 214, 76]), fs = 6;
