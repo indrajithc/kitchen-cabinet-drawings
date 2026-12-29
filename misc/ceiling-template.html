@@ -69,7 +69,7 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
 
   // ---- pages (A4): the bedroom pair, then the single cut-outs ----
   const PAGES = [['p1', 277, 190, 'One bedroom group of 2 downlights, actual size'],
-       ['p2', 277, 190, 'Single cut-outs for the kitchen, dressing, hall and bay window lights, actual size'], ['p3', 277, 190, 'Single cut-outs for the toilet, stair and outdoor lights, actual size']];
+       ['p2', 277, 190, 'Single cut-outs for the kitchen, dressing and hall lights, actual size'], ['p3', 277, 190, 'Single cut-outs for the toilet, stair and outdoor lights, actual size']];
   document.getElementById('pages').innerHTML = PAGES.map(([id, w, h, al]) => `<div class="page" style="aspect-ratio:${w}/${h};max-width:${w * 3.78}px"><svg id="${id}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${al}"></svg></div>`).join('');
 
   // ---- bedroom group of 2 (LCOBR07 N): 2 holes in a straight row, centres 100 (1.6 cm between bodies: as close as they fit); the group centre is midway ----
@@ -97,11 +97,10 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
     const rect = (code, cx, cy, extra) => { const k = cut(code); return `<rect class="cut" x="${cx - k.w / 2}" y="${cy - k.h / 2}" width="${k.w}" height="${k.h}"/>` + cross(cx, cy, 6) + lab([code], cx, cy + k.h / 2 + 10, extra); };
     const head = (t) => T(6, 9, 5, t, 'start', 600) + T(6, 15.5, 3.4, 'Cut one, fit the light, then cut the rest. Check every size against the real fitting first.') + ruler(168, 26);
     const q = c => `${QTY[c]} pcs`;
-    { document.getElementById('p2').innerHTML = head('Kitchen, dressing, hall and bay window: one cut-out each, actual size (1:1)')
-      + circ(['LNPR12N'], 80, 102, `kitchen 4, dressing 4 · ${q('LNPR12N')} with spare`) + rect('LCOB602SQ', 212, 60, `hall · ${q('LCOB602SQ')} with spare`)
-      + circ(['LCOBR07 N'], 212, 132, 'single: master bedroom bay window, 2 pcs');
+    { document.getElementById('p2').innerHTML = head('Kitchen, dressing and hall: one cut-out each, actual size (1:1)')
+      + circ(['LNPR12N'], 80, 102, `kitchen 4, dressing 4 · ${q('LNPR12N')} with spare`) + rect('LCOB602SQ', 212, 60, `hall · ${q('LCOB602SQ')} with spare`);
     document.getElementById('p3').innerHTML = head('Toilets, staircase and outdoor: one cut-out each, actual size (1:1)')
-      + circ(['LVR08D', 'LECOBB07 RG'], 60, 95, 'toilet dry areas, outdoor ceilings') + circ(['LAGCOB12'], 145, 95, 'staircase') + circ(['LAGBCOB07 BK'], 225, 95, 'outdoor, over the stair window'); }
+      + circ(['LVR08D', 'LECOBB07 RG'], 60, 95, 'toilet dry areas, bay window, outdoor ceilings') + circ(['LAGCOB12'], 145, 95, 'staircase') + circ(['LAGBCOB07 BK'], 225, 95, 'outdoor, over the stair window'); }
   }
 })();
 </script>

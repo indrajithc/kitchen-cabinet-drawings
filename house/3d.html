@@ -1200,8 +1200,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       else { box(Math.min(x, a), Math.max(x, a), y - 20, y + 20, z - 1.5, z + 1.5, E.body); }
       const [c, d] = out(x, y, n, 4.2); if (along === 'x') box(x - 19, x + 19, Math.min(y, d), Math.max(y, d), z - 1.6, z - 1.2, E.led); else box(Math.min(x, c), Math.max(x, c), y - 19, y + 19, z - 1.6, z - 1.2, E.led);
       el(`Mirror light bar (Luker Lita T10 LMR14, 14 W, 3-IN-1 colour, about 40 long), ${where}`, `${fl(z)}, on the wall at X ${x}, Y ${y}, Z ${z}`, a, b, z); }
-    function neo8(x, y, z, where) { beamCone(x, y, z - 2, flo(z), 100, 'N'); cyl(x, y, z - 1.5, z, 5, E.rim); cyl(x, y, z - 2, z - 1.5, 3.8, E.led);
-      el(`Round concealed LED downlight (Luker Vito LVR08D, 8 W, white, Ø 10, cut-out Ø 7.5), ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
+    function neo8(x, y, z, where, col = 'N') { beamCone(x, y, z - 2, flo(z), 100, col); cyl(x, y, z - 1.5, z, 5, E.rim); cyl(x, y, z - 2, z - 1.5, 3.8, E.led);
+      el(`Round concealed LED downlight (Luker Vito LVR08D, 8 W, white, ${col === 'W' ? 'warm white 3000 K, ' : ''}Ø 10, cut-out Ø 7.5), ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
     // shower light: Luker Gesto LBKRDSL10 IP65 round surface panel, 10 W, Ø 15.4 × 5.7, cool white (no NW in it), on the false ceiling over the shower
     function gesto(x, y, z, where) { beamCone(x, y, z - 5.7, flo(z), 110, 'N'); cyl(x, y, z - 5.7, z, 7.7, E.body); cyl(x, y, z - 5.9, z - 5.7, 6.6, E.led);
       el(`Shower ceiling light (Luker Gesto LBKRDSL10 IP65 surface panel, 10 W, cool white 6500 K, Ø 15.4 × 5.7, sealed; no cut-out), ${where}`, `${fl(z)}, at X ${x}, Y ${y}, ceiling`, x, y, z); }
@@ -1357,7 +1357,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // master bedroom (B), its toilet and dress
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'master bedroom (50 from the walls), in the floating false ceiling'));
     fan(1300, 204, ZGB, 'master bedroom');
-    spot(1527, 150, 269, 'bay window (B3), in the underside of the bay top slab (270)'); spot(1527, 258, 269, 'bay window (B3), in the underside of the bay top slab (270)');
+    neo8(1527, 150, 269, 'bay window (B3), in the underside of the bay top slab (270), Ø 7.5 recess', 'W'); neo8(1527, 258, 269, 'bay window (B3), in the underside of the bay top slab (270), Ø 7.5 recess', 'W');
     headBar(0, 'master bedroom, bed-top ambient (B2)');
     // under-bed ambient strips: on the underside of the floating frame (underside at 26), 15 in from its edges, so hidden from above; they light the floor
     // under-bed ambient: one small LED T5 batten (2 ft / 56, 10 W, warm white: a soft night glow) down the middle of the frame underside, instead of a strip all round:
