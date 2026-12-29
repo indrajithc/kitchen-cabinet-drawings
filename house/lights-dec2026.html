@@ -218,7 +218,7 @@ body.priced .cmpt { display: block; }
     </ul>
     <h3>Panels and downlights</h3>
     <ul>
-      <li><input type="checkbox" aria-label="done"><span>Bedrooms now <b>LEAGCOB07 WW, white</b> (Luxen E1 anti-glare COB 7 W, Energy Series, hole Ø 55) ×36 (4 rooms × 8 + bay window 2 + 2 spare): <b>beam angle?</b> (want 36° or wider; LAGCOB07 S2 is only 20°), in stock from <b>one batch</b>? Rate? Toilets now <b>LVR08D NW</b> ×5 (dry area, 1 per toilet + 1 spare) and <b>LBKRDSL10 WH</b> ×4 (Gesto IP65 surface panel over each shower; no NW in it); kitchen and dressing areas now <b>LNPR12N NW</b> ×9; work area ceiling <b>LT5-24P NW</b> tube (fallback LVR12D NW).<span class="tag">size + hole change</span></span></li>
+      <li><input type="checkbox" aria-label="done"><span>Bedrooms now <b>LCOBR07 N WW, white</b> (Corvus COB 7 W, 60° beam, hole Ø 65) ×36 (4 rooms × 8 + bay window 2 + 2 spare): rate ₹515 each, in stock from <b>one batch</b>? Toilets now <b>LVR08D NW</b> ×5 (dry area, 1 per toilet + 1 spare) and <b>LBKRDSL10 WH</b> ×4 (Gesto IP65 surface panel over each shower; no NW in it); kitchen and dressing areas now <b>LNPR12N NW</b> ×9; work area ceiling <b>LT5-24P NW</b> tube (fallback LVR12D NW).<span class="tag">size + hole change</span></span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LCOB602SQ</b> in white body and NW ×10 (dealer price went up in Dec).</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LECOBB07 RG</b> NW ×13 and <b>LAGBCOB07 BK</b> (black, not RG) NW ×3: both were missing or wrong on SQ-1.</span></li>
       <li><input type="checkbox" aria-label="done"><span><b>LT5-24P</b> (1100 mm) in <b>NW</b>, not LT524P (no NW). LT520P WW ×2 (bed-head bars), LT510P NW ×1 (work area) and WW ×2 (under-bed).</span></li>
@@ -286,8 +286,6 @@ body.priced .cmpt { display: block; }
   };
   // panels: the closest panel from the main (premium) Dec 2026 list, size and colour first
   const PREM = {
-    'LEAGCOB07': [{ code: 'LAGCOB07 S2', img: 'lagcob07s2', name: 'Corvus S2 anti-glare COB, round, concealed', w: '7 W', size: 'Ø 70 × 53 mm', cut: 'Ø 55 mm', avail: 'NW, WW', note: 'Main-list twin: the same look and hole, but a 20° beam (tight pools of light, darker room middle)', lo: 1, body: 'White' },
-                { code: 'LVR08D', img: 'lvr08d', name: 'Vito downlight, round, concealed', w: '8 W', size: 'Ø 100 × 30 mm', cut: 'Ø 75 mm', avail: 'WH, NW, WW', note: 'Main list, the same model as the toilet lights: a flat glowing disc, not the small-spot look. Cheapest. Bigger hole (Ø 75): change the templates before the ceiling is cut', body: 'White' }],
     'LNPR12N': [{ code: 'LVR12D', img: 'lvr12d', name: 'Vito downlight, round, concealed', w: '12 W', size: 'Ø 130 × 30 mm', cut: 'Ø 100 mm', avail: 'WH, NW, WW', note: 'Fallback if LNPR12N is not in stock: same 12 W, NW, cheaper, smaller hole (Ø 100). Decide before the ceiling is cut', body: 'White' }],
   };
   const premCell = (old, col) => { const L = PREM[old]; if (!L) return '<td class="none">—</td>';

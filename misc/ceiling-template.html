@@ -72,11 +72,11 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
        ['p2', 277, 190, 'Single cut-outs for the kitchen, dressing, hall and bay window lights, actual size'], ['p3', 277, 190, 'Single cut-outs for the toilet, stair and outdoor lights, actual size']];
   document.getElementById('pages').innerHTML = PAGES.map(([id, w, h, al]) => `<div class="page" style="aspect-ratio:${w}/${h};max-width:${w * 3.78}px"><svg id="${id}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${al}"></svg></div>`).join('');
 
-  // ---- bedroom group of 2 (LEAGCOB07): 2 holes in a straight row, centres 76 (1.2 cm between bodies: as close as they fit); the group centre is midway ----
-  { const c = 'LEAGCOB07', d = cut(c).d, bd = bodyD(c), cc = 76, gap = cc - bd, n = ROOMS.reduce((a, [, , it]) => a + it.filter(i => i[0] === c && /groups of 2/.test(i[3])).reduce((b, i) => b + i[1] / 2, 0), 0);
+  // ---- bedroom group of 2 (LCOBR07 N): 2 holes in a straight row, centres 100 (1.6 cm between bodies: as close as they fit); the group centre is midway ----
+  { const c = 'LCOBR07 N', d = cut(c).d, bd = bodyD(c), cc = 100, gap = cc - bd, n = ROOMS.reduce((a, [, , it]) => a + it.filter(i => i[0] === c && /groups of 2/.test(i[3])).reduce((b, i) => b + i[1] / 2, 0), 0);
     const red = t => t.replace('<text', '<text class="dimt"');
     const hole = (x, y, k) => `<circle class="body" cx="${x}" cy="${y}" r="${bd / 2}"/><circle class="cut" cx="${x}" cy="${y}" r="${d / 2}"/>` + cross(x, y, d / 2 + 6) + T(x, y + d / 2 + 6, 5, k, 'middle', 600);
-    const y = 92, xm = 138.5, xa = xm - cc / 2, xb = xm + cc / 2, yd = y + bd / 2 + 14, yg = y + bd / 2 + 5, g1 = xa + bd / 2, g2 = xb - bd / 2;
+    const y = 86, xm = 138.5, xa = xm - cc / 2, xb = xm + cc / 2, yd = y + bd / 2 + 14, yg = y + bd / 2 + 5, g1 = xa + bd / 2, g2 = xb - bd / 2;
     const steps = (x, yy, list) => list.map((t, i) => T(x, yy + i * 5.6, 3.1, t, 'start', /^Check/.test(t) ? 600 : 400)).join('');
     document.getElementById('p1').innerHTML = T(6, 9, 5, 'Bedroom ceiling: cut-out template, actual size (1:1)', 'start', 600)
       + T(6, 15.5, 3.4, `One group of 2 ${c} downlights in a straight row · hole Ø ${d} mm · centres ${cc} mm · body Ø ${bd} (dashed), ${gap} mm between bodies · ${n} groups in the 4 bedrooms`) + ruler(6, 25)
@@ -85,9 +85,9 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
       + red(T(xm, y - bd / 2 - 8, 3, 'CENTRE MARK: the group centre, midway between A and B', 'middle', 600)) + T(xm, y - bd / 2 - 4, 2.6, '(the 3D view, Light spacing, measures each group to this point)', 'middle')
       + `<path class="dim" d="M${xa} ${yd}H${xb}M${xa} ${yd - 3}v6M${xb} ${yd - 3}v6"/>` + red(T(xm, yd - 1.5, 3.4, `${cc} centre to centre`, 'middle', 600))
       + `<path class="dim" d="M${g1} ${yg}H${g2}M${g1} ${yg - 2}v4M${g2} ${yg - 2}v4"/>` + red(T(xm, yg - 1.2, 2.8, `${gap} between bodies`, 'middle'))
-      + steps(6, 150, ['1. Mark the group centre on the ceiling (distances from the walls: 3D view, Light spacing) and draw the row line through it, as in the 3D view.',
+      + steps(6, 156, ['1. Mark the group centre on the ceiling (distances from the walls: 3D view, Light spacing) and draw the row line through it, as in the 3D view.',
           `2. Tape this sheet on: the small centre cross on the mark, the red line on the row line. Drill the 2 centres, cut each with a Ø ${d} mm hole saw.`,
-          `Check one ${c} first: its spring clips must hold in the gypsum board, and its body must cover the hole. Turn each light so its clips point across the row, not at the next light.`]);
+          `Check one ${c} first: its spring clips must hold in the gypsum board, and its body (Ø ${bd}) must cover the hole. Turn each light so its clips point across the row, not at the next light.`]);
   }
 
   // ---- pages 2 and 3: one of each other cut-out, actual size (sizes from the lights data) ----
@@ -99,7 +99,7 @@ svg text { font-family: 'IBM Plex Sans', Arial, sans-serif; fill: #111; }
     const q = c => `${QTY[c]} pcs`;
     { document.getElementById('p2').innerHTML = head('Kitchen, dressing, hall and bay window: one cut-out each, actual size (1:1)')
       + circ(['LNPR12N'], 80, 102, `kitchen 4, dressing 4 · ${q('LNPR12N')} with spare`) + rect('LCOB602SQ', 212, 60, `hall · ${q('LCOB602SQ')} with spare`)
-      + circ(['LEAGCOB07'], 212, 132, 'single: master bedroom bay window, 2 pcs');
+      + circ(['LCOBR07 N'], 212, 132, 'single: master bedroom bay window, 2 pcs');
     document.getElementById('p3').innerHTML = head('Toilets, staircase and outdoor: one cut-out each, actual size (1:1)')
       + circ(['LVR08D', 'LECOBB07 RG'], 60, 95, 'toilet dry areas, outdoor ceilings') + circ(['LAGCOB12'], 145, 95, 'staircase') + circ(['LAGBCOB07 BK'], 225, 95, 'outdoor, over the stair window'); }
   }

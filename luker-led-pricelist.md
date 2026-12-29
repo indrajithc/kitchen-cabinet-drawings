@@ -12,7 +12,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Where | Light | Body | Qty | MRP / DLP each | Total MRP |
 |---|---|---|---|---|---|
-| 4 bedrooms (4 groups of 2 each, 1.2 apart, centres 7.6) | LEAGCOB07 Luxen E1 anti-glare COB 7 W, metal body, Ø64, cut Ø55, **warm white 3000 K** (Energy Series Dec 2026 p5; was LDR05 MTL ×48, then LEAGCOB07: only 20°) | **white** | 32 | 680 / 580 | 21,760 |
+| 4 bedrooms (4 groups of 2 each, 1.6 apart, centres 10) | LCOBR07 N Corvus COB 7 W, 60° beam, Ø84 × 43, cut Ø65, **warm white 3000 K** (main list p8; shop rate ₹515; was LDR05 MTL ×48, then LEAGCOB07 (beam probably 20°)) | **white** | 32 | 880 / 740 | 28,160 |
 | 4 dress / wash areas, one light each (12 W, so the wardrobe fronts are lit) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 3 over the FF family living (one at each end, one in the middle), + 1 spare) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
 | Staircase (1 over each flight, ceiling at 570) | LAGCOB12 Corvus anti-glare COB 12 W, 25° narrow beam, Ø79 × 80, cut Ø69 | **white** | 2 | 970 / 920 | 1,940 |
@@ -23,7 +23,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Work area ceiling (tube, surface clips, no cut-out) | LT5-24P Lumos Ecco T5 1100 mm 24 W, **neutral white 4000 K** | white | 1 | 480 | 480 |
 | Under-bed glow (GF master, GF bedroom): a soft night light | LT510P Lumos Ecco T5 2 ft 10 W, **warm white** | white | 2 | 290 | 580 |
 | Bed-head light bar (GF master, FF bedroom 2): hidden behind a WPC bar 130 × 5, 6 off the wall, bottom at 145 (drawing: misc/index.html) | LT520P Lumos Ecco T5 4 ft 20 W, **warm white** | white | 2 | 380 | 760 |
-| Bay window (B3), in the top slab underside (needs a Ø55 recess: small gypsum box or junction box) | LEAGCOB07, same as the bedrooms, **warm white 3000 K** | **white** | 2 | 680 / 580 | 1,360 |
+| Bay window (B3), in the top slab underside (needs a Ø65 recess: small gypsum box or junction box) | LCOBR07 N, same as the bedrooms, **warm white 3000 K** | **white** | 2 | 880 / 740 | 1,760 |
 | Cove strip, 4 bedrooms (12.6 / 13.2 m each ≈ 51.6 m; the same rolls also give the 2.1 m for the hall exhaust vent rings), facing the walls, fixed with clips / channel (not tape) | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **warm white 3000 K** | — | 60 m (12 × 5 m, 1 roll spare) | 90 / 80 per m | 5,400 |
 | Cove strip, FF hall (30.8 m), same fixing | LS2835 Vero indoor strip 12 V, 60 LED/m, 6 W/m, **neutral white 4000 K** | — | 35 m (7 × 5 m; with the kitchen roll below, 40 m NW in all) | 90 / 80 per m | 3,150 |
 | Cove drivers: 1 per bedroom + 2 for the hall (one per half, loop fed from both ends); each at about 50–60 % load; put where reachable (access panel) | LSD12 Ampio strip driver 12 V 150 W | — | 6 | 1890 / 1650 | 11,340 |
@@ -45,22 +45,24 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 | Magnetic track corner joints (3 corners: dining 2, drawing 1) | LMTH4CNC wire connector, corner | black | 3 | 830 / 730 | 2,490 |
 | Outdoor strip end caps, one on the unpowered end of each run, sealed | the cap that fits LSO2835N (shop to give the code) | — | 5 | ask | — |
 | Profile end caps, 2 per run (and mounting clips if not supplied) | for LPL2414E BK | black | 10 | ask | — |
-| Spares from the same batch, so the colour matches later | LEAGCOB07 WW × 2, LVR08D NW × 1, LNPR12N NW × 1 | white | 4 | 680 / 260 / 590 | 2,210 |
+| Spares from the same batch, so the colour matches later | LCOBR07 N WW × 2, LVR08D NW × 1, LNPR12N NW × 1 | white | 4 | 880 / 260 / 590 | 2,610 |
 
-**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LEAGCOB07 downlights (bay window included), the bedroom cove strip (60 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: toilet LVR08D, kitchen / work area / dress LNPR12N, hall LCOB602SQ, stair LAGCOB12, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
+**Light colour (order with these):** **warm white 3000 K (WW)** for everything in the 4 bedrooms: the LCOBR07 N downlights (bay window included), the bedroom cove strip (60 m), the bed-head bar and under-bed tubes (LT520P). **Neutral white 4000 K (NW)** for everything else, inside and out: toilet LVR08D, kitchen / work area / dress LNPR12N, hall LCOB602SQ, stair LAGCOB12, magnetic track heads, FF hall cove strip (35 m), kitchen under-cabinet strip, work area tube, outdoor ceiling lights (Louis LECOBB07 RG, Corvus LAGBCOB07 BK), outdoor channel strip LSO2835N, outdoor wall bulkheads LBKOVD12; mirror bars LMR14 are 3-in-1 (set to neutral).
 
 ## Short-list for the house
 
 | Use | Code | W | Size / cut | MRP / DLP |
 |---|---|---|---|---|
-| Bedroom group of 2 (decided 2026-12-28) | LEAGCOB07 Luxen E1 anti-glare COB, white, Energy Series | 7 | Ø64 / cut Ø55 | 680 / 580 |
-| — main-list twin (20° beam, too narrow) | LEAGCOB07 Luxen E1 anti-glare COB | 7 | Ø70 / cut Ø55 | 840 / 720 |
+| Bedroom group of 2 (decided 2026-12-29) | LCOBR07 N Corvus COB, white, 60°, shop rate ₹515 | 7 | Ø84 / cut Ø65 | 880 / 780 |
+| — was (beam probably 20°) | LEAGCOB07 Luxen E1 anti-glare COB, Energy Series, ₹384 | 7 | Ø64 / cut Ø55 | 680 / 580 |
+| — anti-glare, 40° (≈ ₹10,000 more for 36) | LAGRCOB07 Corvus anti-glare, white + chrome | 7 | Ø58 / cut Ø48 | 1180 / 1160 |
+| — main-list twin of LEAGCOB07 (20°) | LAGCOB07 S2 Corvus S2 anti-glare | 7 | Ø70 / cut Ø55 | 840 / 720 |
 | — was: group of 3 (v2) | LDR05 MTL Duro, metal body | 5 | Ø98 / cut Ø65 | 330 / 320 |
 | — square version | LEPS05D Esso □ | 5 | 82 □ / cut 62 | 195 / 175 |
 | Bigger square, cheap | LEPS08D Esso □ | 8 | 115 □ / cut 100 | 270 / 245 |
 | — slim, thin (12 mm) | LNPS06N Elegant Neo □ | 6 | 119 □ / cut 105 | 410 / 370 |
 | Small square anti-glare | LAGDS07 Luna □ | 7 | 90 □ / cut 71 | 490 |
-| Small COB, even light (60°) | LCOBR07 N Corvus ◎ | 7 | Ø84 / cut 70 | 880 / 740 |
+| Small COB, even light (60°) | LCOBR07 N Corvus ◎ (chosen) | 7 | Ø84 / cut Ø65 | 880 / 740 |
 | Anti-glare COB (38–40°) | LAGBCOB07 BK / LAGRCOB07 | 7 | Ø59 / cut 48–50 | 730 / 680 · 1180 / 1040 |
 | Main hall linear COB (5 heads) | LCOB506SQ Corvus | 30 | 250 × 62.5 / cut 240 × 55 | 3670 / 3190 |
 | — cheaper (3 heads) | LCOB306SQ Corvus | 18 | 155 × 63 / cut 146 × 53 | 2380 / 1940 |

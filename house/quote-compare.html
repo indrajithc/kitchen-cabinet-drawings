@@ -79,8 +79,20 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
 .cmp .code { font-size: .95rem; }
 .advice { padding: 10px 14px; font-size: .9rem; background: #fafbfb; }
 .advice b { font-weight: 600; }
+#dealer { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; }
+.dh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; } .dh h2 { margin: 0; } .dh small { font-weight: 400; color: var(--muted); font-size: .8rem; } .dref { margin-left: auto; font-size: .82rem; color: var(--muted); }
+.dlead { margin: 6px 0; font-size: .88rem; } .dkey { font-size: .8rem; margin: 6px 0 8px; line-height: 2; }
+.mk { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mk.ok { background: var(--okb); color: var(--ok); border: 1px solid var(--ok); } .mk.chk { background: #fff6dc; color: #8a5a00; border: 1px solid #c99a2e; }
+.mk.new { background: var(--altb); color: var(--alt); border: 1px solid var(--alt); } .mk.bad, .mk.rem { background: var(--badb); color: var(--bad); border: 1px solid var(--bad); }
+table.dt { min-width: 0; table-layout: fixed; font-size: .8rem; } table.dt td, table.dt th { padding: 4px 6px; vertical-align: middle; } table.dt thead th { position: static; }
+table.dt td.cd { font-family: var(--mono); font-weight: 600; } table.dt .q { text-align: right; white-space: nowrap; } table.dt tr.ok td.do { color: var(--muted); }
+table.dt tr.bad td, table.dt tr.rem td { background: #fff7f7; } table.dt tr.new td { background: #f5f9ff; }
+.dsum { font-size: .82rem; margin: 8px 0 0; }
+.bar a.dlr { font-size: .88rem; min-height: 38px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; }
+body.dealer .wrap > :not(#dealer) { display: none !important; } body.dealer #dealer { border: 0; padding: 0; }
 @page { size: A4; margin: 9mm; }
-@media print { .itm.hide { display: block; } .cmp .photo { width: 80px; height: 60px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: #fff; font-size: 9pt; } .wrap { max-width: none; padding: 0; } .bar { display: none; } .tbl { border: 0; overflow: visible; } table { min-width: 0; font-size: 7.6pt; } thead th { position: static; } tr { break-inside: avoid; } tr.hide { display: table-row; } .ph, .cc, .st { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { #dealer { break-after: page; border: 0; padding: 0; } table.dt { font-size: 7.8pt; } table.dt td, table.dt th { padding: 2px 4px; } table.dt tr { break-inside: avoid; } .itm.hide { display: block; } .cmp .photo { width: 80px; height: 60px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body { background: #fff; font-size: 9pt; } .wrap { max-width: none; padding: 0; } .bar { display: none; } .tbl { border: 0; overflow: visible; } table { min-width: 0; font-size: 7.6pt; } thead th { position: static; } tr { break-inside: avoid; } tr.hide { display: table-row; } .ph, .cc, .st { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 @media (max-width: 640px) {
   .cmp { font-size: .8rem; }
   .cmp th, .cmp td { padding: 6px 6px; }
@@ -110,9 +122,17 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
       <li><b>LSD02</b> ×2 → <b>LESD02V1</b> ×2</li>
       <li><b>LMTDR100</b> ×3 → <b>LMTDR100N</b> (if it suits the fixed LMTCHRC2MBK track)</li>
     </ul>
-    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms and the bay window now LEAGCOB07 WW, white body (Luxen E1 anti-glare COB 7 W, hole Ø 55) ×36: LDR05 MTL is no longer on the list. Questions for the call are on the Dec 2026 page (with ?price).
+    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms and the bay window now LCOBR07 N WW, white body (Corvus COB 7 W, 60° beam, hole Ø 65) ×36: LDR05 MTL is no longer on the list. Questions for the call are on the Dec 2026 page (with ?price).
   </div>
   <script>document.getElementById('decLink').href += location.search;</script>
+  <section id="dealer" aria-label="Dealer sheet">
+    <div class="dh"><h2>Lights quotation check <small>for the dealer</small></h2><span class="dref">Your quotation SQ-1, 24-Dec-26 · our list of <span id="dDate"></span></span></div>
+    <p class="dlead">Please correct the quotation as marked and send a new one with the exact code, body colour and light colour on each line. Spares are included in the quantities and must be from the <b>same batch</b>.</p>
+    <div class="dkey"><span class="mk ok">✓ CORRECT</span> as quoted · <span class="mk chk">✓ CHECK</span> correct, but please confirm the note · <span class="mk new">NEW</span> please add · <span class="mk bad">✗ CHANGE</span> please correct · <span class="mk rem">✗ REMOVE</span> not needed</div>
+    <table class="dt"><colgroup><col style="width:3.5%"><col style="width:12.5%"><col style="width:13%"><col style="width:17%"><col style="width:10%"><col style="width:7.5%"><col style="width:12%"><col style="width:24.5%"></colgroup>
+      <thead><tr><th>#</th><th>Mark</th><th>Code</th><th>Light</th><th>Body / light colour</th><th class="q">Need</th><th>You quoted</th><th>What to do</th></tr></thead><tbody id="dRows"></tbody></table>
+    <p class="dsum" id="dSum"></p>
+  </section>
   <div class="cards" id="cards"></div>
   <div class="bar" role="group" aria-label="Show">
     <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -123,6 +143,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
     <button type="button" data-f="qty" aria-pressed="false">Quantity / extra</button>
     <span class="sp"></span>
     <button type="button" onclick="window.print()">Print</button>
+    <a class="dlr" href="quote-check-dealer.pdf" download="Lights-Quotation-Check.pdf">Dealer sheet PDF</a>
   </div>
   <div id="rows"></div>
   <h2>Send back to the shop</h2>
@@ -130,7 +151,7 @@ h2 { font-size: 1.1rem; margin: 22px 0 8px; }
   <ul class="foot">
     <li>The arithmetic is correct except one line: LT510P NW (quantity 1, amount for 2). The tax is added correctly.</li>
     <li class="pc">"Estimate for missing items" uses the same discount the shop gave on the rest (their rate as a share of MRP), so it is only a guide.</li>
-    <li>Quantities already include the spares (LEAGCOB07 +2, LVR08D +1, LNPR12N +1, LCOB602SQ +1).</li>
+    <li>Quantities already include the spares (LCOBR07 N +2, LVR08D +1, LNPR12N +1, LCOB602SQ +1).</li>
   </ul>
 </main>
 <script src="lights-data.js"></script>
@@ -169,7 +190,7 @@ const QUOTED = [
 // ---- our line → their line, the verdict and the advice ----
 // st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
 const MAP = {
-  'LEAGCOB07|WW': [0, 'mis', '<b>Missing (new), in place of LDR05 MTL ×52 (line 1).</b> LEAGCOB07 WW ×36, white body: Luxen E1 anti-glare COB 7 W (Energy Series), hole Ø 55, for the 4 bedrooms (8 each, groups of 2), the bay window 2 and 2 spare. Rate given by the shop (see Price). Ask the beam angle (36° or wider). All 36 from one batch.'],
+  'LCOBR07 N|WW': [0, 'mis', '<b>Missing (new), in place of LDR05 MTL ×52 (line 1).</b> LCOBR07 N WW ×36, white body: Corvus COB 7 W, 60° beam, hole Ø 65, for the 4 bedrooms (8 each, groups of 2), the bay window 2 and 2 spare. Rate given by the shop (see Price). All 36 from one batch.'],
   'LVR08D|NW': [2, 'ok', 'Correct.'],
   'LBKRDSL10|WH': [3, 'ok', 'Correct.'],
   'LNPR12N|NW': [4, 'ok', 'Correct.'],
@@ -182,12 +203,12 @@ const MAP = {
   'LT510P|WW': [10, 'ok', 'Correct.'],
   'LS2835|WW': [12, 'ok', 'Correct.'],
   'LS2835|NW': [13, 'ok', 'Correct.'],
-  'LSD12|': [14, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD10V1</b> (Volto 120 W, a much lower MRP): ask its rate.'],
-  'LSD02|': [15, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD02V1</b> (lower MRP): ask its rate.'],
+  'LSD12|': [14, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD10V1</b> (Volto 120 W, a much lower MRP): ask its rate.', 1],
+  'LSD02|': [15, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD02V1</b> (lower MRP): ask its rate.', 1],
   'LPL1807|': [16, 'ok', 'Correct: 1 length of 2 m.'],
   'LMTLN18|NW': [17, 'ok', 'Correct.'],
   'LMTLN20|NW': [18, 'ok', 'Correct.'],
-  'LMTDR100|': [19, 'ok', 'Correct for our list. The Dec 2026 code is <b>LMTDR100N</b> (lower MRP): ask its rate, if it suits the fixed LMTCHRC2MBK track.'],
+  'LMTDR100|': [19, 'ok', 'Correct for our list. The Dec 2026 code is <b>LMTDR100N</b> (lower MRP): ask its rate, if it suits the fixed LMTCHRC2MBK track.', 1],
   'LMTHCNC|': [20, 'ok', 'Correct.'],
   'LMTICNC|': [21, 'ok', 'Correct.'],
   'LMTH4CNC|': [22, 'ok', 'Correct.'],
@@ -212,6 +233,7 @@ const MAP = {
     if (PRICED) { QUOTED.forEach(q => Object.assign(q, (QP.lines || {})[q.n])); document.body.classList.add('priced'); }
     // the shop's discount: their rate incl. GST as a share of MRP, over all quoted lines
     const qInc = QUOTED.reduce((a, q) => a + q.qty * (q.rate || 0) * 1.18, 0), qMrp = QUOTED.reduce((a, q) => a + q.qty * (q.mrp || 0), 0), share = qMrp ? qInc / qMrp : 0;
+    const DL = []; if (new URLSearchParams(location.search).has('dealer')) document.body.classList.add('dealer');
     const used = new Set(); let html = '', misEst = 0, adj = 0; const cnt = { ok: 0, col: 0, alt: 0, bad: 0, mis: 0, qty: 0 }; const ask = [];
     const u = un => un === 'm' ? 'm' : 'pc';
     const norm = v => String(v || '').replace(/\s+/g, '').toLowerCase();
@@ -256,11 +278,17 @@ const MAP = {
           ${PRICED ? row('MRP', mrpA, '—', false) + row(said ? 'Rate they gave (incl. GST)' : 'Estimate at their discount', '—', said ? `${inr(said)} each · ${inr(est)}` : est ? 'about ' + inr(est) : 'ask', false) : ''}
         </tbody></table>`;
       }
+      DL.push({ mk: st === 'ok' ? (m[3] ? 'chk' : 'ok') : st === 'mis' ? 'new' : 'bad', code, col, qty, unit, name: p.name, body: p.body, q, txt: st === 'ok' && !m[3] ? 'Correct' : m[2].replace(/<[^>]+>/g, '').replace(/\s[^.]*\(see Price\)\./g, '').replace(/Correct for our list\. /, 'Correct. ') });
       if (st !== 'ok' || m[3]) ask.push(`<b>${esc(code)}${col ? ' ' + esc(col) : ''} × ${qty}${unit === 'm' ? ' m' : ''}</b>: ${m[2].replace(/<[^>]+>/g, '')}`);
       html += `<article class="itm" data-st="${st === 'bad' ? 'alt' : st}"><div class="ihead"><span class="n">${i + 1}</span><span class="t">${esc(code)}${col ? ' · ' + esc(col) : ''} × ${qty} ${u(unit)}</span><span class="st ${st}">${ST[st]}</span><a class="in3d" target="_blank" href="3d.html?ui=-t-roof,-t-names&light=${encodeURIComponent(code)}${col ? '&col=' + encodeURIComponent(col) : ''}">Show in 3D ↗</a></div>${body}<div class="advice">${m[2]}${PRICED && (QP.notes || {})[key] ? ' <b>Price:</b> ' + QP.notes[key] : ''}</div></article>`;
     });
-    QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; if (PRICED && q.rate) adj -= (q.amount ?? q.qty * q.rate) * 1.18; /* a quoted line not on our list comes off */ html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
+    QUOTED.filter(q => !used.has(q.n)).forEach(q => { cnt.qty++; DL.push({ mk: 'rem', code: q.code, col: q.col, qty: 0, unit: q.unit, name: q.name || (P[q.code] || {}).name || q.desc, body: (P[q.code] || {}).body, q, txt: 'Not on our list any more: remove this line.' }); if (PRICED && q.rate) adj -= (q.amount ?? q.qty * q.rate) * 1.18; /* a quoted line not on our list comes off */ html += `<article class="itm" data-st="qty"><div class="ihead"><span class="t">${esc(q.code)} × ${q.qty}</span><span class="st qty">Extra</span></div><div class="advice">Not on our list: remove.</div></article>`; });
     document.getElementById('rows').innerHTML = html;
+    const MK = { ok: '✓ CORRECT', chk: '✓ CHECK', new: 'NEW', bad: '✗ CHANGE', rem: '✗ REMOVE' };
+    document.getElementById('dRows').innerHTML = DL.map((d, i) => `<tr class="${d.mk}"><td>${i + 1}</td><td><span class="mk ${d.mk}">${MK[d.mk]}</span></td><td class="cd">${esc(d.code)}</td><td>${esc(d.name)}</td><td>${esc(String(d.body || '—').replace(/\s*\(.*$/, ''))}${d.col ? ' · ' + cc(d.col) : ''}</td>`
+      + `<td class="q">${d.qty ? `${d.qty} ${u(d.unit)}` : '—'}</td><td>${d.q ? `${esc(d.q.code)}${d.q.col ? ' ' + esc(d.q.col) : ''} × ${d.q.qtyText ? esc(d.q.qtyText) : d.q.qty + ' ' + u(d.q.unit)}` : '<i>not quoted</i>'}</td><td class="do">${esc(d.txt)}</td></tr>`).join('');
+    { const n = k => DL.filter(d => d.mk === k).length; document.getElementById('dSum').innerHTML = `<b>${DL.length} lines:</b> ${n('ok')} correct, ${n('chk')} to confirm, ${n('new')} to add, ${n('bad')} to change, ${n('rem')} to remove.`; }
+    document.getElementById('dDate').textContent = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
     document.getElementById('ask').innerHTML = ask.map(a => `<li>${a}</li>`).join('');
     const total = QP.total || 0;
     document.getElementById('cards').innerHTML = [
