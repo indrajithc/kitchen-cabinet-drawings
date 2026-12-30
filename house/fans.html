@@ -125,7 +125,7 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
   const FANS = [
     ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'Tornado Neo', 'Black Finish', 'Luker makes <b>no BLDC wall fan</b>; this is its only wall fan with a remote (400 mm, swings). Kept: all fans Luker.'],
     ['Dining, hall false ceiling', 'EL68', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the hall. The cheaper Nano XL is not made in black.'],
-    ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the kitchen (the Nano XL and Panther are not made in black). Keep it <b>over the walkway, about 1.6 m from the hob</b>. Run it at <b>speed 1 – 2 while the hob is on</b> (high bends the flame and blows fumes past the chimney), high only after cooking. It gets an oil film: wipe the blades monthly. Smaller option if available: <b>Size Zero Crown 900 mm, black</b> (less draft at the hob; ask the price).'],
+    ['Kitchen, false ceiling (268), over the outer (wall A) end of the island, centred on it', 'EL5', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the kitchen (the Nano XL and Panther are not made in black). It sits <b>over the outer end of the island, about 1.8 m from the hob</b> (blade tips about 1.2 m from it, 44 cm from wall A; reviewed 30 Dec 2026). Run it at <b>speed 1 – 2 while the hob is on</b> (high bends the flame and blows fumes past the chimney), high only after cooking. It gets an oil film: wipe the blades monthly. Keep the 1200 mm (more air at low speed, gentler on the flame); the <b>Size Zero Crown 900 mm, black</b> only if the flame flickers on site.'],
     ['Ground floor bedroom (secondary)', 'EL29', 'Nano XL', 'White Finish', 'Was the normal Nano XL Standard (1 star): BLDC uses about half the power and pays back its extra cost in about 2 years. If a wall knob is wanted, ask for the Nano XL BLDC regulator model.'],
     ['Ground floor master bedroom', 'EL42', 'Nano XL', 'White Finish', ''],
     ['First floor bedroom 1 (left)', 'EL122', 'Nano XL', 'White Finish', ''],
@@ -148,7 +148,7 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
   const ALTS = [['Panther', 'Nano XL (bedrooms); 900 mm, white only'], ['Radial', 'Size Zero Crown (main bedroom), in white'], ['Radial Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Lanza Neo W5 HS', 'Tornado Neo (wall), if remote is not needed']];
   document.getElementById('alts').innerHTML = ALTS.map(([m, f]) => `<tr data-m="${esc(m)}"><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small> ${M[m][2].map(tag).join('')}</td><td>${esc(M[m][3])}</td><td>${esc(M[m][4])}</td><td>${esc(f)}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
   const QS = [
-    'Kitchen: Size Zero Crown 900 mm in black, in stock and its price? Otherwise the Size Zero Neo black (planned).',
+    'Kitchen: Size Zero Neo black (planned, 1200 mm over the island end). Size Zero Crown 900 mm black only as a fallback: its price?',
     'Remote included with every BLDC fan? Long downrods (18" / 24") and their price?',
     'Warranty from the invoice date or the fitting date?',
     'Main bedroom: Size Zero Crown (white with chrome trim) or Radial (plain white)?',
