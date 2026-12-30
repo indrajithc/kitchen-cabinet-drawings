@@ -114,7 +114,7 @@ body.dealer .wrap > :not(#dealer) { display: none !important; } body.dealer #dea
 <main class="wrap">
   <span class="internal">NOT LINKED · DIRECT ADDRESS ONLY</span>
   <h1>Lights quotation check: what we asked vs what was quoted</h1>
-  <p class="lead">Our list (<a href="lights.html">Lights list</a>) against the shop's latest quotation <b>SQ-1, 24-Dec-26</b> (third version, received 30 Dec 2026: adds LCOBR07 N WW ×34 in place of LDR05 MTL ×52, and LVR08 WW ×2 for the bay window; the rest as before<span class="pc">; the earlier version was ₹77,925, the first ₹56,560</span>). Photos: left what we asked, right what was quoted. <span class="pc">Rates are the quoted rate including 18% GST; MRP is from the Luker price list of May 2026.</span></p>
+  <p class="lead">Our list (<a href="lights.html">Lights list</a>) against the shop's latest quotation <b>SQ-1, 24-Dec-26</b> (fourth version, 30 Dec 2026: adds LCOBR07 N WW ×34 in place of LDR05 MTL ×52, and LVR08 WW ×2 for the bay window; LAGBCOB12RG still quoted, only its rate cut; the rest as before<span class="pc">; earlier versions ₹83,832, ₹77,925 and the first ₹56,560</span>). Photos: left what we asked, right what was quoted. <span class="pc">Rates are the quoted rate including 18% GST; MRP is from the Luker price list of May 2026.</span></p>
   <div class="ask" style="border:2px solid #e0b400;margin-bottom:14px">
     <b>This quote still uses the old codes: Luker's Dec 2026 price lists change 3 of them.</b> Ask the shop to quote these instead (full list: <a id="decLink" href="lights-dec2026.html">Quotation (Dec 2026)</a>):
     <ul style="margin:6px 0 2px;padding-left:20px">
@@ -156,7 +156,7 @@ body.dealer .wrap > :not(#dealer) { display: none !important; } body.dealer #dea
 </main>
 <script src="lights-data.js"></script>
 <script>
-// ---- the quotation SQ-1, 24-Dec-26 (third version, 30 Dec 2026), as the shop wrote it; n = its row (the sheet numbers only some rows). Rates excl. GST in quote-sq1-prices.json ----
+// ---- the quotation SQ-1, 24-Dec-26 (fourth version, QUATATION 01-8, 30 Dec 2026), as the shop wrote it; n = its row (the sheet numbers only some rows). Rates excl. GST in quote-sq1-prices.json ----
 const QUOTED = [
   { n: 1, desc: 'LCOBR07 N WW', code: 'LCOBR07 N', col: 'WW', qty: 34, unit: 'pc', mine: 'lcobr07n' },
   { n: 2, desc: 'LVR08 WW', code: 'LVR08', same: 'LVR08D', col: 'WW', qty: 2, unit: 'pc', mine: 'lvr08d' },
@@ -197,7 +197,7 @@ const MAP = {
   'LBKRDSL10|WH': [4, 'ok', 'Correct.'],
   'LNPR12N|NW': [5, 'ok', 'Correct.'],
   'LCOB602SQ|NW': [6, 'ok', 'Correct.'],
-  'LAGCOB12|NW': [7, 'alt', '<b>Different model.</b> They quoted LAGBCOB12RG: black body with a rose-gold reflector, a <b>wider 38° beam</b> (ours is 25°, so the light reaches the steps from 5.7 m up) and a <b>bigger hole, Ø 74</b> (ours Ø 69). It is also a dearer model. <b>Ask for LAGCOB12 NW</b>, white body.'],
+  'LAGCOB12|NW': [7, 'alt', '<b>Different model.</b> They quoted LAGBCOB12RG: black body with a rose-gold reflector, a <b>wider 38° beam</b> (ours is 25°, so the light reaches the steps from 5.7 m up) and a <b>bigger hole, Ø 74</b> (ours Ø 69). In the latest quote they cut its rate but still quote this model. <b>Ask for LAGCOB12 NW</b>, white body.'],
   'LMR14|3-in-1': [8, 'ok', 'Correct, but the rate went up from the first quote: ask why.', 1],
   'LT520P|WW': [9, 'ok', 'Correct.'],
   'LT5-24P|NW': [10, 'ok', 'Written “LT524 NW”. LT524P (4 ft) is not made in NW, so make sure it is <b>LT5-24P NW</b>, the 1100 mm tube.', 1],

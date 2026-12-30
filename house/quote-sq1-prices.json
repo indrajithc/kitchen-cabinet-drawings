@@ -1,14 +1,20 @@
 {
- "quote": "SQ-1, 24-Dec-26 (third version, received 30 Dec 2026)",
- "subtotal": 71044.39,
- "total": 83832,
+ "quote": "SQ-1, 24-Dec-26 (fourth version, QUATATION 01-8, 30 Dec 2026)",
+ "subtotal": 70525.5,
+ "total": 83219,
  "previous": {
-  "quote": "SQ-1, 24-Dec-26 (second version)",
-  "total": 77925,
-  "first": {
-   "quote": "SQ-1, 22-Dec-26",
-   "total": 56560
-  }
+  "quote": "SQ-1, 24-Dec-26 (third version, 30 Dec 2026)",
+  "total": 83832,
+  "earlier": [
+   {
+    "quote": "SQ-1, 24-Dec-26 (second version)",
+    "total": 77925
+   },
+   {
+    "quote": "SQ-1, 22-Dec-26",
+    "total": 56560
+   }
+  ]
  },
  "lines": {
   "1": {
@@ -36,7 +42,7 @@
    "mrp": 1090
   },
   "7": {
-   "rate": 778.4,
+   "rate": 518,
    "mrp": 1480
   },
   "8": {
