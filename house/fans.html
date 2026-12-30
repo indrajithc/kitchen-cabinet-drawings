@@ -36,8 +36,9 @@ small { color: var(--muted); }
 .pc { display: none; } body.priced .pc { display: table-cell; }
 ol.qs li { margin: 6px 0; max-width: 90ch; }
 .src { font-size: .82rem; color: var(--muted); }
+th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: var(--hi); }
 #dealer { display: none; } body.dealer #dealer { display: block; } body.dealer main > :not(#dealer) { display: none !important; }
-#dealer h1 { font-size: 1.4rem; } #dealer td.ck { width: 34px; text-align: center; font-size: 1.1rem; } #dealer table { min-width: 0; font-size: .95rem; } #dealer .dnote { margin: 10px 0 0; font-size: .92rem; }
+#dealer h1 { font-size: 1.4rem; } #dealer h2 { font-size: 1.05rem; margin: 14px 0 6px; } h3 { font-size: .98rem; margin: 12px 0 6px; } #dealer td.ck { width: 34px; text-align: center; font-size: 1.1rem; } #dealer table { min-width: 0; font-size: .95rem; } #dealer .dnote { margin: 10px 0 0; font-size: .92rem; }
 @page { size: A4; margin: 11mm 9mm; }
 @media print { :root { --paper: #fff; --sheet: #fff; --ink: #000; --muted: #444; } body { font-size: 10pt; } .wrap { max-width: none; padding: 0; }
   .bar, .site-header, .noprint { display: none !important; } .tbl { border: 0; } table { min-width: 0; font-size: 8.6pt; } th, td { padding: 4px 5px; } tr { break-inside: avoid; }
@@ -62,40 +63,61 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
   <section id="dealer">
     <h1>Fans required: <span id="dn">12</span> (all Luker)</h1>
     <p class="lead" style="margin:2px 0 10px">Please quote for these models and colours. Tick when available.</p>
+    <h2>1. Ceiling and wall fans</h2>
     <div class="tbl"><table>
       <thead><tr><th>#</th><th>Fan model</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Type</th><th>Qty</th><th>Available?</th></tr></thead>
       <tbody id="drows"></tbody>
       <tfoot><tr><td colspan="6" style="text-align:right"><b>Total</b></td><td><b id="dtot"></b></td><td></td></tr></tfoot>
     </table></div>
     <p class="dnote"><b>Tornado Neo</b> (wall fan with remote) is not in the 2025-26 catalogue. If it is not available, please quote <b>Pablo Plus LWFP16P BLK</b> (black, 400 mm wall fan) instead.</p>
-    <p class="dnote">BLDC fans: with remote, plain on/off switch (no regulator). Nano XL Standard: normal fan with regulator. Plano AX-R: ceiling exhaust, 150 mm spigot; 6" aluminium duct and outside wall covers bought separately.</p>
+    <p class="dnote">BLDC fans: with remote, plain on/off switch (no regulator). Kitchen: please also quote the <b>Size Zero Crown 900 mm, black</b> (smaller option to the Size Zero Neo there). Please include the remote with every BLDC fan, and quote long downrods (18" / 24").</p>
+    <h2>2. Ceiling exhaust fans (4 toilets, kitchen)</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Fan model</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Type</th><th>Qty</th><th>Available?</th></tr></thead>
+      <tbody id="dxrows"></tbody>
+      <tfoot><tr><td colspan="6" style="text-align:right"><b>Total</b></td><td><b id="dxtot"></b></td><td></td></tr></tfoot>
+    </table></div>
+    <p class="dnote">Plano AX-R: ceiling exhaust, white, 150 mm spigot, fitted in the false ceiling. The 6" aluminium duct and the outside wall covers are bought separately.</p>
   </section>
   <h1>House fans: what goes where (Luker)</h1>
-  <p class="lead">The 12 fan points in the house: 6 ceiling fans, 1 wall fan and 5 ceiling exhaust fans (4 toilets, kitchen), from the electrical drawings, as in the 3D view. All Luker. BLDC with remote everywhere except the ground floor bedroom (a normal fan with a wall regulator: no remote needed); <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track).</p>
+  <p class="lead">The 12 fan points in the house: 6 ceiling fans, 1 wall fan and 5 ceiling exhaust fans (4 toilets, kitchen), from the electrical drawings, as in the 3D view. All Luker. <b>BLDC with remote in every room</b> (reviewed 30 Dec 2026: the normal 1-star fan costs more in power than it saves); <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track). Every fan hangs from a hook in the RCC slab, not the gypsum: ask for long downrods (about 45 – 55 cm; kitchen 35 – 40 cm).</p>
   <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="3d.html?ui=t-elec,t-eltags">See the fan points in 3D</a><a href="fans-dealer.pdf">Dealer sheet PDF</a><a href="fans.html?dealer">Dealer sheet</a></div>
   <p class="note">Models, colours and photos are from Luker's online store (lukerindia.com, read 26 Dec 2026). Most showed <b>out of stock online</b>: ask the dealer for the same model and colour code (SKU below), or the nearest one.</p>
 
-  <h2>1. Where each fan goes</h2>
+  <h2>1. Ceiling and wall fans: where each goes</h2>
   <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Where (3D code)</th><th>Photo</th><th>Fan</th><th>Colour</th><th>Type</th><th>Note / to decide</th><th class="pc">Price (MRP)</th></tr></thead>
+    <thead><tr><th>#</th><th>Where (3D code)</th><th>Photo</th><th>Fan</th><th>Colour</th><th>Type</th><th>Note / to decide</th><th class="pc r">MRP</th><th class="pc r">Seller price</th></tr></thead>
     <tbody id="rows"></tbody>
     <tfoot id="tot"></tfoot>
   </table></div>
 
-  <h2>2. Order list</h2>
+  <h2>2. Ceiling exhaust fans: where each goes</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Where (3D code)</th><th>Photo</th><th>Fan</th><th>Colour</th><th>Type</th><th>Note / to decide</th><th class="pc r">MRP</th><th class="pc r">Seller price</th></tr></thead>
+    <tbody id="xrows"></tbody>
+    <tfoot id="xtot"></tfoot>
+  </table></div>
+
+  <h2>3. Order list</h2>
+  <h3>Ceiling and wall fans</h3>
   <div class="tbl"><table>
     <thead><tr><th>Fan</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Qty</th><th>Where</th></tr></thead>
     <tbody id="order"></tbody>
   </table></div>
-
-  <h2>3. Other Luker options (if the first choice is not in stock)</h2>
+  <h3>Ceiling exhaust fans</h3>
   <div class="tbl"><table>
-    <thead><tr><th>Photo</th><th>Fan</th><th>Colours made</th><th>Details</th><th>Instead of</th><th class="pc">Price (MRP)</th></tr></thead>
+    <thead><tr><th>Fan</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Qty</th><th>Where</th></tr></thead>
+    <tbody id="xorder"></tbody>
+  </table></div>
+
+  <h2>4. Other Luker options (if the first choice is not in stock)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Photo</th><th>Fan</th><th>Colours made</th><th>Details</th><th>Instead of</th><th class="pc r">MRP</th><th class="pc r">Seller price</th></tr></thead>
     <tbody id="alts"></tbody>
   </table></div>
-  <p class="src">BLDC fans use about 28 – 35 W against about 75 W for a normal fan: run 8 hours a night, about 130 units a year less per room. Prices (Luker online store, not dealer prices) show only with <code>?price</code>.</p>
+  <p class="src">BLDC fans use about 28 – 35 W against about 75 W for a normal fan: run 8 hours a night, about 130 units a year less per room. Prices show only with <code>?price</code>: MRP and the seller price (the seller's rate of 30 Dec 2026; where there is none yet, the Luker online price, marked “online”).</p>
 
-  <h2>4. Still to decide</h2>
+  <h2>5. Still to decide</h2>
   <ol class="qs" id="qs"></ol>
 </main>
 <script>
@@ -122,8 +144,8 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
   const FANS = [
     ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'Tornado Neo', 'Black Finish', 'Luker makes <b>no BLDC wall fan</b>; this is its only wall fan with a remote (400 mm, swings). Kept: all fans Luker.'],
     ['Dining, hall false ceiling', 'EL68', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the hall. The cheaper Nano XL is not made in black.'],
-    ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Size Zero Neo', 'Black Black Black Finish', 'Keep it <b>over the walkway, about 1.6 m from the hob</b>, not over the island top: near the hob it bends the gas flame and blows the fumes past the chimney; over the island it blows on food. OK?'],
-    ['Ground floor bedroom (secondary)', 'EL29', 'Nano XL Standard', 'White Finish', 'No remote needed: normal fan, speed from the regulator on switch board D3.'],
+    ['Kitchen, false ceiling (268), over the walkway between the hob counter and the island', 'EL5', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the kitchen (the Nano XL and Panther are not made in black). Keep it <b>over the walkway, about 1.6 m from the hob</b>. Run it at <b>speed 1 – 2 while the hob is on</b> (high bends the flame and blows fumes past the chimney), high only after cooking. It gets an oil film: wipe the blades monthly. Smaller option if available: <b>Size Zero Crown 900 mm, black</b> (less draft at the hob; ask the price).'],
+    ['Ground floor bedroom (secondary)', 'EL29', 'Nano XL', 'White Finish', 'Was the normal Nano XL Standard (1 star): BLDC uses about half the power and pays back its extra cost in about 2 years. If a wall knob is wanted, ask for the Nano XL BLDC regulator model.'],
     ['Ground floor master bedroom', 'EL42', 'Nano XL', 'White Finish', ''],
     ['First floor bedroom 1 (left)', 'EL122', 'Nano XL', 'White Finish', ''],
     ['First floor bedroom 2 (right): <b>main bedroom</b>', 'EL127', 'Size Zero Crown', 'White White White Chrome Finish', 'Better finish, 5 star. Or Radial in white (same price class).'],
@@ -134,26 +156,37 @@ ol.qs li { margin: 6px 0; max-width: 90ch; }
     ['Kitchen, false ceiling (268), near wall B', 'EL6', 'Plano AX-R', 'White', 'The wall outlet is 8": a 6" to 8" adapter at the wall (or seal round the 6" duct).'],
   ];
   const ask = t => /\?/.test(t);
-  document.getElementById('rows').innerHTML = FANS.map(([w, c, m, col, d], i) => `<tr data-m="${esc(m)}"><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small></td><td>${esc(col)}</td><td>${M[m][2].map(tag).join('')}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td><td class="pc"></td></tr>`).join('');
+  const isX = f => M[f[2]][2].includes('exh'), FA = FANS.filter(f => !isX(f)), FX = FANS.filter(isX);
+  const rowsH = L => L.map(([w, c, m, col, d], i) => `<tr data-m="${esc(m)}"><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small></td><td>${esc(col)}</td><td>${M[m][2].map(tag).join('')}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
+  document.getElementById('rows').innerHTML = rowsH(FA); document.getElementById('xrows').innerHTML = rowsH(FX);
   // order list: one line per model and colour
-  const O = {}; FANS.forEach(([w, c, m, col]) => { const k = m + '|' + col; (O[k] = O[k] || { m, col, n: 0, at: [] }).n++; O[k].at.push(w.replace(/<[^>]+>/g, '').split(',')[0].replace(/:.*$/, '')); });
-  document.getElementById('order').innerHTML = Object.values(O).map(o => `<tr><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td><b>${o.n}</b></td><td>${esc(o.at.join(', '))}</td></tr>`).join('');
+  const mkO = L => { const O = {}; L.forEach(([w, c, m, col]) => { const k = m + '|' + col; (O[k] = O[k] || { m, col, n: 0, at: [] }).n++; O[k].at.push(w.replace(/<[^>]+>/g, '').split(',')[0].replace(/:.*$/, '')); }); return Object.values(O); };
+  const OA = mkO(FA), OX = mkO(FX);
+  const ordH = L => L.map(o => `<tr><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td><b>${o.n}</b></td><td>${esc(o.at.join(', '))}</td></tr>`).join('');
+  document.getElementById('order').innerHTML = ordH(OA); document.getElementById('xorder').innerHTML = ordH(OX);
   const TY = m => M[m][2].includes('exh') ? 'ceiling exhaust' : M[m][2].includes('bldc') ? 'BLDC, remote' : M[m][2].includes('reg') ? 'normal, regulator' : M[m][2].includes('rem') ? 'wall, remote' : 'wall';
-  document.getElementById('drows').innerHTML = Object.values(O).map((o, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td>${TY(o.m)}</td><td><b>${o.n}</b></td><td class="ck">☐</td></tr>`).join('');
-  document.getElementById('dtot').textContent = FANS.length; document.getElementById('dn').textContent = FANS.length;
+  const dH = L => L.map((o, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td>${TY(o.m)}</td><td><b>${o.n}</b></td><td class="ck">☐</td></tr>`).join('');
+  document.getElementById('drows').innerHTML = dH(OA); document.getElementById('dxrows').innerHTML = dH(OX);
+  document.getElementById('dtot').textContent = FA.length; document.getElementById('dxtot').textContent = FX.length; document.getElementById('dn').textContent = FANS.length;
   if (new URLSearchParams(location.search).has('dealer')) document.body.classList.add('dealer');
-  const ALTS = [['Panther', 'Nano XL (bedrooms)'], ['Radial', 'Size Zero Crown (main bedroom), in white'], ['Radial Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Lanza Neo W5 HS', 'Tornado Neo (wall), if remote is not needed']];
-  document.getElementById('alts').innerHTML = ALTS.map(([m, f]) => `<tr data-m="${esc(m)}"><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small> ${M[m][2].map(tag).join('')}</td><td>${esc(M[m][3])}</td><td>${esc(M[m][4])}</td><td>${esc(f)}</td><td class="pc"></td></tr>`).join('');
+  const ALTS = [['Panther', 'Nano XL (bedrooms); 900 mm, white only'], ['Radial', 'Size Zero Crown (main bedroom), in white'], ['Radial Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining, kitchen), in black'], ['Lanza Neo W5 HS', 'Tornado Neo (wall), if remote is not needed']];
+  document.getElementById('alts').innerHTML = ALTS.map(([m, f]) => `<tr data-m="${esc(m)}"><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small> ${M[m][2].map(tag).join('')}</td><td>${esc(M[m][3])}</td><td>${esc(M[m][4])}</td><td>${esc(f)}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
   const QS = [
-    'Kitchen: keep the fan over the walkway (where it is), not over the island top?',
+    'Kitchen: Size Zero Crown 900 mm in black, in stock and its price? Otherwise the Size Zero Neo black (planned).',
+    'Remote included with every BLDC fan? Long downrods (18" / 24") and their price?',
+    'Warranty from the invoice date or the fitting date?',
     'Main bedroom: Size Zero Crown (white with chrome trim) or Radial (plain white)?',
   ];
   document.getElementById('qs').innerHTML = QS.map(q => `<li>${q}</li>`).join('');
   if (new URLSearchParams(location.search).has('price')) fetch('fans-prices.json').then(r => r.json()).then(J => {
-    const inr = n => '₹' + n.toLocaleString('en-IN'), cell = m => J[m] ? `${inr(J[m].price)}${J[m].mrp > J[m].price ? `<br><small>MRP ${inr(J[m].mrp)}</small>` : ''}` : '';
-    document.querySelectorAll('tr[data-m] .pc').forEach(td => { td.innerHTML = cell(td.closest('tr').dataset.m); });
-    const sum = FANS.reduce((a, f) => a + (J[f[2]] ? J[f[2]].price : 0), 0), mrp = FANS.reduce((a, f) => a + (J[f[2]] ? J[f[2]].mrp : 0), 0);
-    document.getElementById('tot').innerHTML = `<tr><td colspan="7" style="text-align:right"><b>Total, ${FANS.length} fans</b> (Luker online price)</td><td><b>${inr(sum)}</b><br><small>MRP ${inr(mrp)}</small></td></tr>`;
+    const inr = n => '₹' + n.toLocaleString('en-IN'), cell0 = m => J[m] ? `${J[m].dealer ? `<b>Seller ${inr(J[m].dealer)}</b><br>` : ''}<small>Online ${inr(J[m].price)}<br>MRP ${inr(J[m].mrp)}</small>` : '', best = m => J[m] ? (J[m].dealer || J[m].price) : 0;
+    const sel = m => J[m] ? (J[m].dealer || J[m].price) : 0, mr = m => J[m] ? J[m].mrp : 0;
+    document.querySelectorAll('tr[data-m] .pc').forEach(td => { const m = td.closest('tr').dataset.m; if (!J[m]) return;
+      td.innerHTML = td.dataset.k === 'mrp' ? inr(mr(m)) : `<b>${inr(sel(m))}</b>${J[m].dealer ? '' : '<br><small>online</small>'}`; });
+    const tot = (L, id, what) => { const s = L.reduce((a, f) => a + sel(f[2]), 0), m = L.reduce((a, f) => a + mr(f[2]), 0);
+      document.getElementById(id).innerHTML = `<tr class="tr"><td colspan="7" style="text-align:right"><b>Total, ${L.length} ${what}</b></td><td class="r"><b>${inr(m)}</b></td><td class="r"><b>${inr(s)}</b></td></tr>`; return [m, s]; };
+    const a = tot(FA, 'tot', 'fans'), b = tot(FX, 'xtot', 'exhaust fans');
+    document.getElementById('xtot').insertAdjacentHTML('beforeend', `<tr class="tr"><td colspan="7" style="text-align:right"><b>Grand total, all ${FANS.length} (fans + exhausts)</b></td><td class="r"><b>${inr(a[0] + b[0])}</b></td><td class="r"><b>${inr(a[1] + b[1])}</b></td></tr>`);
     document.body.classList.add('priced'); });
 })();
 </script>

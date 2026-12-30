@@ -45,6 +45,8 @@ img.ph { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; displ
 td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
 .pcf { display: none; } body.priced .pcf { display: table-footer-group; }
 td.q { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+#mat { display: none; } body.mat #mat { display: block; } body.mat main > :not(#mat) { display: none !important; }
+#mat h1 { font-size: 1.4rem; } #mat table { font-size: .95rem; }
 </style>
 <script src="../assets/analytics.js"></script>
 </head>
@@ -62,9 +64,19 @@ td.q { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
   </div>
 </div>
 <main class="wrap">
+  <section id="mat">
+    <h1>Mattresses required: 4 (Wakefit)</h1>
+    <p class="lead" style="margin:2px 0 10px">Mattresses only (no pillows or protectors). Please quote and confirm each size.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Photo</th><th>Mattress</th><th>Size</th><th>Thickness</th><th>Qty</th><th>Room</th><th>OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, King</td><td>78 × 72 in (198 × 183 cm)</td><td>8″</td><td class="q">1</td><td>Ground floor main bedroom</td><td class="ok"><span></span></td></tr><tr><td class="n">2</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, King</td><td>78 × 72 in (198 × 183 cm)</td><td>6″</td><td class="q">1</td><td>First floor main bedroom</td><td class="ok"><span></span></td></tr><tr><td class="n">3</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, Queen</td><td>78 × 66 in (198 × 168 cm)</td><td>6″</td><td class="q">1</td><td>Ground floor secondary bedroom</td><td class="ok"><span></span></td></tr><tr><td class="n">4</td><td><img src="img/wakefit/mattress-shapesense.jpg" alt="" class="ph"></td><td><b>Wakefit ShapeSense Orthopedic Classic</b> memory foam mattress, Queen</td><td>78 × 66 in (198 × 168 cm)</td><td>6″</td><td class="q">1</td><td>First floor secondary bedroom</td><td class="ok"><span></span></td></tr></tbody>
+      <tfoot><tr><td colspan="5" style="text-align:right"><b>Total</b></td><td class="q"><b>4</b></td><td colspan="2">2 King (one 8″, one 6″), 2 Queen 6″</td></tr></tfoot>
+    </table></div>
+    <p class="note" style="margin-top:10px"><b>Exact size matters.</b> Each bed frame is welded to the delivered mattress (frame = mattress width + 1 cm, length + 2.5 cm). Please confirm the finished size (W × L, in cm) of each mattress before delivery. <b>Queen 78 × 66 in:</b> please confirm this size is made.</p>
+  </section>
   <h1>Mattresses and pillows: what to supply (Wakefit)</h1>
   <p class="lead">4 bedrooms, 4 mattresses. The beds are our own floating steel frames (not Wakefit beds), each welded to fit its mattress, so <b>only the mattresses, pillows and protectors</b> come from Wakefit.</p>
-  <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="wakefit-list.pdf" download="Wakefit-Mattresses-Pillows.pdf">Download PDF</a><a href="index.html">Bed frame drawings</a><a href="3d.html">Bed 3D view</a></div>
+  <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="wakefit-list.pdf" download="Wakefit-Mattresses-Pillows.pdf">Download PDF</a><a href="wakefit-mattresses.pdf" download="Wakefit-Mattresses-4.pdf">Mattresses only PDF (4)</a><a href="index.html">Bed frame drawings</a><a href="3d.html">Bed 3D view</a></div>
 
   <h2>1. Summary: what to supply</h2>
   <div class="tbl"><table>
@@ -109,6 +121,7 @@ td.q { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
   <p class="src">Product names, sizes and photos from Wakefit's listings on Amazon.in, read 26 Dec 2026.</p>
 </main>
 <script>
+if (new URLSearchParams(location.search).has('mattress')) document.body.classList.add('mat');
 if (new URLSearchParams(location.search).has('price')) {
   document.body.classList.add('priced');
   fetch('wakefit-prices.json').then(r => r.json()).then(j => {

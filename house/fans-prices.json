@@ -1,12 +1,14 @@
 {
- "_note": "Luker online store (lukerindia.com), read 26 Dec 2026: price = selling price, mrp = MRP (compare-at). Not dealer prices; most showed out of stock online. Plano AX-R: MRP from the Luker TPW price list Dec 2026 (DLP 1480).",
+ "_note": "price = Luker online store (lukerindia.com, 26 Dec 2026); dealer = the seller's rate (30 Dec 2026; Size Alpha Cosmos was 3450, not used); mrp = MRP. Plano AX-R: MRP from the Luker TPW price list Dec 2026 (DLP 1480), online ₹1,560 from a web search.",
  "Nano XL": {
   "price": 2249,
-  "mrp": 3980
+  "mrp": 3980,
+  "dealer": 2250
  },
  "Nano XL Standard": {
   "price": 2074,
-  "mrp": 2230
+  "mrp": 2230,
+  "dealer": 1550
  },
  "Panther": {
   "price": 3084,
@@ -14,11 +16,13 @@
  },
  "Size Zero Neo": {
   "price": 3249,
-  "mrp": 5580
+  "mrp": 5580,
+  "dealer": 3150
  },
  "Size Zero Crown": {
   "price": 3483,
-  "mrp": 5880
+  "mrp": 5880,
+  "dealer": 3350
  },
  "Size Zero Crown Plus": {
   "price": 3549,
