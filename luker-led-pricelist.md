@@ -12,7 +12,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Where | Light | Body | Qty | MRP / DLP each | Total MRP |
 |---|---|---|---|---|---|
-| 4 bedrooms (4 groups of 2 each, 1.6 apart, centres 10) | LCOBR07 N Corvus COB 7 W, 60° beam, Ø84 × 43, cut Ø65, **warm white 3000 K** (main list p8; shop rate ₹515; was LDR05 MTL ×48, then LEAGCOB07 (beam probably 20°)) | **white** | 32 | 880 / 740 | 28,160 |
+| 4 bedrooms (4 groups of 2 each, 1.6 apart, centres 10) | LCOBR07 N Corvus COB 7 W, 60° beam, Ø84 × 43, cut Ø65, **warm white 3000 K** (main list p8; shop quote ₹489 incl. GST (said ₹515); was LDR05 MTL ×48, then LEAGCOB07 (beam probably 20°)) | **white** | 32 | 880 / 740 | 28,160 |
 | 4 dress / wash areas, one light each (12 W, so the wardrobe fronts are lit) | LNPR12N Elegant Neo slim panel 12 W, Ø146, cut Ø130 (fallback LVR12D, cut Ø100) | **white** | 4 | 590 / 520 | 2,360 |
 | Main hall double-height ceiling (6 along the void railing, about 1.8 m apart, + 3 over the FF family living (one at each end, one in the middle), + 1 spare) | LCOB602SQ Corvus mini linear COB 12 W, 4 heads, cut 120 × 25 (white body; black is LCOBB602SQ) | **white** | 10 | 1090 / 980 | 10,900 |
 | Staircase (1 over each flight, ceiling at 570) | LAGCOB12 Corvus anti-glare COB 12 W, 25° narrow beam, Ø79 × 80, cut Ø69 | **white** | 2 | 970 / 920 | 1,940 |
@@ -53,7 +53,7 @@ Where the 2026 list gives no size or wattage, the figure is taken from the Feb 2
 
 | Use | Code | W | Size / cut | MRP / DLP |
 |---|---|---|---|---|
-| Bedroom group of 2 (decided 2026-12-29) | LCOBR07 N Corvus COB, white, 60°, shop rate ₹515 | 7 | Ø84 / cut Ø65 | 880 / 780 |
+| Bedroom group of 2 (decided 2026-12-29) | LCOBR07 N Corvus COB, white, 60°, shop quote ₹489 incl. GST | 7 | Ø84 / cut Ø65 | 880 / 780 |
 | — was (beam probably 20°) | LEAGCOB07 Luxen E1 anti-glare COB, Energy Series, ₹384 | 7 | Ø64 / cut Ø55 | 680 / 580 |
 | — anti-glare, 40° (≈ ₹10,000 more for 36) | LAGRCOB07 Corvus anti-glare, white + chrome | 7 | Ø58 / cut Ø48 | 1180 / 1160 |
 | — main-list twin of LEAGCOB07 (20°) | LAGCOB07 S2 Corvus S2 anti-glare | 7 | Ø70 / cut Ø55 | 840 / 720 |

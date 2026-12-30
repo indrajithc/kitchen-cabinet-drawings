@@ -1,122 +1,130 @@
 {
- "quote": "SQ-1, 24-Dec-26 (second quote)",
- "subtotal": 66037.99,
- "total": 77925,
+ "quote": "SQ-1, 24-Dec-26 (third version, received 30 Dec 2026)",
+ "subtotal": 71044.39,
+ "total": 83832,
  "previous": {
-  "quote": "SQ-1, 22-Dec-26",
-  "total": 56560
+  "quote": "SQ-1, 24-Dec-26 (second version)",
+  "total": 77925,
+  "first": {
+   "quote": "SQ-1, 22-Dec-26",
+   "total": 56560
+  }
  },
  "lines": {
   "1": {
-   "rate": 179.2,
-   "mrp": 330
+   "rate": 414.4,
+   "mrp": 880
   },
   "2": {
    "rate": 117.6,
    "mrp": 260
   },
   "3": {
+   "rate": 117.6,
+   "mrp": 260
+  },
+  "4": {
    "rate": 379.1,
    "mrp": 680
   },
-  "4": {
+  "5": {
    "rate": 291.2,
    "mrp": 590
   },
-  "5": {
+  "6": {
    "rate": 548.8,
    "mrp": 1090
   },
-  "6": {
+  "7": {
    "rate": 778.4,
    "mrp": 1480
   },
-  "7": {
+  "8": {
    "rate": 436.8,
    "mrp": 970
   },
-  "8": {
+  "9": {
    "rate": 88.13,
    "mrp": 380
   },
-  "9": {
+  "10": {
    "rate": 140.67,
    "mrp": 480
   },
-  "10": {
+  "11": {
    "rate": 88.56,
    "mrp": 290
   },
-  "11": {
+  "12": {
    "rate": 88.56,
    "mrp": 290,
    "amount": 177.12
-  },
-  "12": {
-   "rate": 44.84,
-   "mrp": 90
   },
   "13": {
    "rate": 44.84,
    "mrp": 90
   },
   "14": {
+   "rate": 44.84,
+   "mrp": 90
+  },
+  "15": {
    "rate": 924,
    "mrp": 1890
   },
-  "15": {
+  "16": {
    "rate": 302.4,
    "mrp": 750
   },
-  "16": {
+  "17": {
    "rate": 78.475,
    "mrp": 170
   },
-  "17": {
+  "18": {
    "rate": 1108.8,
    "mrp": 2270
   },
-  "18": {
+  "19": {
    "rate": 1108.8,
    "mrp": 2190
   },
-  "19": {
+  "20": {
    "rate": 1601.6,
    "mrp": 3180
   },
-  "20": {
+  "21": {
    "rate": 257.6,
    "mrp": 530
   },
-  "21": {
+  "22": {
    "rate": 319.2,
    "mrp": 640
   },
-  "22": {
+  "23": {
    "rate": 408.8,
    "mrp": 830
   },
-  "23": {
+  "24": {
    "rate": 196,
    "mrp": 470
   },
-  "24": {
+  "25": {
    "rate": 380.8,
    "mrp": 730
   },
-  "25": {
+  "26": {
    "rate": 84,
    "mrp": 160
   },
-  "26": {
+  "27": {
    "rate": 112,
    "mrp": 230
   },
-  "27": {
+  "28": {
    "rate": 106.4,
    "mrp": 190
   },
-  "28": {
+  "29": {
    "rate": 212.8,
    "mrp": 450
   }
@@ -128,9 +136,6 @@
   "LMTDR100|": "LMTDR100N MRP ₹2,950 vs ₹3,180: about ₹1,740 each at their discount, vs ₹1,890.",
   "LMR14|3-in-1": "₹454 → ₹515 each incl. GST.",
   "LT510P|NW": "Amount ₹177.12 + GST for 1 × ₹88.56: about ₹104 too much incl. GST.",
-  "LCOBR07 N|WW": "Rate given by the shop: ₹515 each (incl. GST), 34 = ₹17,510. (Was LEAGCOB07 at ₹384, beam probably 20°.)"
- },
- "said": {
-  "LCOBR07 N": 515
+  "LCOBR07 N|WW": "Quoted ₹414.40 + GST = ₹489 each (the shop had said ₹515), 34 = ₹16,626. (Was LEAGCOB07 at ₹384, beam probably 20°.)"
  }
 }

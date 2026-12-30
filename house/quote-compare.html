@@ -7,7 +7,7 @@
 <title>Lights quotation check</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-/* Not linked from any page: open by its address only. Prices only with ?price (from quote-sq1-prices.json). Requested (house/lights.html) vs the shop's quotation SQ-1, 24-Dec-26 (second quote; the first, 22-Dec-26, is in git history). */
+/* Not linked from any page: open by its address only. Prices only with ?price (from quote-sq1-prices.json). Requested (house/lights.html) vs the shop's quotation SQ-1, 24-Dec-26 (third version, received 30 Dec 2026; the earlier ones, 22-Dec-26 and the first 24-Dec-26, are in git history). */
 :root { --paper: #f4f6f5; --sheet: #fff; --ink: #1d2a2e; --muted: #5d6b6f; --line: #c9d2d3; --accent: #1f6f78;
   --ok: #2b8a3e; --okb: #e6f4ea; --col: #a35d00; --colb: #fff1d6; --alt: #1c5fc4; --altb: #e3eefc; --bad: #c92a2a; --badb: #ffe3e3; --mis: #862e9c; --misb: #f3e3f8;
   --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; color-scheme: light; }
@@ -114,7 +114,7 @@ body.dealer .wrap > :not(#dealer) { display: none !important; } body.dealer #dea
 <main class="wrap">
   <span class="internal">NOT LINKED · DIRECT ADDRESS ONLY</span>
   <h1>Lights quotation check: what we asked vs what was quoted</h1>
-  <p class="lead">Our list (<a href="lights.html">Lights list</a>) against the shop's second quotation <b>SQ-1, 24-Dec-26</b> (the first, 22-Dec-26, was <span class="pc">₹56,560 and </span>missing the magnetic track, toilet lights and outdoor spots). Photos: left what we asked, right what was quoted. <span class="pc">Rates are the quoted rate including 18% GST; MRP is from the Luker price list of May 2026.</span></p>
+  <p class="lead">Our list (<a href="lights.html">Lights list</a>) against the shop's latest quotation <b>SQ-1, 24-Dec-26</b> (third version, received 30 Dec 2026: adds LCOBR07 N WW ×34 in place of LDR05 MTL ×52, and LVR08 WW ×2 for the bay window; the rest as before<span class="pc">; the earlier version was ₹77,925, the first ₹56,560</span>). Photos: left what we asked, right what was quoted. <span class="pc">Rates are the quoted rate including 18% GST; MRP is from the Luker price list of May 2026.</span></p>
   <div class="ask" style="border:2px solid #e0b400;margin-bottom:14px">
     <b>This quote still uses the old codes: Luker's Dec 2026 price lists change 3 of them.</b> Ask the shop to quote these instead (full list: <a id="decLink" href="lights-dec2026.html">Quotation (Dec 2026)</a>):
     <ul style="margin:6px 0 2px;padding-left:20px">
@@ -122,7 +122,7 @@ body.dealer .wrap > :not(#dealer) { display: none !important; } body.dealer #dea
       <li><b>LSD02</b> ×2 → <b>LESD02V1</b> ×2</li>
       <li><b>LMTDR100</b> ×3 → <b>LMTDR100N</b> (if it suits the fixed LMTCHRC2MBK track)</li>
     </ul>
-    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms and the bay window now LCOBR07 N WW, white body (Corvus COB 7 W, 60° beam, hole Ø 65) ×34, bay window LVR08D WW ×2: LDR05 MTL is no longer on the list. Questions for the call are on the Dec 2026 page (with ?price).
+    Our list now uses LVR08D NW (toilet dry areas) and LBKRDSL10 WH (Gesto IP65, toilet showers), LNPR12N NW (kitchen, dressing; fallback LVR12D) and an LT5-24P NW tube on the work area ceiling. Strip WW 60 m, outdoor strip 48 m, profile 24 × 2 m. Bedrooms LCOBR07 N WW, white body (Corvus COB 7 W, 60° beam, hole Ø 65) ×34 and bay window LVR08D WW ×2: both now in the quote. Questions for the call are on the Dec 2026 page (with ?price).
   </div>
   <script>document.getElementById('decLink').href += location.search;</script>
   <section id="dealer" aria-label="Dealer sheet">
@@ -156,69 +156,70 @@ body.dealer .wrap > :not(#dealer) { display: none !important; } body.dealer #dea
 </main>
 <script src="lights-data.js"></script>
 <script>
-// ---- the quotation SQ-1, 24-Dec-26 (second quote), as the shop wrote it; n = its row (the sheet numbers only some rows). Rates excl. GST in quote-sq1-prices.json ----
+// ---- the quotation SQ-1, 24-Dec-26 (third version, 30 Dec 2026), as the shop wrote it; n = its row (the sheet numbers only some rows). Rates excl. GST in quote-sq1-prices.json ----
 const QUOTED = [
-  { n: 1, desc: 'LDR05 MTL WW', code: 'LDR05 MTL', col: 'WW', qty: 52, unit: 'pc', mine: 'ldr05mtl' },
-  { n: 2, desc: 'LVR08D NW', code: 'LVR08D', col: 'NW', qty: 5, unit: 'pc', mine: 'lvr08d' },
-  { n: 3, desc: 'LBKRDSL10 WH', code: 'LBKRDSL10', col: 'WH', qty: 4, unit: 'pc', mine: 'lbkrdsl10' },
-  { n: 4, desc: 'LNPR12 N NW', code: 'LNPR12N', col: 'NW', qty: 9, unit: 'pc', mine: 'lnpr12n' },
-  { n: 5, desc: 'LCOB602SQ NW', code: 'LCOB602SQ', col: 'NW', qty: 10, unit: 'pc', mine: 'lcob602sq' },
-  { n: 6, desc: 'LAGBCOB12 RG NW', code: 'LAGBCOB12RG', img: 'lagbcob12rg', col: 'NW', qty: 2, unit: 'pc', name: 'Corvus COB downlight 38°, black body, rose-gold reflector', w: '12 W, 38° beam', size: 'Ø 85 × 79 mm', cut: 'Ø 74 mm', body: 'Black, rose-gold reflector', avail: 'WH, WW, NW' },   // Luker price list May + Dec 2026
-  { n: 7, desc: 'LMR14 3IN1', code: 'LMR14', col: '3-in-1', qty: 4, unit: 'pc', mine: 'lmr14' },
-  { n: 8, desc: 'LT520P WW', code: 'LT520P', col: 'WW', qty: 2, unit: 'pc', mine: 'lt520p' },
-  { n: 9, desc: 'LT524 NW', code: 'LT524', same: 'LT5-24P', col: 'NW', qty: 2, unit: 'pc', mine: 'lt5-24p' },
-  { n: 10, desc: 'LED TUBE T52FT PLASTIC 10W WH(LT510P WW)', code: 'LT510P', col: 'WW', qty: 2, unit: 'pc', mine: 'lt510p' },
-  { n: 11, desc: 'LED TUBE T52FT PLASTIC 10W WH(LT510P NW)', code: 'LT510P', col: 'NW', qty: 1, unit: 'pc', mine: 'lt510p' },
-  { n: 12, desc: 'LED STRIP IND2835 06W WW (LS2835 WW)', code: 'LS2835', col: 'WW', qty: 60, unit: 'm', mine: 'ls2835' },
-  { n: 13, desc: 'LED STRIP IND2835 06W NW (LS2835 NW)', code: 'LS2835', col: 'NW', qty: 40, unit: 'm', mine: 'ls2835' },
-  { n: 14, desc: 'LED STRIP DRIVE 12P5 AMPS (LSD12)', code: 'LSD12', col: '', qty: 6, unit: 'pc', mine: 'lsd12' },
-  { n: 15, desc: 'LED STRIP DRIVE 02 AMPS (LSD02)', code: 'LSD02', col: '', qty: 2, unit: 'pc', mine: 'lsd02' },
-  { n: 16, desc: 'PROFILE AL CHANNEL 1807 2M (LPL1807 2M)', code: 'LPL1807', col: '', qty: 2, qtyText: '1 × 2 m = 2 m', unit: 'm', mine: 'lpl1807' },
-  { n: 17, desc: 'LMTLN18 NW', code: 'LMTLN18', col: 'NW', qty: 4, unit: 'pc', mine: 'lmtln18' },
-  { n: 18, desc: 'LMTLN20 NW', code: 'LMTLN20', col: 'NW', qty: 4, unit: 'pc', mine: 'lmtln20' },
-  { n: 19, desc: 'LMTDR100 BK', code: 'LMTDR100', col: '', qty: 3, unit: 'pc', mine: 'lmtdr100' },
-  { n: 20, desc: 'LMTHCNC', code: 'LMTHCNC', col: '', qty: 3, unit: 'pc', mine: 'lmthcnc' },
-  { n: 21, desc: 'LMTICNC', code: 'LMTICNC', col: '', qty: 2, unit: 'pc', mine: 'lmticnc' },
-  { n: 22, desc: 'LMTH4CNC', code: 'LMTH4CNC', col: '', qty: 3, unit: 'pc', mine: 'lmth4cnc' },
-  { n: 23, desc: 'LECOBB07 RG NW', code: 'LECOBB07 RG', col: 'NW', qty: 13, unit: 'pc', mine: 'lecobb07' },
-  { n: 24, desc: 'LAGBCOB07 BK NW', code: 'LAGBCOB07 BK', col: 'NW', qty: 3, unit: 'pc', mine: 'lagbcob07' },
-  { n: 25, desc: 'LSO2835 N NW', code: 'LSO2835N', col: 'NW', qty: 50, unit: 'm', mine: 'lso2835n' },
-  { n: 26, desc: 'LPL2414E BK', code: 'LPL2414E BK', col: '', qty: 48, qtyText: '24 × 2 m = 48 m', unit: 'm', mine: 'lpl2414e' },
-  { n: 27, desc: 'LSO2835 ECN 220V', code: 'LSOC2835 ECN 220V', col: '', qty: 5, unit: 'pc', mine: 'lsoc2835' },
-  { n: 28, desc: 'LBKOVD12 WH', code: 'LBKOVD12', col: 'WH', qty: 7, unit: 'pc', mine: 'lbkovd12' },
+  { n: 1, desc: 'LCOBR07 N WW', code: 'LCOBR07 N', col: 'WW', qty: 34, unit: 'pc', mine: 'lcobr07n' },
+  { n: 2, desc: 'LVR08 WW', code: 'LVR08', same: 'LVR08D', col: 'WW', qty: 2, unit: 'pc', mine: 'lvr08d' },
+  { n: 3, desc: 'LVR08D NW', code: 'LVR08D', col: 'NW', qty: 5, unit: 'pc', mine: 'lvr08d' },
+  { n: 4, desc: 'LBKRDSL10 WH', code: 'LBKRDSL10', col: 'WH', qty: 4, unit: 'pc', mine: 'lbkrdsl10' },
+  { n: 5, desc: 'LNPR12 N NW', code: 'LNPR12N', col: 'NW', qty: 9, unit: 'pc', mine: 'lnpr12n' },
+  { n: 6, desc: 'LCOB602SQ NW', code: 'LCOB602SQ', col: 'NW', qty: 10, unit: 'pc', mine: 'lcob602sq' },
+  { n: 7, desc: 'LAGBCOB12 RG NW', code: 'LAGBCOB12RG', img: 'lagbcob12rg', col: 'NW', qty: 2, unit: 'pc', name: 'Corvus COB downlight 38°, black body, rose-gold reflector', w: '12 W, 38° beam', size: 'Ø 85 × 79 mm', cut: 'Ø 74 mm', body: 'Black, rose-gold reflector', avail: 'WH, WW, NW' },   // Luker price list May + Dec 2026
+  { n: 8, desc: 'LMR14 3IN1', code: 'LMR14', col: '3-in-1', qty: 4, unit: 'pc', mine: 'lmr14' },
+  { n: 9, desc: 'LT520P WW', code: 'LT520P', col: 'WW', qty: 2, unit: 'pc', mine: 'lt520p' },
+  { n: 10, desc: 'LT524 NW', code: 'LT524', same: 'LT5-24P', col: 'NW', qty: 2, unit: 'pc', mine: 'lt5-24p' },
+  { n: 11, desc: 'LED TUBE T52FT PLASTIC 10W WH(LT510P WW)', code: 'LT510P', col: 'WW', qty: 2, unit: 'pc', mine: 'lt510p' },
+  { n: 12, desc: 'LED TUBE T52FT PLASTIC 10W WH(LT510P NW)', code: 'LT510P', col: 'NW', qty: 1, unit: 'pc', mine: 'lt510p' },
+  { n: 13, desc: 'LED STRIP IND2835 06W WW (LS2835 WW)', code: 'LS2835', col: 'WW', qty: 60, unit: 'm', mine: 'ls2835' },
+  { n: 14, desc: 'LED STRIP IND2835 06W NW (LS2835 NW)', code: 'LS2835', col: 'NW', qty: 40, unit: 'm', mine: 'ls2835' },
+  { n: 15, desc: 'LED STRIP DRIVE 12P5 AMPS (LSD12)', code: 'LSD12', col: '', qty: 6, unit: 'pc', mine: 'lsd12' },
+  { n: 16, desc: 'LED STRIP DRIVE 02 AMPS (LSD02)', code: 'LSD02', col: '', qty: 2, unit: 'pc', mine: 'lsd02' },
+  { n: 17, desc: 'PROFILE AL CHANNEL 1807 2M (LPL1807 2M)', code: 'LPL1807', col: '', qty: 2, qtyText: '1 × 2 m = 2 m', unit: 'm', mine: 'lpl1807' },
+  { n: 18, desc: 'LMTLN18 NW', code: 'LMTLN18', col: 'NW', qty: 4, unit: 'pc', mine: 'lmtln18' },
+  { n: 19, desc: 'LMTLN20 NW', code: 'LMTLN20', col: 'NW', qty: 4, unit: 'pc', mine: 'lmtln20' },
+  { n: 20, desc: 'LMTDR100 BK', code: 'LMTDR100', col: '', qty: 3, unit: 'pc', mine: 'lmtdr100' },
+  { n: 21, desc: 'LMTHCNC', code: 'LMTHCNC', col: '', qty: 3, unit: 'pc', mine: 'lmthcnc' },
+  { n: 22, desc: 'LMTICNC', code: 'LMTICNC', col: '', qty: 2, unit: 'pc', mine: 'lmticnc' },
+  { n: 23, desc: 'LMTH4CNC', code: 'LMTH4CNC', col: '', qty: 3, unit: 'pc', mine: 'lmth4cnc' },
+  { n: 24, desc: 'LECOBB07 RG NW', code: 'LECOBB07 RG', col: 'NW', qty: 13, unit: 'pc', mine: 'lecobb07' },
+  { n: 25, desc: 'LAGBCOB07 BK NW', code: 'LAGBCOB07 BK', col: 'NW', qty: 3, unit: 'pc', mine: 'lagbcob07' },
+  { n: 26, desc: 'LSO2835 N NW', code: 'LSO2835N', col: 'NW', qty: 50, unit: 'm', mine: 'lso2835n' },
+  { n: 27, desc: 'LPL2414E BK', code: 'LPL2414E BK', col: '', qty: 48, qtyText: '24 × 2 m = 48 m', unit: 'm', mine: 'lpl2414e' },
+  { n: 28, desc: 'LSO2835 ECN 220V', code: 'LSOC2835 ECN 220V', col: '', qty: 5, unit: 'pc', mine: 'lsoc2835' },
+  { n: 29, desc: 'LBKOVD12 WH', code: 'LBKOVD12', col: 'WH', qty: 7, unit: 'pc', mine: 'lbkovd12' },
 ];
 // ---- our line → their line, the verdict and the advice ----
 // st: ok | col (right product, wrong colour) | alt (different product) | bad (reject) | mis (missing) | qty (quantity / extra)
 const MAP = {
-  'LCOBR07 N|WW': [0, 'mis', '<b>Missing (new), in place of LDR05 MTL ×52 (line 1).</b> LCOBR07 N WW ×34, white body: Corvus COB 7 W, 60° beam, hole Ø 65, for the 4 bedrooms (8 each, groups of 2) and 2 spare. Rate given by the shop (see Price). All 34 from one batch.'],
-  'LVR08D|NW': [2, 'ok', 'Correct.'],
-  'LVR08D|WW': [0, 'mis', '<b>Missing (new).</b> LVR08D <b>WW</b> ×2 (warm white, same model as line 2) for the master bedroom bay window.'],
-  'LBKRDSL10|WH': [3, 'ok', 'Correct.'],
-  'LNPR12N|NW': [4, 'ok', 'Correct.'],
-  'LCOB602SQ|NW': [5, 'ok', 'Correct.'],
-  'LAGCOB12|NW': [6, 'alt', '<b>Different model.</b> They quoted LAGBCOB12RG: black body with a rose-gold reflector, a <b>wider 38° beam</b> (ours is 25°, so the light reaches the steps from 5.7 m up) and a <b>bigger hole, Ø 74</b> (ours Ø 69). It is also a dearer model. <b>Ask for LAGCOB12 NW</b>, white body.'],
-  'LMR14|3-in-1': [7, 'ok', 'Correct, but the rate went up from the first quote: ask why.', 1],
-  'LT520P|WW': [8, 'ok', 'Correct.'],
-  'LT5-24P|NW': [9, 'ok', 'Written “LT524 NW”. LT524P (4 ft) is not made in NW, so make sure it is <b>LT5-24P NW</b>, the 1100 mm tube.', 1],
-  'LT510P|NW': [11, 'qty', '<b>Charged for 2.</b> Quantity 1, but the amount is the price of 2. <b>Correct the amount.</b>'],
-  'LT510P|WW': [10, 'ok', 'Correct.'],
-  'LS2835|WW': [12, 'ok', 'Correct.'],
-  'LS2835|NW': [13, 'ok', 'Correct.'],
-  'LSD12|': [14, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD10V1</b> (Volto 120 W, a much lower MRP): ask its rate.', 1],
-  'LSD02|': [15, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD02V1</b> (lower MRP): ask its rate.', 1],
-  'LPL1807|': [16, 'ok', 'Correct: 1 length of 2 m.'],
-  'LMTLN18|NW': [17, 'ok', 'Correct.'],
-  'LMTLN20|NW': [18, 'ok', 'Correct.'],
-  'LMTDR100|': [19, 'ok', 'Correct for our list. The Dec 2026 code is <b>LMTDR100N</b> (lower MRP): ask its rate, if it suits the fixed LMTCHRC2MBK track.', 1],
-  'LMTHCNC|': [20, 'ok', 'Correct.'],
-  'LMTICNC|': [21, 'ok', 'Correct.'],
-  'LMTH4CNC|': [22, 'ok', 'Correct.'],
-  'LECOBB07 RG|NW': [23, 'ok', 'Correct.'],
-  'LAGBCOB07 BK|NW': [24, 'ok', 'Correct.'],
-  'LSO2835N|NW': [25, 'ok', '50 m vs our 48 m: fine if it comes as a 50 m roll.'],
-  'LPL2414E BK|': [26, 'ok', 'Correct: 24 lengths of 2 m, black.'],
-  'LSOC2835 ECN 220V|': [27, 'ok', 'Written “LSO2835 ECN 220V” (the strip code): make sure it is the <b>LSOC2835 ECN 220V connector</b>, 5 pieces.', 1],
-  'LBKOVD12|WH': [28, 'ok', 'Correct.'],
+  'LCOBR07 N|WW': [1, 'ok', 'Correct (was LDR05 MTL ×52 in the 24 Dec quote). All 34 from <b>one batch</b>, white body.', 1],
+  'LVR08D|NW': [3, 'ok', 'Correct.'],
+  'LVR08D|WW': [2, 'ok', 'Written “LVR08 WW”: make sure it is <b>LVR08D WW</b> (same model as the NW line, Ø 75 hole), for the bay window. The rate is the same as LVR08D NW.', 1],
+  'LBKRDSL10|WH': [4, 'ok', 'Correct.'],
+  'LNPR12N|NW': [5, 'ok', 'Correct.'],
+  'LCOB602SQ|NW': [6, 'ok', 'Correct.'],
+  'LAGCOB12|NW': [7, 'alt', '<b>Different model.</b> They quoted LAGBCOB12RG: black body with a rose-gold reflector, a <b>wider 38° beam</b> (ours is 25°, so the light reaches the steps from 5.7 m up) and a <b>bigger hole, Ø 74</b> (ours Ø 69). It is also a dearer model. <b>Ask for LAGCOB12 NW</b>, white body.'],
+  'LMR14|3-in-1': [8, 'ok', 'Correct, but the rate went up from the first quote: ask why.', 1],
+  'LT520P|WW': [9, 'ok', 'Correct.'],
+  'LT5-24P|NW': [10, 'ok', 'Written “LT524 NW”. LT524P (4 ft) is not made in NW, so make sure it is <b>LT5-24P NW</b>, the 1100 mm tube.', 1],
+  'LT510P|NW': [12, 'qty', '<b>Charged for 2.</b> Quantity 1, but the amount is the price of 2. <b>Correct the amount.</b>'],
+  'LT510P|WW': [11, 'ok', 'Correct.'],
+  'LS2835|WW': [13, 'ok', 'Correct.'],
+  'LS2835|NW': [14, 'ok', 'Correct.'],
+  'LSD12|': [15, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD10V1</b> (Volto 120 W, a much lower MRP): ask its rate.', 1],
+  'LSD02|': [16, 'ok', 'Correct for our list. The Dec 2026 code is <b>LESD02V1</b> (lower MRP): ask its rate.', 1],
+  'LPL1807|': [17, 'ok', 'Correct: 1 length of 2 m.'],
+  'LMTLN18|NW': [18, 'ok', 'Correct.'],
+  'LMTLN20|NW': [19, 'ok', 'Correct.'],
+  'LMTDR100|': [20, 'ok', 'Correct for our list. The Dec 2026 code is <b>LMTDR100N</b> (lower MRP): ask its rate, if it suits the fixed LMTCHRC2MBK track.', 1],
+  'LMTHCNC|': [21, 'ok', 'Correct.'],
+  'LMTICNC|': [22, 'ok', 'Correct.'],
+  'LMTH4CNC|': [23, 'ok', 'Correct.'],
+  'LECOBB07 RG|NW': [24, 'ok', 'Correct.'],
+  'LAGBCOB07 BK|NW': [25, 'ok', 'Correct.'],
+  'LSO2835N|NW': [26, 'ok', '50 m vs our 48 m: fine if it comes as a 50 m roll.'],
+  'LPL2414E BK|': [27, 'ok', 'Correct: 24 lengths of 2 m, black.'],
+  'LSOC2835 ECN 220V|': [28, 'ok', 'Written “LSO2835 ECN 220V” (the strip code): make sure it is the <b>LSOC2835 ECN 220V connector</b>, 5 pieces.', 1],
+  'LBKOVD12|WH': [29, 'ok', 'Correct.'],
   'LSO2835N end cap|': [0, 'mis', '<b>Missing.</b> End caps for the outdoor strip × 5. Ask the code, or if they come with the connector.'],
   'LPL2414E BK end cap|': [0, 'mis', '<b>Missing.</b> End caps for the profile × 10 (and mounting clips if not included).'],
 };
