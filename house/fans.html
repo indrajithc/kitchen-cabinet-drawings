@@ -145,7 +145,7 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
   const OA = mkO(FA);
   const ordH = L => L.map(o => `<tr><td><b>${esc(o.m)}</b></td><td>${esc(sc(o.col))}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td><b>${o.n}</b></td><td>${esc(o.at.join(', '))}</td></tr>`).join('');
   document.getElementById('order').innerHTML = ordH(OA);
-  const TY = m => M[m][1] === 400 ? (M[m][2].includes('bldc') ? 'wall, BLDC, remote' : 'wall, remote') : M[m][2].includes('bldc') ? 'BLDC, remote' : M[m][2].includes('reg') ? 'normal, regulator' : M[m][2].includes('rem') ? 'wall, remote' : 'wall';
+  const TY = m => M[m][1] === 400 ? 'wall, remote' : M[m][2].includes('reg') ? 'ceiling, regulator' : 'ceiling, remote';
   const dH = L => L.map((o, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(o.m)}</b></td><td>${esc(sc(o.col).split(',')[0])}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td>${TY(o.m)}</td><td><b>${o.n}</b></td><td class="ck">☐</td></tr>`).join('');
   document.getElementById('drows').innerHTML = dH(OA);
   document.getElementById('dtot').textContent = FA.length; document.getElementById('dn').textContent = FANS.length;
