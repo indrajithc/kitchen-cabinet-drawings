@@ -69,10 +69,10 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
       <tfoot><tr><td colspan="6" style="text-align:right"><b>Total</b></td><td><b id="dtot"></b></td><td class="pc"></td><td class="pc r"><b id="damt"></b></td><td></td></tr></tfoot>
     </table></div>
     <p class="dnote">Wall fan: <b>Pablo BLDC, black</b> (400 mm, 28 W, 1400 rpm, remote, swings, 5 star). Please give its model code, and confirm the colour is <b>black</b> (the leaflet shows white).</p>
-    <p class="dnote">BLDC fans: with remote, plain on/off switch (no regulator). Kitchen: the <b>Size Zero Crown 900 mm, black</b> (chrome trim); please give its SKU. Please include the remote with every BLDC fan, and <b>long downrods</b>: <b>18" (45 cm)</b> for the 4 bedrooms and dining, <b>15" (38 cm)</b> for the kitchen (the box rod does not reach below our false ceiling). Please set each remote to its own fan (dining and kitchen are open to each other; also the 3 Nano XL).</p>
+    <p class="dnote">BLDC fans: with remote, plain on/off switch (no regulator). Kitchen: the <b>Size Zero Crown 900 mm, black</b> (chrome trim); please give its SKU. Please include the remote with every BLDC fan, and <b>long downrods</b>: <b>18" (45 cm)</b> for the 4 bedrooms and dining, <b>15" (38 cm)</b> for the kitchen (the box rod does not reach below our false ceiling). Please set each remote to its own fan (dining and kitchen are open to each other; also the 2 Nano XL).</p>
   </section>
   <h1>House fans: what goes where (Luker)</h1>
-  <p class="lead">The 7 fans to buy: 6 ceiling fans and 1 wall fan (the 5 ceiling exhaust fans are already bought), from the electrical drawings, as in the 3D view. All Luker. <b>BLDC with remote in every room</b> (reviewed 30 Dec 2026: the normal 1-star fan costs more in power than it saves); <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track). Every fan hangs from a hook in the RCC slab, not the gypsum: <b>long downrods are a must</b> (the false ceiling is 30 – 38 cm below the slab, the box rod does not reach): 18" (45 cm) in the bedrooms and dining, 15" (38 cm) in the kitchen, so the blades sit about 2.3 – 2.4 m up. <b>No fan needs a regulator</b>: BLDC ceiling fans on a plain switch (a regulator damages them), the wall fan on its remote, exhausts on a plain switch. Expert review 31 Dec 2026.</p>
+  <p class="lead">The 7 fans to buy: 6 ceiling fans and 1 wall fan (the 5 ceiling exhaust fans are already bought), from the electrical drawings, as in the 3D view. All Luker. <b>BLDC with remote in every room</b> (reviewed 30 Dec 2026: the normal 1-star fan costs more in power than it saves); <b>white</b> in the first floor bedrooms and <b>ivory</b> in the ground floor bedrooms (white Nano XL not in stock; ivory looks almost white under the warm bedroom lights), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track). Every fan hangs from a hook in the RCC slab, not the gypsum: <b>long downrods are a must</b> (the false ceiling is 30 – 38 cm below the slab, the box rod does not reach): 18" (45 cm) in the bedrooms and dining, 15" (38 cm) in the kitchen, so the blades sit about 2.3 – 2.4 m up. <b>No fan needs a regulator</b>: BLDC ceiling fans on a plain switch (a regulator damages them), the wall fan on its remote, exhausts on a plain switch. Expert review 31 Dec 2026.</p>
   <div class="bar"><button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button><a href="3d.html?ui=t-elec,t-eltags">See the fan points in 3D</a><a href="fans-dealer.pdf">Dealer sheet PDF</a><a href="fans.html?dealer">Dealer sheet</a></div>
   <p class="note">Models, colours and photos are from Luker's online store (lukerindia.com, read 26 Dec 2026). Most showed <b>out of stock online</b>: ask the dealer for the same model and colour code (SKU below), or the nearest one.</p>
 
@@ -110,13 +110,14 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
   const IMG = '../misc/img/luker/fans/';
   // Luker models (lukerindia.com): name → [photo, sweep mm, type tags, colours made, details, SKU of the chosen colour]
   const M = {
-    'Nano XL': ['nano-xl-white.png', 1200, ['bldc', 'rem'], 'white, ivory, brown', '2-year warranty; the lowest-price Luker BLDC', 'LECFBNXL01200RWHT'],
+    'Nano XL': ['nano-xl-white.png', 1200, ['bldc', 'rem'], 'white, ivory, brown (white not in stock, 31 Dec 2026)', '2-year warranty; the lowest-price Luker BLDC; SKU for ivory: ask', ''],
     'Nano XL Standard': ['nano-xl-standard-white.jpg', 1200, ['reg'], 'white, ivory, brown', 'normal motor, regulator in the box, 2-year warranty; same look as the Nano XL BLDC', 'LECFNANXL1S1200WHT'],
     'Size Zero Neo': ['size-zero-neo-black.png', 1200, ['bldc', 'rem'], 'black, ivory, brown, black-white, coral red', '3-year warranty', 'LECFSZN1200RBBB'],
     'Size Zero Crown': ['size-zero-crown-white.jpg', 1200, ['bldc', 'rem', 'star'], 'white or ivory, with chrome, copper or gold trim', '3-year warranty', 'LECFSZC1200WCR'],
     'Size Zero Crown 900': ['size-zero-crown-black.jpg', 900, ['bldc', 'rem', 'star'], '900 mm only in black or white (black with chrome, copper or gold trim)', '35 W, 185 CMM, 540 rpm, 3-year warranty (catalogue 2025-26, page 23); SKU: ask the dealer', ''],
     'Tornado Neo': ['tornado-neo-black.png', 400, ['rem', 'osc'], 'black, black-orange', 'wall fan, normal motor with remote, 2-year warranty (online about the same price as the Lanza BLDC)', 'LFWFTRNEO0400BK'],
     'Panther': ['', 1200, ['bldc', 'rem'], 'white, ivory, brown (no black)', '2-year warranty', ''],
+    'Size Alpha Cosmos': ['size-alpha-cosmos-white.jpg', 1200, ['bldc', 'rem', 'star'], 'snow white, onyx black, oasis green, sandstone', '32 W, 230 CMM, 3-year warranty (catalogue 2025-26, page 14)', ''],
     'Radial': ['radial-white.jpg', 1200, ['bldc', 'rem', 'star'], 'white, black, brown, sandstone, mixes', '3-year warranty', ''],
     'Radial Plus': ['radial-plus-black.jpg', 1200, ['bldc', 'rem', 'star'], 'white, black', '3-year warranty', ''],
     'Size Zero Crown Plus': ['size-zero-crown-plus-black.jpg', 1200, ['bldc', 'rem', 'star'], 'white, ivory, black', '3-year warranty', ''],
@@ -130,16 +131,16 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
     ['Drawing room / main hall, front wall: <b>wall fan</b>', 'EL72', 'Pablo BLDC', 'Black', 'BLDC with remote, swings (decided 31 Dec 2026, in place of the Tornado Neo: about half the power, lower price). Plain switch and a socket, no regulator. Make sure it is <b>black</b>.', 5, 'evenings, guests'],
     ['Dining, hall false ceiling', 'EL68', 'Size Zero Neo', 'Black Black Black Finish', 'Black, to match the hall. The cheaper Nano XL is not made in black.', 3, 'meals'],
     ['Kitchen, false ceiling (268), over the outer (wall A) end of the island, centred on it', 'EL5', 'Size Zero Crown 900', 'Black Black Black Chrome Finish', '<b>900 mm</b> (decided 31 Dec 2026): the kitchen is about 10 m², the 1200 is big for it; 185 CMM is plenty for the island and walkways, with less draft at the hob. It sits <b>over the outer end of the island, about 1.8 m from the hob</b> (blade tips about 1.35 m from it, 59 cm from wall A). Run it at <b>speed 1 – 2 while the hob is on</b>, high only after cooking. It gets an oil film: wipe the blades monthly. Price: ask the dealer.', 3, 'cooking, low speed'],
-    ['Ground floor bedroom (secondary)', 'EL29', 'Nano XL', 'White Finish', 'Was the normal Nano XL Standard (1 star): BLDC uses about half the power and pays back its extra cost in about 2 years. If a wall knob is wanted, ask for the Nano XL BLDC regulator model.', 8, 'night, guest room'],
-    ['Ground floor master bedroom', 'EL42', 'Nano XL', 'White Finish', '', 10, 'night + afternoon'],
-    ['First floor bedroom 1 (left)', 'EL122', 'Nano XL', 'White Finish', '', 8, 'night'],
-    ['First floor bedroom 2 (right): <b>main bedroom</b>', 'EL127', 'Size Zero Crown', 'White White White Chrome Finish', 'Better finish, 5 star. Or Radial in white (same price class).', 10, 'night + afternoon'],
+    ['Ground floor bedroom (secondary)', 'EL29', 'Nano XL', 'Ivory Finish', 'Was the normal Nano XL Standard (1 star): BLDC uses about half the power and pays back its extra cost in about 2 years. If a wall knob is wanted, ask for the Nano XL BLDC regulator model.', 8, 'night, guest room'],
+    ['Ground floor master bedroom', 'EL42', 'Nano XL', 'Ivory Finish', 'Ivory: white is not in stock. Under the warm white bedroom lights it looks almost white; keep both ground floor fans ivory.', 10, 'night + afternoon'],
+    ['First floor bedroom 1 (left): secondary', 'EL122', 'Size Alpha Cosmos', 'Snow White', 'Snow white, 5 star, same as the main bedroom (decided 31 Dec 2026: only about 100 more than the Size Zero Crown).', 8, 'night'],
+    ['First floor bedroom 2 (right): <b>main bedroom</b>', 'EL127', 'Size Alpha Cosmos', 'Snow White', 'Snow white, 5 star, 3-year warranty (decided 31 Dec 2026); the same fan in both first floor bedrooms.', 10, 'night + afternoon'],
   ];
   // motor power (W), catalogue / leaflet, for the running estimate
-  const W = { 'Pablo BLDC': 28, 'Size Zero Neo': 32, 'Size Zero Crown 900': 35, 'Nano XL': 28, 'Size Zero Crown': 32 };
+  const W = { 'Pablo BLDC': 28, 'Size Zero Neo': 32, 'Size Zero Crown 900': 35, 'Nano XL': 28, 'Size Zero Crown': 32, 'Size Alpha Cosmos': 32 };
   const ask = t => /\?/.test(t);
   // short colour: 'Black Black Black Chrome Finish' → 'Black, chrome trim'
-  const sc = c => { const w = String(c).replace(/\s*Finish$/i, '').split(/\s+/); const base = w[0], trim = w.filter(x => x.toLowerCase() !== base.toLowerCase()); return base + (trim.length ? ', ' + trim.join(' ').toLowerCase() + ' trim' : ''); };
+  const sc = c => { const w = String(c).replace(/\s*Finish$/i, '').split(/\s+/); const base = w[0], same = w.filter(x => x.toLowerCase() === base.toLowerCase()).length, trim = w.filter(x => x.toLowerCase() !== base.toLowerCase()); if (same < 2) return w.join(' '); return base + (trim.length ? ', ' + trim.join(' ').toLowerCase() + ' trim' : ''); };
   const FA = FANS;
   const rowsH = L => L.map(([w, c, m, col, d, h, hw], i) => `<tr data-m="${esc(m)}"><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small></td><td>${esc(sc(col))}</td><td>${M[m][2].map(tag).join('')}</td><td>${h ? `<b>${h} h/day</b><br><small>${esc(hw)}; about ${Math.round(W[m] * h * 365 / 1000)} units a year (${W[m]} W)</small>` : ''}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
   document.getElementById('rows').innerHTML = rowsH(FA);
@@ -154,15 +155,15 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
   document.getElementById('drows').innerHTML = dH(OA);
   document.getElementById('dtot').textContent = FA.length; document.getElementById('dn').textContent = FANS.length;
   if (new URLSearchParams(location.search).has('dealer')) document.body.classList.add('dealer');
-  const ALTS = [['Panther', 'Nano XL (bedrooms); 900 mm, white only'], ['Radial', 'Size Zero Crown (main bedroom), in white'], ['Radial Plus', 'Size Zero Neo (dining), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining), in black'], ['Lanza BLDC', 'Pablo BLDC (wall), if black is not in stock'], ['Tornado Neo', 'Pablo BLDC (wall): normal motor with remote']];
+  const ALTS = [['Panther', 'Nano XL (bedrooms); 900 mm, white only'], ['Radial', 'Size Alpha Cosmos (first floor bedrooms), in white'], ['Size Zero Crown', 'Size Alpha Cosmos (first floor bedrooms), white with chrome trim'], ['Radial Plus', 'Size Zero Neo (dining), in black'], ['Size Zero Crown Plus', 'Size Zero Neo (dining), in black'], ['Lanza BLDC', 'Pablo BLDC (wall), if black is not in stock'], ['Tornado Neo', 'Pablo BLDC (wall): normal motor with remote']];
   document.getElementById('alts').innerHTML = ALTS.map(([m, f]) => `<tr data-m="${esc(m)}"><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small> ${M[m][2].map(tag).join('')}</td><td>${esc(M[m][3])}</td><td>${esc(M[m][4])}</td><td>${esc(f)}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
   const QS = [
     'Kitchen: Size Zero Crown 900 mm black (Black Black Black Chrome), in stock, its SKU and price? (Jaguar Plus is discontinued.)',
     'Remote included with every BLDC fan? Long downrods: 18" ×6 (bedrooms, dining), 15" ×1 (kitchen), and their price? Each remote set to its own fan?',
     'Wall fan: Pablo BLDC in black, in stock? Its model code?',
-    'Nano XL ×3: the rate is the online price; a little less for 3 (about 2,100 each)?',
+    'Nano XL ×2 (ivory): the rate is the online price; a little less (about 2,100 each)?',
     'Warranty from the invoice date or the fitting date?',
-    'Main bedroom: Size Zero Crown (white with chrome trim) or Radial (plain white)?',
+    'Size Alpha Cosmos in snow white ×2, in stock?',
   ];
   document.getElementById('qs').innerHTML = QS.map(q => `<li>${q}</li>`).join('');
   if (new URLSearchParams(location.search).has('price')) fetch('fans-prices.json').then(r => r.json()).then(J => {
