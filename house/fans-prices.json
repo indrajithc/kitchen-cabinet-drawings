@@ -1,5 +1,5 @@
 {
- "_note": "price = Luker online store (lukerindia.com, 26 Dec 2026); dealer = the seller's rate (30 Dec 2026; Size Alpha Cosmos was 3450, not used); mrp = MRP. Exhaust fans: 5 bought, 30 Dec 2026, ₹1,050 each (₹5,250); not in this list. Size Zero Crown 900 (black chrome, kitchen): seller ₹3,250 (31 Dec 2026); MRP and online price not known.",
+ "_note": "price = Luker online store (lukerindia.com, 26 Dec 2026); dealer = the seller's rate (30 Dec 2026; Size Alpha Cosmos was 3450, not used); mrp = MRP. Exhaust fans: 5 bought, 30 Dec 2026, ₹1,050 each (₹5,250); not in this list. Size Zero Crown 900 (black chrome, kitchen): seller ₹3,250 (31 Dec 2026); MRP and online price not known. Pablo BLDC wall fan (black, hall): seller ₹3,300 (31 Dec 2026), in place of the Tornado Neo; MRP not known.",
  "Nano XL": {
   "price": 2249,
   "mrp": 3980,
@@ -46,5 +46,8 @@
  },
  "Size Zero Crown 900": {
   "dealer": 3250
+ },
+ "Pablo BLDC": {
+  "dealer": 3300
  }
 }
