@@ -64,12 +64,12 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
     <h1>Fans required: <span id="dn">7</span> (all Luker)</h1>
     <p class="lead" style="margin:2px 0 10px">Please quote for these models and colours. Tick when available.</p>
     <div class="tbl"><table>
-      <thead><tr><th>#</th><th>Fan model</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Type</th><th>Qty</th><th>Available?</th></tr></thead>
+      <thead><tr><th>#</th><th>Fan model</th><th>Colour</th><th>SKU</th><th>Sweep</th><th>Type</th><th>Qty</th><th>Available?</th></tr></thead>
       <tbody id="drows"></tbody>
       <tfoot><tr><td colspan="6" style="text-align:right"><b>Total</b></td><td><b id="dtot"></b></td><td></td></tr></tfoot>
     </table></div>
     <p class="dnote">Wall fan: <b>Pablo BLDC, black</b> (400 mm, 28 W, 1400 rpm, remote, swings, 5 star). Please give its model code, and confirm the colour is <b>black</b> (the leaflet shows white).</p>
-    <p class="dnote">BLDC fans: with remote, plain on/off switch (no regulator). Kitchen: the <b>Size Zero Crown 900 mm, black</b> (Black Black Black Chrome); please give its SKU. Please include the remote with every BLDC fan, and <b>long downrods</b>: <b>18" (45 cm)</b> for the 4 bedrooms and dining, <b>15" (38 cm)</b> for the kitchen (the box rod does not reach below our false ceiling). Please set each remote to its own fan (dining and kitchen are open to each other; also the 3 Nano XL).</p>
+    <p class="dnote">BLDC fans: with remote, plain on/off switch (no regulator). Kitchen: the <b>Size Zero Crown 900 mm, black</b> (chrome trim); please give its SKU. Please include the remote with every BLDC fan, and <b>long downrods</b>: <b>18" (45 cm)</b> for the 4 bedrooms and dining, <b>15" (38 cm)</b> for the kitchen (the box rod does not reach below our false ceiling). Please set each remote to its own fan (dining and kitchen are open to each other; also the 3 Nano XL).</p>
   </section>
   <h1>House fans: what goes where (Luker)</h1>
   <p class="lead">The 7 fans to buy: 6 ceiling fans and 1 wall fan (the 5 ceiling exhaust fans are already bought), from the electrical drawings, as in the 3D view. All Luker. <b>BLDC with remote in every room</b> (reviewed 30 Dec 2026: the normal 1-star fan costs more in power than it saves); <b>white</b> in the bedrooms (blends into the white ceiling), <b>black</b> in the hall, dining and kitchen (matches the black magnetic track). Every fan hangs from a hook in the RCC slab, not the gypsum: <b>long downrods are a must</b> (the false ceiling is 30 – 38 cm below the slab, the box rod does not reach): 18" (45 cm) in the bedrooms and dining, 15" (38 cm) in the kitchen, so the blades sit about 2.3 – 2.4 m up. <b>No fan needs a regulator</b>: BLDC ceiling fans on a plain switch (a regulator damages them), the wall fan on its remote, exhausts on a plain switch. Expert review 31 Dec 2026.</p>
@@ -88,7 +88,7 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
 
   <h2>3. Order list (fans to buy)</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Fan</th><th>Colour (Luker name)</th><th>SKU</th><th>Sweep</th><th>Qty</th><th>Where</th></tr></thead>
+    <thead><tr><th>Fan</th><th>Colour</th><th>SKU</th><th>Sweep</th><th>Qty</th><th>Where</th></tr></thead>
     <tbody id="order"></tbody>
   </table></div>
 
@@ -135,16 +135,18 @@ th.r, td.r { text-align: right; white-space: nowrap; } tr.tr td { background: va
     ['First floor bedroom 2 (right): <b>main bedroom</b>', 'EL127', 'Size Zero Crown', 'White White White Chrome Finish', 'Better finish, 5 star. Or Radial in white (same price class).'],
   ];
   const ask = t => /\?/.test(t);
+  // short colour: 'Black Black Black Chrome Finish' → 'Black, chrome trim'
+  const sc = c => { const w = String(c).replace(/\s*Finish$/i, '').split(/\s+/); const base = w[0], trim = w.filter(x => x.toLowerCase() !== base.toLowerCase()); return base + (trim.length ? ', ' + trim.join(' ').toLowerCase() + ' trim' : ''); };
   const FA = FANS;
-  const rowsH = L => L.map(([w, c, m, col, d], i) => `<tr data-m="${esc(m)}"><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small></td><td>${esc(col)}</td><td>${M[m][2].map(tag).join('')}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
+  const rowsH = L => L.map(([w, c, m, col, d], i) => `<tr data-m="${esc(m)}"><td class="n">${i + 1}</td><td>${w}<br><small>3D code ${c}</small></td><td>${ph(m)}</td><td><b>${esc(m)}</b><br><small>${M[m][1]} mm</small></td><td>${esc(sc(col))}</td><td>${M[m][2].map(tag).join('')}</td><td class="${ask(d) ? 'ask' : ''}">${d}</td><td class="pc r" data-k="mrp"></td><td class="pc r" data-k="sel"></td></tr>`).join('');
   document.getElementById('rows').innerHTML = rowsH(FA);
   // order list: one line per model and colour
   const mkO = L => { const O = {}; L.forEach(([w, c, m, col]) => { const k = m + '|' + col; (O[k] = O[k] || { m, col, n: 0, at: [] }).n++; O[k].at.push(w.replace(/<[^>]+>/g, '').split(',')[0].replace(/:.*$/, '')); }); return Object.values(O); };
   const OA = mkO(FA);
-  const ordH = L => L.map(o => `<tr><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td><b>${o.n}</b></td><td>${esc(o.at.join(', '))}</td></tr>`).join('');
+  const ordH = L => L.map(o => `<tr><td><b>${esc(o.m)}</b></td><td>${esc(sc(o.col))}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td><b>${o.n}</b></td><td>${esc(o.at.join(', '))}</td></tr>`).join('');
   document.getElementById('order').innerHTML = ordH(OA);
   const TY = m => M[m][1] === 400 ? (M[m][2].includes('bldc') ? 'wall, BLDC, remote' : 'wall, remote') : M[m][2].includes('bldc') ? 'BLDC, remote' : M[m][2].includes('reg') ? 'normal, regulator' : M[m][2].includes('rem') ? 'wall, remote' : 'wall';
-  const dH = L => L.map((o, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(o.m)}</b></td><td>${esc(o.col)}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td>${TY(o.m)}</td><td><b>${o.n}</b></td><td class="ck">☐</td></tr>`).join('');
+  const dH = L => L.map((o, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(o.m)}</b></td><td>${esc(sc(o.col).split(',')[0])}</td><td><code>${M[o.m][5]}</code></td><td>${M[o.m][1]} mm</td><td>${TY(o.m)}</td><td><b>${o.n}</b></td><td class="ck">☐</td></tr>`).join('');
   document.getElementById('drows').innerHTML = dH(OA);
   document.getElementById('dtot').textContent = FA.length; document.getElementById('dn').textContent = FANS.length;
   if (new URLSearchParams(location.search).has('dealer')) document.body.classList.add('dealer');
