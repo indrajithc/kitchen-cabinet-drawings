@@ -165,17 +165,20 @@ td.num { text-align: right; font-family: var(--mono); }
   </section>
 
   <section>
-    <h2><span class="n">3</span> Outdoor LED channel (220 V)</h2>
+    <h2><span class="n">3</span> Outdoor LED channel (220 V): <b>no driver</b></h2>
     <ul>
-      <li class="warn">Mains voltage, no driver: switch off at the MDB before touching it. Fit and test it yourself.</li>
+      <li class="warn">Mains voltage, no driver: the strip runs on 230 V straight from the switch. Switch off at the MDB before touching it. Fit and test it yourself.</li>
       <li class="warn">All outdoor lights (this strip, the outdoor spots and the wall lights) on a <b>30 mA RCBO</b>. Earth the aluminium profiles, unless the dealer confirms the strip is double-insulated.</li>
-      <li>Strip <code>LSO2835N</code> NW, in the black concealed profile <code>LPL2414E BK</code> with its white diffuser, 60 in from the ceiling edge.</li>
-      <li>5 runs: ground floor west verandah 9.3 m and front verandah 6.0 m; roof overhang front 17.9 m, over the side balcony 9.3 m and east end 1.4 m. Measure on site.</li>
-      <li>Cut the strip <b>only at its cut marks</b> (about every 1 m). <b>Round each run down</b> to the mark below (the strip must fit inside the profile): 9 + 6 + 17 + 9 + 1 = 42 m. 48 m is bought, so there is spare.</li>
-      <li>One power connector <code>LSOC2835 ECN 220V</code> per run. It fits the strip in <b>black packing</b>; check before cutting.</li>
-      <li>Seal the far end of every run with its end cap and neutral-cure silicone. Profile end caps on both ends.</li>
-      <li>Feed each run from one end. Put each power connector in a <b>sealed junction box inside the ceiling void</b>, never at the open edge: monsoon rain blows 60 cm in.</li>
+      <li>Strip <code>LSO2835N</code> NW, in the black concealed profile <code>LPL2414E BK</code> with its white diffuser, 60 in from the ceiling edge. Check the power connector fits the strip in the <b>black packing</b> before cutting.</li>
     </ul>
+    <div class="parts" id="outParts"></div>
+    <div class="dw">
+      <figure class="full"><div id="dgOutChain"></div><figcaption><b>One run, start to end.</b> Switch → sealed box in the ceiling void → power connector → strip → end cap. Nothing else.</figcaption></figure>
+      <figure class="full"><div id="dgOutSteps"></div><figcaption><b>Fit one run in 4 steps.</b> Cut only on the 1 m mark. Test on the floor before it goes into the profile.</figcaption></figure>
+      <figure class="full"><div id="dgOutRuns"></div><figcaption><b>The 5 runs</b> (lengths from the 3D view; measure on site). Strip length = the run rounded <b>down</b> to a whole metre: 9 + 6 + 17 + 1 + 9 = 42 m of the 48 m bought.</figcaption></figure>
+    </div>
+    <h3 class="sub">Do / don't (outdoor strip)</h3>
+    <div class="rules" id="outRules"></div>
   </section>
 
   <section>
@@ -346,6 +349,7 @@ td.num { text-align: right; font-family: var(--mono); }
   ];
   const NOTE = { 'Switch board 7': 'the 2 staircase lights (first floor plan): 3 switch points (7, 8 and the first floor hall east wall board at the top), so a 2-way switch at each end and an intermediate switch in the middle one', 'Switch board 5': 'or a switch in the TV unit middle bay (TV unit H6)' };
   const HUES = ['#d9480f', '#1971c2', '#2f9e44', '#9c36b5', '#e67700', '#0c8599', '#c2255c', '#5f3dc4', '#66a80f', '#a61e4d', '#1864ab', '#087f5b', '#d6336c', '#862e9c', '#364fc7', '#e8590c'];
+
 
   fetch('elec-plan.json').then(r => r.json()).then(P => {
     const FF = P.FF;
@@ -694,6 +698,46 @@ td.num { text-align: right; font-family: var(--mono); }
       ['ok', icMcbOff + tr(34, 20, 44) + `<rect x="44" y="30" width="26" height="6" fill="#fff8d0" stroke="#333"/>`, '<b>Switch off</b> before adding or moving heads.'],
       ['no', tr(2, 14, 76) + [0, 1, 2, 3].map(i => `<rect x="${4 + i * 15}" y="24" width="12" height="6" fill="#fff8d0" stroke="#333"/>`).join('') + `<rect x="64" y="24" width="12" height="6" fill="#eee" stroke="#999"/>` + X2(70, 36, 8), 'Max 80 W of heads per driver (4 × 20 W). Now: M1 56 W, M2 60 W, M3 36 W (spare: M1 and M2 1 more head, M3 2 more); beyond that add a driver (or use <code>LMTDR200</code>).'],
       ['ok', `<rect x="4" y="4" width="72" height="42" fill="#f1f3f5" stroke="#888" stroke-dasharray="4 3"/>` + icDrv(12, 16, 24, 16) + icDrv(44, 16, 24, 16) + T(40, 44, 'air round', { a: 'middle', fs: 9 }), 'Drivers on a board in the access panel: air round them, terminal cover on, 1 m slack. No dimmer. 6 A C MCB, 16 A switch.']]); }
+
+  // ---------- 3 · outdoor 220 V strip (no driver) ----------
+  parts('outParts', [['lso2835n', 'LSO2835N', 'strip 220 V, 10 W/m, NW; cut marks every 1 m'], ['lsoc2835', 'LSOC2835 ECN 220V', 'power connector, 1 per run'], ['lpl2414e', 'LPL2414E BK', 'black profile + white diffuser, 2 m'],
+    ['', 'end cap', ['far end of each run, + silicone', '<rect x="8" y="14" width="50" height="12" fill="#f2c200" stroke="#b08900"/><rect x="58" y="11" width="12" height="18" rx="3" fill="#555"/>']],
+    ['', 'sealed box (IP65)', ['in the ceiling void, at the feed end', '<rect x="18" y="6" width="44" height="28" rx="4" fill="#e9ecef" stroke="#555" stroke-width="2"/><circle cx="18" cy="20" r="4" fill="#888"/><circle cx="62" cy="20" r="4" fill="#888"/>']],
+    ['', 'neutral-cure silicone', ['seal the end cap and the connector', '<rect x="10" y="14" width="46" height="14" rx="4" fill="#dee2e6" stroke="#555"/><path d="M56 18 L74 21 L56 24 Z" fill="#555"/>']]]);
+  const prof = (x, y, len, lit) => `<rect x="${x}" y="${y - 10}" width="${len}" height="20" fill="#1a1a1a"/><rect x="${x + 2}" y="${y - 4}" width="${len - 4}" height="8" fill="${lit ? STRIP : '#fff'}" stroke="${lit ? '#b08900' : '#ccc'}"/>`;
+  { let o = T(20, 22, 'NO DRIVER: 230 V goes straight into the strip', { b: 1, fs: 14, c: RED });
+    o += box(20, 60, 130, 76, '#eef2f7') + T(85, 80, 'SWITCH BOARD', { a: 'middle', b: 1, fs: 12 }) + `<circle cx="50" cy="110" r="13" fill="#fff" stroke="${INK}"/>` + T(50, 114, 'SW', { a: 'middle', fs: 11 }) + T(70, 114, '30 mA RCBO', { fs: 10, b: 1, c: RED });
+    o += ln([[150, 88], [372, 88]], BRN, 3) + ln([[150, 102], [372, 102]], BLU, 3) + ln([[150, 116], [330, 116], [330, 108], [372, 108]], GRN, 2.5) + T(240, 78, '230 V, 1.5 sq mm, in conduit', { a: 'middle', fs: 12, c: BRN, b: 1 }) + T(160, 134, 'L (switched) · N · ⏚', { fs: 11, c: MUT });
+    o += `<rect x="330" y="56" width="140" height="88" rx="6" fill="#f8f9fa" stroke="${INK}" stroke-width="2" stroke-dasharray="6 3"/>` + T(400, 50, 'SEALED BOX (IP65)', { a: 'middle', b: 1, fs: 12 }) + T(400, 160, 'inside the ceiling void,', { a: 'middle', fs: 11 }) + T(400, 174, 'never at the open edge', { a: 'middle', fs: 11, b: 1, c: RED });
+    o += `<rect x="372" y="78" width="56" height="36" rx="3" fill="#e9ecef" stroke="#555"/>` + T(400, 128, 'connector block', { a: 'middle', fs: 10, c: MUT });
+    o += ln([[428, 92], [560, 92]], BRN, 3) + ln([[428, 104], [560, 104]], BLU, 3) + T(515, 84, '2 wires', { a: 'middle', fs: 11, b: 1 }) + T(515, 124, 'L + N only', { a: 'middle', fs: 11 });
+    o += ln([[400, 114], [400, 150], [640, 150], [640, 110]], GRN, 2.5) + T(645, 162, '⏚ to the profile (clip)', { fs: 11, c: GRN, b: 1 });
+    o += `<rect x="560" y="86" width="34" height="24" rx="3" fill="#333"/>` + T(577, 74, 'LSOC2835', { a: 'middle', fs: 11, b: 1 });
+    o += prof(594, 98, 236, true) + T(712, 76, 'LSO2835N in LPL2414E BK', { a: 'middle', fs: 12, b: 1 });
+    o += `<rect x="830" y="86" width="14" height="24" rx="3" fill="#555"/>` + T(836, 130, 'end cap', { a: 'middle', fs: 11, b: 1 }) + T(836, 143, '+ silicone', { a: 'middle', fs: 11 });
+    S('dgOutChain', 880, 185, o); }
+  { let o = ''; const W = 215;
+    const hd = (i, t) => `<circle cx="${i * W + 20}" cy="20" r="12" fill="${INK}"/>` + T(i * W + 20, 25, i + 1, { a: 'middle', fs: 13, b: 1, c: '#fff' }) + T(i * W + 38, 25, t, { fs: 13, b: 1 });
+    o += hd(0, 'CUT on the 1 m mark') + `<rect x="10" y="60" width="190" height="14" fill="${STRIP}" stroke="#b08900"/>` + [50, 150].map(x => `<line x1="${x}" y1="54" x2="${x}" y2="80" stroke="#7a5d00" stroke-dasharray="2 2"/>`).join('') + `<line x1="150" y1="46" x2="150" y2="90" stroke="${RED}" stroke-width="2"/>` + T(150, 104, '✂ only here', { a: 'middle', fs: 12, b: 1, c: RED }) + T(100, 50, '1 m', { a: 'middle', fs: 11 }) + T(10, 124, 'Cut off the mark: that metre stays dark.', { fs: 11, c: MUT });
+    o += hd(1, 'PUSH the connector in') + `<rect x="${W + 80}" y="60" width="120" height="14" fill="${STRIP}" stroke="#b08900"/><rect x="${W + 30}" y="55" width="34" height="24" rx="3" fill="#333"/>` + [62, 72].map(y => `<line x1="${W + 64}" y1="${y}" x2="${W + 96}" y2="${y}" stroke="#999" stroke-width="2.5"/>`).join('') + `<path d="M ${W + 70} 96 H ${W + 100} l -5 -5 M ${W + 100} 96 l -5 5" fill="none" stroke="${INK}" stroke-width="2"/>` + T(W + 10, 124, 'Pins right into the strip end, fully.', { fs: 11, c: MUT }) + T(W + 10, 138, 'Silicone round it.', { fs: 11, c: MUT });
+    o += hd(2, 'SEAL the far end') + `<rect x="${2 * W + 10}" y="60" width="130" height="14" fill="${STRIP}" stroke="#b08900"/><rect x="${2 * W + 140}" y="55" width="16" height="24" rx="3" fill="#555"/><path d="M ${2 * W + 150} 90 q 6 8 16 4" fill="none" stroke="#adb5bd" stroke-width="5"/>` + T(2 * W + 10, 124, 'End cap + neutral-cure silicone.', { fs: 11, c: MUT }) + T(2 * W + 10, 138, 'Profile caps on both ends.', { fs: 11, c: MUT });
+    o += hd(3, 'TEST, then fit') + `<rect x="${3 * W + 10}" y="60" width="150" height="14" fill="${STRIP}" stroke="#b08900"/>` + [30, 70, 110, 150].map(x => `<path d="M ${3 * W + x} 56 l -4 -10 M ${3 * W + x} 56 l 4 -10" stroke="${STRIP2}" stroke-width="2"/>`).join('') + T(3 * W + 10, 98, '1. lay it on the floor, switch on: all lit?', { fs: 11 }) + T(3 * W + 10, 114, '2. off, into the profile, diffuser on', { fs: 11 }) + T(3 * W + 10, 130, '3. on again: 1 hour test', { fs: 11 });
+    S('dgOutSteps', 880, 150, o); }
+  { const R = [['GF side verandah (under the side balcony)', 9.3, 'board 1'], ['GF front verandah (under the front balcony)', 6.0, 'board 1'], ['Roof overhang, front', 17.9, 'board 1'], ['Roof overhang, east end', 1.4, 'board 1'], ['Roof over the side balcony', 9.3, 'FF hall board, by the balcony slider']];
+    const k = 30, x0 = 20; let o = T(x0, 18, 'red = power connector (feed end, nearest the switch cable) · grey = end cap · 10 W per metre', { fs: 12, c: MUT }); let y = 50;
+    R.forEach(([n, L, b]) => { const m = Math.floor(L + 1e-6);
+      o += T(x0, y - 14, n, { fs: 12, b: 1 }) + `<rect x="${x0 + 10}" y="${y - 6}" width="${L * k}" height="12" fill="#1a1a1a"/><rect x="${x0 + 12}" y="${y - 3}" width="${m * k - 4}" height="6" fill="${STRIP}"/>`;
+      o += `<rect x="${x0}" y="${y - 8}" width="12" height="16" rx="2" fill="${RED}"/><rect x="${x0 + 10 + m * k - 2}" y="${y - 7}" width="6" height="14" fill="#777"/>`;
+      o += T(x0 + 20 + L * k, y + 5, `run ${L} m → strip <tspan font-weight="700">${m} m</tspan> · ${m * 10} W · ${b}`, { fs: 12 }); y += 44; });
+    S('dgOutRuns', 880, y - 20, o); }
+  rules('outRules', [
+    ['no', `<rect x="10" y="14" width="40" height="22" rx="3" fill="${DRV}"/>` + X2(30, 25, 14), '<b>No driver.</b> It runs on 230 V: switch wires straight to the connector.'],
+    ['no', `<rect x="2" y="20" width="34" height="10" fill="${STRIP}"/><rect x="44" y="20" width="34" height="10" fill="${STRIP}"/>` + X2(40, 25, 8), '<b>No joining</b> two pieces. Each run: one piece, one connector, at one end.'],
+    ['no', `<path d="M 6 40 H 40 V 8" fill="none" stroke="${STRIP}" stroke-width="10"/>` + X2(58, 24, 9), '<b>No bending</b> round a corner. Each run is straight; a new run needs its own connector.'],
+    ['ok', icMcbOff + `<rect x="34" y="18" width="42" height="14" fill="${STRIP}"/>`, '<b>MDB / RCBO off</b> before touching. The copper in the strip is live 230 V.'],
+    ['no', `<circle cx="34" cy="25" r="16" fill="#eee" stroke="${INK}" stroke-width="2"/><line x1="34" y1="25" x2="34" y2="12" stroke="${INK}" stroke-width="3"/>` + X2(34, 25, 18), '<b>No dimmer</b>, no fan regulator. Normal on / off switch.'],
+    ['chk', `<path d="M 10 40 q 8 -28 20 -30" fill="none" stroke="${BLU}" stroke-width="3"/>` + [20, 40, 60].map(x => `<path d="M ${x} 6 v 10" stroke="${BLU}" stroke-width="2"/>`).join('') + `<rect x="30" y="30" width="46" height="12" fill="#1a1a1a"/>`, 'Rain: the connector and box stay <b>dry, inside the ceiling</b>. Drip loop on the cable.']]);
+
 
   fetch('elec-plan.json').then(r => r.json()).then(P => {
     const FF = P.FF;
