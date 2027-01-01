@@ -146,7 +146,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     <ul>
       <li><b>Light spacing</b> (button, for the worker): from each ceiling light a red line to the nearest wall along each direction, with the distance in cm to the light's centre (a group of 3 is measured to its middle light; cut it with the template on the Miscellaneous page). Pick Ground floor or First floor to see the ceilings from above. The shower heads and the shower glass always show, up to the ceiling; the glass is drawn full height (it may go up to the ceiling), and every ceiling light keeps its edge 8 clear of it.</li>
       <li><b>Key:</b> ceiling fan (black, 3 blades), LED surface ceiling light (blue rim, white face), spot / wall light inside (yellow-green), outside light (amber), group of 3 small round panels (bedrooms), single round downlight (dressing areas, toilets), outside wall light (oval bulkhead, dark body with an amber face), tube light (pale cyan bar), LED strip / cove (mint), LED channel light outside (black profile, white diffuser; Luker LSO2835N 220 V strip in LPL2414E BK), light beams (amber cones / wedges, <b>Light beams</b> button, off at start), magnetic track (black with small heads), exhaust fan (black disc), switch board (white plate, blue frame; its drawing code, e.g. K1, in its Electrical code), CCTV camera (red, with its view cone; CCTV button), doorbell camera (small red), TV (black), Wi-Fi router (pink), MDB (red box), CCTV console (purple).</li>
-      <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
+      <li><b>Ground floor switch boards:</b> 1 by the main door: magnetic light, wall fan, verandah bulbs, front right bulbs, verandah LED strip, socket switch, socket · 2: socket switch, socket · 3: magnetic light, wall fan, hall exhaust fan · 4: ceiling fan · 5: socket switch, socket (TV) · 6: socket switch, socket · 7, 8: staircase lights · S1, S2: socket switch, socket.</li>
       <li><b>Kitchen and work area:</b> K1: kitchen light, kitchen fan, kitchen exhaust fan · K2, K3, K4, K8: socket switch, socket · K5: electric chimney, socket switch, socket · K6, K7: light.</li>
       <li><b>Master bedroom side (B, T):</b> B1: 4 lights, ceiling fan, socket switch, socket · B2: 4 lights, fan, AC switch, socket switch, socket, under-bed ambient, bed-top ambient · B3: bay window lights · B4: wardrobe area lights · B5: socket switch, socket, wardrobe ambient light · B6: toilet light, exhaust fan · T1: socket switch, socket, toilet mirror light.</li>
       <li><b>Bedroom side (D):</b> D1: light, mirror light, socket switch, socket · D2: toilet light, exhaust fan · D3: 4 lights, ceiling fan, socket switch, socket · D4: 4 lights, fan, AC, socket switch, socket, under-bed ambient.</li>
@@ -1333,7 +1333,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
         [FY[0] + 2, FY[1] - 2].forEach(y => { const c = new THREE.Mesh(new THREE.CylinderGeometry(10.8, 10.8, 4, 20), E.brd); c.rotation.x = Math.PI / 2; c.position.set(HX, zd, y); G.vent.add(c); }); }
       tag('EF', 'Hall exhaust inline duct fan (8" mixed-flow, in-line): in the first floor master toilet false ceiling over the WC side, near the back wall, so it is quiet in the hall and serviced through a ceiling panel in the toilet; back-draft flap at the outlet',
         `Ø 20 (8") in / out, body about Ø 25 – 30 × 30 at X ${HX}, Y ${FY[0]} – ${FY[1]}, above the false ceiling (260); switch in the hall (also feeds the LED rings)`, HX, (FY[0] + FY[1]) / 2, zd + 13, G.vent);
-      el('Hall exhaust inline fan supply: switched point in the first floor master toilet false ceiling, from a hall switch (also feeds the 1 LED ring driver for both rings, here at the fan panel)', `at X ${HX}, Y ${FY[0] - 10}, above the false ceiling (260)`, HX + 16, FY[0] - 10, zd);
+      el('Hall exhaust inline fan supply: switched point in the first floor master toilet false ceiling, from a switch on ground floor board 3, family living back wall (also feeds the 1 LED ring driver for both rings, here at the fan panel)', `at X ${HX}, Y ${FY[0] - 10}, above the false ceiling (260)`, HX + 16, FY[0] - 10, zd);
       tag('EF', 'Hall exhaust trunk: Ø 20 (8") aluminium pipe, straight (the whole system, both branches and the Y, is 8") from the Y joint above dress 2, over dress 2 and the master toilet false ceilings (through the dress / toilet walls above the false ceiling) to the inline fan and the back wall',
         `about ${Math.round(J[1] - 24 + 30)} long at X ${HX}, just under the slab (608); already fixed in place: one straight level pipe from the 8" hole (X 942 – 962, Z 270 – 290) at hole height, no bends over the toilet; the toilet's own exhaust fan is moved so its duct stays clear`, HX, 320, zd + 11, G.vent);
       outBend('back', HO, FF + 280, 10, 'out', -1, 'hall exhaust (first floor master toilet back wall, 8" hole on the WC side)'); }
@@ -1399,9 +1399,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Each circuit: its own 48 V driver (LMTDR100) and feed connector (LMTHCNC);
       // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 4 / 2 (family living has 4: the seating under the void was dim with 2; 80 W on its 100 W driver): LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living.
       const z = FF - 50, CIRC = [
-        ['M1', 'dining', [[630, 704], [419, 704], [419, 494], [674, 494]], 2],
-        ['M2', 'family living', [[674, 494], [1260, 494]], 4, 'LMTLN20'],
-        ['M3', 'drawing', [[1260, 494], [1397, 494], [1397, 708]], 2]];   // split at X 1260
+        ['M1', 'dining', [[619, 694], [419, 694], [419, 494], [797, 494]], 2],       // as installed (site, 1 Jan 2027): 2 m pieces, 2 + 2 + 2 + 1.8 = 7.8 m, 2 corners, 1 straight joint
+        ['M2', 'family living', [[797, 494], [1197, 494]], 4, 'LMTLN20'],         // 2 + 2 = 4 m, 1 straight joint
+        ['M3', 'drawing', [[1197, 494], [1397, 494], [1397, 694]], 2]];            // 2 + 2 = 4 m round 1 corner; splits at X 797 and X 1197 (piece joints, no connector)
       CIRC.forEach(([code, zone, pts, heads, type = 'LMTLN18']) => {
         const seg = []; let tot = 0;
         for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], L = Math.hypot(c - a, d - b); seg.push([a, b, c, d, tot, L]); tot += L;
@@ -1417,7 +1417,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       });
     }
     { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3); Luker Pablo BLDC, black', 'GF, Z about 230', a, b, 230); }
-    board('3', 945, 408, '+y', 120, 1, 'magnetic light M1 (dining), magnetic light M2 (family living), wall fan', 'family living back wall');
+    board('3', 945, 408, '+y', 120, 1, 'magnetic light M1 (dining), magnetic light M2 (family living), wall fan, hall exhaust fan (with its vent rings)', 'family living back wall');
     board('', 673, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'dining back wall');
     board('', 1070, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'family living back wall');
     board('2', 1480, 449, '-x', 120, 2, 'socket switch + socket', 'drawing room west wall');

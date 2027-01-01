@@ -200,7 +200,7 @@ td.num { text-align: right; font-family: var(--mono); }
       <li>The track (<code>LMTCHRC2MBK</code>) is already in the ceiling. It is cut into 3 circuits, each with its own switch: M1 dining, M2 family living, M3 drawing.</li>
       <li>Each circuit has its own driver <code>LMTDR100</code>, switched on the 230 V side. Drivers go above the false ceiling, behind an access panel.</li>
       <li>One feed connector <code>LMTHCNC</code> per circuit, where the driver's 48 V wire enters the track.</li>
-      <li>Straight joints <code>LMTICNC</code>: listed as dining 1, family living 1, but the track comes in 2 m pieces: <b>count the joints on site</b> (M2, 5.9 m, probably needs 2). Corner joints <code>LMTH4CNC</code>: dining 2, drawing 1. <b>No joint across the 2 split points</b>, so the circuits stay apart.</li>
+      <li>Track as installed (2 m pieces): dining 2 + 2 + 2 + 1.8 = 7.8 m, family living 2 + 2 = 4 m, drawing 2 + 2 = 4 m. Straight joints <code>LMTICNC</code>: dining 1, family living 1. Corner joints <code>LMTH4CNC</code>: dining 2, drawing 1. <b>No joint across the 2 split points</b>, so the circuits stay apart.</li>
       <li>Heads: M1 2 × <code>LMTLN18</code>, M2 4 × <code>LMTLN20</code> (80 W on its 100 W driver), M3 2 × <code>LMTLN18</code>. They clip on anywhere; place them as in the 3D view.</li>
     </ul>
   </section>
@@ -324,6 +324,7 @@ td.num { text-align: right; font-family: var(--mono); }
     ['Switch board 3', 'pdf', [/circuit M1,/, /circuit M2,/, /^Wall fan/], 'Switch board 1'],
     ['Switch board 1', 'pdf', [/circuit M3,/, /open verandah/, /verandah ceiling/, /^LED channel light.*under the (side|front) balcony/]],
     ['Switch board 1', 'new', [/front of the stair window and dining/, /^LED channel light.*roof (front )?overhang/]],
+    ['Switch board 3', 'new', [/^Hall exhaust inline fan supply/, /^Fan-on light, hall exhaust vent/]],
     ['Switch board 4', 'pdf', [/^Ceiling fan, dining/]],
     ['Switch board 6', 'new', [/beside the extension|in front of the extension/]],
     ['Switch board 5', 'new', [/^TV unit foot light/]],
@@ -626,9 +627,9 @@ td.num { text-align: right; font-family: var(--mono); }
       ['LSD12 × 2', 'FF hall: over the first floor corridor part of the ceiling, access panel (never over the void)', 'cove 30.8 m NW, one half each', 'FF hall, by the balcony slider', '≈ 92 / 120 W each', `${hp[0].join(' + ')} · ${hp[1].join(' + ')}`],
       ['LSD02', 'Kitchen: inside the wall B upper cabinet', 'under-cabinet strip NW', 'K1', '12 / 19 W', '2'],
       ['LSD02', 'Hall exhaust inline fan panel, FF master toilet ceiling', '2 vent rings WW', 'with the hall exhaust fan', '13 / 19 W', '1.05 + 1.05'],
-      ['LMTDR100', 'GF hall, access panel A', 'track M1 dining, 6.8 m', 'board 3', '36 / 80 W', '2 heads LMTLN18'],
-      ['LMTDR100', 'GF hall, access panel A', 'track M2 family living, 5.9 m', 'board 3', '80 / 80 W', '4 heads LMTLN20'],
-      ['LMTDR100', 'GF hall, access panel B (drawing room ceiling)', 'track M3 drawing, 3.5 m', 'board 1', '36 / 80 W', '2 heads LMTLN18']];
+      ['LMTDR100', 'GF hall, access panel A', 'track M1 dining, 7.8 m', 'board 3', '36 / 80 W', '2 heads LMTLN18'],
+      ['LMTDR100', 'GF hall, access panel A', 'track M2 family living, 4 m', 'board 3', '80 / 80 W', '4 heads LMTLN20'],
+      ['LMTDR100', 'GF hall, access panel B (drawing room ceiling)', 'track M3 drawing, 4 m', 'board 1', '36 / 80 W', '2 heads LMTLN18']];
     document.getElementById('drvCards').innerHTML = DR.map(r => { const m = r[4].match(/(\d+) \/ (\d+)/), pc = Math.round(m[1] / m[2] * 100);
       return `<div><span class="h">${r[0]}</span>${r[1]}<br><b>Feeds:</b> ${r[2]} · <b>Switch:</b> ${r[3]}<div class="ld"><i><s class="${pc >= 100 ? 'full' : ''}" style="width:${pc}%"></s></i>${r[4]}</div><b>Pieces:</b> ${r[5]}${/head/.test(r[5]) ? '' : ' m'}</div>`; }).join(''); }
 
@@ -682,7 +683,7 @@ td.num { text-align: right; font-family: var(--mono); }
 
   { const tr = (x, y, w) => `<rect x="${x}" y="${y - 8}" width="${w}" height="16" fill="#1a1a1a"/><line x1="${x}" y1="${y - 3}" x2="${x + w}" y2="${y - 3}" stroke="#c98a2b" stroke-width="1.5"/><line x1="${x}" y1="${y + 3}" x2="${x + w}" y2="${y + 3}" stroke="#c98a2b" stroke-width="1.5"/>`;
     rules('trkRules', [
-      ['ok', tr(2, 25, 37) + tr(41, 25, 37) + `<rect x="28" y="19" width="24" height="12" rx="2" fill="${CON}" stroke="#000"/>`, '<b>Straight connector</b> at every joint inside a circuit (2 m pieces: count on site). Power never goes through the aluminium.'],
+      ['ok', tr(2, 25, 37) + tr(41, 25, 37) + `<rect x="28" y="19" width="24" height="12" rx="2" fill="${CON}" stroke="#000"/>`, '<b>Straight connector</b> at every joint inside a circuit (dining 1, family living 1). Power never goes through the aluminium.'],
       ['no', tr(2, 20, 34) + tr(44, 20, 34) + `<line x1="36" y1="36" x2="44" y2="36" stroke="${ORG}" stroke-width="2"/>` + T(40, 48, '3–5 mm', { a: 'middle', fs: 9, b: 1, c: ORG }), '<b>Split at a joint:</b> no connector there, 3 – 5 mm gap, tape the copper ends. No joint there? Cut track + both copper strips. If they touch, 2 drivers are joined output to output.'],
       ['ok', icDrv(4, 10, 40, 22) + ln([[24, 32], [24, 44], [70, 44]], GRN, 3) + T(60, 30, '⏚', { a: 'middle', fs: 16, b: 1, c: GRN }), 'Driver ⏚ terminal: connect earth (no ⏚? tape and park the earth wire). The track needs no earth (48 V DC).'],
       ['ok', icMcbOff + tr(34, 20, 44) + `<rect x="44" y="30" width="26" height="6" fill="#fff8d0" stroke="#333"/>`, '<b>Switch off</b> before adding or moving heads.'],
