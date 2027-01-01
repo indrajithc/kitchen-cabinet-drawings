@@ -655,7 +655,7 @@ Every project has a `parts.html` search page (header link "Parts finder", also o
 - **Kitchen** (`kitchen/parts.html`): has its own script, described below.
 - **TV unit, beds, wardrobes:** share the engine `assets/parts.js` and the styles `assets/parts.css` (the kitchen uses the same CSS). Each `parts.html` has a short `build()` that reads the drawings page's top-level data through the hidden frame (`w.eval('NAME')`), plus joint texts for each part in both languages. The hardware key rows come from `window.HW_KEYS`, which `assets/hw.js` fills when the page calls `hwKey()`.
   - **TV unit:** boards T1 – T5 (where, cut size, joints, hardware), H1 – H7, and sheet pieces `1-1` … `1-8` from the one-sheet layout.
-  - **Beds:** steel parts F1 – F7 and W1 – W2 with King and Queen lengths and how each is welded, the 4 rooms (GF-M … FF-S) with bed and frame size, and H1 – H6. No sheet pieces.
+  - **Beds:** steel parts F1 – F8 and W1 – W2 with King and Queen lengths and how each is welded, the 4 rooms (GF-M … FF-S) with bed and frame size, and H1 – H6. No sheet pieces.
   - **Wardrobes:** W1 and W2 (every piece, grouped by box, each with its joints and the sheet pieces it is cut from), every front W1-D1 … W2-L3 (position, cut size, hinge count and centres, which panel takes the plates), H1 – H10, and sheet pieces (`2-7`, `8-1-3`). `W1 partition` opens that piece.
 - A new piece name needs a joint text in that project's `parts.html`, or it shows none.
 
@@ -702,7 +702,7 @@ The other three pages follow the kitchen pattern. Each has a "Hardware locations
 - **Beds** (King frame top view, H1–H6):
   - Barrel hinges, which link to the barrel hinge sheet.
   - M10 sleeve anchors, 2 per wall plate, at 28.5 and 38.5 from the floor.
-  - Rubber pads under the legs.
+  - Levelling feet (M12, rubber base) under the legs.
   - Stay rod parts.
   - Plywood: 3 panels of 79, 38.5 and 81.6, with joints on cross rails 2 and 3. Panels 1 and 2 come from one sheet.
   - Grip mat.
@@ -834,7 +834,7 @@ Keep: 17 mm WPC everywhere water reaches (sink and base), soft-close on base shu
 ## Floating beds (Rev 7, budget build, draft for the welder)
 
 - **Rooms:** ground floor and first floor main bedrooms 360 × 360 (King 78″ × 72″), ground floor and first floor secondary 360 × 330, bed head on the 360 wall (Queen 78″ × 66″). Mattresses: Wakefit ShapeSense Orthopedic, 8″ in the ground floor main, 6″ elsewhere.
-- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×1.6 rectangular tube on edge (2.0 mm for heavy jumping); 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2 with 4 mm gussets and 70×70×4 base plates on 5 mm rubber pads (grip the tile, no creeping); stay rod 20 NB pipe, 100 long, hinged at 95 (folded it ends short of the foot), with an R-clip locking pin; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 38–40 kg steel per bed (King 40.0, Queen 38.1).
+- **Steel (ISI MS ERW, IS 4923):** outer frame 60×40×1.6 rectangular tube on edge (2.0 mm for heavy jumping); 4 cross rails and a centre rail 40×40×1.6 square tube; 2 legs 50×50×2, each up to the 40 deep 4th cross rail through a 6 mm cap plate 60 × 80 (welded all round), with 2 gussets 75×75×4 (one along the cross rail, one along a new 40×40 leg rail F8 from the 4th cross rail to the foot rail) and an M12 levelling foot with a rubber base (nut welded inside the leg); no tie between the legs (expert review 1 Jan 2027: the glued ply and the 2 wall hinges take all sway; tight hinges with a 1 – 2 mm washer each, anchors re-tightened after a month; a bed on 4 legs needs a tie between the head legs); stay rod 20 NB pipe, 100 long, hinged at 95 (folded it ends short of the foot), with an R-clip locking pin; weld-on barrel hinges Ø20; wall plates, hinge arms, hinge lugs and gussets in 6 mm plate. About 39–41 kg steel per bed (King 41.3, Queen 39.4).
 - **Top:** 12 mm MR plywood in 3 panels, glued (PU adhesive) and screwed every 15 cm to every rail, Ø25 vent holes on a 15 cm grid.
 - **Why this strength:** the first draft (50×25×1.6 rails, 40×20 cross rails, 12 mm ply) would bend at the 40–45 cm foot overhang if someone jumped on the foot edge and would feel springy. The upgraded frame stays within safe stress when jumping and feels like a normal solid bed. It cannot tip: the bed's weight holds the head pins down and the legs sit right under a cross rail.
 - **Head:** the frame sits **3 cm from the wall**. Two **mirrored weld-on barrel hinges** (bullet hinge Ø20 × 100, heavy duty, grease nipple): the rod half on a wall bracket (6 mm wall plate 100 × 150 with 2 × M10 anchors + 33 × 35 arm), the pipe half on a 50 × 30 lug on the head rail back face. Axis 3.3 cm from the wall, 34.3 cm from the floor (level with the ply top). Both rods point to the bed centre, so the bed cannot come off or lift on a jump. Fit: slide the brackets onto the bed's pipes, then bolt them to the wall. Ply starts 2 cm in from the head end, clear of the pipes.
