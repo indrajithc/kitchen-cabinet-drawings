@@ -1397,23 +1397,23 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260); Luker Size Zero Neo BLDC 1200 mm, black', 120);
     { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
       // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Each circuit: its own 48 V driver (LMTDR100) and feed connector (LMTHCNC);
-      // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 4 / 2 (family living has 4: the seating under the void was dim with 2; 80 W on its 100 W driver): LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living.
+      // the track's power line is broken at the 2 split points (blue marks). Heads (the 4 LMTLN18 lens + 4 LMTLN20 diffuser bought), placed for the light each zone needs (1 Jan 2027): dining 3 (2 lens beside the table on the front run + 1 diffuser at the table end, 56 W), family living 3 diffusers (60 W), drawing 2 lens (36 W). Head = [distance along the path from its first point, cm; type].
       const z = FF - 50, CIRC = [
-        ['M1', 'dining', [[619, 694], [419, 694], [419, 494], [797, 494]], 2],       // as installed (site, 1 Jan 2027): 2 m pieces, 2 + 2 + 2 + 1.8 = 7.8 m, 2 corners, 1 straight joint
-        ['M2', 'family living', [[797, 494], [1197, 494]], 4, 'LMTLN20'],         // 2 + 2 = 4 m, 1 straight joint
-        ['M3', 'drawing', [[1197, 494], [1397, 494], [1397, 694]], 2]];            // 2 + 2 = 4 m round 1 corner; splits at X 797 and X 1197 (piece joints, no connector)
-      CIRC.forEach(([code, zone, pts, heads, type = 'LMTLN18']) => {
+        ['M1', 'dining', [[619, 694], [419, 694], [419, 494], [797, 494]], [[29, 'LMTLN18'], [129, 'LMTLN18'], [270, 'LMTLN20']]],   // lens heads at X 590 and 490 (table X 450 – 630), diffuser on the west run at Y 624, 31 off the table end       // as installed (site, 1 Jan 2027): 2 m pieces, 2 + 2 + 2 + 1.8 = 7.8 m, 2 corners, 1 straight joint
+        ['M2', 'family living', [[797, 494], [1197, 494]], [[40, 'LMTLN20'], [140, 'LMTLN20'], [240, 'LMTLN20']]],         // 2 + 2 = 4 m, 1 straight joint
+        ['M3', 'drawing', [[1197, 494], [1397, 494], [1397, 694]], [[100, 'LMTLN18'], [300, 'LMTLN18']]]];            // 2 + 2 = 4 m round 1 corner; splits at X 797 and X 1197 (piece joints, no connector)
+      CIRC.forEach(([code, zone, pts, HEADS]) => {
         const seg = []; let tot = 0;
         for (let i = 0; i < pts.length - 1; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], L = Math.hypot(c - a, d - b); seg.push([a, b, c, d, tot, L]); tot += L;
           box(Math.min(a, c) - 2.5, Math.max(a, c) + 2.5, Math.min(b, d) - 2.5, Math.max(b, d) + 2.5, z - 0.4, z + 4, E.track); }   // recessed channel, only its black slot shows
-        for (let h = 0; h < heads; h++) { const t = (h + 0.5) / heads * tot, [a, b, c, d, s0, L] = seg.find(q => t <= q[4] + q[5]) || seg[seg.length - 1], f = Math.min(1, Math.max(0, (t - s0) / L)),
+        HEADS.forEach(([t, type]) => { const [a, b, c, d, s0, L] = seg.find(q => t <= q[4] + q[5]) || seg[seg.length - 1], f = Math.min(1, Math.max(0, (t - s0) / L)),
             x = a + (c - a) * f, y = b + (d - b) * f, ax = a !== c, hl = type === 'LMTLN20' ? 30 : 16.1;
           if (type === 'LMTLN20') beamWedge(ax ? x - hl : x, ax ? y : y - hl, ax ? x + hl : x, ax ? y : y + hl, z - 2.9, 0, 100, 'N'); else beamCone(x, y, z - 2.9, 0, 36, 'N');
-          box(ax ? x - hl : x - 1.1, ax ? x + hl : x + 1.1, ax ? y - 1.1 : y - hl, ax ? y + 1.1 : y + hl, z - 2.5, z - 0.4, E.track); box(ax ? x - hl + 1 : x - 0.7, ax ? x + hl - 1 : x + 0.7, ax ? y - 0.7 : y - hl + 1, ax ? y + 0.7 : y + hl - 1, z - 2.9, z - 2.5, E.led); }   // LMTLN18 lens / LMTLN20 diffuser head
+          box(ax ? x - hl : x - 1.1, ax ? x + hl : x + 1.1, ax ? y - 1.1 : y - hl, ax ? y + 1.1 : y + hl, z - 2.5, z - 0.4, E.track); box(ax ? x - hl + 1 : x - 0.7, ax ? x + hl - 1 : x + 0.7, ax ? y - 0.7 : y - hl + 1, ax ? y + 0.7 : y + hl - 1, z - 2.9, z - 2.5, E.led); });   // LMTLN18 lens / LMTLN20 diffuser head
         const [ex, ey] = pts[pts.length - 1];
         if (code !== 'M3') { box(ex - 3, ex + 3, ey - 3.2, ey + 3.2, z - 0.8, z - 0.4, E.rim); }   // circuit split: the track runs on, its power line is broken here (blue mark)
         const [mx, my] = pts[Math.floor(pts.length / 2)];
-        el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track (Luker LMTCHRC2MBK), switched on its own; ${heads} × ${type === 'LMTLN20' ? 'LMTLN20 linear diffuser head (20 W each, 60 long)' : 'LMTLN18 linear lens head (18 W each)'}, own LMTDR100 driver and LMTHCNC feed`, `path ${pts.map(p => p.join(',')).join(' → ')} (${Math.round(tot)} long); recessed in the hall false ceiling at 260`, mx, my, z);
+        el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track (Luker LMTCHRC2MBK), switched on its own; ${['LMTLN18', 'LMTLN20'].map(ty => [HEADS.filter(h => h[1] === ty).length, ty]).filter(([n]) => n).map(([n, ty]) => `${n} × ${ty === 'LMTLN20' ? 'LMTLN20 linear diffuser head (20 W each, 60 long)' : 'LMTLN18 linear lens head (18 W each)'}`).join(' + ')}, ${HEADS.reduce((s, h) => s + (h[1] === 'LMTLN20' ? 20 : 18), 0)} W on its own LMTDR100 driver and LMTHCNC feed`, `path ${pts.map(p => p.join(',')).join(' → ')} (${Math.round(tot)} long); heads ${HEADS.map(h => h[1] + '@' + h[0]).join(',')}; recessed in the hall false ceiling at 260`, mx, my, z);
       });
     }
     { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3); Luker Pablo BLDC, black', 'GF, Z about 230', a, b, 230); }
@@ -1612,7 +1612,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     });
   }
   window.__elecPlan = () => ({ walls: WREC.map(([axis, t1, t2, s1, s2, z1, z2, ops]) => ({ axis, t1, t2, s1, s2, z1, z2, ops: (ops || []).map(o => ({ s1: o.s1, s2: o.s2, z1: o.z1, z2: o.z2, k: o.k })) })),
-    el: TAGS.filter(t => t.kind === 'EL').map(t => ({ code: t.code, desc: t.desc, x: Math.round(t.x * 10) / 10, y: Math.round(t.y * 10) / 10, z: Math.round(t.z + 4), ...(/^path /.test(t.size || '') ? { path: t.size.match(/^path ([^(]+)/)[1].trim() } : {}) })), FF });   // path: the magnetic track circuits, for the electrician's track drawing
+    el: TAGS.filter(t => t.kind === 'EL').map(t => ({ code: t.code, desc: t.desc, x: Math.round(t.x * 10) / 10, y: Math.round(t.y * 10) / 10, z: Math.round(t.z + 4), ...(/^path /.test(t.size || '') ? { path: t.size.match(/^path ([^(]+)/)[1].trim(), ...(/heads ([A-Z0-9@,]+)/.test(t.size) ? { heads: t.size.match(/heads ([A-Z0-9@,]+)/)[1] } : {}) } : {}) })), FF });   // path: the magnetic track circuits, for the electrician's track drawing
   // the list under the view, grouped by kind
   { const host = document.getElementById('tagRows'); document.getElementById('tagCount').textContent = TAGS.length;
     Object.keys(KIND).forEach(k => {
