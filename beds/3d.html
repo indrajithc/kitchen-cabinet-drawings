@@ -298,10 +298,10 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       const f = [[A[0], A[1], A[2]], [Bq[0], Bq[2], Bq[1]], [A[0], Bq[0], Bq[1]], [A[0], Bq[1], A[1]], [A[1], Bq[1], Bq[2]], [A[1], Bq[2], A[2]], [A[2], Bq[2], Bq[0]], [A[2], Bq[0], A[0]]];
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(f.flat(2), 3)); g.computeVertexNormals();
       const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x2b2f31, roughness: 0.55, metalness: 0.3, side: THREE.DoubleSide })); m.castShadow = true; parent.add(m); return m; };
-    const CRB = -4, CAP = 0.6, FOOT = { h: 2.5, d: 5 };                           // cross rail underside; 6 mm cap plate; levelling foot (M12 bolt + rubber-based foot) 2.5 high
+    const CRB = -4, CAP = 0.6, FOOT = { h: 0.9 };                                 // cross rail underside; 6 mm cap plate; 4 mm base plate + 5 mm rubber pad
     [bx + LEG.inSide, bx + W - LEG.inSide - LEG.size].forEach((x, k) => {
       const xc = x + LEG.size / 2, inner = k ? x : x + LEG.size, sgn = k ? -1 : 1;
-      // leg: from the levelling foot up to the cap plate under the 4th cross rail (the cross rail is 40 deep, so the leg reaches its underside)
+      // leg: from the base plate up to the cap plate under the 4th cross rail (the cross rail is 40 deep, so the leg reaches its underside)
       tag(box(x, x + LEG.size, -FR.top + FOOT.h, CRB - CAP, lz, lz + LEG.size, MT.steel, B), 'F5', 'Leg', [0, 0, 1]);
       tag(box(x - 0.5, x + LEG.size + 0.5, CRB - CAP, CRB, lz - 0.5, lz + 7.5, MT.steel, B), 'F5', 'Leg cap plate 60 × 80 × 6, welded all round to the cross rail and the leg rail', [0, -1, 0]);
       // short leg rail over the leg, 4th cross rail to the foot rail, top flush with the frame (gives the lengthwise gusset steel to weld to)
@@ -309,10 +309,9 @@ input[type="range"] { width: 160px; accent-color: var(--accent); }
       // 2 gussets 75 × 75 × 4: one along the cross rail (inner face), one along the leg rail (foot face)
       tag(gusset([[inner, CRB - CAP, lz + 2.5], [inner + sgn * 7.5, CRB - CAP, lz + 2.5], [inner, CRB - CAP - 7.5, lz + 2.5]], 'z', 0.4, B), 'F5', 'Gusset 75 × 75 × 4, along the cross rail');
       tag(gusset([[xc, CRB - CAP, lz + LEG.size], [xc, CRB - CAP, lz + LEG.size + 7.5], [xc, CRB - CAP - 7.5, lz + LEG.size]], 'x', 0.4, B), 'F5', 'Gusset 75 × 75 × 4, along the leg rail');
-      // levelling foot: M12 nut welded inside the leg bottom, bolt, steel disc on a rubber base (screw to level on the tiles)
-      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.5, 16), MT.pin); bolt.position.set(xc, -FR.top + 1 + 0.75, lz + 2.5); B.add(bolt); tag(bolt, 'H3', 'Levelling bolt M12 (nut welded inside the leg)');
-      const disc = new THREE.Mesh(new THREE.CylinderGeometry(FOOT.d / 2, FOOT.d / 2, 0.5, 24), MT.steel); disc.position.set(xc, -FR.top + 0.75, lz + 2.5); B.add(disc); tag(disc, 'H3', 'Levelling foot, steel disc Ø 50');
-      const pad = new THREE.Mesh(new THREE.CylinderGeometry(FOOT.d / 2, FOOT.d / 2, 0.5, 24), MT.rubber); pad.position.set(xc, -FR.top + 0.25, lz + 2.5); B.add(pad); tag(pad, 'H3', 'Levelling foot, rubber base');
+      // base plate 70 x 70 x 4 + 5 mm rubber pad (leg cut to fit on site)
+      tag(box(x - 1, x + LEG.size + 1, -FR.top + 0.5, -FR.top + 0.9, lz - 1, lz + LEG.size + 1, MT.steel, B), 'F5', 'Leg base plate 70 × 70 × 4');
+      tag(box(x - 1, x + LEG.size + 1, -FR.top, -FR.top + 0.5, lz - 1, lz + LEG.size + 1, MT.rubber, B), 'H3', 'Rubber pad 70 × 70 × 5');
     });
     const py = PIN.y - FR.top;                                                     // hinge axis above the frame top
     [bx, bx + W - HG.half].forEach(x => {
