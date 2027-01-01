@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House Lights · Electrician Guide</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/carpenter.css?v=20261228b">
+<style>
+/* Lights guide for the local electrician: pictures first, one topic per A4 page. Every drawing and list is copied live from
+   house/electrician.html (assets/carpenter.js), so nothing is typed twice. PDF: house/electrician-guide.pdf (print this page, A4 landscape). */
+.ml { font-size: .9rem; color: var(--muted); font-weight: 500; }
+.src svg { font-family: "IBM Plex Sans", sans-serif; }
+.dwf { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.sys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sys div { border: 2px solid var(--ink); border-radius: 8px; padding: 6px 10px; }
+.sys b.v { display: block; font: 700 1.7rem var(--mono); }
+.sys .no { color: var(--warn); font-weight: 700; }
+.safe { margin: 0; padding-left: 1.2rem; display: grid; gap: 2px; font-size: 1rem; }
+.safe li::marker { content: '⚠  '; color: var(--warn); }
+/* copied from electrician.html: parts photos, do / don't cards, driver cards, plan legend and schedule */
+.parts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.parts div { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 4px; text-align: center; font-size: .8rem; line-height: 1.25; }
+.parts img { width: 100%; height: 56px; object-fit: contain; border: 0; margin-bottom: 2px; }
+.parts svg { height: 40px; }
+.parts b { display: block; font-family: var(--mono); font-size: .8rem; }
+.cards, .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cards > div, .rules > div { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 5px 7px; font-size: .9rem; line-height: 1.3; break-inside: avoid; }
+.cards .h { display: block; font-family: var(--mono); font-weight: 600; color: #0d4d54; }
+.cards .ld { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .8rem; margin: 2px 0; }
+.cards .ld i { flex: 1; height: 9px; background: #e9ecef; border-radius: 3px; overflow: hidden; }
+.cards .ld i s { display: block; height: 100%; background: #2b8a3e; }
+.cards .ld i s.full { background: #e8590c; }
+.rules > div { display: flex; gap: 7px; align-items: center; border-left: 6px solid #2b8a3e; }
+.rules > div.no { border-left-color: #d62828; } .rules > div.chk { border-left-color: #1f6f78; }
+.rules svg { flex: 0 0 66px; width: 66px; height: 42px; }
+.rules em { font-style: normal; font-weight: 700; margin-right: 3px; color: #2b8a3e; }
+.rules .no em { color: #d62828; } .rules .chk em { color: #1f6f78; }
+.plegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; color: var(--muted); }
+.plegend span { display: inline-flex; align-items: center; gap: 5px; }
+.plegend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.plegend i.sq { border-radius: 2px; } .plegend i.ln { width: 22px; height: 0; border-radius: 0; border-top: 2px solid #555; }
+.plegend i.ln.d { border-top-style: dashed; } .plegend i.ln.w { border-top: 3px dotted #d6336c; }
+.sched td:first-child { white-space: nowrap; font-family: var(--mono); font-weight: 600; }
+.sched .src { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.sched .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.txt ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 3px; font-size: 1rem; }
+.txt code, .rules code, .cards code { font-family: var(--mono); font-weight: 600; }
+.loops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.loops figure { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.loops figcaption { font-size: .85rem; }
+@media print {
+  .parts img { height: 44px; } .parts div { font-size: 8pt; }
+  .rules > div, .cards > div { font-size: 8.8pt; }
+  .pl svg { max-height: 158mm; } .h1 svg { max-height: 62mm; } .h2 svg { max-height: 80mm; } .h3 svg { max-height: 100mm; } .h4 svg { max-height: 120mm; } .h55 svg { max-height: 55mm; } .h90 svg { max-height: 92mm; }
+  .loops svg { max-height: 74mm; } .sched { font-size: 9.5pt; } .sched td { padding: 2px 5px; }
+  .txt ul { font-size: 10pt; }
+}
+</style>
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="House pages">
+      <span class="crumb">House</span>
+      <a href="3d.html">3D view</a>
+      <a href="lights.html">Lights list</a>
+      <a href="electrician.html">Electrician notes</a>
+      <a href="electrician-guide.html" aria-current="page">Electrician guide</a>
+      <a class="btn-dl" href="electrician-guide.pdf" download="House-Lights-Electrician-Guide.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 1 · The 3 kinds -->
+  <section class="page">
+    <div class="ph"><span class="n">1</span><h2>Lights · what is new for you <span class="ml">· ഇലക്ട്രീഷ്യൻ ഗൈഡ്</span></h2><span class="u">3 KINDS · SIZES IN CM</span></div>
+    <div class="sys">
+      <div><b class="v">230 V</b><b>Outdoor LED channel</b><br>strip <code>LSO2835N</code>, 5 runs<br><span class="no">NO driver</span>: switch → strip. Page 2 – 3.</div>
+      <div><b class="v">12 V</b><b>Cove strip, inside</b><br>strip <code>LS2835</code>, bedrooms + hall<br>driver <code>LSD12</code> / <code>LSD02</code>. Page 4 – 9.</div>
+      <div><b class="v">48 V</b><b>Magnetic track, GF hall</b><br>3 circuits M1 / M2 / M3<br>driver <code>LMTDR100</code>. Page 10 – 12.</div>
+    </div>
+    <figure><div class="src dwf h3" data-svg="dgOverview"></div><figcaption><b>Strip and track: always this chain.</b> Switch the 230 V side only. Wire colours as in the key.</figcaption></figure>
+    <ol class="safe">
+      <li><b>MCB off</b> before touching a driver, a strip or the track. Outdoor strip: <b>230 V in the strip itself</b>.</li>
+      <li>Outdoor lights on a <b>30 mA RCBO</b>. Drivers: <b>6 A C MCB</b>, 16 A switch. <b>No dimmer, no fan regulator</b> on any light or BLDC fan.</li>
+      <li>Every driver reachable through an <b>access panel</b>. Test everything <b>before the ceiling is closed</b>.</li>
+    </ol>
+  </section>
+
+  <!-- 2 · Outdoor strip -->
+  <section class="page">
+    <div class="ph"><span class="n">2</span><h2>Outdoor LED channel · 230 V, no driver <span class="ml">· ഔട്ട്ഡോർ സ്ട്രിപ്പ്</span></h2><span class="u">LSO2835N · NW</span></div>
+    <div class="src" data-html="#outParts"></div>
+    <figure><div class="src dwf h2" data-svg="dgOutChain"></div><figcaption><b>One run, start to end.</b> Switch → sealed box in the ceiling void → power connector → strip → end cap. Nothing else.</figcaption></figure>
+    <figure><div class="src dwf h2" data-svg="dgOutSteps"></div><figcaption><b>Fit one run in 4 steps.</b> Cut only on the 1 m mark. Test on the floor before it goes into the profile.</figcaption></figure>
+  </section>
+
+  <!-- 3 · Outdoor runs -->
+  <section class="page">
+    <div class="ph"><span class="n">3</span><h2>Outdoor · the 5 runs + do / don't</h2><span class="u">MEASURE ON SITE</span></div>
+    <figure><div class="src dwf h3" data-svg="dgOutRuns"></div><figcaption><b>Strip length = run rounded down to a whole metre</b> (42 m of the 48 m bought). Red = power connector end.</figcaption></figure>
+    <div class="src" data-html="#outRules"></div>
+  </section>
+
+  <!-- 4 · Strip: parts, driver, strip -->
+  <section class="page">
+    <div class="ph"><span class="n">4</span><h2>Cove strip 12 V · driver + strip <span class="ml">· ഡ്രൈവർ</span></h2><span class="u">STEP 1 – 2</span></div>
+    <div class="src" data-html="#stripParts"></div>
+    <figure><div class="src dwf h1" data-svg="dgDrvTerm"></div><figcaption><b>Step 1 · Driver.</b> 230 V in on the left, 12 V out on the right. Earth to ⏚.</figcaption></figure>
+    <figure><div class="src dwf h1" data-svg="dgStripSteps"></div><figcaption><b>Step 2 · Strip.</b> Cut only on the mark. Heat-shrink every joint.</figcaption></figure>
+  </section>
+
+  <!-- 5 · Strip: feeds + where the driver sits -->
+  <section class="page">
+    <div class="ph"><span class="n">5</span><h2>Cove strip 12 V · feeds + driver place</h2><span class="u">STEP 3 – 4</span></div>
+    <figure><div class="src dwf h2" data-svg="dgWire"></div><figcaption><b>Step 3 · One cable per piece</b>, each piece 5 m or less, all back to the driver.</figcaption></figure>
+    <figure><div class="src dwf h2" data-svg="dgWhere"></div><figcaption><b>Step 4 · Where the driver sits</b> (bedroom cove, side view).</figcaption></figure>
+  </section>
+
+  <!-- 6 – 7 · Every room -->
+  <section class="page">
+    <div class="ph"><span class="n">6</span><h2>Every room · pieces, feeds, driver</h2><span class="u">TOP VIEW · BEDROOMS</span></div>
+    <div class="src loops" data-figs="#loops figure:nth-child(-n+4)"></div>
+  </section>
+  <section class="page">
+    <div class="ph"><span class="n">7</span><h2>Every room · hall cove + the rolls</h2><span class="u">TOP VIEW</span></div>
+    <div class="src loops" data-figs="#loops figure:nth-child(n+5)"></div>
+    <div class="row c2">
+      <figure><div class="src dwf h1" data-svg="dgRolls"></div><figcaption><b>Cut the 5 m rolls like this.</b> WW = warm white, NW = neutral white.</figcaption></figure>
+      <div class="row c2"><figure><div class="src dwf h1" data-svg="dgSmall"></div><figcaption><b>Small drivers <code>LSD02</code></b>: kitchen, vent rings.</figcaption></figure>
+      <figure><div class="src dwf h1" data-svg="dgRules"></div><figcaption><b>How much one driver takes.</b></figcaption></figure></div>
+    </div>
+  </section>
+
+  <!-- 8 · Every driver -->
+  <section class="page">
+    <div class="ph"><span class="n">8</span><h2>Every driver at a glance (12 V + track)</h2><span class="u">LABEL EACH DRIVER: ROOM + CIRCUIT</span></div>
+    <div class="src" data-html="#drvCards"></div>
+  </section>
+
+  <!-- 9 · 12 V do / don't -->
+  <section class="page">
+    <div class="ph"><span class="n">9</span><h2>Do / don't · 12 V strip</h2><span class="u">✓ DO · ✗ NEVER · ☐ CHECK</span></div>
+    <div class="src" data-html="#stripRules"></div>
+  </section>
+
+  <!-- 10 · Track: parts + steps -->
+  <section class="page">
+    <div class="ph"><span class="n">10</span><h2>Magnetic track 48 V · connect one circuit <span class="ml">· മാഗ്നറ്റിക് ട്രാക്ക്</span></h2><span class="u">HEADS: PUSH IN, NO WIRES</span></div>
+    <div class="src" data-html="#trkParts"></div>
+    <figure><div class="src dwf h4" data-svg="dgTrkSteps"></div><figcaption><b>6 steps.</b> Red = +, black = −. Match the + mark on the connector and the track.</figcaption></figure>
+  </section>
+
+  <!-- 11 · Track: circuits + hall plan -->
+  <section class="page">
+    <div class="ph"><span class="n">11</span><h2>Magnetic track · the 3 circuits</h2><span class="u">M1 DINING · M2 FAMILY · M3 DRAWING</span></div>
+    <figure><div class="src dwf h55" data-svg="dgCirc"></div><figcaption><b>Straightened out.</b> Each circuit: its own switch, driver and start. Heads at the places drawn.</figcaption></figure>
+    <figure><div class="src dwf h90" data-svg="dgHallPlan"></div><figcaption><b>Ground floor hall, top view</b> (back wall at the top). Panel A: drivers M1 + M2. Panel B: driver M3.</figcaption></figure>
+  </section>
+
+  <!-- 12 · Track do / don't + direct 230 V lights -->
+  <section class="page">
+    <div class="ph"><span class="n">12</span><h2>Track do / don't · other lights (230 V, direct)</h2><span class="u">SPOTS · WALL LIGHTS · TUBES</span></div>
+    <div class="src" data-html="#trkRules"></div>
+    <div class="row c2 txt">
+      <div><h3>Outdoor spots + wall lights</h3><div class="src" data-html="#secSpots ul"></div></div>
+      <div><h3>Tube lights</h3><div class="src" data-html="#secTubes ul"></div></div>
+    </div>
+  </section>
+
+  <!-- 13 · Colour + fans -->
+  <section class="page">
+    <div class="ph"><span class="n">13</span><h2>Light colour · fans</h2><span class="u">CHECK EVERY BOX</span></div>
+    <div class="row c2 txt">
+      <div><h3>Light colour: do not mix</h3><div class="src" data-html="#secColour ul"></div></div>
+      <div><h3>Fans</h3><div class="src" data-html="#secFans ul"></div></div>
+    </div>
+  </section>
+
+  <!-- 14 · Ceiling cut-outs + before closing -->
+  <section class="page">
+    <div class="ph"><span class="n">14</span><h2>Ceiling cut-outs · before closing</h2><span class="u">CUT-OUT SIZES IN MM</span></div>
+    <div class="src t" data-table="#secCuts table"></div>
+    <div class="row c2 txt">
+      <div><h3>Before closing the ceiling</h3><div class="src" data-html="#secClose ul"></div></div>
+      <ol class="chk">
+        <li>Every light on, every switch right</li>
+        <li>Strip: 12 V at the far end (meter)</li>
+        <li>Track: all heads light, each circuit on its own switch</li>
+        <li>Outdoor: 1 hour test, connector box dry and closed</li>
+        <li>Each driver labelled: room + circuit</li>
+        <li>Access panel at every driver and track feed</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 15 – 18 · Wiring plans + switch boards -->
+  <section class="page">
+    <div class="ph"><span class="n">15</span><h2>Wiring plan · ground floor <span class="ml">· വയറിംഗ് പ്ലാൻ</span></h2><span class="u">LINE = LIGHT → ITS SWITCH BOARD</span></div>
+    <div class="src pl" data-svg=".pfl:nth-child(1) svg"></div>
+    <div class="src" data-html=".pfl:nth-child(1) .plegend"></div>
+  </section>
+  <section class="page">
+    <div class="ph"><span class="n">16</span><h2>Switch boards · ground floor</h2><span class="u">WHICH SWITCH FOR WHICH LIGHT (EL CODES)</span></div>
+    <div class="src" data-html=".pfl:nth-child(1) .sched"></div>
+  </section>
+  <section class="page">
+    <div class="ph"><span class="n">17</span><h2>Wiring plan · first floor</h2><span class="u">LINE = LIGHT → ITS SWITCH BOARD</span></div>
+    <div class="src pl" data-svg=".pfl:nth-child(2) svg"></div>
+    <div class="src" data-html=".pfl:nth-child(2) .plegend"></div>
+  </section>
+  <section class="page">
+    <div class="ph"><span class="n">18</span><h2>Switch boards · first floor</h2><span class="u">WHICH SWITCH FOR WHICH LIGHT (EL CODES)</span></div>
+    <div class="src" data-html=".pfl:nth-child(2) .sched"></div>
+  </section>
+
+</main>
+<script src="../assets/carpenter.js" data-src="electrician.html" data-wait="#dgHallPlan svg"></script>
+</body>
+</html>
