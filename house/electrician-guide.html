@@ -47,6 +47,9 @@
 .sched .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
 .txt ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 3px; font-size: 1rem; }
 .txt code, .rules code, .cards code { font-family: var(--mono); font-weight: 600; }
+.fp { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.fpart .ph svg.km { width: auto; height: 12mm; margin-left: auto; align-self: center; }
+.fkey { font-size: .8rem; } .fkey i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; border: 0; }
 .loops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .loops figure { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
 .loops figcaption { font-size: .85rem; }
@@ -56,7 +59,7 @@
   .parts img { height: 44px; } .parts div { font-size: 8pt; }
   .rules > div, .cards > div { font-size: 8.8pt; }
   .pl svg { max-height: 158mm; } .h1 svg { max-height: 62mm; } .h2 svg { max-height: 80mm; } .h3 svg { max-height: 100mm; } .h4 svg { max-height: 120mm; } .h55 svg { max-height: 55mm; } .h90 svg { max-height: 92mm; }
-  .loops svg { max-height: 68mm; } .sched { font-size: 9.5pt; } .sched td { padding: 2px 5px; }
+  .loops svg { max-height: 68mm; } .fp { max-height: 150mm; width: auto; max-width: 100%; justify-self: center; } .sched { font-size: 9.5pt; } .sched td { padding: 2px 5px; }
   .txt ul { font-size: 10pt; }
   .items table { font-size: 8.4pt; table-layout: auto; } .items td, .items th { padding: 1px 4px; } .items img { max-height: 9mm; max-width: 16mm; width: auto; } .items col { width: auto !important; } .items ul { margin: 0; padding-left: 12px; columns: 2; column-gap: 10px; } .items li { break-inside: avoid; }
 }
@@ -85,9 +88,9 @@
   <section class="page">
     <div class="ph"><span class="n">1</span><h2>Lights · what is new for you <span class="ml">· ഇലക്ട്രീഷ്യൻ ഗൈഡ്</span></h2><span class="u">3 KINDS · SIZES IN CM</span></div>
     <div class="sys">
-      <div><b class="v">230 V</b><b>Outdoor LED channel</b><br>strip <code>LSO2835N</code>, 5 runs<br><span class="no">NO driver</span>: switch → strip. Section 4 – 5.</div>
-      <div><b class="v">12 V</b><b>Cove strip, inside</b><br>strip <code>LS2835</code>, bedrooms + hall<br>driver <code>LSD12</code> / <code>LSD02</code>. Section 6 – 11.</div>
-      <div><b class="v">48 V</b><b>Magnetic track, GF hall</b><br>3 circuits M1 / M2 / M3<br>driver <code>LMTDR100</code>. Section 12 – 14.</div>
+      <div><b class="v">230 V</b><b>Outdoor LED channel</b><br>strip <code>LSO2835N</code>, 5 runs<br><span class="no">NO driver</span>: switch → strip. Section <span data-ref="sOut1,sOut2"></span>.</div>
+      <div><b class="v">12 V</b><b>Cove strip, inside</b><br>strip <code>LS2835</code>, bedrooms + hall<br>driver <code>LSD12</code> / <code>LSD02</code>. Section <span data-ref="sStr1,sStr6"></span>.</div>
+      <div><b class="v">48 V</b><b>Magnetic track, GF hall</b><br>3 circuits M1 / M2 / M3<br>driver <code>LMTDR100</code>. Section <span data-ref="sTrk1,sTrk3"></span>.</div>
     </div>
     <figure><div class="src dwf h3" data-svg="dgOverview"></div><figcaption><b>Strip and track: always this chain.</b> Switch the 230 V side only. Wire colours as in the key.</figcaption></figure>
     <ol class="safe">
@@ -109,8 +112,11 @@
     <div class="src t" data-from="fans.html" data-table="table:has(#order)"></div>
   </section>
 
-  <!-- 2 · Outdoor strip -->
-  <section class="page">
+  <!-- Floor plans in parts: every point with its code + distances (drawn below from elec-plan.json) -->
+  <div id="floorParts" style="display:contents"></div>
+
+  <!-- Outdoor strip -->
+  <section class="page" id="sOut1">
     <div class="ph"><span class="n">4</span><h2>Outdoor LED channel · 230 V, no driver <span class="ml">· ഔട്ട്ഡോർ സ്ട്രിപ്പ്</span></h2><span class="u">LSO2835N · NW</span></div>
     <div class="src" data-html="#outParts"></div>
     <figure><div class="src dwf h2" data-svg="dgOutChain"></div><figcaption><b>One run, start to end.</b> Switch → sealed box in the ceiling void → power connector → strip → end cap. Nothing else.</figcaption></figure>
@@ -118,14 +124,14 @@
   </section>
 
   <!-- 3 · Outdoor runs -->
-  <section class="page">
+  <section class="page" id="sOut2">
     <div class="ph"><span class="n">5</span><h2>Outdoor · the 5 runs + do / don't</h2><span class="u">MEASURE ON SITE</span></div>
     <figure><div class="src dwf h3" data-svg="dgOutRuns"></div><figcaption><b>Strip length = run rounded down to a whole metre</b> (42 m of the 48 m bought). Red = power connector end.</figcaption></figure>
     <div class="src" data-html="#outRules"></div>
   </section>
 
   <!-- 4 · Strip: parts, driver, strip -->
-  <section class="page">
+  <section class="page" id="sStr1">
     <div class="ph"><span class="n">6</span><h2>Cove strip 12 V · driver + strip <span class="ml">· ഡ്രൈവർ</span></h2><span class="u">STEP 1 – 2</span></div>
     <div class="src" data-html="#stripParts"></div>
     <figure><div class="src dwf h1" data-svg="dgDrvTerm"></div><figcaption><b>Step 1 · Driver.</b> 230 V in on the left, 12 V out on the right. Earth to ⏚.</figcaption></figure>
@@ -163,13 +169,13 @@
   </section>
 
   <!-- 9 · 12 V do / don't -->
-  <section class="page">
+  <section class="page" id="sStr6">
     <div class="ph"><span class="n">11</span><h2>Do / don't · 12 V strip</h2><span class="u">✓ DO · ✗ NEVER · ☐ CHECK</span></div>
     <div class="src" data-html="#stripRules"></div>
   </section>
 
   <!-- 10 · Track: parts + steps -->
-  <section class="page">
+  <section class="page" id="sTrk1">
     <div class="ph"><span class="n">12</span><h2>Magnetic track 48 V · connect one circuit <span class="ml">· മാഗ്നറ്റിക് ട്രാക്ക്</span></h2><span class="u">HEADS: PUSH IN, NO WIRES</span></div>
     <div class="src" data-html="#trkParts"></div>
     <figure><div class="src dwf h4" data-svg="dgTrkSteps"></div><figcaption><b>6 steps.</b> Red = +, black = −. Match the + mark on the connector and the track.</figcaption></figure>
@@ -183,7 +189,7 @@
   </section>
 
   <!-- 12 · Track do / don't + direct 230 V lights -->
-  <section class="page">
+  <section class="page" id="sTrk3">
     <div class="ph"><span class="n">14</span><h2>Track do / don't · other lights (230 V, direct)</h2><span class="u">SPOTS · WALL LIGHTS · TUBES</span></div>
     <div class="src" data-html="#trkRules"></div>
     <div class="row c2 txt">
@@ -240,5 +246,106 @@
 
 </main>
 <script src="../assets/carpenter.js" data-src="electrician.html" data-wait="#dgHallPlan svg"></script>
+<script src="lights-data.js"></script>
+<script>
+// ===== Floor plans in parts: every electrical point with its EL code and Luker code (or fan model / board name),
+// and the distance from the nearest wall for every ceiling light and fan. From elec-plan.json (exported from the 3D view) + lights-data.js.
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const TYPES = [['Switch board', '#1b1464', /switch|MDB|main switch/i], ['Fan / exhaust', '#5c636a', /fan/i], ['Wall light', '#8a3ffc', /wall (spot )?light/i],
+    ['Strip / tube / bar', '#2b8a3e', /strip|channel|tube|bar|under-bed|foot light/i], ['Spot / COB / track', '#e8590c', /COB|spot|magnetic track/i],
+    ['Downlight / panel', '#1c5fc4', /downlight|panel|ceiling light/i], ['CCTV / TV / router', '#c2255c', /.*/]];
+  const typeOf = d => { const h = d.split(/[,(:]/)[0]; return TYPES.find(([, , re]) => re.test(h)); };
+  // the Luker code named in the text (the first one), as in the 3D view
+  const lukerOf = d => { let best = null, at = 1e9; (typeof PROD !== 'undefined' ? PROD : []).filter(p => !/end cap/.test(p.code)).forEach(p => { const i = d.indexOf(p.code.split(' ')[0]); if (i >= 0 && (i < at || (i === at && p.code.length > best.length))) { at = i; best = p.code; } }); return best; };
+  const short = e => {
+    const d = e.desc, t = typeOf(d)[0], lk = lukerOf(d);
+    let m;
+    if (t === 'Switch board') { m = d.match(/^(?:Switch (?:\/ socket )?board) ([A-Z]*\d+)/); return m ? `board ${m[1]}` : /MDB/.test(d) ? 'MDB' : /Main switch/.test(d) ? 'main switch' : 'socket board'; }
+    if (/^Wall fan/.test(d)) return 'wall fan' + ((m = d.match(/Luker ([^,;]+)/)) ? ' ' + m[1].replace(/ BLDC.*/, '') : '');
+    if (/^Ceiling fan/.test(d)) return 'fan' + ((m = d.match(/Luker ([^,;]+)/)) ? ' ' + m[1].replace(/ BLDC.*/, '') : '');
+    if (/exhaust/i.test(d.split(/[,:]/)[0])) return /inline/.test(d) ? 'inline fan supply' : 'exhaust 6"';
+    if (lk) return lk;
+    if (/^CCTV console/.test(d)) return 'CCTV recorder';
+    if (/^CCTV|Doorbell/i.test(d)) return /Doorbell/.test(d) ? 'doorbell cam' : 'CCTV';
+    if (/^TV/.test(d)) return 'TV point'; if (/router/i.test(d)) return 'Wi-Fi';
+    return d.split(/[,(:]/)[0].slice(0, 22);
+  };
+  fetch('elec-plan.json').then(r => r.json()).then(P => {
+    const FF = P.FF, host = document.getElementById('floorParts');
+    const FLOORS = [['gf', 'Ground floor', 0, e => e.z < FF, w => w.z1 < FF - 20], ['ff', 'First floor', FF, e => e.z >= FF, w => w.z2 > FF + 20]];
+    let html = '';
+    FLOORS.forEach(([fl, name, z0, isP, isW]) => {
+      const pts = P.el.filter(isP).filter(e => !e.path), walls = P.walls.filter(isW);
+      const track = P.el.filter(isP).filter(e => e.path);
+      const WR = walls.map(w => w.axis === 'X' ? { x1: w.s1, x2: w.s2, y1: w.t1, y2: w.t2, w } : { x1: w.t1, x2: w.t2, y1: w.s1, y2: w.s2, w });
+      const bx = [...WR.map(r => r.x1), ...WR.map(r => r.x2), ...pts.map(e => e.x)], by = [...WR.map(r => r.y1), ...WR.map(r => r.y2), ...pts.map(e => e.y)];
+      const X0 = Math.min(...bx) - 30, X1 = Math.max(...bx) + 30, Y0 = Math.min(...by) - 30, Y1 = Math.max(...by) + 30;
+      const NX = 2, NY = 2, OV = 50, cw = (X1 - X0) / NX, ch = (Y1 - Y0) / NY;
+      // nearest wall faces (ceiling items): left / right on Y walls, up / down on X walls
+      const near = (x, y) => { let l = null, r = null, u = null, d = null;
+        WR.forEach(q => { if (q.w.axis === 'Y' && y >= q.y1 - 1 && y <= q.y2 + 1) { if (q.x2 <= x && (l === null || q.x2 > l)) l = q.x2; if (q.x1 >= x && (r === null || q.x1 < r)) r = q.x1; }
+          if (q.w.axis === 'X' && x >= q.x1 - 1 && x <= q.x2 + 1) { if (q.y2 <= y && (u === null || q.y2 > u)) u = q.y2; if (q.y1 >= y && (d === null || q.y1 < d)) d = q.y1; } });
+        const hx = l === null && r === null ? null : (r === null || (l !== null && x - l <= r - x)) ? [l, x - l] : [r, r - x];
+        const vy = u === null && d === null ? null : (d === null || (u !== null && y - u <= d - y)) ? [u, y - u] : [d, d - y];
+        return [hx && hx[1] < 650 ? hx : null, vy && vy[1] < 650 ? vy : null]; };
+      let part = 0;
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+        const cx0 = X0 + i * cw - (i ? OV : 0), cx1 = X0 + (i + 1) * cw + (i < NX - 1 ? OV : 0), cy0 = Y0 + j * ch - (j ? OV : 0), cy1 = Y0 + (j + 1) * ch + (j < NY - 1 ? OV : 0);
+        const P2 = pts.filter(e => e.x >= cx0 && e.x <= cx1 && e.y >= cy0 && e.y <= cy1); if (!P2.length) continue; part++;
+        const W = cx1 - cx0, H = cy1 - cy0, fs = W / 95, occ = [];
+        const hit = (a) => occ.some(b => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y);
+        let o = `<rect x="${cx0}" y="${cy0}" width="${W}" height="${H}" fill="#fff"/>`;
+        // walls with door / window gaps
+        WR.forEach(q => { if (q.x2 < cx0 || q.x1 > cx1 || q.y2 < cy0 || q.y1 > cy1) return;
+          o += `<rect x="${q.x1}" y="${q.y1}" width="${q.x2 - q.x1}" height="${q.y2 - q.y1}" fill="#46535a"/>`;
+          (q.w.ops || []).filter(op => op.k === 'door' || op.k === 'win').forEach(op => { const a = op.s1, b = op.s2;
+            const r = q.w.axis === 'X' ? [a, q.y1, b - a, q.y2 - q.y1] : [q.x1, a, q.x2 - q.x1, b - a];
+            o += `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${op.k === 'win' ? '#cfe8ff' : '#fff'}" stroke="${op.k === 'win' ? '#5b8fbf' : 'none'}" stroke-width="${fs / 8}"/>`; }); });
+        track.forEach(e => { const pp = e.path.split('→').map(s => s.trim().split(',').map(Number)); o += `<polyline points="${pp.map(p => p.join(',')).join(' ')}" fill="none" stroke="#e8590c" stroke-width="${fs / 2.2}" opacity=".55"/>`;
+          const [mx, my] = pp[0]; o += `<text x="${mx}" y="${my - fs * 0.8}" font-size="${fs}" fill="#e8590c" font-weight="700">${esc(e.code)} track ${esc((e.desc.match(/circuit (M\d)/) || [])[1] || '')}</text>`; });
+        // dimensions first (ceiling items)
+        const ceil = e => (e.z - z0) > 200 && !/Switch|socket|CCTV|Doorbell|camera|Wall fan|wall light|TV|router/i.test(e.desc.split(/[,:]/)[0]);
+        let dims = '';
+        P2.forEach(e => { if (!ceil(e)) return; const [hx, vy] = near(e.x, e.y);
+          if (hx) { const [fx, dv] = hx, mx = (fx + e.x) / 2, t = `${Math.round(dv)}`; dims += `<line x1="${fx}" y1="${e.y}" x2="${e.x}" y2="${e.y}" stroke="#0f7b83" stroke-width="${fs / 9}" stroke-dasharray="${fs / 2} ${fs / 3}"/><text x="${mx}" y="${e.y - fs * 0.3}" font-size="${fs * 0.85}" text-anchor="middle" fill="#0f7b83" font-weight="700">${t}</text>`; occ.push({ x: mx - t.length * fs * 0.27, y: e.y - fs * 1.15, w: t.length * fs * 0.54, h: fs * 0.95 }); }
+          if (vy) { const [fy, dv] = vy, my = (fy + e.y) / 2, t = `${Math.round(dv)}`; dims += `<line x1="${e.x}" y1="${fy}" x2="${e.x}" y2="${e.y}" stroke="#0f7b83" stroke-width="${fs / 9}" stroke-dasharray="${fs / 2} ${fs / 3}"/><text x="${e.x + fs * 0.3}" y="${my + fs * 0.3}" font-size="${fs * 0.85}" fill="#0f7b83" font-weight="700">${t}</text>`; occ.push({ x: e.x + fs * 0.25, y: my - fs * 0.6, w: t.length * fs * 0.54, h: fs * 0.95 }); } });
+        o += dims;
+        // points
+        P2.forEach(e => { const c = typeOf(e.desc)[1], r = fs * 0.42, wall = !ceil(e);
+          o += wall ? `<rect x="${e.x - r}" y="${e.y - r}" width="${2 * r}" height="${2 * r}" fill="${c}" stroke="#fff" stroke-width="${fs / 10}"/>` : `<circle cx="${e.x}" cy="${e.y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="${fs / 10}"/>`;
+          occ.push({ x: e.x - r, y: e.y - r, w: 2 * r, h: 2 * r }); });
+        // labels: EL code (bold) + Luker code / name; wall items: + height from the floor
+        P2.forEach(e => { const c = typeOf(e.desc)[1], h = Math.round((e.z - z0) / 5) * 5, wall = !ceil(e);
+          const l1 = e.code.replace('EL', ''), l2 = short(e) + (wall && h > 0 && h < 250 && !/CCTV|cam/.test(short(e)) ? ` · h${h}` : '');
+          const tw = Math.max(l1.length * 0.62, l2.length * 0.5) * fs, th = fs * 2.05;
+          let best = null;
+          for (const rr of [1.0, 2.2, 3.6, 5.2]) { for (const [dx, dy] of [[1, -1], [1, 0.2], [-1, -1], [-1, 0.2], [0, -1.6], [0, 1.2], [1, 1.2], [-1, 1.2]]) {
+            const bx0 = dx > 0 ? e.x + fs * 0.6 * rr : dx < 0 ? e.x - fs * 0.6 * rr - tw : e.x - tw / 2, by0 = e.y + dy * fs * rr - (dy < 0 ? th * 0.5 : 0);
+            const b = { x: bx0, y: by0, w: tw, h: th }; if (b.x < cx0 || b.x + b.w > cx1 || b.y < cy0 || b.y + b.h > cy1) continue;
+            if (!hit(b)) { best = b; break; } } if (best) break; }
+          if (!best) best = { x: e.x + fs * 0.6, y: e.y - th / 2, w: tw, h: th };
+          occ.push(best);
+          const ax = best.x > e.x ? best.x : best.x + best.w < e.x ? best.x + best.w : e.x, ay = best.y > e.y ? best.y : best.y + best.h < e.y ? best.y + best.h : e.y;
+          if (Math.hypot(ax - e.x, ay - e.y) > fs * 0.9) o += `<line x1="${e.x}" y1="${e.y}" x2="${ax}" y2="${ay}" stroke="${c}" stroke-width="${fs / 12}"/>`;
+          o += `<rect x="${best.x}" y="${best.y}" width="${best.w}" height="${best.h}" fill="#fff" fill-opacity=".85"/>` +
+            `<text x="${best.x + fs * 0.1}" y="${best.y + fs * 0.9}" font-size="${fs}" font-weight="700" fill="${c}">${esc(l1)}</text>` +
+            `<text x="${best.x + fs * 0.1}" y="${best.y + fs * 1.85}" font-size="${fs * 0.82}" fill="#1d2a2e">${esc(l2)}</text>`; });
+        // key map: whole floor, this part marked
+        const km = WR.map(q => `<rect x="${q.x1}" y="${q.y1}" width="${q.x2 - q.x1}" height="${q.y2 - q.y1}" fill="#46535a"/>`).join('') + `<rect x="${cx0}" y="${cy0}" width="${W}" height="${H}" fill="#f59f00" fill-opacity=".3" stroke="#e8590c" stroke-width="12"/>`;
+        html += `<section class="page fpart"><div class="ph"><span class="n">0</span><h2>${name} · part ${part} · every point with its code <span class="ml">· ${fl === 'gf' ? 'താഴത്തെ നില' : 'മുകളിലത്തെ നില'}</span></h2>` +
+          `<svg class="km" viewBox="${X0} ${Y0} ${X1 - X0} ${Y1 - Y0}">${km}</svg></div>` +
+          `<svg class="fp" viewBox="${cx0} ${cy0} ${W} ${H}" font-family="IBM Plex Sans, sans-serif">${o}</svg>` +
+          `<div class="key fkey">${TYPES.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}<span>● ceiling · ■ on a wall (h = height from the floor)</span><span style="color:#0f7b83"><b>- - 92</b> = cm to the nearest wall face (plaster)</span><span>number = EL code (3D view)</span></div></section>`;
+      }
+    });
+    host.innerHTML = html;
+    // number every page in order, then the section references on page 1
+    document.querySelectorAll('.page .ph .n').forEach((n, i) => n.textContent = i + 1);
+    document.querySelectorAll('[data-ref]').forEach(s => { const [a, b] = s.dataset.ref.split(',').map(id => document.querySelector('#' + id + ' .ph .n')?.textContent); s.textContent = b && b !== a ? `${a} – ${b}` : a; });
+    document.documentElement.dataset.plans = '1';
+  });
+})();
+</script>
 </body>
 </html>
