@@ -2,7 +2,7 @@
 // ===== Lights data: products (catalogue specs) and where each goes (by room) =====
 // cc: colour codes chosen, 'WW' warm 3000 K, 'NW' neutral 4000 K, 'WH' cool 6500 K, '3in1' switchable
 const PROD = [
-  { code: 'LCOBR07 N', img: 'lcobr07n', name: 'Corvus COB downlight, round, concealed, white body (tilts)', pg: 8, w: '7 W', size: 'Ø 84 × 43 mm', cut: 'Ø 65 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', warn: 'Main list (page 8), 60° beam, not anti-glare. Buy all 36 from one batch so the colour matches.' },
+  { code: 'LCOBR07 N', img: 'lcobr07n', name: 'Corvus COB downlight, round, concealed, white body (tilts)', pg: 8, w: '7 W', size: 'Ø 84 × 43 mm', cut: 'Ø 65 mm', avail: 'WH, WW, NW', body: 'White', unit: 'pc', warn: 'Main list (page 8), 60° beam, not anti-glare. Buy all 34 from one batch so the colour matches.' },
   { code: 'LVR08D', img: 'lvr08d', name: 'Vito downlight, round, concealed', pg: 7, w: '8 W', size: 'Ø 100 × 30 mm', cut: 'Ø 75 mm', avail: 'WH, NW, WW', body: 'White', unit: 'pc' },
   { code: 'LBKRDSL10', img: 'lbkrdsl10', name: 'Gesto IP65 surface panel, round, sealed', pg: 7, w: '10 W', size: 'Ø 154 × 57 mm', cut: 'surface, on the ceiling (no cut-out)', avail: 'WH, WW (no NW)', body: 'White', unit: 'pc' },
   { code: 'LNPR12N', img: 'lnpr12n', name: 'Elegant Neo slim panel, round, concealed', pg: 5, w: '12 W', size: 'Ø 146 × 20 mm', cut: 'Ø 130 mm', avail: 'WH, NW, WW', body: 'White', unit: 'pc' },

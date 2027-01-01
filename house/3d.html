@@ -1612,7 +1612,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     });
   }
   window.__elecPlan = () => ({ walls: WREC.map(([axis, t1, t2, s1, s2, z1, z2, ops]) => ({ axis, t1, t2, s1, s2, z1, z2, ops: (ops || []).map(o => ({ s1: o.s1, s2: o.s2, z1: o.z1, z2: o.z2, k: o.k })) })),
-    el: TAGS.filter(t => t.kind === 'EL').map(t => ({ code: t.code, desc: t.desc, x: Math.round(t.x * 10) / 10, y: Math.round(t.y * 10) / 10, z: Math.round(t.z + 4) })), FF });
+    el: TAGS.filter(t => t.kind === 'EL').map(t => ({ code: t.code, desc: t.desc, x: Math.round(t.x * 10) / 10, y: Math.round(t.y * 10) / 10, z: Math.round(t.z + 4), ...(/^path /.test(t.size || '') ? { path: t.size.match(/^path ([^(]+)/)[1].trim() } : {}) })), FF });   // path: the magnetic track circuits, for the electrician's track drawing
   // the list under the view, grouped by kind
   { const host = document.getElementById('tagRows'); document.getElementById('tagCount').textContent = TAGS.length;
     Object.keys(KIND).forEach(k => {
