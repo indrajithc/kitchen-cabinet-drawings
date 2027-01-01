@@ -1133,7 +1133,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     const ZK = 267, ZG = FF - SL - 1, ZF = FF + CEIL - 1, ZB = FF - 51, ZGB = FF - 51;   // GF ceiling, FF gypsum ceiling, under the balcony slabs (verandah), GF bedroom floating ceilings (260)
     const sm = (c, e, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, emissive: e || 0x000000, roughness: 0.5 }, o || {}));
     const E = {
-      led: sm(0xffffff, 0xdff6ff), rim: sm(0x1aa7e6, 0x0a5a80), fan: sm(0x1d1d1d), spot: sm(0xd8f000, 0x9aac00), outL: sm(0xff6a10, 0xd04000), body: sm(0x3a3a3a),
+      led: sm(0xffffff, 0xdff6ff), rim: sm(0x1aa7e6, 0x0a5a80), fan: sm(0x1d1d1d), fanIvory: sm(0xe8dfc8), fanWhite: sm(0xf4f4f2), fanRing: sm(0x2aa8ff, 0x1a78d0), spot: sm(0xd8f000, 0x9aac00), outL: sm(0xff6a10, 0xd04000), body: sm(0x3a3a3a),
       tube: sm(0xc8fbff, 0x6ff3ff), strip: sm(0x4dffc3, 0x2fcf95), track: sm(0x1a1a1a), brd: sm(0xfafafa), brdF: sm(0x2433d9, 0x0c1470),
       beamW: new THREE.MeshBasicMaterial({ color: 0xff9a2e, transparent: true, opacity: 0.15, depthWrite: false, side: THREE.DoubleSide }),   // warm white 3000 K
       beamN: new THREE.MeshBasicMaterial({ color: 0xfff1c2, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }),   // neutral white 4000 K red: sm(0xe0201a, 0x700a08), cone: new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
@@ -1168,9 +1168,13 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       for (let i = 0; i < BL.n; i++) { const d = off(i); beamCone(x + d, y, z - 2, flo(z), BL.beam, 'W'); cyl(x + d, y, z - 1.5, z, BL.d / 2, E.rim); cyl(x + d, y, z - 2, z - 1.5, BL.d / BL.led, E.led); }
       el(`Group of ${BL.n} small round concealed anti-glare COB downlights (${BL.name}, warm white 3000 K), ${fmtN(BL.c - BL.d)} apart in a row (centres ${BL.c}; ${BL.n * BL.w} W a group), ${where}`, `${fl(z)}, centre X ${x}, Y ${y}, ceiling`, x, y, z); }
     const fmtN = v => String(Math.round(v * 10) / 10);
-    function fan(x, y, z, where, sweep) {
-      sweep = sweep || 120; cyl(x, y, z - 30, z, 1.5, E.fan, 8); cyl(x, y, z - 40, z - 30, 9, E.fan);
-      for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(sweep / 2 - 9, 1.2, 11), E.fan); const a = i * Math.PI * 2 / 3;
+    function fan(x, y, z, where, sweep, m, look) {   // m: fan colour (black default; ivory / white bedroom fans, as bought: house/fans.html)
+      // look 'cosmos' (Size Alpha Cosmos): thick round downrod cover, tall narrow motor with a blue light ring under it; 'nano' (Nano XL): thin rod, wide flat motor with a round lid
+      sweep = sweep || 120; m = m || E.fan;
+      if (look === 'cosmos') { cyl(x, y, z - 4, z, 5, m); cyl(x, y, z - 30, z - 4, 3.5, m); cyl(x, y, z - 44, z - 30, 7.5, m); cyl(x, y, z - 44.6, z - 44, 5, E.led); cyl(x, y, z - 44.8, z - 44.6, 3.6, E.fanRing); }
+      else if (look === 'nano') { cyl(x, y, z - 4, z, 4.5, m); cyl(x, y, z - 32, z - 4, 1.5, m, 8); cyl(x, y, z - 39, z - 32, 10, m); cyl(x, y, z - 40.5, z - 39, 7, m); }
+      else { cyl(x, y, z - 30, z, 1.5, m, 8); cyl(x, y, z - 40, z - 30, 9, m); }
+      for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(sweep / 2 - 9, 1.2, 11), m); const a = i * Math.PI * 2 / 3;
         b.position.set(x + Math.cos(a) * (sweep / 4 + 4), z - 36, y + Math.sin(a) * (sweep / 4 + 4)); b.rotation.y = -a; g.add(b); }
       el(`Ceiling fan, ${where}`, `sweep ${sweep}, ${fl(z)} at X ${x}, Y ${y}`, x, y, z - 30);
     }
@@ -1346,7 +1350,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     board('K1', 336, 544, '-y', 120, 1, 'kitchen light, kitchen fan, kitchen exhaust fan', 'kitchen front wall');
     // bedroom (left, D) and its toilet / wash
     [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'ground floor bedroom (50 from the walls), in the floating false ceiling'));
-    fan(543, 204, ZGB, 'ground floor bedroom');
+    fan(543, 204, ZGB, 'ground floor bedroom; Luker Nano XL BLDC 1200 mm, ivory', 120, E.fanIvory, 'nano');
     board('D4', 378, 316, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, beside the bed (front side; bed wall panel top is 116, see the beds page)');
     board('', 378, 316, '+x', 65, 1, 'bed-side socket (drawn in the D4 group)', 'bedroom, above the bedside table');
     board('D3', 708, 300, '-x', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'bedroom, by the door');
@@ -1356,7 +1360,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     board('D1', 838, 384, '-y', 120, 2, 'light, mirror light, socket switch, socket', 'wash area front wall');
     // master bedroom (B), its toilet and dress
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'master bedroom (50 from the walls), in the floating false ceiling'));
-    fan(1300, 204, ZGB, 'master bedroom');
+    fan(1300, 204, ZGB, 'master bedroom; Luker Nano XL BLDC 1200 mm, ivory', 120, E.fanIvory, 'nano');
     neo8(1527, 150, 269, 'bay window (B3), in the underside of the bay top slab (270), Ø 7.5 recess', 'W'); neo8(1527, 258, 269, 'bay window (B3), in the underside of the bay top slab (270), Ø 7.5 recess', 'W');
     headBar(0, 'master bedroom, bed-top ambient (B2)');
     // under-bed ambient strips: on the underside of the floating frame (underside at 26), 15 in from its edges, so hidden from above; they light the floor
@@ -1390,7 +1394,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     box(848, 958, 886.9, 889.1, 27.7, 30, E.tube); beamWedge(848, 888, 958, 888, 27.7, 0.5, 150, 'N');
     el('TV unit foot light (TV unit H7): LED T5 tube 1100 mm (Luker Lumos Ecco LT5-24P, 24 W, neutral white 4000 K) under the floating box, hidden; lights the floor below', 'GF, under the box bottom (30), X 848 – 958, Y 888', 903, 888, 28);
     // open hall
-    fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260)', 120);
+    fan(562, 601, ZGB, 'dining (120 sweep marked), from the hall false ceiling (260); Luker Size Zero Neo BLDC 1200 mm, black', 120);
     { // concealed magnetic track (Luker Fuoco LMTCHRC2MBK, installed): reads as ONE continuous track, but wired as 3 circuits so each zone switches on its own:
       // M1 dining (board 3), M2 family living (board 3), M3 drawing (board 1). Each circuit: its own 48 V driver (LMTDR100) and feed connector (LMTHCNC);
       // the track's power line is broken at the 2 split points (blue marks). Heads spread evenly, 2 / 4 / 2 (family living has 4: the seating under the void was dim with 2; 80 W on its 100 W driver): LMTLN18 linear lens head (18 W, 32.2 long) in dining and drawing; LMTLN20 linear diffuser head (20 W, 60 long, soft no-glare) in family living.
@@ -1412,7 +1416,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
         el(`Magnetic track circuit ${code}, ${zone}: part of the one continuous concealed track (Luker LMTCHRC2MBK), switched on its own; ${heads} × ${type === 'LMTLN20' ? 'LMTLN20 linear diffuser head (20 W each, 60 long)' : 'LMTLN18 linear lens head (18 W each)'}, own LMTDR100 driver and LMTHCNC feed`, `path ${pts.map(p => p.join(',')).join(' → ')} (${Math.round(tot)} long); recessed in the hall false ceiling at 260`, mx, my, z);
       });
     }
-    { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3)', 'GF, Z about 230', a, b, 230); }
+    { const [a, b] = out(1120, 768, '-y', 6); cyl(a, b - 4, 228, 232, 24, E.fan).rotation.x = Math.PI / 2; plate(1120, 768, '-y', 215, 235, 14, 6, E.fan); el('Wall fan, drawing room front wall (boards 1 and 3); Luker Pablo BLDC, black', 'GF, Z about 230', a, b, 230); }
     board('3', 945, 408, '+y', 120, 1, 'magnetic light M1 (dining), magnetic light M2 (family living), wall fan', 'family living back wall');
     board('', 673, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'dining back wall');
     board('', 1070, 408, '+y', 15, 2, 'socket switch + socket, new, 6" high', 'family living back wall');
@@ -1460,9 +1464,9 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
 
     // ---------- FIRST FLOOR ----------
     [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledPair(x, y, ZF, 'first floor bedroom 1 (left)'));
-    fan(543, 204, ZF, 'first floor bedroom 1 (left)');
+    fan(543, 204, ZF, 'first floor bedroom 1 (left); Luker Size Alpha Cosmos BLDC 1200 mm, snow white', 120, E.fanWhite, 'cosmos');
     [[1170, 74], [1430, 74], [1170, 334], [1430, 334]].forEach(([x, y]) => ledPair(x, y, ZF, 'first floor bedroom 2 (right); kept, though crossed out in the drawing'));
-    fan(1300, 204, ZF, 'first floor bedroom 2 (right)');
+    fan(1300, 204, ZF, 'first floor bedroom 2 (right); Luker Size Alpha Cosmos BLDC 1200 mm, snow white', 120, E.fanWhite, 'cosmos');
     headBar(FF, 'first floor bedroom 2, bed-top ambient');
     mirrorBar(768, 24, '+y', FF + 200, 'first floor toilet 1, over the mirror above the basin (back wall)');
     mirrorBar(1058.5, 24, '+y', FF + 200, 'first floor master toilet, over the mirror above the basin');
