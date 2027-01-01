@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bed Frame · Welder Guide</title>
+<link rel="stylesheet" href="../assets/site.css?v=20261212c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/carpenter.css?v=20261228b">
+<style>
+/* Bed frame welder guide. Drawings + sizes copied live from beds/index.html (assets/carpenter.js); extra drawings below (CARP_EXTRA) use the same data.
+   Step pictures: node tools/carpenter-steps.mjs welder (beds/img/welder/). PDF: beds/welder-guide.pdf (same script). */
+.mh50 svg { max-height: 50mm; } .mh60 svg { max-height: 60mm; } .mh80 svg { max-height: 80mm; } .mh100 svg { max-height: 100mm; } .mh120 svg { max-height: 120mm; } .mh150 svg { max-height: 150mm; }
+.ml { font-size: .9rem; color: var(--muted); font-weight: 500; }
+.nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.nums div { border: 2px solid var(--ink); border-radius: 6px; padding: 4px 8px; text-align: center; }
+.nums b { display: block; font: 700 1.6rem var(--mono); }
+.nums span { font-size: .85rem; }
+#pieces text, .xd text { font-family: var(--mono); }
+.steps4 { grid-template-columns: repeat(4, 1fr); }
+@media print {
+  .p1 img { max-height: 92mm; object-fit: cover; } .p1 .small img { max-height: 48mm; }
+  #list, #buy { font-size: 8.6pt; } #list td, #list th, #buy td, #buy th { padding: 1px 4px; } #list td.code, #list td.sz, #list td.q, #buy td.sz, #buy td.q { font-size: 9pt; }
+  .p5 svg { max-height: 62mm; } .p5 .low svg { max-height: 50mm; }
+  .steps img { max-height: 74mm; object-fit: contain; } .steps figure { justify-items: center; } .p8 #leg2 svg { max-height: 105mm; } .p8 .mh50 svg { max-height: 40mm; } .p8 .chk { font-size: 10pt; }
+}
+</style>
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<div class="site-header">
+  <div class="site-inner">
+    <a class="brand" href="../index.html">Home Interior Plans</a>
+    <nav class="site-nav" aria-label="Bed pages">
+      <span class="crumb">Beds</span>
+      <a href="index.html">Drawings</a>
+      <a href="3d.html">3D view</a>
+      <a href="carpenter.html">Carpenter guide</a>
+      <a href="welder.html" aria-current="page">Welder guide</a>
+      <a class="btn-dl" href="welder-guide.pdf" download="Bed-Frame-Welder-Guide.pdf">Download PDF</a>
+      <button class="btn-print" type="button" onclick="window.print()">Print</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 1 · What we make -->
+  <section class="page p1">
+    <div class="ph"><span class="n">1</span><h2>Steel bed frame · what we make <span class="ml">· വെൽഡിംഗ് ഗൈഡ്</span></h2><span class="u">ALL SIZES IN CM · 4 BEDS</span></div>
+    <div class="row c12">
+      <figure><img src="img/welder/done.jpg" alt="Finished steel frame: rails, 2 legs at the foot, 2 hinges at the head wall"><figcaption><b>Frame only</b> (steel). Head end hinged to the wall, 2 legs at the foot.</figcaption></figure>
+      <div style="display:grid;gap:8px;align-content:start">
+        <h1>4 beds · 2 King + 2 Queen</h1>
+        <table id="sizes"><tr><td class="loading">loading…</td></tr></table>
+        <div class="nums">
+          <div><b id="nTop">32</b><span>frame top from floor</span></div>
+          <div><b id="nWall">3</b><span>frame head to wall</span></div>
+          <div><b id="nLeg">2</b><span>legs per bed (foot end)</span></div>
+          <div><b id="nKg">–</b><span>kg steel per King bed</span></div>
+        </div>
+        <figure class="small"><img src="img/welder/bed.jpg" alt="Finished bed with plywood, side cover and mattress"><figcaption>Later: plywood + wood cover + mattress (carpenter).</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Steel list -->
+  <section class="page">
+    <div class="ph"><span class="n">2</span><h2>Steel items · per bed <span class="ml">· കട്ട് ലിസ്റ്റ്</span></h2><span class="u">LENGTH IN CM · SECTION IN MM</span></div>
+    <table id="list"><tr><td class="loading">loading…</td></tr></table>
+    <h3>Buy for all 4 beds</h3>
+    <table id="buy"><tr><td class="loading">loading…</td></tr></table>
+    <div class="key"><span class="warn">Measure each mattress first. Frame = mattress width + 1, length + 2.5. Change lengths by the same amount.</span></div>
+  </section>
+
+  <!-- 3 · Pieces -->
+  <section class="page">
+    <div class="ph"><span class="n">3</span><h2>Cut pieces · shape + length <span class="ml">· പീസുകൾ</span></h2><span class="u">KING / QUEEN · PER BED</span></div>
+    <div id="pieces" class="mh150"></div>
+  </section>
+
+  <!-- 4 · Frame plan -->
+  <section class="page">
+    <div class="ph"><span class="n">4</span><h2>Frame plan · spacing <span class="ml">· ഫ്രെയിം പ്ലാൻ</span></h2><span class="u">TOP VIEW · FROM THE HEAD WALL</span></div>
+    <div class="row c2">
+      <figure><div class="src mh150" data-svg="planK"></div><figcaption><b>King</b> · Ground floor main + First floor main.</figcaption></figure>
+      <figure><div class="src mh150" data-svg="planQ"></div><figcaption><b>Queen</b> · Ground floor secondary + First floor secondary.</figcaption></figure>
+    </div>
+    <div class="key"><span>Cross rails <b>equal spacing</b> (centre to centre)</span><span>Centre rail on the middle line</span><span>Legs under the 4th cross rail</span></div>
+  </section>
+
+  <!-- 5 · Rail section -->
+  <section class="page p5">
+    <div class="ph"><span class="n">5</span><h2>Rail joints · all tops flush <span class="ml">· ജോയിന്റ്</span></h2><span class="u">CUT THROUGH THE FRAME</span></div>
+    <div class="row c2">
+      <figure><div id="xsec" class="xd mh100"></div><figcaption><b>Side cut.</b> Outer rail 60 high on edge. Cross rail 40: <b>top flush</b>, not bottom.</figcaption></figure>
+      <figure><div id="corner" class="xd mh100"></div><figcaption><b>Corner: 45° mitre</b>, full weld all round, grind the top flat.</figcaption></figure>
+    </div>
+    <div class="row c2 low">
+      <figure><div id="diag" class="xd mh80"></div><figcaption><b>Square check</b> before the last welds: both diagonals equal (±3 mm).</figcaption></figure>
+      <figure><div id="holes" class="xd mh80"></div><figcaption><b>Side cover screw holes</b> (for the carpenter), drill <b>before paint</b>.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 6 · Steps 1–4 -->
+  <section class="page">
+    <div class="ph"><span class="n">6</span><h2>Weld order · steps 1 – 4 <span class="ml">· ഘട്ടം</span></h2><span class="u">PICTURE = KING, Ground floor main</span></div>
+    <div class="row c2 steps">
+      <figure class="step"><span class="no">1</span><img src="img/welder/step1.jpg" alt="Step 1: outer rails"><figcaption><b>F1 + F2 outer rails</b> · 60×40 on edge · 45° corners · check diagonals.</figcaption></figure>
+      <figure class="step"><span class="no">2</span><img src="img/welder/step2.jpg" alt="Step 2: cross and centre rails"><figcaption><b>F3 cross rails (4)</b> equal spacing + <b>F4 centre rail</b> pieces · tops flush.</figcaption></figure>
+      <figure class="step"><span class="no">3</span><img src="img/welder/step3.jpg" alt="Step 3: leg rails"><figcaption><b>F8 leg rails (2)</b> · 4th cross rail to foot rail, over each leg. <i>(picture: frame lifted, seen from under)</i></figcaption></figure>
+      <figure class="step"><span class="no">4</span><img src="img/welder/step4.jpg" alt="Step 4: legs"><figcaption><b>F5 legs (2)</b> · cap plate + 2 gussets + base plate. <b>No tie</b> between legs. <i>(seen from under)</i></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 7 · Steps 5–7 -->
+  <section class="page">
+    <div class="ph"><span class="n">7</span><h2>Weld order · steps 5 – 8</h2><span class="u">HINGES = LEFT + RIGHT (MIRROR)</span></div>
+    <div class="row c3 steps">
+      <figure class="step"><span class="no">5</span><img src="img/welder/step5.jpg" alt="Step 5: hinge lug and pipe half"><figcaption><b>F7 lug</b> on the head rail back face + <b>pipe half</b> of hinge on top. Both corners.</figcaption></figure>
+      <figure class="step"><span class="no">6</span><img src="img/welder/step6.jpg" alt="Step 6: wall bracket"><figcaption><b>W2 wall plate + W1 arm</b> (square) + <b>rod half</b> on top, rod to bed centre.</figcaption></figure>
+      <figure class="step"><span class="no">7</span><img src="img/welder/step7.jpg" alt="Step 7: stay rod, bed lifted"><figcaption><b>F6 stay rod</b> on right side rail at <b id="stayAt">95</b> from head. Dry-fit: lift to 45°.</figcaption></figure>
+    </div>
+    <ol class="chk">
+      <li><b>8 · Finish:</b> screw holes drilled → grind welds → red-oxide primer → 2 coats matt enamel. <b>No paint inside the hinges</b>, grease them.</li>
+      <li>Bench test: rods into pipes, swing the frame to 45°, no side play (add 1 – 2 mm washer).</li>
+    </ol>
+  </section>
+
+  <!-- 8 · Legs -->
+  <section class="page p8">
+    <div class="ph"><span class="n">8</span><h2>Leg detail F5 + F8 <span class="ml">· കാൽ</span></h2><span class="u">2 PER BED · FOOT END</span></div>
+    <div class="row">
+      <figure><div id="leg2" class="xd mh150"></div><figcaption><b>Left leg shown</b> · right leg = mirror. Gusset A on the <b>inner</b> side, gusset B on the <b>foot</b> side.</figcaption></figure>
+    </div>
+    <div class="row c2">
+        <figure><div class="src mh50" data-svg="fixPad"></div><figcaption><b>Base plate + rubber pad</b> 70×70.</figcaption></figure>
+        <ol class="chk">
+          <li>Leg 50×50×2, <b id="legLen">26.5</b> long.</li>
+          <li>Cap plate 6 mm, 60×80, weld <b>all round</b>.</li>
+          <li>2 gussets 75×75×4: along cross rail + along F8.</li>
+          <li>Base plate 70×70×4.</li>
+          <li><b>Cut legs to fit on site</b>, after the hinges are fixed, frame level.</li>
+          <li>No tie between the legs.</li>
+        </ol>
+    </div>
+  </section>
+
+  <!-- 9 · Hinge -->
+  <section class="page">
+    <div class="ph"><span class="n">9</span><h2>Barrel hinge + wall bracket <span class="ml">· ഹിഞ്ച്</span></h2><span class="u">Ø20 × 100 WELD-ON HINGE · 2 PER BED</span></div>
+    <div class="row c2">
+      <figure><div class="src mh80" data-svg="hgExploded"></div><figcaption><b>Parts</b> · W2 wall plate, W1 arm, rod half (wall) · F7 lug, pipe half (bed).</figcaption></figure>
+      <figure><div class="src mh80" data-svg="hgTop"></div><figcaption><b>Top view</b> · left corner. Right = mirror.</figcaption></figure>
+      <figure><div class="src mh80" data-svg="hgSide"></div><figcaption><b>Side view</b> · hinge centre level with the ply top.</figcaption></figure>
+      <figure><div class="src mh80" data-svg="hgBed"></div><figcaption><b>Both corners</b> · rods point <b>inward</b>, so the bed cannot come off.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 10 · Site -->
+  <section class="page">
+    <div class="ph"><span class="n">10</span><h2>Fitting on site <span class="ml">· സൈറ്റ് ഫിറ്റിംഗ്</span></h2><span class="u">WALL MUST BE BRICK OR RCC</span></div>
+    <div class="row c3">
+      <figure><div class="src mh60" data-svg="fixAnchor"></div><figcaption><b>Wall bracket</b> · 2 anchors M10 × 100 each.</figcaption></figure>
+      <figure><div class="src mh60" data-svg="fixStay"></div><figcaption><b>Stay rod</b> · lug, M10 bolt + lock nut, R-clip, rubber cap.</figcaption></figure>
+      <figure><div class="src mh60" data-svg="side"></div><figcaption><b>Side view</b> · closed and lifted 45°.</figcaption></figure>
+    </div>
+    <ol class="chk">
+      <li>Brackets loose on the bed hinges → bed on legs, <b>3 from wall</b>, centred → mark holes → drill 90 deep → anchors.</li>
+      <li>Frame top <b>32</b> from floor tile, level both ways → cut legs to fit → base plate + rubber pad (packer if 1 – 2 mm short).</li>
+      <li>Fit stay rod + clip. Lift empty frame to 45°: clears wall and ceiling.</li>
+      <li>Re-tighten anchors <b>after 1 month</b>.</li>
+      <li>Dry wall? Stop. Need 4 legs + 40×40 tie between head legs.</li>
+    </ol>
+  </section>
+
+</main>
+
+<script>
+// Extra drawings from the drawing page's own data (beds/index.html): nothing typed twice.
+window.CARP_EXTRA = function (w) {
+  const E = x => w.eval(x), FR = E('FR'), RW = E('RW'), SPAN = E('SPAN'), LEG = E('LEG'), WG = E('WG'), STAY = E('typeof STAY !== "undefined" ? STAY : null');
+  const fmt = n => String(Math.round(n * 10) / 10), K = E('frame("K")'), Q = E('frame("Q")'), sK = E('steel("K")'), sQ = E('steel("Q")'), KGM = E('KGM');
+  const NS = 'http://www.w3.org/2000/svg', INK = '#1d2a2e', DIM = '#1f6f78', STF = '#cfd6d8', RED = '#b42318';
+  const el = (t, a, p, tx) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; if (p) p.appendChild(e); return e; };
+  const svg = (id, vb) => { const h = document.getElementById(id); h.textContent = ''; return el('svg', { viewBox: vb.join(' '), role: 'img' }, h); };
+  const T = (s, x, y, t, o = {}) => el('text', { x, y, 'font-size': o.fs || 9, 'text-anchor': o.a || 'start', fill: o.c || INK, 'font-weight': o.b ? 700 : 500 }, s, t);
+  const dim = (s, x1, y1, x2, y2, t, fs = 9) => {   // horizontal or vertical dimension with ticks
+    el('line', { x1, y1, x2, y2, stroke: DIM, 'stroke-width': .8 }, s);
+    [[x1, y1], [x2, y2]].forEach(([x, y]) => el('line', { x1: x - 3, y1: y + 3, x2: x + 3, y2: y - 3, stroke: DIM, 'stroke-width': .8 }, s));
+    if (y1 === y2) T(s, (x1 + x2) / 2, y1 - 3, t, { a: 'middle', c: DIM, fs, b: 1 });
+    else { const cx = x1 - 4, cy = (y1 + y2) / 2; el('text', { x: cx, y: cy, 'font-size': fs, 'text-anchor': 'middle', fill: DIM, 'font-weight': 700, transform: `rotate(-90 ${cx} ${cy})` }, s, t); }
+  };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  set('nTop', fmt(FR.top)); set('nWall', fmt(WG)); set('legLen', fmt(LEG.len)); set('nKg', fmt(E('steelKg("K")')));
+  const stay = sK.find(r => r.code === 'F6'); if (STAY) set('stayAt', fmt(STAY.at));
+
+  // sizes table: the 4 rooms
+  const rooms = E('ROOMS');
+  document.getElementById('sizes').innerHTML = '<tr><th>Room</th><th>Bed</th><th>Frame W × L</th></tr>' +
+    rooms.map(r => { const f = r.bed === 'K' ? K : Q; return `<tr><td>${r.name}</td><td class="q">${r.bed === 'K' ? 'King' : 'Queen'}</td><td class="sz">${fmt(f.W)} × ${fmt(f.L)}</td></tr>`; }).join('');
+
+  // compact steel list
+  const END = { F1: '45° both ends', F2: '45° both ends', F3: 'square', F4: 'square', F5: 'square', F8: 'square', F6: 'square' };
+  let h = '<tr><th>Code</th><th>Part</th><th>Section</th><th>Qty</th><th>King</th><th>Queen</th><th>Ends</th></tr>';
+  sK.forEach((r, i) => {
+    if (r.grp) { h += `<tr><th colspan="7">${r.grp}</th></tr>`; return; }
+    const q = sQ[i], sz = r.wd ? `${fmt(r.len * 10)} × ${fmt(r.wd * 10)} mm` : fmt(r.len);
+    h += `<tr><td class="code">${r.code}</td><td>${r.part}</td><td class="sz">${r.sec}</td><td class="q">${r.qty}</td><td class="sz">${sz}</td><td class="sz">${r.wd ? 'same' : fmt(q.len)}</td><td>${r.wd ? 'plate' : END[r.code] || 'square'}</td></tr>`;
+  });
+  h += `<tr><th colspan="7">Also: 2 gussets 75×75×4 per leg · 2 barrel hinges Ø20 × 100 (rod + pipe half) · weight ${fmt(E('steelKg("K")'))} kg King, ${fmt(E('steelKg("Q")'))} kg Queen</th></tr>`;
+  document.getElementById('list').innerHTML = h;
+
+  // buy: metres per section, 2 King + 2 Queen, 6 m bars
+  const m = {};
+  [[sK, 2], [sQ, 2]].forEach(([rows, n]) => rows.filter(r => r.code && !r.wd).forEach(r => { m[r.sec] = (m[r.sec] || 0) + n * r.qty * r.len / 100; }));
+  document.getElementById('buy').innerHTML = '<tr><th>Section</th><th>Metres (all 4 beds)</th><th>6 m lengths (+ waste)</th></tr>' +
+    Object.entries(m).map(([k, v]) => `<tr><td class="sz">${k}</td><td class="sz">${fmt(v)} m</td><td class="q">${Math.ceil(v * 1.1 / 6)}</td></tr>`).join('') +
+    '<tr><td class="sz">6 mm plate</td><td colspan="2">cap plates, lugs, wall plates, arms (see list)</td></tr><tr><td class="sz">4 mm plate</td><td colspan="2">8 base plates 70×70, 16 gussets 75×75</td></tr>';
+
+  // cut pieces: each bar drawn with its end cuts, King length (Queen in brackets)
+  {
+    const bars = sK.map((r, i) => ({ r, q: sQ[i] })).filter(x => x.r.code && !x.r.wd), sc = 3, rowH = 34, X0 = 190;
+    const plates = sK.filter(r => r.code && r.wd);
+    const Hh = bars.length * rowH + 150, s = svg('pieces', [0, 0, X0 + 205 * sc + 150, Hh]);
+    bars.forEach(({ r, q }, i) => {
+      const y = 14 + i * rowH, L = r.len * sc, hgt = r.sec.startsWith('60') ? 12 : r.sec.startsWith('50') ? 11 : r.sec.startsWith('20') ? 5 : 9, mit = r.code === 'F1' || r.code === 'F2';
+      T(s, 4, y + 9, `${r.code} ×${r.qty}`, { fs: 13, b: 1 }); T(s, 70, y + 9, r.part.replace(/, .*$/, '').slice(0, 22), { fs: 9 }); T(s, 70, y + 20, r.sec, { fs: 8.5, c: DIM });
+      const p = mit ? `${X0},${y} ${X0 + L},${y} ${X0 + L - hgt},${y + hgt} ${X0 + hgt},${y + hgt}` : `${X0},${y} ${X0 + L},${y} ${X0 + L},${y + hgt} ${X0},${y + hgt}`;
+      el('polygon', { points: p, fill: STF, stroke: INK, 'stroke-width': 1 }, s);
+      if (mit) { T(s, X0 + 3, y + hgt + 9, '45°', { fs: 8, c: RED, b: 1 }); T(s, X0 + L - 3, y + hgt + 9, '45°', { fs: 8, c: RED, b: 1, a: 'end' }); }
+      T(s, X0 + L + 8, y + hgt - 1, fmt(r.len) + (q.len !== r.len ? `  (Q ${fmt(q.len)})` : ''), { fs: 12, b: 1 });
+    });
+    // plates, to a bigger scale (mm)
+    let x = 10; const y0 = bars.length * rowH + 30, ps = 0.9;
+    T(s, 10, y0 - 6, 'PLATES (mm) · size drawn to scale', { fs: 10, b: 1, c: DIM });
+    plates.forEach(r => {
+      const wmm = r.len * 10, hmm = r.wd * 10, pw = wmm * ps, ph = hmm * ps, top = y0 + 8;
+      el('rect', { x, y: top, width: pw, height: ph, fill: STF, stroke: INK, 'stroke-width': 1 }, s);
+      if (r.code === 'W2') [0.25, 0.75].forEach(f => el('circle', { cx: x + pw / 2, cy: top + ph * f, r: 6 * ps, fill: '#fff', stroke: INK }, s));
+      T(s, x + pw / 2, top + ph + 12, `${fmt(wmm)} × ${fmt(hmm)}`, { fs: 9.5, a: 'middle', b: 1 });
+      T(s, x + pw / 2, top + ph + 23, `${r.code} ×${r.qty} · ${r.sec}`, { fs: 8.5, a: 'middle', c: DIM });
+      if (r.code === 'W2') T(s, x + pw / 2, top + ph + 33, '2 holes Ø12', { fs: 8.5, a: 'middle', c: RED });
+      x += Math.max(pw, 90) + 30;
+    });
+    [['Gusset ×4', 75, 75, 'tri'], ['Base plate ×2', 70, 70]].forEach(([n, a, b, tri]) => {
+      const pw = a * ps, ph = b * ps, top = y0 + 8;
+      el(tri ? 'polygon' : 'rect', tri ? { points: `${x},${top} ${x},${top + ph} ${x + pw},${top + ph}`, fill: STF, stroke: INK } : { x, y: top, width: pw, height: ph, fill: STF, stroke: INK }, s);
+      T(s, x + pw / 2, top + ph + 12, `${a} × ${b}`, { fs: 9.5, a: 'middle', b: 1 }); T(s, x + pw / 2, top + ph + 23, `${n} · 4 mm`, { fs: 8.5, a: 'middle', c: DIM });
+      x += Math.max(pw, 90) + 30;
+    });
+  }
+
+  // side cut through the side rail + a cross rail, with ply (cm, scale 6)
+  {
+    const s = svg('xsec', [0, 0, 380, 250]), k = 6, fy = 230, Y = v => fy - v * k, x0 = 80;
+    el('line', { x1: 10, y1: fy, x2: 370, y2: fy, stroke: INK, 'stroke-width': 2 }, s); T(s, 14, fy - 4, 'FLOOR', { fs: 8 });
+    el('rect', { x: x0, y: Y(FR.top), width: RW * k, height: (FR.top - FR.bot) * k, fill: STF, stroke: INK, 'stroke-width': 1.2 }, s);   // F1 60×40 on edge
+    el('rect', { x: x0 + RW * k, y: Y(FR.top), width: 200, height: 4 * k, fill: '#e6eaeb', stroke: INK }, s);                          // F3 40×40 top flush
+    el('rect', { x: x0, y: Y(FR.top + FR.ply), width: RW * k + 200, height: FR.ply * k, fill: '#e9d3ad', stroke: '#8a6440' }, s);
+    T(s, x0 + RW * k + 100, Y(FR.top) + 15, 'F3 cross rail 40×40', { fs: 9, a: 'middle' });
+    T(s, x0 + RW * k + 100, Y(FR.top + FR.ply) - 4, '12 mm ply (carpenter)', { fs: 8, a: 'middle', c: '#8a6440' });
+    T(s, x0 - 4, Y(FR.top) - 4, 'F1', { fs: 11, b: 1, a: 'end' });
+    dim(s, x0 - 20, Y(FR.top), x0 - 20, Y(FR.bot), '6');
+    dim(s, x0 - 44, Y(FR.top), x0 - 44, fy, fmt(FR.top));
+    dim(s, x0 - 20, Y(FR.bot), x0 - 20, fy, fmt(FR.bot));
+    dim(s, x0, Y(FR.top) - 26, x0 + RW * k, Y(FR.top) - 26, '4');
+    dim(s, x0 + RW * k + 214, Y(FR.top), x0 + RW * k + 214, Y(FR.top - 4), '4');
+    T(s, x0 + RW * k + 100, Y(FR.top - 4) + 30, 'TOP FLUSH (ply sits on all rails)', { fs: 9, a: 'middle', c: RED, b: 1 });
+  }
+
+  // leg: front view (from the foot) + side view (head left, foot right), cm × 7
+  {
+    const k = 7, s = svg('leg2', [0, 0, 725, 330]), fy = 300, Y = v => fy - v * k, top = FR.top, crb = top - 4, cap = LEG.cap, ft = LEG.foot;
+    const R = (x, y1, w, y2, o = {}) => el('rect', { x, y: Y(y2), width: w * k, height: (y2 - y1) * k, fill: o.f || STF, stroke: INK, 'stroke-width': o.sw || 1 }, s);
+    const floor = (x1, x2) => { el('line', { x1, y1: fy, x2, y2: fy, stroke: INK, 'stroke-width': 2 }, s); };
+    // front view
+    let x0 = 110; floor(20, 330);
+    T(s, 20, 18, 'FRONT VIEW (from the foot end)', { fs: 11, b: 1, c: DIM });
+    el('rect', { x: 20, y: Y(top), width: 300, height: 4 * k, fill: '#e6eaeb', stroke: INK }, s); T(s, 250, Y(top) + 17, 'F3 4th cross rail 40×40', { fs: 9, a: 'middle' });
+    const lx = x0;   // leg outer face
+    R(lx - .5 * k, crb - cap, 6, crb);                                    // cap plate 60 wide across
+    R(lx, ft, LEG.size, crb - cap);                                       // leg
+    R(lx - 1 * k, .5, 7, ft, { f: '#9aa3a6' }); R(lx - 1 * k, 0, 7, .5, { f: '#333' });   // base plate + pad
+    el('polygon', { points: `${lx + LEG.size * k},${Y(crb - cap)} ${lx + (LEG.size + 7.5) * k},${Y(crb - cap)} ${lx + LEG.size * k},${Y(crb - cap - 7.5)}`, fill: '#f3d9a4', stroke: INK }, s);
+    T(s, lx + (LEG.size + 1.2) * k, Y(crb - cap - 2.2), 'A', { fs: 13, b: 1, c: RED });
+    dim(s, lx - 40, Y(top), lx - 40, fy, fmt(top) + ' top');
+    dim(s, lx - 18, Y(crb - cap), lx - 18, Y(ft), fmt(LEG.len) + ' leg');
+    T(s, lx - 60, Y(top) - 6, 'outer rail F1 ⟵ ' + LEG.inSide + ' to leg', { fs: 9, c: DIM, b: 1 });
+    dim(s, lx, fy + 14, lx + LEG.size * k, fy + 14, '5');
+    const lab = (x, y, t, c = INK) => T(s, x, y, t, { fs: 9.5, c, b: 1 });
+    lab(lx + 100, Y(crb - 2), 'CAP PLATE 60×80×6, weld all round');
+    lab(lx + 100, Y(crb - 12), 'A = GUSSET 75×75×4 (inner side)', RED);
+    lab(lx + 100, Y(9), 'LEG 50×50×2');
+    lab(lx + 100, Y(3), 'BASE PLATE 70×70×4');
+    lab(lx + 100, Y(1.2), '+ RUBBER PAD 70×70×5 (site)', '#555');
+    // side view
+    x0 = 400; floor(390, 690);
+    T(s, 390, 18, 'SIDE VIEW (head ⟵  ⟶ foot)', { fs: 11, b: 1, c: DIM });
+    const cr = x0 + 20;                                                    // cross rail, 4 square
+    R(cr, crb, 4, top, { f: '#e6eaeb' });
+    el('rect', { x: cr + 4 * k, y: Y(top), width: 225, height: 4 * k, fill: STF, stroke: INK }, s); T(s, cr + 4 * k + 110, Y(top) + 17, 'F8 leg rail 40×40 → foot rail', { fs: 9, a: 'middle' });
+    el('rect', { x: cr + 4 * k + 225, y: Y(top), width: 4 * k, height: 6 * k, fill: STF, stroke: INK }, s); T(s, cr + 6 * k + 225, Y(top - 6) + 13, 'F2', { fs: 10, b: 1, a: 'middle' });
+    const lz = cr - .5 * k;
+    R(lz - .5 * k, crb - cap, 8, crb);                                     // cap plate 80 long
+    R(lz, ft, LEG.size, crb - cap);
+    R(lz - 1 * k, .5, 7, ft, { f: '#9aa3a6' }); R(lz - 1 * k, 0, 7, .5, { f: '#333' });
+    el('polygon', { points: `${lz + LEG.size * k},${Y(crb - cap)} ${lz + (LEG.size + 7.5) * k},${Y(crb - cap)} ${lz + LEG.size * k},${Y(crb - cap - 7.5)}`, fill: '#f3d9a4', stroke: INK }, s);
+    T(s, lz + (LEG.size + 1.2) * k, Y(crb - cap - 2.2), 'B', { fs: 13, b: 1, c: RED });
+    T(s, lz + (LEG.size + 9) * k, Y(crb - cap - 4), 'B = GUSSET (foot side, under F8)', { fs: 9.5, b: 1, c: RED });
+    dim(s, lz + LEG.size * k, fy + 14, cr + 8 * k + 225, fy + 14, fmt(LEG.inFoot) + ' to foot end');
+    dim(s, cr + 8 * k + 240, Y(top), cr + 8 * k + 240, Y(top - 4), '4');
+  }
+
+  // mitred corner, top view
+  {
+    const s = svg('corner', [0, 0, 300, 230]), k = 9, x0 = 60, y0 = 40, w = RW * k;
+    el('polygon', { points: `${x0},${y0} ${x0 + 220},${y0} ${x0 + 220},${y0 + w} ${x0 + w},${y0 + w}`, fill: STF, stroke: INK, 'stroke-width': 1.2 }, s);
+    el('polygon', { points: `${x0},${y0} ${x0 + w},${y0 + w} ${x0 + w},${y0 + 180} ${x0},${y0 + 180}`, fill: '#e6eaeb', stroke: INK, 'stroke-width': 1.2 }, s);
+    el('line', { x1: x0, y1: y0, x2: x0 + w, y2: y0 + w, stroke: RED, 'stroke-width': 2.5 }, s);
+    T(s, x0 + 120, y0 + w / 2 + 4, 'F2 head / foot rail', { fs: 9, a: 'middle' });
+    el('text', { x: x0 + w / 2 + 4, y: y0 + 110, 'font-size': 9, 'text-anchor': 'middle', fill: INK, transform: `rotate(-90 ${x0 + w / 2 + 4} ${y0 + 110})` }, s, 'F1 side rail');
+    T(s, x0 + w + 8, y0 + w + 16, '45° + 45° = 90°', { fs: 10, c: RED, b: 1 });
+    T(s, x0 + w + 8, y0 + w + 30, 'weld all round, grind top flat', { fs: 9 });
+    dim(s, x0, y0 - 14, x0 + w, y0 - 14, '4');
+  }
+
+  // diagonals
+  {
+    const s = svg('diag', [0, 0, 420, 215]);
+    [[K, 'King', 20], [Q, 'Queen', 225]].forEach(([f, n, x0]) => {
+      const k = 0.75, w = f.W * k, l = f.L * k * 0.82, y0 = 20, d = Math.hypot(f.W, f.L);
+      el('rect', { x: x0, y: y0, width: w, height: l, fill: 'none', stroke: INK, 'stroke-width': 3 }, s);
+      el('line', { x1: x0, y1: y0, x2: x0 + w, y2: y0 + l, stroke: RED, 'stroke-dasharray': '5 3', 'stroke-width': 1.2 }, s);
+      el('line', { x1: x0 + w, y1: y0, x2: x0, y2: y0 + l, stroke: RED, 'stroke-dasharray': '5 3', 'stroke-width': 1.2 }, s);
+      T(s, x0 + w / 2, y0 + l + 28, `A = B = ${fmt(d)}`, { fs: 11, a: 'middle', c: RED, b: 1 }); T(s, x0 + 6, y0 + 14, 'A', { fs: 11, c: RED, b: 1 }); T(s, x0 + w - 6, y0 + 14, 'B', { fs: 11, c: RED, b: 1, a: 'end' });
+      T(s, x0 + w / 2, y0 + l + 14, `${n} ${fmt(f.W)} × ${fmt(f.L)}`, { fs: 9.5, a: 'middle', b: 1 });
+    });
+  }
+
+  // side cover screw holes: side rail section
+  {
+    const s = svg('holes', [0, 0, 440, 200]), k = 14, x0 = 150, y0 = 40;
+    el('rect', { x: x0, y: y0, width: RW * k, height: (FR.top - FR.bot) * k, fill: STF, stroke: INK, 'stroke-width': 1.4 }, s);
+    el('rect', { x: x0 + 2.5, y: y0 + 2.5, width: RW * k - 5, height: (FR.top - FR.bot) * k - 5, fill: '#fff', stroke: INK, 'stroke-width': .6 }, s);
+    const my = y0 + (FR.top - FR.bot) * k / 2;
+    el('rect', { x: x0 - 1.7 * k, y: y0 - 0.2 * k, width: 1.7 * k, height: (FR.top - FR.bot + FR.ply + .2) * k, fill: '#e9d3ad', stroke: '#8a6440' }, s);
+    el('line', { x1: x0 + RW * k + 40, y1: my, x2: x0 - 1.2 * k, y2: my, stroke: RED, 'stroke-width': 1.5, 'stroke-dasharray': '4 2' }, s);
+    T(s, x0 + RW * k + 44, my - 8, 'Ø10 inner face (screwdriver)', { fs: 9, c: RED, b: 1 });
+    T(s, x0 - 1.7 * k - 4, my - 30, 'Ø5 outer face', { fs: 9, c: RED, b: 1, a: 'end' });
+    T(s, x0 - 1.7 * k - 4, y0 + (FR.top - FR.bot) * k + 26, 'wood cover S1 (carpenter)', { fs: 8, a: 'end', c: '#8a6440' });
+    T(s, x0 + RW * k + 44, my + 12, 'mid-height · every 30', { fs: 9 });
+    T(s, x0 + RW * k + 44, my + 24, 'both side rails + foot rail', { fs: 9 });
+    T(s, x0 + RW * k + 44, my + 36, 'side rails: start 5.5 from head', { fs: 9 });
+    dim(s, x0 + RW * k + 16, y0, x0 + RW * k + 16, y0 + (FR.top - FR.bot) * k, '6');
+  }
+};
+</script>
+<script src="../assets/carpenter.js?v=20261228a" data-src="index.html"></script>
+</body>
+</html>

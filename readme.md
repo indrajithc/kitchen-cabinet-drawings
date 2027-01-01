@@ -19,6 +19,7 @@ All dimensions are in **cm**, measured from the tile floor, unless a line says *
 | Bed 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/3d.html |
 | Bed PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/beds-plan.pdf |
 | Bed wall carpenter guide | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/carpenter-guide.pdf |
+| Bed frame welder guide | https://indrajithc.github.io/kitchen-cabinet-drawings/beds/welder-guide.pdf |
 | TV unit drawings | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/ |
 | TV unit 3D | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/3d.html |
 | TV unit PDF | https://indrajithc.github.io/kitchen-cabinet-drawings/tv/tv-unit-plan.pdf |
@@ -81,6 +82,8 @@ tv/carpenter-guide.pdf  7-page print of the TV unit carpenter guide
 beds/beds-plan.pdf      26-page A4 print set for the welder and carpenter (frame + bed wall + side cover)
 beds/carpenter.html     Carpenter guide for the bed wall: pictures + numbers, little text, A4 landscape. 6 step pictures (beds/img/carpenter/, made by tools/carpenter-steps.mjs from the bed 3D); its sizes are typed in the page (check it after a bed wall change), wall marking from the bed centre line, P1/P2 with notches, window and Z-clips, table pieces T1/T2/T5 + bracket, side cover S1/S2 with mitres and fixing, 6 sheet layouts in finished sizes (P1 = frame − 0.6, GF-S frame + 1.4; P2 56.7)
 beds/carpenter-guide.pdf 8-page print of the carpenter guide (no prices)
+beds/welder.html        Welder guide for the steel bed frame: pictures + drawings, few words (English + short Malayalam headings), A4 landscape. 7 step pictures + done + finished bed (beds/img/welder/, tools/carpenter-steps.mjs welder); steel list, buy list (metres, 6 m lengths for 4 beds), cut pieces with end cuts, frame plans, rail joint / mitre / diagonal / screw-hole drawings, leg detail (front + side), hinge drawings, site fitting. All sizes live from beds/index.html (assets/carpenter.js + CARP_EXTRA)
+beds/welder-guide.pdf   10-page print of the welder guide (no prices)
 wardrobes/index.html    Pocket wardrobes: front and inside elevations, side section, plan, front schedule, cut list, sheet cutting layout
 wardrobes/3d.html       Wardrobe 3D: W1 / W2 picker, open shutters, drawers and locker, shutter colours, clothes, see-through. Link options ?w=W1|W2&view=front|corner|close|top&open=true&full-screen=true
 wardrobes/wardrobes-plan.pdf   A4 print set for the carpenter
@@ -205,7 +208,7 @@ Private preview copies exist at https://claude.ai/artifact/NUiVrNKJwP6kYj6aaeEen
 
 - `tools/sync.py`: copies the project context, key decisions and decision log from this readme into `kitchen/index.html`, keeps the budget out of the site, refreshes the readme tables from the page, and regenerates `kitchen/kitchen-plan.pdf`. Needs Python 3, Chromium and `pdfinfo`.
 - `tools/preview.py`: makes stand-alone copies of the kitchen pages (no site header) for the Claude preview links.
-- `tools/carpenter-steps.mjs`: with the site on `http://localhost:8000` (`python3 -m http.server 8000`), renders the step pictures of the 3 carpenter guides from the 3D pages (`beds/`, `kitchen/`, `tv/` `img/carpenter/`) and prints `carpenter-guide.pdf` for each. `node tools/carpenter-steps.mjs [beds|kitchen|tv] [--no-pics] [--no-pdf]`. The 3D pages expose `PAGE3D` / `KITCHEN3D` (scene, camera, controls) for it.
+- `tools/carpenter-steps.mjs`: with the site on `http://localhost:8000` (`python3 -m http.server 8000`), renders the step pictures of the 3 carpenter guides from the 3D pages (`beds/`, `kitchen/`, `tv/` `img/carpenter/`) and prints `carpenter-guide.pdf` for each. `node tools/carpenter-steps.mjs [beds|kitchen|tv|welder] [--no-pics] [--no-pdf]` (`welder` = bed frame welder guide: `beds/img/welder/`, `beds/welder-guide.pdf`; not in the default run). The 3D pages expose `PAGE3D` / `KITCHEN3D` (scene, camera, controls) for it.
 
 Run `python3 tools/sync.py` after any change to the kitchen data or this readme, then `node tools/carpenter-steps.mjs` to refresh the carpenter guides.
 

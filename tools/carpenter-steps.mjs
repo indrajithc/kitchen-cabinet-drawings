@@ -2,7 +2,8 @@
 // shows only the pieces of each fitting step, puts labels on the pieces that step adds, and saves one picture per step to <project>/img/carpenter/.
 // Needs the site on http://localhost:8000 (python3 -m http.server 8000 from the repo root).
 // Then prints each guide to <project>/carpenter-guide.pdf (A4 landscape), after the guide has copied its drawings from the drawing page.
-// Run: node tools/carpenter-steps.mjs [beds|kitchen|tv ...] [--no-pics] [--no-pdf]   (no project = all three).
+// Also the bed frame welder guide (welder: beds/img/welder/, beds/welder.html, beds/welder-guide.pdf).
+// Run: node tools/carpenter-steps.mjs [beds|kitchen|tv|welder ...] [--no-pics] [--no-pdf]   (no project = all three).
 // Re-run after any change to a drawing page or a 3D model. The kitchen and TV guides copy their drawings live, so they need http (not file://).
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -84,9 +85,34 @@ const TV = {
   ],
 };
 
-const PROJECTS = { beds: BEDS, kitchen: KITCHEN, tv: TV };
+// ---- Bed frame, welder guide (beds/welder.html): steel parts only, built up step by step ----
+const STEEL = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'W1', 'W2', 'H1', 'H3'];
+const WELDER = {
+  dir: 'beds', img: 'welder', page: 'welder.html', pdf: 'welder-guide.pdf',
+  url: s => `/beds/3d.html?room=GF-M&labels=1&fullscreen=1&lift=${s.lift || 0}`,
+  scene: 'PAGE3D', setup: s => `press('t-dims', false); press('t-matt', ${!!s.matt}); press('t-wall', ${!!s.all}); press('t-skirt', ${!!s.all}); press('t-ply', ${!!s.all});`,
+  classify: 'o.userData.code || null',
+  cam: {
+    corner: { pos: [470, 210, 470], tgt: [180, 35, 110] }, foot: { pos: [400, 150, 380], tgt: [200, 25, 160] },
+    under: { pos: [300, 6, 330], tgt: [200, 30, 140] }, hinge: { pos: [40, 62, 70], tgt: [95, 33, 4] },
+    lifted: { pos: [430, 190, 330], tgt: [180, 60, 90] }, bed: { pos: [470, 210, 470], tgt: [180, 45, 140] },
+  },
+  steps: [
+    { f: 'step1', show: ['F1', 'F2'], tag: '["F1", "F2"].includes(c)', cam: 'corner' },
+    { f: 'step2', show: ['F1', 'F2', 'F3', 'F4'], tag: '["F3", "F4"].includes(c)', cam: 'corner' },
+    { f: 'step3', show: ['F1', 'F2', 'F3', 'F4', 'F8'], tag: 'c === "F8"', cam: 'lifted', lift: 45 },
+    { f: 'step4', show: ['F1', 'F2', 'F3', 'F4', 'F8', 'F5', 'H3'], tag: 'c === "F5"', cam: 'lifted', lift: 45 },
+    { f: 'step5', show: ['F1', 'F2', 'F3', 'F4', 'F8', 'F5', 'H3', 'F7', 'H1'], hide: ['W1', 'W2'], tag: '["F7", "H1"].includes(c)', cam: 'hinge' },
+    { f: 'step6', show: STEEL, tag: '["W1", "W2"].includes(c)', cam: 'hinge' },
+    { f: 'step7', show: STEEL, tag: 'c === "F6"', cam: 'lifted', lift: 45 },
+    { f: 'done', show: STEEL, tag: 'false', cam: 'corner' },
+    { f: 'bed', show: 'all', tag: 'false', cam: 'bed', matt: true, all: true },
+  ],
+};
+
+const PROJECTS = { beds: BEDS, kitchen: KITCHEN, tv: TV, welder: WELDER };
 const args = process.argv.slice(2), flags = args.filter(a => a.startsWith('--')), names = args.filter(a => !a.startsWith('--'));
-const pick = names.length ? names : Object.keys(PROJECTS);
+const pick = names.length ? names : ['beds', 'kitchen', 'tv'];
 
 const prof = mkdtempSync(join(tmpdir(), 'carp-'));
 const port = 9300 + Math.floor(Math.random() * 500);
@@ -103,7 +129,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceSc
 
 for (const name of pick) {
   const P = PROJECTS[name]; if (!P) { console.log('unknown project', name); continue; }
-  const out = new URL(`../${P.dir}/img/carpenter/`, import.meta.url).pathname; mkdirSync(out, { recursive: true });
+  const out = new URL(`../${P.dir}/img/${P.img || 'carpenter'}/`, import.meta.url).pathname; mkdirSync(out, { recursive: true });
   for (const s of flags.includes('--no-pics') ? [] : P.steps) {
     await send('Page.navigate', { url: BASE + P.url(s) });
     await sleep(3500);
@@ -127,13 +153,13 @@ for (const name of pick) {
     await sleep(s.open ? 2500 : 1500);
     const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
     writeFileSync(out + s.f + '.jpg', Buffer.from(shot.result.data, 'base64'));
-    console.log('wrote', P.dir + '/img/carpenter/' + s.f + '.jpg');
+    console.log('wrote', P.dir + '/img/' + (P.img || 'carpenter') + '/' + s.f + '.jpg');
   }
 }
 // ---- guide PDFs ----
 for (const name of flags.includes('--no-pdf') ? [] : pick) {
   const P = PROJECTS[name]; if (!P) continue;
-  await send('Page.navigate', { url: `${BASE}/${P.dir}/carpenter.html` });
+  await send('Page.navigate', { url: `${BASE}/${P.dir}/${P.page || 'carpenter.html'}` });
   for (let i = 0; i < 60; i++) {   // the kitchen and TV guides set <html data-ready> after copying their drawings
     await sleep(500);
     const r = await send('Runtime.evaluate', { expression: 'document.readyState === "complete" && (!document.querySelector("script[data-src]") || document.documentElement.dataset.ready === "1")', returnByValue: true });
@@ -141,9 +167,9 @@ for (const name of flags.includes('--no-pdf') ? [] : pick) {
   }
   await sleep(1500);   // fonts and pictures
   const pdf = await send('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, displayHeaderFooter: false });
-  const file = new URL(`../${P.dir}/carpenter-guide.pdf`, import.meta.url).pathname;
+  const file = new URL(`../${P.dir}/${P.pdf || 'carpenter-guide.pdf'}`, import.meta.url).pathname;
   writeFileSync(file, Buffer.from(pdf.result.data, 'base64'));
-  console.log('wrote', P.dir + '/carpenter-guide.pdf');
+  console.log('wrote', P.dir + '/' + (P.pdf || 'carpenter-guide.pdf'));
 }
 console.log('exceptions:', exc.length, JSON.stringify(exc.slice(0, 3)));
 ws.close(); ch.kill(); rmSync(prof, { recursive: true, force: true });
