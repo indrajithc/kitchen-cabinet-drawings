@@ -7,6 +7,7 @@
      data-sheets="selector"   every .nsheet (sheet cutting layout): title, drawing, cutting order, piece table without "Where"
      data-text="selector"     the text of an element (data-drop-words="click|tap": leave out sentences with these words); data-count="selector": how many match
      data-html="selector"     a copy of an element (lists, notes)
+   data-from="page.html" on a slot: fill it from that page instead (its own hidden frame).
    window.CARP_EXTRA(win, doc), if the guide defines it, runs last with the drawing page's window (for drawings made from its data).
    SVG styles come from the drawing page's CSS, so they are copied onto each element (light theme).
    Usage: <script src="../assets/carpenter.js" data-src="index.html"></script> at the end of the body (data-wait="selector": wait until the drawing page has it). Sets <html data-ready="1"> when done. */
@@ -24,7 +25,8 @@
   const words = el => (el.dataset.drop || '').split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
   function cloneTable(t, drop) {
     const c = t.cloneNode(true);
-    c.querySelectorAll('button, input, .noprint').forEach(x => x.remove());
+    c.querySelectorAll('button, input, .noprint, .pc, .in3d, summary').forEach(x => x.remove());   // .pc = price columns: never in a guide; .in3d = screen links
+    c.querySelectorAll('details').forEach(x => x.replaceWith(...x.childNodes));   // printed: show the list inside
     c.querySelectorAll('a').forEach(x => x.replaceWith(...x.childNodes));
     const head = c.tHead ? c.tHead.rows[0] : c.rows[0];
     if (head && drop.length) {
@@ -43,16 +45,17 @@
     if (cap) { const k = document.createElement('figcaption'); k.innerHTML = cap.innerHTML; k.querySelectorAll('a').forEach(x => x.replaceWith(...x.childNodes)); out.appendChild(k); }
     return out;
   }
-  function fill(d) {
+  function fill(d, from) {
+    const $$ = sel => [...document.querySelectorAll(sel)].filter(h => (h.dataset.from || src) === from);   // data-from="page.html": a slot filled from another page
     const q = sel => d.querySelector(sel), qa = sel => [...d.querySelectorAll(sel)];
-    document.querySelectorAll('[data-svg]').forEach(h => {
+    $$('[data-svg]').forEach(h => {
       const box = q(/^[#.\[]/.test(h.dataset.svg) ? h.dataset.svg : '#' + h.dataset.svg), s = box && (box.tagName.toLowerCase() === 'svg' ? box : box.querySelector('svg'));
       h.textContent = ''; if (!s) { h.textContent = 'missing drawing ' + h.dataset.svg; return; }
       if ('cap' in h.dataset) { const f = box.closest('figure'); h.appendChild(f ? figure(f) : cloneSvg(s)); } else h.appendChild(cloneSvg(s));
     });
-    document.querySelectorAll('[data-figs]').forEach(h => { h.textContent = ''; qa(h.dataset.figs).forEach(f => h.appendChild(figure(f))); });
-    document.querySelectorAll('[data-table]').forEach(h => { const t = q(h.dataset.table); h.textContent = ''; if (t) h.appendChild(cloneTable(t.tagName === 'TABLE' ? t : t.querySelector('table'), words(h))); else h.textContent = 'missing table ' + h.dataset.table; });
-    document.querySelectorAll('[data-sheets]').forEach(h => {
+    $$('[data-figs]').forEach(h => { h.textContent = ''; qa(h.dataset.figs).forEach(f => h.appendChild(figure(f))); });
+    $$('[data-table]').forEach(h => { const t = q(h.dataset.table); h.textContent = ''; if (t) h.appendChild(cloneTable(t.tagName === 'TABLE' ? t : t.querySelector('table'), words(h))); else h.textContent = 'missing table ' + h.dataset.table; });
+    $$('[data-sheets]').forEach(h => {
       h.textContent = '';
       qa(h.dataset.sheets).forEach(n => {
         const o = document.createElement('div'); o.className = 'nsheet';
@@ -64,19 +67,23 @@
         h.appendChild(o);
       });
     });
-    document.querySelectorAll('[data-text]').forEach(h => { const e = q(h.dataset.text); let t = e ? e.textContent.trim() : '';
+    $$('[data-text]').forEach(h => { const e = q(h.dataset.text); let t = e ? e.textContent.trim() : '';
       if (h.dataset.dropWords) { const re = new RegExp(h.dataset.dropWords, 'i'); t = t.split(/(?<=\.)\s+/).filter(x => !re.test(x)).join(' '); }
       h.textContent = t; });
-    document.querySelectorAll('[data-html]').forEach(h => { const e = q(h.dataset.html); h.textContent = ''; if (e) { const c = e.cloneNode(true); c.querySelectorAll('a').forEach(x => x.replaceWith(...x.childNodes)); c.removeAttribute('id'); h.appendChild(c); } });
-    document.querySelectorAll('[data-count]').forEach(h => { h.textContent = String(qa(h.dataset.count).length); });
+    $$('[data-html]').forEach(h => { const e = q(h.dataset.html); h.textContent = ''; if (e) { const c = e.cloneNode(true); c.querySelectorAll('a').forEach(x => x.replaceWith(...x.childNodes)); c.removeAttribute('id'); h.appendChild(c); } });
+    $$('[data-count]').forEach(h => { h.textContent = String(qa(h.dataset.count).length); });
   }
-  const f = document.createElement('iframe'); f.className = 'carp-src'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.src = src;
-  f.addEventListener('load', () => {
-    const d = f.contentDocument; d.documentElement.setAttribute('data-theme', 'light');
-    const go = () => { try { fill(d); if (window.CARP_EXTRA) window.CARP_EXTRA(f.contentWindow, d); } catch (e) { console.error(e); } f.remove(); document.documentElement.dataset.ready = '1'; };
-    const wait = me.dataset.wait, t0 = Date.now();   // data-wait="selector": the drawing page draws late (after a fetch); wait for it (max 15 s)
-    const tick = () => (!wait || d.querySelector(wait) || Date.now() - t0 > 15000) ? setTimeout(go, 400) : setTimeout(tick, 150);
-    tick();
+  const froms = [src, ...[...document.querySelectorAll('[data-from]')].map(h => h.dataset.from)].filter((x, i, l) => l.indexOf(x) === i);
+  let left = froms.length;
+  froms.forEach(from => {
+    const f = document.createElement('iframe'); f.className = 'carp-src'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.src = from;
+    f.addEventListener('load', () => {
+      const d = f.contentDocument; d.documentElement.setAttribute('data-theme', 'light');
+      const go = () => { try { fill(d, from); if (from === src && window.CARP_EXTRA) window.CARP_EXTRA(f.contentWindow, d); } catch (e) { console.error(e); } f.remove(); if (!--left) document.documentElement.dataset.ready = '1'; };
+      const wait = from === src && me.dataset.wait, t0 = Date.now();   // data-wait="selector": the drawing page draws late (after a fetch); wait for it (max 15 s)
+      const tick = () => (!wait || d.querySelector(wait) || Date.now() - t0 > 15000) ? setTimeout(go, 400) : setTimeout(tick, 150);
+      tick();
+    });
+    document.body.appendChild(f);
   });
-  document.body.appendChild(f);
 })();
