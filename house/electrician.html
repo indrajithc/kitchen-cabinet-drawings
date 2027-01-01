@@ -33,14 +33,26 @@ code { font-family: var(--mono); font-size: .9em; font-weight: 600; }
 .dw figcaption { font-size: .84rem; color: #333; padding: 4px 2px 0; }
 .steps { margin: 4px 0; padding-left: 22px; }
 .steps li { margin: 4px 0; }
-.drv td:nth-child(5), .drv td:nth-child(6) { font-family: var(--mono); white-space: nowrap; }
+.cards, .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.cards > div, .rules > div { border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #222; padding: 5px 7px; font-size: .8rem; line-height: 1.3; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cards .h { display: block; font-family: var(--mono); font-weight: 600; color: #0d4d54; }
+.cards .ld { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .76rem; margin: 2px 0; }
+.cards .ld i { flex: 1; height: 9px; background: #e9ecef; border-radius: 3px; overflow: hidden; }
+.cards .ld i s { display: block; height: 100%; background: #2b8a3e; }
+.cards .ld i s.full { background: #e8590c; }
+.rules > div { display: flex; gap: 7px; align-items: center; border-left: 6px solid #2b8a3e; }
+.rules > div.no { border-left-color: #d62828; }
+.rules > div.chk { border-left-color: #1f6f78; }
+.rules svg { flex: 0 0 66px; width: 66px; height: 42px; }
+.rules em { font-style: normal; font-weight: 700; margin-right: 3px; color: #2b8a3e; }
+.rules .no em { color: #d62828; } .rules .chk em { color: #1f6f78; }
 .parts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 6px 0; }
 .parts div { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 4px; text-align: center; font-size: .74rem; color: #333; line-height: 1.25; }
 .parts img { width: 100%; height: 60px; object-fit: contain; display: block; margin-bottom: 2px; }
 .parts b { display: block; font-family: var(--mono); font-size: .78rem; }
 h3.sub { font-size: 1rem; margin: 10px 0 0; }
-@media (max-width: 700px) { .dw { grid-template-columns: 1fr; } .parts { grid-template-columns: repeat(3, 1fr); } }
-@media print { .dw figure { border-color: #bbb; } .drvsec { break-before: page; } .trksec { break-before: page; } }
+@media (max-width: 700px) { .dw { grid-template-columns: 1fr; } .cards, .rules { grid-template-columns: 1fr 1fr; } .parts { grid-template-columns: repeat(3, 1fr); } }
+@media print { .dw figure { border-color: #bbb; } .drvsec { break-before: page; } .trksec { break-before: page; } h3.sub { break-after: avoid; } }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 4px; }
 th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
@@ -136,6 +148,7 @@ td.num { text-align: right; font-family: var(--mono); }
     <ul>
       <li><b>Warm white (WW, 3000 K)</b> for everything in the 4 bedrooms: ceiling panels, bay window, cove strip, bed-head bar and under-bed tube.</li>
       <li><b>Neutral white (NW, 4000 K)</b> everywhere else: hall, kitchen, toilets, dressing areas, stair, TV foot light and all outdoor lights.</li>
+      <li>One planned exception: the 2 small glow rings round the hall exhaust vents are <b>warm white</b> on purpose (a soft "fan is on" glow).</li>
       <li>The outdoor wall lights <code>LBKOVD12</code> are cool white (WH): there is no neutral in that model.</li>
       <li>The toilet shower lights <code>LBKRDSL10</code> are cool white (WH) too: no neutral in that model.</li>
       <li>Mirror lights <code>LMR14</code> are 3-in-1: switch off and on to change colour. Leave them on neutral.</li>
@@ -173,11 +186,11 @@ td.num { text-align: right; font-family: var(--mono); }
       <li><b>Hall cove drivers:</b> over the first floor corridor part of the floating ceiling (reachable from the first floor), or in a toilet or store ceiling, behind an access panel. <b>Never over the double-height void</b> (5.7 m: scaffolding to change one).</li>
       <li>Bedrooms: 1 driver each, about 13 m of strip (about 80 W).</li>
       <li>Hall: 2 drivers, one per half, about 15 m each.</li>
-      <li><b>Feed the strip about every 5 m</b>, each feed wired straight back to the driver (star wiring): about 3 feeds per bedroom loop and 3 – 4 per hall half. Use <b>2.5 sq mm</b> wire for any feed longer than about 5 m (1.5 sq mm is fine for short ones). Otherwise the middle and far ends look dimmer.</li>
-      <li>Load each driver to <b>no more than 80 % of its rating</b>: <code>LSD12</code> 150 W → 120 W (20 m of this strip); <code>LESD10V1</code> 120 W → 96 W (16 m). The hall halves (about 92 W) fit either; <b>use LSD12 for the 2 hall drivers</b> (more headroom), LESD10V1 is fine for the bedrooms (about 80 W).</li>
+      <li><b>Feed the strip about every 5 m</b>, each feed wired straight back to the driver (star wiring): 3 feeds per bedroom loop and 4 per hall half (5 + 5 + 3 + rest). Use <b>2.5 sq mm</b> wire for any feed longer than about 5 m (1.5 sq mm is fine for short ones). Otherwise the middle and far ends look dimmer.</li>
+      <li>Load each driver to <b>no more than 80 % of its rating</b>: <code>LSD12</code> 150 W → 120 W (20 m of this strip). Use <b>LSD12 for all 6 cove drivers</b> (bedrooms 76 – 79 W, hall halves about 91 – 94 W).</li>
       <li>Corners: cut at the cut marks and join with short soldered wires, not by bending the strip sharply.</li>
       <li>Kitchen: 2 m NW strip under the wall-B upper cabinets, in the <code>LPL1807</code> profile, on the small <code>LSD02</code> driver inside the cabinet.</li>
-      <li>Hall exhaust: a warm white <code>LS2835</code> ring (about 1.05 m) in a groove round each of the 2 vents, both on <b>one</b> small <code>LSD02</code> driver at the inline fan's service panel in the first floor master toilet ceiling (easy to reach and change; no driver at the vents). Run 12 V 2-core 1.5 mm² cable along the duct to each ring. Feed the driver from the fan's switched line, so the rings light only while the fan runs.</li>
+      <li>Hall exhaust: a warm white <code>LS2835</code> ring (about 1.05 m) in a groove round each of the 2 vents, both on <b>one</b> small <code>LSD02</code> driver at the inline fan's service panel in the first floor master toilet ceiling (easy to reach and change; no driver at the vents). Run 12 V 2-core 1.5 mm² cable along the duct to each ring. Feed the driver from the fan's switched live <b>before</b> any fan regulator (never from the regulator output), so the rings light only while the fan runs.</li>
     </ul>
   </section>
 
@@ -187,7 +200,7 @@ td.num { text-align: right; font-family: var(--mono); }
       <li>The track (<code>LMTCHRC2MBK</code>) is already in the ceiling. It is cut into 3 circuits, each with its own switch: M1 dining, M2 family living, M3 drawing.</li>
       <li>Each circuit has its own driver <code>LMTDR100</code>, switched on the 230 V side. Drivers go above the false ceiling, behind an access panel.</li>
       <li>One feed connector <code>LMTHCNC</code> per circuit, where the driver's 48 V wire enters the track.</li>
-      <li>Straight joints <code>LMTICNC</code>: dining 1, family living 1. Corner joints <code>LMTH4CNC</code>: dining 2, drawing 1. <b>No joint across the 2 split points</b>, so the circuits stay apart.</li>
+      <li>Straight joints <code>LMTICNC</code>: listed as dining 1, family living 1, but the track comes in 2 m pieces: <b>count the joints on site</b> (M2, 5.9 m, probably needs 2). Corner joints <code>LMTH4CNC</code>: dining 2, drawing 1. <b>No joint across the 2 split points</b>, so the circuits stay apart.</li>
       <li>Heads: M1 2 × <code>LMTLN18</code>, M2 4 × <code>LMTLN20</code> (80 W on its 100 W driver), M3 2 × <code>LMTLN18</code>. They clip on anywhere; place them as in the 3D view.</li>
     </ul>
   </section>
@@ -195,24 +208,25 @@ td.num { text-align: right; font-family: var(--mono); }
 
   <section class="drvsec" id="drivers">
     <h2><span class="n">6</span> LED strip: drivers, pieces, connections (12 V)</h2>
+    <div class="dw"><figure class="full"><div id="dgOverview"></div><figcaption><b>What goes where.</b> Same chain for the strip (12 V) and the hall track (48 V, section 6A). Wire colours as in the key.</figcaption></figure></div>
     <div class="parts" id="stripParts"></div>
     <div class="dw">
-      <figure class="full"><div id="dgDrvTerm"></div><figcaption><b>Step 1 · Driver.</b> 230 V in on the left (from the switch), 12 V out on the right. Earth to ⏚.</figcaption></figure>
-      <figure class="full"><div id="dgStripSteps"></div><figcaption><b>Step 2 · Strip.</b> Cut only on the scissor mark. Red wire to <b>+</b>, black to <b>−</b>. Corner: cut and join with 2 short wires. Heat-shrink every joint.</figcaption></figure>
-      <figure class="full"><div id="dgWire"></div><figcaption><b>Step 3 · One cable per piece</b> (star). Never chain piece to piece. Each piece <b>5 m or less</b>.</figcaption></figure>
+      <figure class="full"><div id="dgDrvTerm"></div><figcaption><b>Step 1 · Driver.</b> 230 V in on the left, 12 V out on the right. Earth to ⏚ (no ⏚? tape and park the earth wire).</figcaption></figure>
+      <figure class="full"><div id="dgStripSteps"></div><figcaption><b>Step 2 · Strip.</b> Cut only on the mark. Heat-shrink every joint.</figcaption></figure>
+      <figure class="full"><div id="dgWire"></div><figcaption><b>Step 3 · One cable per piece</b>, each piece 5 m or less.</figcaption></figure>
+      <figure class="full"><div id="dgWhere"></div><figcaption><b>Step 4 · Where the driver sits</b> (bedroom cove, side view).</figcaption></figure>
     </div>
-    <h3 class="sub">Every room: pieces, feeds, driver</h3>
+    <h3 class="sub pb">Every room: pieces, feeds, driver</h3>
     <div class="dw" id="loops"></div>
     <div class="dw">
       <figure class="full"><div id="dgRolls"></div><figcaption><b>Cut the 5 m rolls like this</b> (so nothing is short). WW = warm white (bedrooms, vent rings), NW = neutral white (hall, kitchen).</figcaption></figure>
-      <figure><div id="dgSmall"></div><figcaption><b>Small drivers <code>LSD02</code></b>: kitchen (in the cabinet) and the 2 hall vent rings (at the fan panel, on the fan's switched line).</figcaption></figure>
+      <figure><div id="dgSmall"></div><figcaption><b>Small drivers <code>LSD02</code></b>: kitchen and the 2 hall vent rings.</figcaption></figure>
       <figure><div id="dgRules"></div><figcaption><b>How much one driver takes</b> (80 % of its rating).</figcaption></figure>
     </div>
-    <table class="drv"><thead><tr><th>Driver</th><th>Where it goes</th><th>Feeds</th><th>Switch</th><th>Load / max</th><th>Pieces</th></tr></thead><tbody id="drvRows"></tbody></table>
-    <ul>
-      <li>Leave air round each driver; never closed in. <b>Write room + circuit on each driver.</b> Test with everything on before closing the ceiling.</li>
-      <li>12 V cable: <b>2.5 sq mm</b> 2-core (red / black) if longer than 5 m, else 1.5 sq mm.</li>
-    </ul>
+    <h3 class="sub">Every driver at a glance</h3>
+    <div class="cards" id="drvCards"></div>
+    <h3 class="sub">Do / don't (12 V strip)</h3>
+    <div class="rules" id="stripRules"></div>
   </section>
 
   <section class="trksec" id="track">
@@ -220,14 +234,12 @@ td.num { text-align: right; font-family: var(--mono); }
     <p>Black channel already in the hall ceiling. 2 copper strips inside carry <b>48 V</b>. Heads have magnets: push in anywhere, they light. <b>No wires to the heads.</b></p>
     <div class="parts" id="trkParts"></div>
     <div class="dw">
-      <figure class="full"><div id="dgTrkSteps"></div><figcaption><b>Connect one circuit in 5 steps.</b> Red = +, black = −. Match the + mark on the connector and the track.</figcaption></figure>
-      <figure class="full"><div id="dgCirc"></div><figcaption><b>The 3 circuits, straightened out</b> (lengths from the 3D view). Each: its own switch, driver and feed. Corners and splits as in the hall plan below.</figcaption></figure>
+      <figure class="full"><div id="dgTrkSteps"></div><figcaption><b>Connect one circuit in 6 steps.</b> Red = +, black = −. Match the + mark on the connector and the track.</figcaption></figure>
+      <figure class="full"><div id="dgCirc"></div><figcaption><b>The 3 circuits, straightened out</b> (lengths from the 3D view). Each: its own switch, driver and start.</figcaption></figure>
       <figure class="full"><div id="dgHallPlan"></div><figcaption><b>Ground floor hall, top view</b> (back wall at the top). Access panel A: drivers M1 + M2. Panel B: driver M3.</figcaption></figure>
     </div>
-    <ul>
-      <li><b>Straight connector</b> at every place two track pieces meet <b>inside</b> a circuit (list: dining 1, family living 1: check on site). <b>Nothing at a split</b>: tape the copper ends. Never a head across a split.</li>
-      <li>One <code>LMTDR100</code> takes up to <b>80 W</b> of heads (4 × 20 W). More heads later: add a driver.</li>
-    </ul>
+    <h3 class="sub">Do / don't (track)</h3>
+    <div class="rules" id="trkRules"></div>
   </section>
 
   <section>
@@ -302,7 +314,7 @@ td.num { text-align: right; font-family: var(--mono); }
     ['Switch board D4', 'pdf', [/^Under-bed.*ground floor bedroom/]],
     ['Switch board D2', 'pdf', [/(downlight|panel).*ground floor toilet 1/, /^Shower ceiling light.*ground floor toilet 1/, /exhaust fan, ground floor toilet 1/]],
     ['Switch board D1', 'pdf', [/(downlight|panel).*wash \/ dressing/, /^Mirror light bar.*wash area/]],
-    ['Switch board B1', 'pdf', [/(downlights|panels).*\), 1\.2 apart in a row.*master bedroom/, /^Ceiling fan, master bedroom/], 'Switch board B2'],
+    ['Switch board B1', 'pdf', [/^Group of 2 small round.*, master bedroom/, /^Ceiling fan, master bedroom/], 'Switch board B2'],
     ['Switch board B1', 'new', [/cove strip.*ground floor master bedroom/]],
     ['Switch board B2', 'pdf', [/^Under-bed.*master bedroom/, /^Bed-head.*, master bedroom/]],
     ['Switch board B3', 'pdf', [/bay window/]],
@@ -420,7 +432,7 @@ td.num { text-align: right; font-family: var(--mono); }
 <script>
 // ===== Driver, LED strip and magnetic track drawings (sections 6, 6A) for local electricians. Room shapes: house/3d.html FLOAT (typed here); boards, walls, track paths: elec-plan.json (from the 3D view) =====
 (function () {
-  const RED = '#d62828', BLK = '#222', BRN = '#8b5a2b', BLU = '#1c5fc4', STRIP = '#f2c200', STRIP2 = '#f59f00', INK = '#1d2a2e', MUT = '#5d6b6f', DRV = '#3b4a54', GRN = '#2b8a3e', ORG = '#e8590c', GRY = '#e9ecef';
+  const RED = '#d62828', BLK = '#222', BRN = '#8b5a2b', BLU = '#1c5fc4', STRIP = '#f2c200', STRIP2 = '#f59f00', INK = '#1d2a2e', MUT = '#5d6b6f', DRV = '#3b4a54', GRN = '#2b8a3e', ORG = '#e8590c', GRY = '#e9ecef', CON = '#868e96', PUR = '#7048e8', MAG = '#c2255c';
   const S = (id, w, h, body) => { const e = document.getElementById(id); if (e) e.innerHTML = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${body}</svg>`; };
   const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" text-anchor="${o.a || 'start'}" fill="${o.c || INK}" font-weight="${o.b ? 700 : 400}">${t}</text>`;
   const box = (x, y, w, h, fill, stroke = INK, rx = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
@@ -437,33 +449,70 @@ td.num { text-align: right; font-family: var(--mono); }
     ['', 'connector block', ['push-in (Wago) for cable to cable', '<rect x="18" y="8" width="44" height="24" rx="3" fill="#e9ecef" stroke="#555"/><rect x="24" y="14" width="8" height="12" fill="#f59f00"/><rect x="36" y="14" width="8" height="12" fill="#f59f00"/><rect x="48" y="14" width="8" height="12" fill="#f59f00"/>']]]);
 
   // step 1: driver terminals
-  { let o = box(20, 40, 150, 80, '#eef2f7') + T(95, 60, 'SWITCH BOARD', { a: 'middle', b: 1, fs: 11 }) + `<circle cx="60" cy="92" r="14" fill="#fff" stroke="${INK}"/>` + T(60, 96, 'SW', { a: 'middle', fs: 10 }) + T(120, 88, 'L (switched)', { c: BRN, b: 1, fs: 11 }) + T(120, 104, 'N', { c: BLU, b: 1, fs: 11 }) + T(120, 118, 'E', { c: GRN, b: 1, fs: 11 });
-    o += ln([[170, 84], [330, 84]], BRN, 3) + ln([[170, 100], [330, 100]], BLU, 3) + ln([[170, 114], [330, 114]], GRN, 2.5) + T(250, 76, '230 V, 1.5 sq mm', { a: 'middle', fs: 11, c: BRN, b: 1 });
-    o += box(330, 50, 330, 90, DRV, INK, 6) + T(495, 74, 'DRIVER LSD12 / LSD02', { a: 'middle', b: 1, c: '#fff', fs: 13 });
+  { let o = box(20, 40, 150, 80, '#eef2f7') + T(95, 60, 'SWITCH BOARD', { a: 'middle', b: 1, fs: 12 }) + `<circle cx="50" cy="96" r="14" fill="#fff" stroke="${INK}"/>` + T(50, 100, 'SW', { a: 'middle', fs: 11 }) + T(72, 88, 'L (switched)', { c: BRN, b: 1, fs: 12 }) + T(72, 104, 'N', { c: BLU, b: 1, fs: 12 }) + T(72, 118, 'E (earth)', { c: GRN, b: 1, fs: 12 });
+    o += ln([[170, 84], [330, 84]], BRN, 3) + ln([[170, 100], [330, 100]], BLU, 3) + ln([[170, 114], [330, 114]], GRN, 2.5) + T(250, 74, '230 V, 1.5 sq mm', { a: 'middle', fs: 12, c: BRN, b: 1 });
+    o += box(330, 50, 330, 104, DRV, INK, 6) + T(495, 74, 'DRIVER LSD12 / LSD02', { a: 'middle', b: 1, c: '#fff', fs: 13 });
     const tm = [['L', BRN], ['N', BLU], ['⏚', GRN], ['', ''], ['−V', BLK], ['−V', BLK], ['+V', RED], ['+V', RED]];
     tm.forEach(([t, c], i) => { if (!t) return; const x = 345 + i * 38; o += `<rect x="${x}" y="100" width="28" height="30" rx="3" fill="#ddd" stroke="#111"/><circle cx="${x + 14}" cy="112" r="6" fill="#999" stroke="#333"/>` + T(x + 14, 126, t, { a: 'middle', fs: 10, b: 1, c: c }); });
-    o += T(400, 148, 'IN 230 V', { a: 'middle', fs: 11, b: 1, c: '#fff' }) + T(585, 148, 'OUT 12 V', { a: 'middle', fs: 11, b: 1, c: '#fff' });
+    o += T(398, 146, 'IN 230 V', { a: 'middle', fs: 12, b: 1, c: '#fff' }) + T(587, 146, 'OUT 12 V', { a: 'middle', fs: 12, b: 1, c: '#fff' });
     o += ln([[330, 84], [359, 84], [359, 100]], BRN, 3) + ln([[330, 100], [340, 100], [340, 92], [397, 92], [397, 100]], BLU, 3) + ln([[330, 114], [336, 114], [336, 96], [435, 96], [435, 100]], GRN, 2.5);
-    o += ln([[587, 130], [587, 175], [700, 175]], BLK, 3) + ln([[625, 130], [625, 165], [700, 165]], RED, 3) + T(710, 162, 'red + → to the strip', { fs: 11, b: 1, c: RED }) + T(710, 180, 'black − → to the strip', { fs: 11, b: 1 });
-    o += T(510, 30, 'terminals may read V+ / V−, +V / COM: same thing', { a: 'middle', fs: 11, c: MUT }) + T(95, 30, 'switch the 230 V side only', { a: 'middle', fs: 11, c: RED, b: 1 });
+    o += ln([[549, 130], [549, 175], [700, 175]], BLK, 3) + ln([[625, 130], [625, 165], [700, 165]], RED, 3) + T(706, 162, 'red + → strip', { fs: 13, b: 1, c: RED }) + T(706, 180, 'black − → strip', { fs: 13, b: 1 });
+    o += T(495, 30, 'marked V+ / V− or +V / COM: same thing', { a: 'middle', fs: 13, c: INK }) + T(20, 30, 'switch the 230 V side only', { fs: 13, c: RED, b: 1 });
     S('dgDrvTerm', 880, 195, o); }
 
   // step 2: strip cut / solder / corner join
   { let o = '';
     // a: cut
-    o += T(10, 18, 'A · CUT on the mark', { b: 1, fs: 12 }) + stripSeg(10, 60, 250, true) + `<line x1="154" y1="38" x2="154" y2="82" stroke="${RED}" stroke-width="2"/>` + T(154, 34, '✂ cut mark (every 5 cm)', { a: 'middle', fs: 10, c: RED, b: 1 }) + T(10, 100, 'cut anywhere else = dead LEDs', { fs: 10, c: MUT });
+    o += T(10, 18, 'A · CUT on the mark', { b: 1, fs: 12 }) + stripSeg(10, 60, 250, true) + `<line x1="154" y1="38" x2="154" y2="82" stroke="${RED}" stroke-width="2"/>` + T(154, 34, '✂ cut mark (every 5 cm)', { a: 'middle', fs: 12, c: RED, b: 1 }) + T(10, 100, '✗ cut anywhere else = dead LEDs', { fs: 12, c: RED });
     // b: solder
-    o += T(300, 18, 'B · SOLDER the feed', { b: 1, fs: 12 }) + stripSeg(360, 60, 200) + pads(352, 60) + ln([[300, 52], [352, 56]], RED, 3) + ln([[300, 68], [352, 63]], BLK, 3) + `<rect x="330" y="46" width="28" height="28" rx="3" fill="#333" opacity=".35"/>` + T(344, 92, 'heat-shrink', { a: 'middle', fs: 10, c: MUT }) + T(300, 112, 'red to +, black to −', { fs: 11, b: 1, c: RED });
+    o += T(300, 18, 'B · SOLDER the feed', { b: 1, fs: 12 }) + stripSeg(360, 60, 200) + pads(352, 60) + ln([[300, 52], [352, 56]], RED, 3) + ln([[300, 68], [352, 63]], BLK, 3) + `<rect x="330" y="46" width="28" height="28" rx="3" fill="#333" opacity=".35"/>` + T(344, 94, 'heat-shrink', { a: 'middle', fs: 12, c: MUT }) + T(300, 116, 'red to +, black to −', { fs: 13, b: 1, c: RED });
     // c: corner join
     o += T(600, 18, 'C · CORNER: cut + 2 wires', { b: 1, fs: 12 }) + stripSeg(600, 50, 150) + pads(750, 50);
-    o += `<g transform="translate(780,70) rotate(90)">${stripSeg(0, 0, 60)}</g>` + `<rect x="773" y="70" width="14" height="6" fill="#c98a2b"/>` + ln([[757, 45], [768, 45], [776, 70]], RED, 2) + ln([[757, 53], [766, 53], [784, 70]], BLK, 2) + T(800, 100, 'short wires,', { fs: 10 }) + T(800, 113, 'no sharp bend', { fs: 10 });
-    S('dgStripSteps', 880, 125, o); }
+    o += `<g transform="translate(780,70) rotate(90)">${stripSeg(0, 0, 60)}</g>` + `<rect x="773" y="70" width="14" height="6" fill="#c98a2b"/>` + ln([[757, 45], [768, 45], [776, 70]], RED, 2) + ln([[757, 53], [766, 53], [784, 70]], BLK, 2) + T(796, 96, 'wires under', { fs: 12 }) + T(796, 110, '5 cm; never', { fs: 12 }) + T(796, 124, 'fold the strip', { fs: 12 });
+    S('dgStripSteps', 880, 132, o); }
 
   // step 3: star wiring
   { let o = box(20, 60, 140, 70, DRV, INK, 6) + T(90, 90, 'DRIVER', { a: 'middle', b: 1, c: '#fff' }) + T(90, 108, '12 V out', { a: 'middle', c: '#fff', fs: 11 });
-    [30, 100, 170].forEach((y, i) => { o += ln([[160, 85 + i * 6], [300 + i * 10, 85 + i * 6], [300 + i * 10, y - 4], [420, y - 4]], RED, 2.5) + ln([[160, 88 + i * 6 + 3], [306 + i * 10, 91 + i * 6], [306 + i * 10, y + 4], [420, y + 4]], BLK, 2.5) + stripSeg(430, y, 300) + pads(422, y) + T(580, y - 13, `piece ${i + 1}  ≤ 5 m`, { a: 'middle', fs: 11, b: 1, c: MUT }); });
-    o += `<line x1="740" y1="100" x2="800" y2="100" stroke="${RED}" stroke-width="3"/><line x1="800" y1="30" x2="740" y2="170" stroke="${RED}" stroke-width="3"/>` + T(770, 196, 'NOT piece → piece', { a: 'middle', fs: 11, b: 1, c: RED });
+    o += `<rect x="200" y="74" width="50" height="40" rx="4" fill="#e9ecef" stroke="#555"/>` + T(225, 132, 'connector block', { a: 'middle', fs: 12, c: MUT }) + T(225, 147, 'max 2 wires per driver screw', { a: 'middle', fs: 11, c: MUT });
+    [30, 100, 170].forEach((y, i) => { o += ln([[160, 85 + i * 6], [300 + i * 10, 85 + i * 6], [300 + i * 10, y - 4], [420, y - 4]], RED, 2.5) + ln([[160, 88 + i * 6 + 3], [306 + i * 10, 91 + i * 6], [306 + i * 10, y + 4], [420, y + 4]], BLK, 2.5) + stripSeg(430, y, 300) + pads(422, y) + T(580, y - 13, `piece ${i + 1}: 5 m or less`, { a: 'middle', fs: 12, b: 1, c: MUT }); });
+    o += `<line x1="740" y1="100" x2="800" y2="100" stroke="${RED}" stroke-width="3"/><line x1="800" y1="30" x2="740" y2="170" stroke="${RED}" stroke-width="3"/>` + T(770, 196, '✗ never piece → piece', { a: 'middle', fs: 13, b: 1, c: RED });
     S('dgWire', 880, 205, o); }
+
+  // overview: what goes where (strip and track)
+  { const mcb = (x, y) => box(x, y - 26, 56, 52, '#fff') + `<rect x="${x + 21}" y="${y + 2}" width="14" height="16" rx="2" fill="${INK}"/>` + T(x + 28, y - 10, 'MCB', { a: 'middle', b: 1, fs: 13 }) + T(x + 28, y + 40, '6 A C', { a: 'middle', fs: 12, c: MUT });
+    const sw = (x, y) => box(x, y - 26, 56, 52, '#fff') + `<rect x="${x + 18}" y="${y - 12}" width="20" height="26" rx="3" fill="#eee" stroke="${INK}"/><rect x="${x + 21}" y="${y - 9}" width="14" height="10" fill="${INK}"/>` + T(x + 28, y + 40, 'switch 16 A', { a: 'middle', fs: 12, c: MUT });
+    const w230 = (x1, x2, y, full) => ln([[x1, y - 6], [x2, y - 6]], BRN, 3) + (full ? ln([[x1, y + 1], [x2, y + 1]], BLU, 3) + ln([[x1, y + 8], [x2, y + 8]], GRN, 2.5) : '');
+    const wdc = (x1, x2, y) => ln([[x1, y - 4], [x2, y - 4]], RED, 3) + ln([[x1, y + 4], [x2, y + 4]], BLK, 3);
+    const trk = (x, y, w) => `<rect x="${x}" y="${y - 9}" width="${w}" height="18" fill="#1a1a1a"/><line x1="${x}" y1="${y - 3}" x2="${x + w}" y2="${y - 3}" stroke="#c98a2b" stroke-width="1.5"/><line x1="${x}" y1="${y + 3}" x2="${x + w}" y2="${y + 3}" stroke="#c98a2b" stroke-width="1.5"/>`;
+    let o = T(10, 22, '12 V COVE STRIP', { b: 1, fs: 14 }) + T(180, 22, '6 × LSD12 (4 bedrooms, 2 for the hall cove) + 2 × LSD02 (kitchen, vent rings)', { fs: 13, c: MUT });
+    let y = 80; o += mcb(10, y) + w230(66, 110, y) + sw(110, y) + w230(166, 220, y, 1) + box(220, y - 30, 120, 60, DRV, INK, 6) + T(280, y - 8, 'DRIVER', { a: 'middle', b: 1, c: '#fff', fs: 13 }) + T(280, y + 10, 'LSD12', { a: 'middle', c: '#fff', fs: 12 }) + T(280, y + 24, '230 V → 12 V', { a: 'middle', c: '#fff', fs: 11 });
+    o += wdc(340, 380, y) + `<rect x="380" y="${y - 16}" width="36" height="32" rx="4" fill="#e9ecef" stroke="#555"/>` + T(398, y + 32, 'block', { a: 'middle', fs: 11, c: MUT });
+    [-34, 0, 34].forEach((d, i) => { o += ln([[416, y - 4], [440, y - 4], [440, y + d - 4], [470, y + d - 4]], RED, 2.5) + ln([[416, y + 4], [446, y + 4], [446, y + d + 4], [470, y + d + 4]], BLK, 2.5) + stripSeg(478, y + d, 190) + pads(470, y + d); });
+    o += T(573, y + 58, 'pieces of 5 m or less', { a: 'middle', fs: 12, b: 1, c: '#7a5d00' }) + T(690, y - 6, 'up to 20 m', { fs: 13, b: 1 }) + T(690, y + 10, 'per LSD12,', { fs: 13 }) + T(690, y + 26, 'then the next driver', { fs: 13 });
+    o += T(10, 162, '48 V HALL TRACK', { b: 1, fs: 14 }) + T(180, 162, '3 × LMTDR100: one per circuit M1, M2, M3 (section 6A)', { fs: 13, c: MUT });
+    y = 218; o += mcb(10, y) + w230(66, 110, y) + sw(110, y) + w230(166, 220, y, 1) + box(220, y - 30, 120, 60, DRV, INK, 6) + T(280, y - 8, 'DRIVER', { a: 'middle', b: 1, c: '#fff', fs: 13 }) + T(280, y + 10, 'LMTDR100', { a: 'middle', c: '#fff', fs: 12 }) + T(280, y + 24, '230 V → 48 V', { a: 'middle', c: '#fff', fs: 11 });
+    o += wdc(340, 420, y) + `<rect x="420" y="${y - 8}" width="44" height="16" rx="2" fill="#333"/>` + T(442, y + 30, 'start', { a: 'middle', fs: 11, c: MUT }) + trk(464, y, 210);
+    [490, 560, 630].forEach(x => o += `<rect x="${x}" y="${y + 9}" width="34" height="8" fill="#fff8d0" stroke="#333"/>`);
+    o += T(569, y + 34, 'heads push in', { a: 'middle', fs: 12, c: MUT }) + T(690, y - 6, 'up to 80 W', { fs: 13, b: 1 }) + T(690, y + 10, 'of heads', { fs: 13 }) + T(690, y + 26, 'per driver', { fs: 13 });
+    // wire key
+    const K = [[BRN, 'brown: live 230 V (through the switch)'], [BLU, 'blue: neutral'], [GRN, 'green: earth'], [RED, 'red: + (12 V / 48 V)'], [BLK, 'black: −']];
+    K.forEach(([c, t], i) => { const x = 10 + (i % 3) * 290, yy = 282 + Math.floor(i / 3) * 20; o += ln([[x, yy], [x + 30, yy]], c, 4) + T(x + 38, yy + 4, t, { fs: 12 }); });
+    S('dgOverview', 880, 310, o); }
+
+  // step 4: where the driver sits (side view)
+  { let o = `<rect x="0" y="8" width="880" height="26" fill="#ced4da"/>` + T(14, 26, 'RCC roof slab', { fs: 12, c: INK });
+    o += `<rect x="820" y="8" width="60" height="232" fill="#ced4da"/>` + T(850, 200, 'wall', { a: 'middle', fs: 12 });
+    [170, 420, 640].forEach(x => o += `<line x1="${x}" y1="34" x2="${x}" y2="140" stroke="#999" stroke-width="2"/>`);
+    o += `<rect x="90" y="140" width="650" height="14" fill="#f1f3f5" stroke="#777"/>` + T(300, 174, 'floating false ceiling (gypsum board)', { a: 'middle', fs: 12, c: MUT });
+    o += `<rect x="732" y="120" width="8" height="20" fill="${STRIP}" stroke="#b08900"/>` + [0, 1, 2].map(i => `<line x1="744" y1="${124 + i * 6}" x2="810" y2="${96 + i * 14}" stroke="${STRIP2}" stroke-width="1.5" stroke-dasharray="3 3"/>`).join('') + T(736, 112, 'strip', { a: 'middle', fs: 12, b: 1, c: '#7a5d00' });
+    o += box(560, 114, 90, 26, DRV) + T(605, 132, 'DRIVER', { a: 'middle', fs: 12, b: 1, c: '#fff' }) + `<circle cx="566" cy="127" r="2.5" fill="#ccc"/><circle cx="644" cy="127" r="2.5" fill="#ccc"/>`;
+    o += `<line x1="650" y1="100" x2="740" y2="100" stroke="${INK}"/><line x1="650" y1="95" x2="650" y2="105" stroke="${INK}"/><line x1="740" y1="95" x2="740" y2="105" stroke="${INK}"/>` + T(695, 94, '40 cm max', { a: 'middle', fs: 12, b: 1 });
+    o += ln([[650, 124], [700, 124], [732, 126]], RED, 2.5) + ln([[650, 131], [700, 131], [732, 133]], BLK, 2.5);
+    o += `<path d="M 805 46 H 540 V 84" fill="none" stroke="#adb5bd" stroke-width="9"/>` + ln([[805, 46], [540, 46], [540, 84]], BRN, 2) + T(800, 64, '230 V from the switch, in conduit', { a: 'end', fs: 12, c: BRN, b: 1 });
+    o += `<path d="M 540 84 c -30 0 -30 20 0 20 c 30 0 30 -20 0 -20 M 540 104 c -30 0 -30 20 0 20 q 10 0 20 -4" fill="none" stroke="${BRN}" stroke-width="2"/>` + T(500, 100, '1 m slack', { a: 'end', fs: 12, b: 1 }) + T(500, 114, 'on both cables', { a: 'end', fs: 12 });
+    o += `<path d="M 780 232 V 170 Q 780 150 730 145" fill="none" stroke="${GRN}" stroke-width="3" marker-end="url(#ah)"/>` + `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${GRN}"/></marker></defs>` + T(770, 222, 'reach in here', { a: 'end', fs: 12, b: 1, c: GRN }) + T(770, 236, '(cove gap)', { a: 'end', fs: 12, c: GRN });
+    o += T(14, 204, 'Driver screwed down, terminal cover on, not on insulation.', { fs: 12 }) + T(14, 222, 'Hall cove: drivers over the FF corridor, behind an access panel.', { fs: 12 }) + T(14, 240, 'Never over the double-height void.', { fs: 12, b: 1, c: RED });
+    S('dgWhere', 880, 250, o); }
 
   // every room: loop plans, pieces of 5 m + rest
   const RECT = (x1, y1, x2, y2) => [[x1, y1], [x2, y1], [x2, y2], [x1, y2]];
@@ -483,10 +532,11 @@ td.num { text-align: right; font-family: var(--mono); }
     return { at, corners, path, tot };
   }
   function loop(id, title, poly, runs, drivers, board, sub, sc) {
-    const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]), x0 = Math.min(...xs) - 60, y0 = Math.min(...ys) - (sub.length > 90 ? 120 : 75), w = Math.max(...xs) - x0 + 60, h = Math.max(...ys) - y0 + 80;
-    const k = sc, X = v => (v - x0) * k, Y = v => (v - y0) * k;
+    const lines = sub.split(' · ').reduce((acc, part) => { const last = acc[acc.length - 1]; if (last && (last + ' · ' + part).length < 95) acc[acc.length - 1] = last + ' · ' + part; else acc.push(part); return acc; }, []);
+    const k = sc, pad = 75 / k, xs = poly.map(p => p[0]), ys = poly.map(p => p[1]), x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - (34 + lines.length * 15 + 26) / k, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + 80;
+    const X = v => (v - x0) * k, Y = v => (v - y0) * k;
     let o = `<polygon points="${poly.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}" fill="#f7f7f4" stroke="#bbb"/>`;
-    o += T(8, 18, title, { b: 1, fs: 13 }); sub.split(' · ').reduce((acc, part) => { const last = acc[acc.length - 1]; if (last && (last + ' · ' + part).length < 95) acc[acc.length - 1] = last + ' · ' + part; else acc.push(part); return acc; }, []).forEach((l, i) => o += T(8, 34 + i * 15, l, { fs: 11, c: MUT }));
+    o += T(8, 18, title, { b: 1, fs: 13 }); lines.forEach((l, i) => o += T(8, 34 + i * 15, l, { fs: 11, c: MUT }));
     runs.forEach(({ st, dir, pieces, drv, col }) => {
       const W = walker(poly, st, dir); let t = 0;
       pieces.forEach((L, i) => { const a = t, b = t + L * 100; t = b; const pts = W.path(a + 3, b - 3);
@@ -523,7 +573,7 @@ td.num { text-align: right; font-family: var(--mono); }
     // each half runs from the top split (X 929) to the bottom split (X 903, extension front)
     const endAt = (W, pt) => { let bt = 0, bd = 1e9; for (let t = 0; t < W.tot; t += 1) { const p = W.at(t), d = Math.hypot(p[0] - pt[0], p[1] - pt[1]); if (d < bd) { bd = d; bt = t; } } return bt; };
     const LR = endAt(wR, [903, 893]) / 100, LL = endAt(wL, [903, 893]) / 100;
-    const pc = L => [5, 5, 3, Math.round((L - 13) * 100) / 100];
+    const pc = L => [5, 5, 3, Math.floor((L - 13) * 20 + 1e-6) / 20];   // the rest piece rounded down to a 5 cm cut mark
     loop('loops', 'FF hall cove · 2 × LSD12 · NW', HALL, [{ st: sL, dir: -1, pieces: pc(LL), drv: 0 }, { st: stR, dir: 1, pieces: pc(LR), drv: 1 }], [[600, 490], [1390, 490]], [1476, 443, 'board'],
       `30.8 m in 2 halves: split at the middle of the top and of the extension front · driver 1: ${LL.toFixed(1)} m = 5 + 5 + 3 + ${pc(LL)[3]} · driver 2: ${LR.toFixed(1)} m = 5 + 5 + 3 + ${pc(LR)[3]} · drivers over the corridor, never over the void`, 0.62);
     window.__hallPieces = [pc(LL), pc(LR)];
@@ -531,7 +581,7 @@ td.num { text-align: right; font-family: var(--mono); }
   // legend under the loops
   { const f = document.createElement('figure'); f.className = 'full';
     f.innerHTML = `<svg viewBox="0 0 880 40" xmlns="http://www.w3.org/2000/svg">${ln([[10, 20], [50, 20]], STRIP, 7) + ln([[50, 20], [90, 20]], STRIP2, 7) + T(98, 24, 'strip pieces (colours alternate)') + `<circle cx="300" cy="20" r="5" fill="${RED}"/>` + T(310, 24, 'feed: red + black cable from the driver (length)') + `<circle cx="640" cy="20" r="4" fill="#fff" stroke="${INK}" stroke-width="1.5"/>` + T(650, 24, 'corner join (2 short wires)')}</svg>`;
-    document.getElementById('loops').appendChild(f); }
+    document.getElementById('loops').prepend(f); }
 
   // roll cutting plan
   { const hp = window.__hallPieces || [[5, 5, 3, 2.2], [5, 5, 3, 2.7]], bedR = [rest(per(RECT(393, 39, 693, 369))), rest(per(RECT(1135, 39, 1465, 369)))];
@@ -555,12 +605,16 @@ td.num { text-align: right; font-family: var(--mono); }
     o += T(10, 135, 'HALL EXHAUST VENT RINGS (2 × 1.05 m)', { b: 1, fs: 11 });
     o += box(10, 150, 90, 30, DRV) + T(55, 169, 'LSD02', { a: 'middle', c: '#fff', b: 1, fs: 11 }) + T(55, 195, 'at the fan panel', { a: 'middle', fs: 10, c: MUT });
     [[250, 165], [340, 165]].forEach(([cx, cy], i) => { o += `<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="${STRIP}" stroke-width="7"/>` + T(cx, cy + 4, i ? 'right' : 'left', { a: 'middle', fs: 10 }); });
-    o += ln([[100, 160], [224, 160]], RED, 1.8) + ln([[100, 172], [170, 172], [170, 205], [340, 205], [340, 191]], RED, 1.8) + T(190, 222, 'one 2-core cable to each ring', { fs: 10, c: MUT }) + T(10, 240, 'fed from the hall exhaust fan switched line', { fs: 10, c: BRN });
-    S('dgSmall', 420, 250, o); }
-  { const R = [['LSD12', 150, 120, '20 m of strip'], ['LSD02', 24, 19, '3 m of strip'], ['LMTDR100 (track)', 100, 80, '4 heads of 20 W']];
-    let o = ''; R.forEach(([n, max, use, what], i) => { const y = 30 + i * 62, k = 1.6;
-      o += T(10, y, n, { b: 1, fs: 12 }) + `<rect x="10" y="${y + 8}" width="${max * k}" height="18" fill="#eee" stroke="#aaa"/><rect x="10" y="${y + 8}" width="${use * k}" height="18" fill="${GRN}"/>` + T(14, y + 22, `up to ${use} W`, { fs: 11, c: '#fff', b: 1 }) + T(max * k + 16, y + 22, `${max} W`, { fs: 11, c: MUT }) + T(10, y + 44, `= about ${what}`, { fs: 11 }); });
-    S('dgRules', 420, 210, o); }
+    o += ln([[100, 157], [224, 157]], RED, 1.8) + ln([[100, 164], [224, 164]], BLK, 1.8) + ln([[100, 172], [170, 172], [170, 205], [340, 205], [340, 191]], RED, 1.8) + ln([[100, 178], [164, 178], [164, 211], [346, 211], [346, 190]], BLK, 1.8) + T(190, 226, 'one 2-core cable to each ring', { fs: 10, c: MUT }) + T(10, 246, 'fed from the exhaust fan switch, before any regulator', { fs: 10, c: BRN });
+    S('dgSmall', 420, 256, o); }
+  { let o = T(10, 22, 'LSD12 (150 W): up to 120 W = 20 m', { b: 1, fs: 13 });
+    for (let i = 0; i < 4; i++) o += `<rect x="${10 + i * 62}" y="34" width="60" height="16" fill="${i % 2 ? STRIP2 : STRIP}" stroke="#7a5d00"/>` + T(40 + i * 62, 46, '5 m', { a: 'middle', fs: 11, b: 1 });
+    o += T(262, 46, '→ more: next driver', { fs: 12, c: RED, b: 1 });
+    o += T(10, 86, 'LSD02 (24 W): up to 19 W = 3 m', { b: 1, fs: 13 }) + `<rect x="10" y="98" width="37" height="16" fill="${STRIP}" stroke="#7a5d00"/>` + T(28, 110, '3 m', { a: 'middle', fs: 11, b: 1 });
+    o += T(10, 150, 'LMTDR100 (100 W): up to 80 W of heads', { b: 1, fs: 13 });
+    for (let i = 0; i < 5; i++) o += `<rect x="${10 + i * 56}" y="162" width="48" height="12" fill="${i < 4 ? '#fff8d0' : '#eee'}" stroke="#333"/>` + T(34 + i * 56, 192, '20 W', { a: 'middle', fs: 11, c: i < 4 ? INK : MUT });
+    o += `<line x1="236" y1="156" x2="286" y2="180" stroke="${RED}" stroke-width="3"/><line x1="286" y1="156" x2="236" y2="180" stroke="${RED}" stroke-width="3"/>` + T(300, 174, 'no 5th head', { fs: 12, c: RED, b: 1 });
+    S('dgRules', 420, 205, o); }
 
   // driver table
   { const hp = window.__hallPieces || [[], []], bq = rest(per(RECT(393, 39, 693, 369))), bm = rest(per(RECT(1135, 39, 1465, 369)));
@@ -572,10 +626,32 @@ td.num { text-align: right; font-family: var(--mono); }
       ['LSD12 × 2', 'FF hall: over the first floor corridor part of the ceiling, access panel (never over the void)', 'cove 30.8 m NW, one half each', 'FF hall, by the balcony slider', '≈ 92 / 120 W each', `${hp[0].join(' + ')} · ${hp[1].join(' + ')}`],
       ['LSD02', 'Kitchen: inside the wall B upper cabinet', 'under-cabinet strip NW', 'K1', '12 / 19 W', '2'],
       ['LSD02', 'Hall exhaust inline fan panel, FF master toilet ceiling', '2 vent rings WW', 'with the hall exhaust fan', '13 / 19 W', '1.05 + 1.05'],
-      ['LMTDR100', 'GF hall, access panel A', 'track M1 dining, 6.8 m', '3', '36 / 80 W', '2 heads LMTLN18'],
-      ['LMTDR100', 'GF hall, access panel A', 'track M2 family living, 5.9 m', '3', '80 / 80 W', '4 heads LMTLN20'],
-      ['LMTDR100', 'GF hall, access panel B (drawing room ceiling)', 'track M3 drawing, 3.5 m', '1', '36 / 80 W', '2 heads LMTLN18']];
-    document.getElementById('drvRows').innerHTML = DR.map(r => `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}${/head/.test(r[5]) ? '' : ' m'}</td></tr>`).join(''); }
+      ['LMTDR100', 'GF hall, access panel A', 'track M1 dining, 6.8 m', 'board 3', '36 / 80 W', '2 heads LMTLN18'],
+      ['LMTDR100', 'GF hall, access panel A', 'track M2 family living, 5.9 m', 'board 3', '80 / 80 W', '4 heads LMTLN20'],
+      ['LMTDR100', 'GF hall, access panel B (drawing room ceiling)', 'track M3 drawing, 3.5 m', 'board 1', '36 / 80 W', '2 heads LMTLN18']];
+    document.getElementById('drvCards').innerHTML = DR.map(r => { const m = r[4].match(/(\d+) \/ (\d+)/), pc = Math.round(m[1] / m[2] * 100);
+      return `<div><span class="h">${r[0]}</span>${r[1]}<br><b>Feeds:</b> ${r[2]} · <b>Switch:</b> ${r[3]}<div class="ld"><i><s class="${pc >= 100 ? 'full' : ''}" style="width:${pc}%"></s></i>${r[4]}</div><b>Pieces:</b> ${r[5]}${/head/.test(r[5]) ? '' : ' m'}</div>`; }).join(''); }
+
+  // do / don't cards: [kind ok|no|chk, icon svg body (80 × 50), text]
+  const X2 = (x, y, r = 10) => `<line x1="${x - r}" y1="${y - r}" x2="${x + r}" y2="${y + r}" stroke="${RED}" stroke-width="4"/><line x1="${x + r}" y1="${y - r}" x2="${x - r}" y2="${y + r}" stroke="${RED}" stroke-width="4"/>`;
+  const rules = (id, list) => { const e = document.getElementById(id); if (e) e.innerHTML = list.map(([k, ic, txt]) => `<div class="${k}"><svg viewBox="0 0 80 50">${ic}</svg><span><em>${k === 'ok' ? '✓' : k === 'no' ? '✗' : '☐'}</em>${txt}</span></div>`).join(''); };
+  const icDrv = (x, y, w = 40, h = 20) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${DRV}"/>`;
+  const icMcbOff = `<rect x="4" y="6" width="22" height="38" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.5"/><rect x="10" y="28" width="10" height="12" fill="${RED}"/>` + T(15, 20, 'OFF', { a: 'middle', fs: 9, b: 1, c: RED });
+  rules('stripRules', [
+    ['ok', icMcbOff + icDrv(34, 14) + `<rect x="34" y="28" width="40" height="8" fill="#adb5bd"/>` + T(54, 48, 'cover', { a: 'middle', fs: 9 }), '<b>230 V side:</b> terminal cover on. <b>MCB off</b> before reaching in.'],
+    ['ok', `<rect x="4" y="6" width="72" height="6" fill="#c9a36b"/>` + icDrv(20, 14) + `<circle cx="25" cy="19" r="2.5" fill="#ddd"/><circle cx="55" cy="19" r="2.5" fill="#ddd"/><rect x="0" y="40" width="30" height="6" fill="#adb5bd"/><line x1="0" y1="43" x2="30" y2="43" stroke="${BRN}" stroke-width="2"/>`, 'Screw the driver to the ceiling frame (never loose). 230 V cable in conduit.'],
+    ['ok', `<rect x="0" y="34" width="62" height="6" fill="#ddd" stroke="#888"/>` + icDrv(6, 20, 26, 14) + `<line x1="32" y1="14" x2="62" y2="14" stroke="${INK}"/>` + T(46, 10, '40 cm', { a: 'middle', fs: 9, b: 1 }) + `<path d="M 72 48 V 30" stroke="${GRN}" stroke-width="3"/>`, '<b>Bedrooms:</b> driver within 40 cm of the cove gap, not on insulation.'],
+    ['ok', icDrv(50, 6, 26, 16) + `<path d="M 4 40 c 8 -22 18 22 26 0 s 18 22 26 -18" fill="none" stroke="${BRN}" stroke-width="2.5"/>` + T(30, 14, '1 m', { a: 'middle', fs: 11, b: 1 }), '<b>1 m slack</b> on the 230 V and 12 V cables: the driver comes out to the ladder.'],
+    ['no', `<rect x="30" y="6" width="22" height="38" rx="3" fill="#ddd" stroke="#111"/><circle cx="41" cy="18" r="5" fill="#999"/>` + [14, 18, 22].map((y, i) => ln([[2, y + i * 8 - 4], [40, 18]], i % 2 ? BLK : RED, 2.5)).join('') + X2(62, 34, 8), '<b>Never 3 wires</b> in one driver screw: max 2.'],
+    ['ok', `<rect x="2" y="12" width="14" height="20" rx="2" fill="${DRV}"/>` + ln([[16, 18], [30, 18]], RED, 3) + ln([[16, 26], [30, 26]], BLK, 3) + `<rect x="30" y="10" width="18" height="24" rx="3" fill="#e9ecef" stroke="#555"/>` + [8, 20, 32].map(y => ln([[48, 22], [78, y]], RED, 1.5)).join(''), '3 – 4 feeds: short 2.5 sq mm red / black pair to a connector block (Wago), feeds from there.'],
+    ['ok', ln([[4, 16], [76, 16]], RED, 5) + ln([[4, 24], [76, 24]], BLK, 5) + T(40, 12, '2.5 sq mm > 5 m', { a: 'middle', fs: 9, b: 1 }) + ln([[4, 38], [50, 38]], RED, 2.5) + ln([[4, 43], [50, 43]], BLK, 2.5) + T(54, 44, '1.5', { fs: 9, b: 1 }), '12 V cable: <b>2.5 sq mm</b> if longer than 5 m, else 1.5 sq mm.'],
+    ['ok', stripSeg(4, 26, 72, true) + `<path d="M 52 10 H 40 l 4 -4 M 40 10 l 4 4" fill="none" stroke="${RED}" stroke-width="2"/>` + T(56, 14, 'down', { fs: 9, b: 1, c: RED }) + T(40, 48, '5 cm marks', { a: 'middle', fs: 9 }), 'Rest piece: measure on site, round <b>down</b> to a 5 cm cut mark.'],
+    ['ok', `<rect x="0" y="32" width="80" height="6" fill="#ced4da"/>` + stripSeg(4, 25, 72) + [14, 40, 66].map(x => `<path d="M ${x} 4 V 14 l -4 -4 M ${x} 14 l 4 -4" fill="none" stroke="${INK}" stroke-width="2"/>`).join('') + T(40, 48, 'clips', { a: 'middle', fs: 9 }), 'Fix with clips or in an aluminium profile, not tape alone. Corner wires 0.5 – 0.75 sq mm.'],
+    ['no', `<circle cx="34" cy="25" r="16" fill="#eee" stroke="${INK}" stroke-width="2"/><line x1="34" y1="25" x2="34" y2="12" stroke="${INK}" stroke-width="3"/>` + X2(34, 25, 18), '<b>No dimmer</b>, no fan regulator: these drivers are not dimmable.'],
+    ['ok', `<rect x="4" y="6" width="26" height="38" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.5"/><rect x="11" y="10" width="12" height="12" fill="${INK}"/>` + T(17, 36, 'C6', { a: 'middle', fs: 10, b: 1 }) + `<rect x="42" y="10" width="28" height="30" rx="3" fill="#eee" stroke="${INK}"/>` + T(56, 30, '16 A', { a: 'middle', fs: 10, b: 1 }), 'All driver lines (strip and track): <b>6 A C-curve</b> (or 10 A B) MCB, <b>16 A switch</b>. A must on the FF hall cove (2 drivers, 1 switch).'],
+    ['chk', `<rect x="20" y="2" width="30" height="40" rx="4" fill="#ffd43b" stroke="${INK}"/><rect x="25" y="7" width="20" height="10" fill="#e9f5e9"/>` + T(35, 15, '12.0', { a: 'middle', fs: 8, b: 1 }) + ln([[27, 42], [10, 48]], RED, 2.5) + ln([[43, 42], [60, 48]], BLK, 2.5), 'Check + and − with a meter before the first switch-on.'],
+    ['chk', `<circle cx="30" cy="25" r="18" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M 30 25 V 12 M 30 25 H 40" stroke="${INK}" stroke-width="2.5"/>` + T(56, 30, '1 h', { fs: 13, b: 1 }), 'Run everything 1 hour. Far end of every piece: no dimming.'],
+    ['chk', `<path d="M 10 12 H 60 L 74 25 L 60 38 H 10 Z" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cx="64" cy="25" r="3" fill="${INK}"/>` + T(34, 29, 'D3 bed', { a: 'middle', fs: 10, b: 1 }), 'Write room + circuit on each driver. Only then close the ceiling.']]);
 
   // ---------- 6A · magnetic track ----------
   parts('trkParts', [['lmtdr100', 'LMTDR100', 'driver 48 V, 100 W: 1 per circuit (3)'], ['lmthcnc', 'LMTHCNC', 'START connector with wire tail: where power goes in (3)'], ['lmticnc', 'LMTICNC', 'STRAIGHT connector: joins 2 track pieces (2)'],
@@ -586,27 +662,38 @@ td.num { text-align: right; font-family: var(--mono); }
     let o = '';
     // 1 driver
     o += num(18, 22, 1) + T(36, 27, 'DRIVER: 230 V in, 48 V out', { b: 1, fs: 12 }) + box(20, 45, 200, 60, DRV, INK, 6) + T(120, 66, 'LMTDR100', { a: 'middle', b: 1, c: '#fff' });
-    [['L', BRN], ['N', BLU], ['+', RED], ['−', BLK]].forEach(([t, c], i) => { const x = 32 + i * 48 + (i > 1 ? 10 : 0); o += `<rect x="${x}" y="78" width="26" height="22" rx="3" fill="#ddd" stroke="#111"/>` + T(x + 13, 94, t, { a: 'middle', fs: 12, b: 1, c }); });
-    o += ln([[45, 100], [45, 135]], BRN, 3) + ln([[93, 100], [93, 135]], BLU, 3) + T(69, 150, 'from the switch', { a: 'middle', fs: 10, c: BRN }) + ln([[151, 100], [151, 130], [250, 130]], RED, 3) + ln([[199, 100], [199, 122], [250, 122]], BLK, 3) + T(238, 146, '48 V cable', { a: 'end', fs: 10, c: RED, b: 1 });
+    [['L', BRN], ['N', BLU], ['⏚', GRN], ['+', RED], ['−', BLK]].forEach(([t, c], i) => { const x = 26 + i * 37 + (i > 2 ? 6 : 0); o += `<rect x="${x}" y="78" width="26" height="22" rx="3" fill="#ddd" stroke="#111"/>` + T(x + 13, 94, t, { a: 'middle', fs: 12, b: 1, c }); });
+    o += ln([[39, 100], [39, 135]], BRN, 3) + ln([[76, 100], [76, 135]], BLU, 3) + ln([[113, 100], [113, 135]], GRN, 2.5) + T(76, 152, 'from the switch (+ earth)', { a: 'middle', fs: 12, c: BRN }) + ln([[156, 100], [156, 130], [250, 130]], RED, 3) + ln([[193, 100], [193, 122], [250, 122]], BLK, 3) + T(244, 150, '48 V, 1.5 sq mm', { a: 'end', fs: 12, c: RED, b: 1 });
     // 2 start connector
     o += num(290, 22, 2) + T(308, 27, 'START: join + push into the track end', { b: 1, fs: 12 });
     o += `<rect x="300" y="112" width="20" height="18" rx="3" fill="#f59f00" stroke="#333"/>` + T(310, 150, 'connector block', { a: 'middle', fs: 9.5, c: MUT }) + ln([[250, 122], [300, 118]], BLK, 3) + ln([[250, 130], [300, 125]], RED, 3);
-    o += ln([[320, 118], [380, 118], [380, 80], [420, 80]], RED, 2) + ln([[320, 125], [388, 125], [388, 86], [420, 86]], BLK, 2) + blk(420, 83, 60, '#333') + T(450, 66, 'LMTHCNC', { a: 'middle', fs: 10, b: 1 }) + trk(490, 83, 90) + `<path d="M 482 83 l 10 -6 v 12 z" fill="${RED}"/>` + T(535, 110, 'push in, + to +', { a: 'middle', fs: 10, c: RED, b: 1 });
+    o += ln([[320, 118], [380, 118], [380, 80], [420, 80]], BLK, 2) + ln([[320, 125], [388, 125], [388, 86], [420, 86]], RED, 2) + blk(420, 83, 60, '#333') + T(450, 66, 'LMTHCNC', { a: 'middle', fs: 10, b: 1 }) + trk(490, 83, 90) + `<path d="M 482 83 l 10 -6 v 12 z" fill="${RED}"/>` + T(535, 110, 'push in, + to +', { a: 'middle', fs: 10, c: RED, b: 1 });
     // 3 straight
-    o += num(610, 22, 3) + T(628, 27, 'JOINT: straight connector', { b: 1, fs: 12 }) + trk(610, 83, 110) + trk(724, 83, 110) + blk(690, 83, 64, BLU) + T(722, 66, 'LMTICNC', { a: 'middle', fs: 10, b: 1, c: BLU }) + T(722, 110, 'half in each piece', { a: 'middle', fs: 10, c: MUT });
+    o += num(610, 22, 3) + T(628, 27, 'JOINT: straight connector', { b: 1, fs: 12 }) + trk(610, 83, 110) + trk(724, 83, 110) + blk(690, 83, 64, CON) + T(722, 66, 'LMTICNC', { a: 'middle', fs: 10, b: 1, c: CON }) + T(722, 110, 'half in each piece', { a: 'middle', fs: 10, c: MUT });
     // 4 corner
-    o += num(18, 192, 4) + T(36, 197, 'CORNER: corner connector', { b: 1, fs: 12 }) + trk(30, 250, 150) + `<g transform="translate(189,259) rotate(90)">${trk(0, 0, 90)}</g>` + blk(140, 250, 40, BLU) + `<g transform="translate(189,266) rotate(90)">${blk(0, 0, 40, BLU)}</g>` + `<path d="M 178 250 q 14 0 11 16" fill="none" stroke="${BLK}" stroke-width="3"/>` + T(230, 268, 'LMTH4CNC', { fs: 10, b: 1, c: BLU }) + T(230, 282, 'one block in each', { fs: 10, c: MUT }) + T(230, 296, 'piece, cable round', { fs: 10, c: MUT });
-    // 5 split
-    o += num(360, 192, 5) + T(378, 197, 'SPLIT: nothing, tape the ends', { b: 1, fs: 12 }) + trk(360, 250, 140) + trk(506, 250, 140) + `<rect x="494" y="236" width="18" height="28" fill="#fff" opacity=".8"/><line x1="503" y1="230" x2="503" y2="270" stroke="${ORG}" stroke-width="3" stroke-dasharray="4 3"/>` + T(503, 290, 'M1 / M2 stay separate · no head across it', { a: 'middle', fs: 10, c: ORG, b: 1 });
+    o += num(18, 192, 4) + T(36, 197, 'CORNER: corner connector', { b: 1, fs: 12 }) + trk(30, 250, 150) + `<g transform="translate(189,259) rotate(90)">${trk(0, 0, 90)}</g>` + blk(140, 250, 40, CON) + `<g transform="translate(189,266) rotate(90)">${blk(0, 0, 40, CON)}</g>` + `<path d="M 178 250 q 14 0 11 16" fill="none" stroke="${BLK}" stroke-width="3"/>` + T(230, 268, 'LMTH4CNC', { fs: 10, b: 1, c: CON }) + T(230, 282, 'one block in each', { fs: 10, c: MUT }) + T(230, 296, 'piece, cable round', { fs: 10, c: MUT });
+    // 5 split close-up
+    o += num(360, 192, 5) + T(378, 197, 'SPLIT: 3 – 5 mm gap, taped', { b: 1, fs: 12 }) + trk(366, 250, 130) + trk(512, 250, 130) + `<rect x="492" y="239" width="24" height="22" fill="#f1f3f5" opacity=".85" stroke="#999"/>`;
+    o += `<line x1="496" y1="226" x2="512" y2="226" stroke="${ORG}" stroke-width="2"/><line x1="496" y1="220" x2="496" y2="232" stroke="${ORG}" stroke-width="2"/><line x1="512" y1="220" x2="512" y2="232" stroke="${ORG}" stroke-width="2"/>` + T(520, 230, 'gap 3 – 5 mm + tape', { fs: 12, c: ORG, b: 1 });
+    o += `<rect x="474" y="262" width="60" height="8" fill="#fff8d0" stroke="#333"/><line x1="470" y1="256" x2="538" y2="276" stroke="${RED}" stroke-width="3"/><line x1="538" y1="256" x2="470" y2="276" stroke="${RED}" stroke-width="3"/>` + T(504, 294, '✗ no head across the gap', { a: 'middle', fs: 12, c: RED, b: 1 }) + T(400, 274, 'M1', { a: 'middle', fs: 12, b: 1, c: PUR }) + T(610, 274, 'M2', { a: 'middle', fs: 12, b: 1, c: MAG });
     // 6 heads
     o += num(690, 192, 6) + T(708, 197, 'HEADS: just push in', { b: 1, fs: 12 }) + trk(690, 250, 170) + `<rect x="720" y="259" width="90" height="9" fill="#333"/><rect x="724" y="268" width="82" height="4" fill="#fff8d0" stroke="#aaa"/>` + T(765, 290, 'magnet holds it, lights', { a: 'middle', fs: 10, c: MUT });
     S('dgTrkSteps', 880, 305, o); }
+
+  { const tr = (x, y, w) => `<rect x="${x}" y="${y - 8}" width="${w}" height="16" fill="#1a1a1a"/><line x1="${x}" y1="${y - 3}" x2="${x + w}" y2="${y - 3}" stroke="#c98a2b" stroke-width="1.5"/><line x1="${x}" y1="${y + 3}" x2="${x + w}" y2="${y + 3}" stroke="#c98a2b" stroke-width="1.5"/>`;
+    rules('trkRules', [
+      ['ok', tr(2, 25, 37) + tr(41, 25, 37) + `<rect x="28" y="19" width="24" height="12" rx="2" fill="${CON}" stroke="#000"/>`, '<b>Straight connector</b> at every joint inside a circuit (2 m pieces: count on site). Power never goes through the aluminium.'],
+      ['no', tr(2, 20, 34) + tr(44, 20, 34) + `<line x1="36" y1="36" x2="44" y2="36" stroke="${ORG}" stroke-width="2"/>` + T(40, 48, '3–5 mm', { a: 'middle', fs: 9, b: 1, c: ORG }), '<b>Split at a joint:</b> no connector there, 3 – 5 mm gap, tape the copper ends. No joint there? Cut track + both copper strips. If they touch, 2 drivers are joined output to output.'],
+      ['ok', icDrv(4, 10, 40, 22) + ln([[24, 32], [24, 44], [70, 44]], GRN, 3) + T(60, 30, '⏚', { a: 'middle', fs: 16, b: 1, c: GRN }), 'Driver ⏚ terminal: connect earth (no ⏚? tape and park the earth wire). The track needs no earth (48 V DC).'],
+      ['ok', icMcbOff + tr(34, 20, 44) + `<rect x="44" y="30" width="26" height="6" fill="#fff8d0" stroke="#333"/>`, '<b>Switch off</b> before adding or moving heads.'],
+      ['no', tr(2, 14, 76) + [0, 1, 2, 3].map(i => `<rect x="${4 + i * 15}" y="24" width="12" height="6" fill="#fff8d0" stroke="#333"/>`).join('') + `<rect x="64" y="24" width="12" height="6" fill="#eee" stroke="#999"/>` + X2(70, 36, 8), 'Max 80 W of heads per driver. <b>M2 is full</b> (4 × 20 W): no 5th head; for more, add a driver (or use <code>LMTDR200</code>).'],
+      ['ok', `<rect x="4" y="4" width="72" height="42" fill="#f1f3f5" stroke="#888" stroke-dasharray="4 3"/>` + icDrv(12, 16, 24, 16) + icDrv(44, 16, 24, 16) + T(40, 44, 'air round', { a: 'middle', fs: 9 }), 'Drivers on a board in the access panel: air round them, terminal cover on, 1 m slack. No dimmer. 6 A C MCB, 16 A switch.']]); }
 
   fetch('elec-plan.json').then(r => r.json()).then(P => {
     const FF = P.FF;
     const CIRC = P.el.filter(e => /^Magnetic track circuit M\d/.test(e.desc) && e.path).map(e => { const m = e.desc.match(/circuit (M\d), ([^:]+):.*?(\d) × (LMTLN\d+)/);
       return { code: m[1], zone: m[2], n: +m[3], head: m[4], pts: e.path.split('→').map(s => s.trim().split(',').map(Number)) }; });
-    const COL = { M1: BLU, M2: GRN, M3: ORG };
+    const COL = { M1: PUR, M2: MAG, M3: ORG };
     const get = k => CIRC.find(c => c.code === k) || { pts: [] };
     // straightened circuits: feed on the left
     { const FEEDEND = { M1: 'end', M2: 'start', M3: 'end' }, BRD = { M1: 'board 3', M2: 'board 3', M3: 'board 1' }, PNL = { M1: 'A', M2: 'A', M3: 'B' };
@@ -617,9 +704,9 @@ td.num { text-align: right; font-family: var(--mono); }
         o += box(8, y - 12, 64, 24, DRV) + T(40, y + 4, 'driver', { a: 'middle', fs: 10, b: 1, c: '#fff' }) + ln([[72, y - 3], [x0 - 8, y - 3]], RED, 2) + ln([[72, y + 3], [x0 - 8, y + 3]], BLK, 2);
         o += `<rect x="${x0 - 10}" y="${y - 9}" width="16" height="18" fill="${RED}"/>` + T(x0 - 2, y + 26, 'start', { a: 'middle', fs: 9.5, c: RED, b: 1 });
         o += `<rect x="${x0}" y="${y - 6}" width="${tot * k}" height="12" fill="${COL[c.code]}"/>`;
-        let x = x0; segL.forEach((L, i) => { o += T(x + L * k / 2, y - 12, `${(L / 100).toFixed(2)} m`, { a: 'middle', fs: 11, b: 1 }); x += L * k; if (i < segL.length - 1) o += `<rect x="${x - 8}" y="${y - 9}" width="16" height="18" fill="${BLU}" opacity=".6" stroke="${BLU}"/>` + T(x, y + 26, 'corner', { a: 'middle', fs: 9.5, c: BLU, b: 1 }); });
+        let x = x0; segL.forEach((L, i) => { o += T(x + L * k / 2, y - 12, `${(L / 100).toFixed(2)} m`, { a: 'middle', fs: 11, b: 1 }); x += L * k; if (i < segL.length - 1) o += `<rect x="${x - 8}" y="${y - 9}" width="16" height="18" fill="${CON}" opacity=".6" stroke="${CON}"/>` + T(x, y + 26, 'corner', { a: 'middle', fs: 9.5, c: CON, b: 1 }); });
         for (let h = 0; h < c.n; h++) { const hx = x0 + (h + 0.5) / c.n * tot * k, hl = (c.head === 'LMTLN20' ? 60 : 32) * k / 2; o += `<rect x="${hx - hl}" y="${y + 7}" width="${2 * hl}" height="6" fill="#fff8d0" stroke="#333"/>`; }
-        const endTxt = c.code === 'M3' ? 'split (from M2)' : c.code === 'M1' ? 'end cap' : 'split (to M3)';
+        const endTxt = c.code === 'M3' ? 'split (from M2)' : c.code === 'M1' ? 'track end' : 'split (to M3)';
         o += `<line x1="${x}" y1="${y - 14}" x2="${x}" y2="${y + 14}" stroke="${ORG}" stroke-width="3" stroke-dasharray="3 2"/>` + T(x + 6, y + 4, `${endTxt} · ${(tot / 100).toFixed(1)} m · ${c.n} × ${c.head}`, { fs: 10.5, c: MUT });
         y += 72; });
       o += T(8, y - 14, 'M1 is fed at the split end (panel A), M2 at the same split from the other side, M3 at its far end (panel B). Heads: spread evenly, as drawn.', { fs: 10.5, c: MUT });
@@ -638,7 +725,7 @@ td.num { text-align: right; font-family: var(--mono); }
       let tot = 0; const sg = []; for (let i = 0; i < c.pts.length - 1; i++) { const [a, b] = c.pts[i], [d, e] = c.pts[i + 1], L = Math.hypot(d - a, e - b); sg.push([a, b, d, e, tot, L]); tot += L; }
       for (let h = 0; h < c.n; h++) { const t = (h + 0.5) / c.n * tot, [a, b, d, e, s0, L] = sg.find(q => t <= q[4] + q[5]) || sg[sg.length - 1], f = (t - s0) / L, x = a + (d - a) * f, y = b + (e - b) * f, ax = a !== d, hl = c.head === 'LMTLN20' ? 30 : 16;
         o += `<rect x="${ax ? x - hl : x - 5}" y="${ax ? y - 5 : y - hl}" width="${ax ? 2 * hl : 10}" height="${ax ? 10 : 2 * hl}" fill="#fff8d0" stroke="#333"/>`; }
-      c.pts.slice(1, -1).forEach(([x, y]) => o += `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" fill="${BLU}" opacity=".45"/>` + T(x + (x < 800 ? -16 : 16), y + (y > 600 ? 26 : -14), 'corner', { a: x < 800 ? 'end' : 'start', fs: 13, c: BLU, b: 1 }));
+      c.pts.slice(1, -1).forEach(([x, y]) => o += `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" fill="${CON}" opacity=".45"/>` + T(x + (x < 800 ? -16 : 16), y + (y > 600 ? 26 : -14), 'corner', { a: x < 800 ? 'end' : 'start', fs: 13, c: CON, b: 1 }));
       const LP = { M1: [440, 600, 'start'], M2: [967, 478, 'middle'], M3: [1380, 625, 'end'] }[c.code];
       o += T(LP[0], LP[1], `${c.code} ${c.zone} · ${(tot / 100).toFixed(1)} m · ${c.n} × ${c.head}`, { fs: 15, b: 1, c: COL[c.code], a: LP[2] }); });
     const m1 = get('M1'), m2 = get('M2'), m3 = get('M3');
