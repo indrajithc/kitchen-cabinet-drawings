@@ -1352,7 +1352,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // bedroom (left, D) and its toilet / wash
     [[428, 74], [658, 74], [428, 334], [658, 334]].forEach(([x, y]) => ledPair(x, y, ZGB, 'ground floor bedroom (50 from the walls), in the floating false ceiling'));
     fan(543, 204, ZGB, 'ground floor bedroom; Luker Nano XL BLDC 1200 mm, ivory', 120, E.fanIvory, 'nano');
-    board('D4', 378, 316, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, beside the bed (front side; bed wall panel top is 116, see the beds page)');
+    board('D4', 378, 316, '+x', 120, 2, '4 lights, fan, AC, socket switch, socket, under-bed ambient', 'bedroom, beside the bed (front side; bed wall panel top is 116)');
     board('', 378, 316, '+x', 65, 1, 'bed-side socket (drawn in the D4 group)', 'bedroom, above the bedside table');
     board('D3', 708, 300, '-x', 120, 2, '4 lights, ceiling fan, socket switch, socket', 'bedroom, by the door');
     board('4', 403, 408, '+y', 120, 1, 'ceiling fan (dining)', 'hall, back wall by the bedroom');
@@ -1498,7 +1498,7 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
     // first floor boards (the drawing gives them no codes)
     board('', 378, 92, '+x', FF + 75, 2, 'bed-side', 'FF bedroom 1, above the back bedside table (on the bed wall panel)'); board('', 378, 320, '+x', FF + 75, 1, 'bed-side socket with USB (added: one above each table, beds page)', 'FF bedroom 1, above the front bedside table'); board('', 708, 210, '-x', FF + 120, 2, '', 'FF bedroom 1, west wall'); board('', 378, 336, '+x', FF + 120, 2, '', 'FF bedroom 1, east wall');
     board('', 745, 384, '-y', FF + 120, 2, '', 'FF dress 1'); board('', 397, 408, '+y', FF + 120, 1, '', 'FF hall, by the terrace door'); board('', 378, 548, '+x', FF + 120, 2, '', 'FF hall, east wall');
-    board('', 422, 768, '-y', FF + 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', FF + 120, 2, '', 'FF bedroom 2, by the bed (bed wall panel top is 116, see the beds page)'); board('', 1418, 24, '+y', FF + 75, 1, 'bed-head light bar', 'FF bedroom 2, above the right bedside table'); board('', 1176, 24, '+y', FF + 75, 1, 'bed-side socket with USB (added: one above each table, beds page)', 'FF bedroom 2, above the left bedside table');
+    board('', 422, 768, '-y', FF + 120, 2, '', 'FF hall, front wall'); board('', 1180, 24, '+y', FF + 120, 2, '', 'FF bedroom 2, by the bed (bed wall panel top is 116)'); board('', 1418, 24, '+y', FF + 75, 1, 'bed-head light bar', 'FF bedroom 2, above the right bedside table'); board('', 1176, 24, '+y', FF + 75, 1, 'bed-side socket with USB (added: one above each table, beds page)', 'FF bedroom 2, above the left bedside table');
     board('', 1120, 251, '+x', FF + 120, 2, '', 'FF bedroom 2, east wall'); board('', 1092, 384, '-y', FF + 120, 2, '', 'FF dress 2'); board('', 1430, 384, '-y', FF + 120, 2, '', 'FF bedroom 2, by the hall slider');
     board('', 1096, 46, '-x', FF + 120, 2, '', 'FF master toilet, basin'); board('', 875, 217, '+y', FF + 120, 2, '', 'FF dress 1, basin'); board('', 1480, 443, '-x', FF + 120, 2, '', 'FF hall, by the balcony slider'); board('', 814, 408, '+y', FF + 120, 1, '(the "?" in the drawing)', 'FF hall back wall, between the bedroom sliders');
     cctv(1687, -90, FF + 240, -1, 0.05, 'first floor, side balcony back corner, looking along the back'); cctv(-75, 495, FF + 240, 0.6, -1, 'first floor, over the terrace'); cctv(1644, 990, FF + 240, -1, 0.05, 'first floor, front balcony west corner, looking along the front');
@@ -1612,7 +1612,8 @@ details.assume ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px
       showTag(hit ? TAGS.find(t => t.sp === hit.object) : null);
     });
   }
-  window.__elecPlan = () => ({ walls: WREC.map(([axis, t1, t2, s1, s2, z1, z2, ops]) => ({ axis, t1, t2, s1, s2, z1, z2, ops: (ops || []).map(o => ({ s1: o.s1, s2: o.s2, z1: o.z1, z2: o.z2, k: o.k })) })),
+  window.__elecPlan = () => ({ names: NAMES.map(([t, x, y, z]) => ({ t, x, y, z })), voids: [VOIDNOTCH, [[24.5, 568], [326, 568], [326, 768], [24.5, 768]]],   // room names + the first floor openings (double-height void, stair hole) for the 2D plans
+    walls: WREC.map(([axis, t1, t2, s1, s2, z1, z2, ops]) => ({ axis, t1, t2, s1, s2, z1, z2, ops: (ops || []).map(o => ({ s1: o.s1, s2: o.s2, z1: o.z1, z2: o.z2, k: o.k })) })),
     el: TAGS.filter(t => t.kind === 'EL').map(t => ({ code: t.code, desc: t.desc, x: Math.round(t.x * 10) / 10, y: Math.round(t.y * 10) / 10, z: Math.round(t.z + 4), ...(/^path /.test(t.size || '') ? { path: t.size.match(/^path ([^(]+)/)[1].trim(), ...(/heads ([A-Z0-9@,]+)/.test(t.size) ? { heads: t.size.match(/heads ([A-Z0-9@,]+)/)[1] } : {}) } : {}) })), FF });   // path: the magnetic track circuits, for the electrician's track drawing
   // the list under the view, grouped by kind
   { const host = document.getElementById('tagRows'); document.getElementById('tagCount').textContent = TAGS.length;

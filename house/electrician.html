@@ -212,7 +212,7 @@ td.num { text-align: right; font-family: var(--mono); }
 
   <section class="drvsec" id="drivers">
     <h2><span class="n">6</span> LED strip: drivers, pieces, connections (12 V)</h2>
-    <div class="dw"><figure class="full"><div id="dgOverview"></div><figcaption><b>What goes where.</b> Same chain for the strip (12 V) and the hall track (48 V, section 6A). Wire colours as in the key.</figcaption></figure></div>
+    <div class="dw"><figure class="full"><div id="dgOverview"></div><figcaption><b>What goes where.</b> Same chain for the strip (12 V) and the hall track (48 V, magnetic track part). Wire colours as in the key.</figcaption></figure></div>
     <div class="parts" id="stripParts"></div>
     <div class="dw">
       <figure class="full"><div id="dgDrvTerm"></div><figcaption><b>Step 1 · Driver.</b> 230 V in on the left, 12 V out on the right. Earth to ⏚ (no ⏚? tape and park the earth wire).</figcaption></figure>
@@ -258,9 +258,9 @@ td.num { text-align: right; font-family: var(--mono); }
   <section id="secTubes">
     <h2><span class="n">8</span> Tube lights</h2>
     <ul>
-      <li>Bed-head bars (GF master, FF bedroom 2): <code>LT520P</code> WW behind the WPC bar, 145 from the floor. See the bed-head light bar drawing.</li>
+      <li>Bed-head bars (GF master, FF bedroom 2): <code>LT520P</code> WW behind the WPC bar, 145 from the floor. Wire from the board above the bedside table; the tube sits in the bar's back channel.</li>
       <li>Under-bed glow (GF master, GF bedroom): <code>LT510P</code> WW (2 ft, 10 W, a soft night light) under the bed frame, down the middle. Leave slack in the wire: the bed lifts at the foot.</li>
-      <li>TV foot light: <code>LT5-24P</code> NW under the TV unit, centred, 10 back from the front edge. Own switch, wire from the middle-bay box (TV unit H7).</li>
+      <li>TV foot light: <code>LT5-24P</code> NW under the TV unit, centred, 10 back from the front edge. Own switch; its wire comes from the socket box in the TV unit middle bay (TV unit H6) to the tube (TV unit H7).</li>
       <li>Work area: <code>LT510P</code> NW over the counter (K6); <code>LT5-24P</code> NW 1100 mm tube on the ceiling (K7), surface clips, no cut-out.</li>
     </ul>
   </section>
@@ -269,17 +269,20 @@ td.num { text-align: right; font-family: var(--mono); }
     <h2><span class="n">9</span> Fans (all Luker)</h2>
     <ul>
       <li class="warn"><b>BLDC fans with remote: a plain on/off switch only, no regulator</b> (a step regulator damages a BLDC fan). That is every ceiling fan: all 4 bedrooms, dining and kitchen.</li>
-      <li>Hang every ceiling fan from a hook in the RCC slab (not the gypsum), on a long downrod (18" / 45 cm in the bedrooms and dining, 15" / 38 cm in the kitchen; the box rod does not reach below the false ceiling), so the blades sit about 230 – 240 from the floor. Frame each hole in the gypsum and fit a cover ring. Kitchen fan (Size Zero Crown 900 mm, BLDC, black): over the outer (wall A) end of the island, centred on it (X 228, Y 440, about 1.8 m from the hob): put its slab hook there.</li>
+      <li>Hang every ceiling fan from a hook in the RCC slab (not the gypsum), on a long downrod (18" / 45 cm in the bedrooms and dining, 15" / 38 cm in the kitchen; the box rod does not reach below the false ceiling), so the blades sit about 230 – 240 from the floor. Frame each hole in the gypsum and fit a cover ring. Kitchen fan (Size Zero Crown 900 mm, BLDC, black): over the outer (wall A) end of the island, centred on it (point 5 on the ground floor plan: 204 from the back wall, 104 from the side wall; about 1.8 m from the hob): put its slab hook there.</li>
       <li>Main hall wall fan (<b>Pablo BLDC, black</b>, 400 mm, 28 W, remote, swings; speed on the remote, no regulator): a plain switch on board 3, and a socket or a point 15 – 20 cm below the fan.</li>
       <li>Exhaust fans (4 toilets, kitchen; 5 already bought): 150 mm (6"), in the false ceiling, fixed to a ply or GI frame above the gypsum (not the board), reachable for cleaning, a 6" aluminium duct (short and straight) to the wall outlet; the kitchen outlet is 8", so a 6" to 8" adapter there. A plain on/off switch.</li>
-      <li>Hall exhaust inline fan (proposed): in the duct above the first floor master toilet ceiling, with a service panel there. Plain on/off switch on ground floor board 3. Its 2 warm white vent rings (LSD02 at the same panel) take their 230 V from this fan's switched live (section 4).</li>
-      <li>Models and colours: house/fans.html.</li>
+      <li>Hall exhaust inline fan (proposed): in the duct above the first floor master toilet ceiling, with a service panel there. Plain on/off switch on ground floor board 3. Its 2 warm white vent rings (LSD02 at the same panel) take their 230 V from this fan's switched live (see the LED strip part: small drivers LSD02).</li>
+      <li>Models and colours: the fan item list.</li>
     </ul>
   </section>
 
   <section id="secClose">
     <h2><span class="n">10</span> Before closing the ceiling</h2>
     <ul>
+      <li><b>Insulation (megger) test</b> of every lighting circuit with the drivers and lights <b>disconnected</b>, before the first switch-on.</li>
+      <li><b>30 mA RCCB / RCBO</b> in the DB on all lighting circuits (the outdoor lights, toilets and the under-bed tubes at least). Under-bed tube in the lifting bed: flexible cable with slack.</li>
+      <li>Plain 230 V light and fan points: <b>1.5 sq mm</b> copper in conduit, joints only in <b>junction / loop boxes</b> that stay reachable. <b>Earth every metal-bodied light</b> (downlights, spots, wall lights).</li>
       <li>Test every light and every switch with the strips and drivers connected.</li>
       <li>Mark each driver with its room and circuit.</li>
       <li>Leave an access panel at every driver and every track feed.</li>
@@ -413,7 +416,7 @@ td.num { text-align: right; font-family: var(--mono); }
       const rows = [...bInfo.values()].filter(v => v.b.fl === fl || v.items.some(([e]) => e.fl === fl)).map(v => {
         const groups = {}; v.items.forEach(([e, src]) => { const k = nm(e) + '|' + src; (groups[k] = groups[k] || []).push(e.code.replace('EL', '')); });
         const list = Object.entries(groups).map(([k, cs]) => { const [n, src] = k.split('|'); return `${n} <span class="src">(${cs.join(', ')})${src === 'new' ? ' · proposed' : ''}</span>`; }).join('; ');
-        return `<tr><td><span class="sw" style="background:${v.col}"></span>${esc(v.b.lab)}</td><td>${esc(v.b.desc.replace(/^Switch( \/ socket)? board,? ?\S*?,? /, '').split(':')[0])}</td><td>${list || ''}${v.partner ? ` <span class="src">${list ? '· ' : ''}2-way with ${esc(v.partner.lab)}</span>` : ''}${NOTE[(v.b.desc.match(/^Switch board [^\s,:]+/) || [])[0]] ? ` <span class="src" style="white-space: normal">${list || v.partner ? '· ' : ''}${esc(NOTE[v.b.desc.match(/^Switch board [^\s,:]+/)[0]])}</span>` : ''}</td></tr>`; }).join('');
+        return `<tr><td><span class="sw" style="background:${v.col}"></span>${esc(v.b.lab)}</td><td>${esc(v.b.desc.replace(/^Switch( \/ socket)? board,? ?\S*?,? /, '').split(':')[0])}${v.b.fl !== fl ? ' <b>(' + (v.b.fl === 'gf' ? 'ground' : 'first') + ' floor)</b>' : ''}</td><td>${list || ''}${v.partner ? ` <span class="src">${list ? '· ' : ''}2-way with ${esc(v.partner.lab)}</span>` : ''}${NOTE[(v.b.desc.match(/^Switch board [^\s,:]+/) || [])[0]] ? ` <span class="src" style="white-space: normal">${list || v.partner ? '· ' : ''}${esc(NOTE[v.b.desc.match(/^Switch board [^\s,:]+/)[0]])}</span>` : ''}</td></tr>`; }).join('');
       const orph = orphans.filter(e => e.fl === fl);
       return `<table class="sched"><thead><tr><th>Board</th><th>Where</th><th>Switches (EL codes)</th></tr></thead><tbody>${rows}</tbody></table>` +
         (orph.length ? `<p class="todo"><b>Switch not decided yet:</b> ${orph.map(e => `${nm(e)} (${e.code.replace('EL', '')})`).join(', ')}.</p>` : '');
@@ -496,7 +499,7 @@ td.num { text-align: right; font-family: var(--mono); }
     o += wdc(340, 380, y) + `<rect x="380" y="${y - 16}" width="36" height="32" rx="4" fill="#e9ecef" stroke="#555"/>` + T(398, y + 32, 'block', { a: 'middle', fs: 11, c: MUT });
     [-34, 0, 34].forEach((d, i) => { o += ln([[416, y - 4], [440, y - 4], [440, y + d - 4], [470, y + d - 4]], RED, 2.5) + ln([[416, y + 4], [446, y + 4], [446, y + d + 4], [470, y + d + 4]], BLK, 2.5) + stripSeg(478, y + d, 190) + pads(470, y + d); });
     o += T(573, y + 58, 'pieces of 5 m or less', { a: 'middle', fs: 12, b: 1, c: '#7a5d00' }) + T(690, y - 6, 'up to 20 m', { fs: 13, b: 1 }) + T(690, y + 10, 'per LSD12,', { fs: 13 }) + T(690, y + 26, 'then the next driver', { fs: 13 });
-    o += T(10, 162, '48 V HALL TRACK', { b: 1, fs: 14 }) + T(180, 162, '3 × LMTDR100: one per circuit M1, M2, M3 (section 6A)', { fs: 13, c: MUT });
+    o += T(10, 162, '48 V HALL TRACK', { b: 1, fs: 14 }) + T(180, 162, '3 × LMTDR100: one per circuit M1, M2, M3 (magnetic track part)', { fs: 13, c: MUT });
     y = 218; o += mcb(10, y) + w230(66, 110, y) + sw(110, y) + w230(166, 220, y, 1) + box(220, y - 30, 120, 60, DRV, INK, 6) + T(280, y - 8, 'DRIVER', { a: 'middle', b: 1, c: '#fff', fs: 13 }) + T(280, y + 10, 'LMTDR100', { a: 'middle', c: '#fff', fs: 12 }) + T(280, y + 24, '230 V → 48 V', { a: 'middle', c: '#fff', fs: 11 });
     o += wdc(340, 420, y) + `<rect x="420" y="${y - 8}" width="44" height="16" rx="2" fill="#333"/>` + T(442, y + 30, 'start', { a: 'middle', fs: 11, c: MUT }) + trk(464, y, 210);
     [490, 560, 630].forEach(x => o += `<rect x="${x}" y="${y + 9}" width="34" height="8" fill="#fff8d0" stroke="#333"/>`);
@@ -707,7 +710,7 @@ td.num { text-align: right; font-family: var(--mono); }
     ['', 'neutral-cure silicone', ['seal the end cap and the connector', '<rect x="10" y="14" width="46" height="14" rx="4" fill="#dee2e6" stroke="#555"/><path d="M56 18 L74 21 L56 24 Z" fill="#555"/>']]]);
   const prof = (x, y, len, lit) => `<rect x="${x}" y="${y - 10}" width="${len}" height="20" fill="#1a1a1a"/><rect x="${x + 2}" y="${y - 4}" width="${len - 4}" height="8" fill="${lit ? STRIP : '#fff'}" stroke="${lit ? '#b08900' : '#ccc'}"/>`;
   { let o = T(20, 22, 'NO DRIVER: 230 V goes straight into the strip', { b: 1, fs: 14, c: RED });
-    o += box(20, 60, 130, 76, '#eef2f7') + T(85, 80, 'SWITCH BOARD', { a: 'middle', b: 1, fs: 12 }) + `<circle cx="50" cy="110" r="13" fill="#fff" stroke="${INK}"/>` + T(50, 114, 'SW', { a: 'middle', fs: 11 }) + T(70, 114, '30 mA RCBO', { fs: 10, b: 1, c: RED });
+    o += box(20, 60, 130, 76, '#eef2f7') + T(85, 80, 'SWITCH BOARD', { a: 'middle', b: 1, fs: 12 }) + `<circle cx="50" cy="110" r="13" fill="#fff" stroke="${INK}"/>` + T(50, 114, 'SW', { a: 'middle', fs: 11 }) + T(20, 152, 'fed from a 30 mA RCBO in the DB', { fs: 10, b: 1, c: RED });
     o += ln([[150, 88], [372, 88]], BRN, 3) + ln([[150, 102], [372, 102]], BLU, 3) + ln([[150, 116], [330, 116], [330, 108], [372, 108]], GRN, 2.5) + T(240, 78, '230 V, 1.5 sq mm, in conduit', { a: 'middle', fs: 12, c: BRN, b: 1 }) + T(160, 134, 'L (switched) · N · ⏚', { fs: 11, c: MUT });
     o += `<rect x="330" y="56" width="140" height="88" rx="6" fill="#f8f9fa" stroke="${INK}" stroke-width="2" stroke-dasharray="6 3"/>` + T(400, 50, 'SEALED BOX (IP65)', { a: 'middle', b: 1, fs: 12 }) + T(400, 160, 'inside the ceiling void,', { a: 'middle', fs: 11 }) + T(400, 174, 'never at the open edge', { a: 'middle', fs: 11, b: 1, c: RED });
     o += `<rect x="372" y="78" width="56" height="36" rx="3" fill="#e9ecef" stroke="#555"/>` + T(400, 128, 'connector block', { a: 'middle', fs: 10, c: MUT });

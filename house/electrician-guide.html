@@ -55,11 +55,12 @@
 .loops figcaption { font-size: .85rem; }
 .lkey svg { max-height: 9mm; width: auto; max-width: 100%; }
 .items img { max-height: 44px; width: auto; border: 0; }
+.items .tag { display: inline-block; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin: 1px 3px 1px 0; font-size: .8em; }
 @media print {
   .parts img { height: 44px; } .parts div { font-size: 8pt; }
   .rules > div, .cards > div { font-size: 8.8pt; }
   .pl svg { max-height: 158mm; } .h1 svg { max-height: 62mm; } .h2 svg { max-height: 80mm; } .h3 svg { max-height: 100mm; } .h4 svg { max-height: 120mm; } .h55 svg { max-height: 55mm; } .h90 svg { max-height: 92mm; }
-  .loops svg { max-height: 68mm; } .fp { max-height: 150mm; width: auto; max-width: 100%; justify-self: center; } .sched { font-size: 9.5pt; } .sched td { padding: 2px 5px; }
+  .loops svg { max-height: 74mm; } .fp { max-height: 158mm; width: auto; max-width: 100%; justify-self: center; } .sched { font-size: 9.5pt; } .sched td { padding: 2px 5px; }
   .txt ul { font-size: 10pt; }
   .items table { font-size: 8.4pt; table-layout: auto; } .items td, .items th { padding: 1px 4px; } .items img { max-height: 9mm; max-width: 16mm; width: auto; } .items col { width: auto !important; } .items ul { margin: 0; padding-left: 12px; columns: 2; column-gap: 10px; } .items li { break-inside: avoid; }
 }
@@ -97,6 +98,7 @@
       <li><b>MCB off</b> before touching a driver, a strip or the track. Outdoor strip: <b>230 V in the strip itself</b>.</li>
       <li>Outdoor lights on a <b>30 mA RCBO</b>. Drivers: <b>6 A C MCB</b>, 16 A switch. <b>No dimmer, no fan regulator</b> on any light or BLDC fan.</li>
       <li>Every driver reachable through an <b>access panel</b>. Test everything <b>before the ceiling is closed</b>.</li>
+      <li><b>30 mA RCCB / RCBO in the DB</b> on lighting circuits. <b>Earth</b> every metal light. <b>Megger test</b> with drivers disconnected, before switch-on.</li>
     </ol>
   </section>
 
@@ -112,7 +114,7 @@
     <div class="src t" data-from="fans.html" data-table="table:has(#order)"></div>
   </section>
 
-  <!-- Floor plans in parts: every point with its code + distances (drawn below from elec-plan.json) -->
+  <!-- Floor plans, one page per floor: every point with its code + distances (drawn below from elec-plan.json) -->
   <div id="floorParts" style="display:contents"></div>
 
   <!-- Outdoor strip -->
@@ -255,17 +257,18 @@
   const TYPES = [['Switch board', '#1b1464', /switch|MDB|main switch/i], ['Fan / exhaust', '#5c636a', /fan/i], ['Wall light', '#8a3ffc', /wall (spot )?light/i],
     ['Strip / tube / bar', '#2b8a3e', /strip|channel|tube|bar|under-bed|foot light/i], ['Spot / COB / track', '#e8590c', /COB|spot|magnetic track/i],
     ['Downlight / panel', '#1c5fc4', /downlight|panel|ceiling light/i], ['CCTV / TV / router', '#c2255c', /.*/]];
-  const typeOf = d => { const h = d.split(/[,(:]/)[0]; return TYPES.find(([, , re]) => re.test(h)); };
+  const typeOf = d => { if (/^Fan-on light/.test(d)) return TYPES[3]; const h = d.split(/[,(:]/)[0]; return TYPES.find(([, , re]) => re.test(h)); };
   // the Luker code named in the text (the first one), as in the 3D view
   const lukerOf = d => { let best = null, at = 1e9; (typeof PROD !== 'undefined' ? PROD : []).filter(p => !/end cap/.test(p.code)).forEach(p => { const i = d.indexOf(p.code.split(' ')[0]); if (i >= 0 && (i < at || (i === at && p.code.length > best.length))) { at = i; best = p.code; } }); return best; };
   const short = e => {
     const d = e.desc, t = typeOf(d)[0], lk = lukerOf(d);
     let m;
-    if (t === 'Switch board') { m = d.match(/^(?:Switch (?:\/ socket )?board) ([A-Z]*\d+)/); return m ? `board ${m[1]}` : /MDB/.test(d) ? 'MDB' : /Main switch/.test(d) ? 'main switch' : 'socket board'; }
+    if (t === 'Switch board') { m = d.match(/^(?:Switch (?:\/ socket )?board) ([A-Z]*\d+)/); return m ? `board ${m[1]}` : /MDB/.test(d) ? 'MDB' : /Main switch/.test(d) ? 'main switch' : /^Switch \/ socket board/.test(d) && (!/:/.test(d) || /light|fan|strip|bar|lamp/i.test(d.split(':').slice(1).join(':'))) ? 'switch board' : 'socket board'; }
+    if (/^Fan-on light/.test(d)) return 'vent ring 12 V';
     if (/^Wall fan/.test(d)) return 'wall fan' + ((m = d.match(/Luker ([^,;]+)/)) ? ' ' + m[1].replace(/ BLDC.*/, '') : '');
     if (/^Ceiling fan/.test(d)) return 'fan' + ((m = d.match(/Luker ([^,;]+)/)) ? ' ' + m[1].replace(/ BLDC.*/, '') : '');
     if (/exhaust/i.test(d.split(/[,:]/)[0])) return /inline/.test(d) ? 'inline fan supply' : 'exhaust 6"';
-    if (lk) return lk;
+    if (lk) return lk + (/^Group of 2/.test(d) ? ' × 2' : '') + (lk === 'LS2835' ? ' cove feed' : '');
     if (/^CCTV console/.test(d)) return 'CCTV recorder';
     if (/^CCTV|Doorbell/i.test(d)) return /Doorbell/.test(d) ? 'doorbell cam' : 'CCTV';
     if (/^TV/.test(d)) return 'TV point'; if (/router/i.test(d)) return 'Wi-Fi';
@@ -281,33 +284,45 @@
       const WR = walls.map(w => w.axis === 'X' ? { x1: w.s1, x2: w.s2, y1: w.t1, y2: w.t2, w } : { x1: w.t1, x2: w.t2, y1: w.s1, y2: w.s2, w });
       const bx = [...WR.map(r => r.x1), ...WR.map(r => r.x2), ...pts.map(e => e.x)], by = [...WR.map(r => r.y1), ...WR.map(r => r.y2), ...pts.map(e => e.y)];
       const X0 = Math.min(...bx) - 30, X1 = Math.max(...bx) + 30, Y0 = Math.min(...by) - 30, Y1 = Math.max(...by) + 30;
-      const NX = 2, NY = 2, OV = 50, cw = (X1 - X0) / NX, ch = (Y1 - Y0) / NY;
+      const OV = 50;
       // nearest wall faces (ceiling items): left / right on Y walls, up / down on X walls
       const near = (x, y) => { let l = null, r = null, u = null, d = null;
-        WR.forEach(q => { if (q.w.axis === 'Y' && y >= q.y1 - 1 && y <= q.y2 + 1) { if (q.x2 <= x && (l === null || q.x2 > l)) l = q.x2; if (q.x1 >= x && (r === null || q.x1 < r)) r = q.x1; }
-          if (q.w.axis === 'X' && x >= q.x1 - 1 && x <= q.x2 + 1) { if (q.y2 <= y && (u === null || q.y2 > u)) u = q.y2; if (q.y1 >= y && (d === null || q.y1 < d)) d = q.y1; } });
+        WR.forEach(q => { if (q.w.axis === 'Y' && y >= q.y1 - 10 && y <= q.y2 + 10) { if (q.x2 <= x && (l === null || q.x2 > l)) l = q.x2; if (q.x1 >= x && (r === null || q.x1 < r)) r = q.x1; }
+          if (q.w.axis === 'X' && x >= q.x1 - 10 && x <= q.x2 + 10) { if (q.y2 <= y && (u === null || q.y2 > u)) u = q.y2; if (q.y1 >= y && (d === null || q.y1 < d)) d = q.y1; } });
         const hx = l === null && r === null ? null : (r === null || (l !== null && x - l <= r - x)) ? [l, x - l] : [r, r - x];
         const vy = u === null && d === null ? null : (d === null || (u !== null && y - u <= d - y)) ? [u, y - u] : [d, d - y];
         return [hx && hx[1] < 650 ? hx : null, vy && vy[1] < 650 ? vy : null]; };
       let part = 0;
+      // the whole floor on one page (zoom in the PDF), then 4 zoomed parts with a key map
+      for (const [NX, NY] of [[1, 1], [2, 2]]) { const cw = (X1 - X0) / NX, ch = (Y1 - Y0) / NY;
       for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
         const cx0 = X0 + i * cw - (i ? OV : 0), cx1 = X0 + (i + 1) * cw + (i < NX - 1 ? OV : 0), cy0 = Y0 + j * ch - (j ? OV : 0), cy1 = Y0 + (j + 1) * ch + (j < NY - 1 ? OV : 0);
         const P2 = pts.filter(e => e.x >= cx0 && e.x <= cx1 && e.y >= cy0 && e.y <= cy1); if (!P2.length) continue; part++;
-        const W = cx1 - cx0, H = cy1 - cy0, fs = W / 95, occ = [];
+        const W = cx1 - cx0, H = cy1 - cy0, fs = 10, occ = [];   // fixed text size (cm): one page per floor, vector, zoom in the PDF
         const hit = (a) => occ.some(b => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y);
         let o = `<rect x="${cx0}" y="${cy0}" width="${W}" height="${H}" fill="#fff"/>`;
         // walls with door / window gaps
         WR.forEach(q => { if (q.x2 < cx0 || q.x1 > cx1 || q.y2 < cy0 || q.y1 > cy1) return;
           o += `<rect x="${q.x1}" y="${q.y1}" width="${q.x2 - q.x1}" height="${q.y2 - q.y1}" fill="#46535a"/>`;
-          (q.w.ops || []).filter(op => op.k === 'door' || op.k === 'win').forEach(op => { const a = op.s1, b = op.s2;
+          (q.w.ops || []).filter(op => ['door', 'win', 'none', 'md', 'sd'].includes(op.k)).forEach(op => { const a = op.s1, b = op.s2;   // doors, windows, open passages, main door, sliders
             const r = q.w.axis === 'X' ? [a, q.y1, b - a, q.y2 - q.y1] : [q.x1, a, q.x2 - q.x1, b - a];
-            o += `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${op.k === 'win' ? '#cfe8ff' : '#fff'}" stroke="${op.k === 'win' ? '#5b8fbf' : 'none'}" stroke-width="${fs / 8}"/>`; }); });
+            o += `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${op.k === 'win' || op.k === 'sd' ? '#cfe8ff' : '#fff'}" stroke="${op.k === 'win' || op.k === 'sd' ? '#5b8fbf' : 'none'}" stroke-width="${fs / 8}"/>`; }); });
+        // first floor: the double-height void and the stair hole (no floor, no wall to measure from)
+        const VO = z0 ? (P.voids || []) : [];
+        VO.forEach(v => o += `<polygon points="${v.map(p => p.join(',')).join(' ')}" fill="#eef2f3" stroke="#8a9699" stroke-width="${fs / 6}" stroke-dasharray="${fs} ${fs / 2}"/>`);
+        // room names
+        (P.names || []).filter(n => (n.z || 0) === z0 && n.x - n.t.length * fs * 0.45 >= cx0 && n.x + n.t.length * fs * 0.45 <= cx1 && n.y >= cy0 && n.y <= cy1).forEach(n => { const w = n.t.length * fs * 0.75;
+          o += `<text x="${n.x}" y="${n.y}" font-size="${fs * 1.5}" text-anchor="middle" fill="#7fa9ad" font-weight="700" font-style="italic">${esc(n.t.toUpperCase())}</text>`; occ.push({ x: n.x - w / 2, y: n.y - fs * 1.3, w, h: fs * 1.6 }); });
+        const inVoid = (x1, y1, x2, y2) => VO.some(v => { const xs = v.map(p => p[0]), ys = v.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+          return Math.max(x1, x2) > a + 2 && Math.min(x1, x2) < b - 2 && Math.max(y1, y2) > c + 2 && Math.min(y1, y2) < d - 2; });
+        const outdoor = e => /outside|outdoor|verandah|balcony|overhang|terrace|LED channel/i.test(e.desc);
         track.forEach(e => { const pp = e.path.split('→').map(s => s.trim().split(',').map(Number)); o += `<polyline points="${pp.map(p => p.join(',')).join(' ')}" fill="none" stroke="#e8590c" stroke-width="${fs / 2.2}" opacity=".55"/>`;
-          const [mx, my] = pp[0]; o += `<text x="${mx}" y="${my - fs * 0.8}" font-size="${fs}" fill="#e8590c" font-weight="700">${esc(e.code)} track ${esc((e.desc.match(/circuit (M\d)/) || [])[1] || '')}</text>`; });
+          const [mx, my] = pp[0]; if (mx > cx0 && mx + fs * 7 < cx1 && my > cy0 && my < cy1) o += `<text x="${mx}" y="${my - fs * 0.8}" font-size="${fs}" fill="#e8590c" font-weight="700">${esc(e.code)} track ${esc((e.desc.match(/circuit (M\d)/) || [])[1] || '')}</text>`; });
         // dimensions first (ceiling items)
         const ceil = e => (e.z - z0) > 200 && !/Switch|socket|CCTV|Doorbell|camera|Wall fan|wall light|TV|router/i.test(e.desc.split(/[,:]/)[0]);
         let dims = '';
-        P2.forEach(e => { if (!ceil(e)) return; const [hx, vy] = near(e.x, e.y);
+        P2.forEach(e => { if (!ceil(e) || outdoor(e)) return; let [hx, vy] = near(e.x, e.y);
+          if (hx && inVoid(hx[0], e.y, e.x, e.y)) hx = null; if (vy && inVoid(e.x, vy[0], e.x, e.y)) vy = null;
           if (hx) { const [fx, dv] = hx, mx = (fx + e.x) / 2, t = `${Math.round(dv)}`; dims += `<line x1="${fx}" y1="${e.y}" x2="${e.x}" y2="${e.y}" stroke="#0f7b83" stroke-width="${fs / 9}" stroke-dasharray="${fs / 2} ${fs / 3}"/><text x="${mx}" y="${e.y - fs * 0.3}" font-size="${fs * 0.85}" text-anchor="middle" fill="#0f7b83" font-weight="700">${t}</text>`; occ.push({ x: mx - t.length * fs * 0.27, y: e.y - fs * 1.15, w: t.length * fs * 0.54, h: fs * 0.95 }); }
           if (vy) { const [fy, dv] = vy, my = (fy + e.y) / 2, t = `${Math.round(dv)}`; dims += `<line x1="${e.x}" y1="${fy}" x2="${e.x}" y2="${e.y}" stroke="#0f7b83" stroke-width="${fs / 9}" stroke-dasharray="${fs / 2} ${fs / 3}"/><text x="${e.x + fs * 0.3}" y="${my + fs * 0.3}" font-size="${fs * 0.85}" fill="#0f7b83" font-weight="700">${t}</text>`; occ.push({ x: e.x + fs * 0.25, y: my - fs * 0.6, w: t.length * fs * 0.54, h: fs * 0.95 }); } });
         o += dims;
@@ -333,11 +348,11 @@
             `<text x="${best.x + fs * 0.1}" y="${best.y + fs * 1.85}" font-size="${fs * 0.82}" fill="#1d2a2e">${esc(l2)}</text>`; });
         // key map: whole floor, this part marked
         const km = WR.map(q => `<rect x="${q.x1}" y="${q.y1}" width="${q.x2 - q.x1}" height="${q.y2 - q.y1}" fill="#46535a"/>`).join('') + `<rect x="${cx0}" y="${cy0}" width="${W}" height="${H}" fill="#f59f00" fill-opacity=".3" stroke="#e8590c" stroke-width="12"/>`;
-        html += `<section class="page fpart"><div class="ph"><span class="n">0</span><h2>${name} · part ${part} · every point with its code <span class="ml">· ${fl === 'gf' ? 'താഴത്തെ നില' : 'മുകളിലത്തെ നില'}</span></h2>` +
-          `<svg class="km" viewBox="${X0} ${Y0} ${X1 - X0} ${Y1 - Y0}">${km}</svg></div>` +
+        html += `<section class="page fpart"><div class="ph"><span class="n">0</span><h2>${name} · ${NX === 1 ? 'whole floor · every point with its code (zoom in)' : `part ${part - 1} of 4 · every point with its code`} <span class="ml">· ${fl === 'gf' ? 'താഴത്തെ നില' : 'മുകളിലത്തെ നില'}</span></h2>` +
+          (NX === 1 ? '' : `<svg class="km" viewBox="${X0} ${Y0} ${X1 - X0} ${Y1 - Y0}">${km}</svg>`) + '</div>' +
           `<svg class="fp" viewBox="${cx0} ${cy0} ${W} ${H}" font-family="IBM Plex Sans, sans-serif">${o}</svg>` +
-          `<div class="key fkey">${TYPES.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}<span>● ceiling · ■ on a wall (h = height from the floor)</span><span style="color:#0f7b83"><b>- - 92</b> = cm to the nearest wall face (plaster)</span><span>number = EL code (3D view)</span></div></section>`;
-      }
+          `<div class="key fkey">${TYPES.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}<span>● ceiling · ■ on a wall (h = height from the floor)</span><span style="color:#0f7b83"><b>- - 92</b> = cm to the nearest wall face (plaster)</span><span>number = EL code (3D view)</span><span><b>back (south) at the top · road (north) at the bottom · east on the left</b></span><span>outdoor strip runs + track: see their own pages</span></div></section>`;
+      } }
     });
     host.innerHTML = html;
     // number every page in order, then the section references on page 1
